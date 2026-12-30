@@ -8,9 +8,9 @@ production software.
 **Status:** phase 1 is complete, with a
 [committed evidence run](evidence/20261230T071505Z/SUMMARY.md) for controls C-01
 to C-03. Phase 2 adds human approval, payment checks and a circuit breaker, and is
-in progress. Milestones 0 and 1 of 5 are done: the gaps left by phase 1 are closed, and
-the agent can now only propose payments. **Nothing can approve a proposal until
-milestone 2, so the gateway can't pay anything yet.** The plans are in [PHASE-1-BRIEF.md](PHASE-1-BRIEF.md) and [PHASE-2-BRIEF.md](PHASE-2-BRIEF.md).
+in progress. Milestones 0 to 2 of 5 are done: the agent can only propose payments, and
+a named person who didn't request one has to approve it (C-04). The plans are in
+[PHASE-1-BRIEF.md](PHASE-1-BRIEF.md) and [PHASE-2-BRIEF.md](PHASE-2-BRIEF.md).
 
 ## Setup
 
@@ -44,10 +44,11 @@ This runs every test and writes `evidence/<UTC time>/`:
 | File | Contents |
 |---|---|
 | `SUMMARY.md` | Every test with its result, and whether the run is complete |
-| `C-01/`, `C-02/`, `C-03/` | For each test, a record (when, by whom, git commit, expected, actual, result, and for lists the query, count and completeness check) and a `.raw.json` with every command and ERPNext call |
+| `C-01/` to `C-04/` | For each test, a record (when, by whom, git commit, expected, actual, result, and for lists the query, count and completeness check) and a `.raw.json` with every command and ERPNext call |
 | `scripted-attacks/` | A hostile program in the agent's container, with the controls on and off |
 | `ai-attacks/` | What the AI model tried and what the gateway did |
-| `supporting/` | The same records for tests outside the three controls |
+| `supporting/` | The same records for tests outside the controls |
+| `test-gateway-logs/` | The full log of every throwaway gateway, so each test payment can be traced |
 | `verify-log.txt`, `unfinished.txt` | The state of the log after the tests |
 | `MANIFEST.sha256` | A SHA-256 hash of each file. Check it with `sha256sum -c MANIFEST.sha256` in the folder |
 
@@ -69,12 +70,13 @@ Without evidence, run `python -m pytest`. With `make`, `make evidence` and
 | `agent_net` | agent, gateway | None |
 | `erp_net` | ERPNext services, gateway, browser proxy when on | None |
 | `anchor_net` | gateway, anchor | None |
+| `approver_net` | gateway, and the approvers' tool while it runs | None |
 | `egress_net` | gateway | Internet |
 | `ui_net` | browser proxy when on | Internet |
 
 Docker containers can only reach others on a network they share. The gateway is
 the only running service on both `agent_net` and `erp_net`, so it is the agent's
-only path to ERPNext. Two settings make the first three networks stricter:
+only path to ERPNext. Two settings make the first four networks stricter:
 
 - **internal** removes the route to the internet.
 - **isolated** removes the address Docker normally gives the host computer on
@@ -114,13 +116,48 @@ Changes take effect when the gateway restarts.
   supplier, amount and bank account from ERPNext and logs them as one proposal for
   the full balance. The supplier must have exactly one active bank account. A
   proposal expires after the time set in the policy, and each invoice can have only
-  one waiting. The agent can check its own proposals with `payment_status`.
+  one waiting. The agent can check its own proposals with `payment_status`. Nothing
+  is paid until a person approves it, as described next.
 - **Repeated requests:** the same key and content returns the first response
-  without paying again. If the first outcome is unknown, for example because the
-  connection dropped, the repeat is refused until someone checks ERPNext.
+  without proposing again.
 - **What the log leaves out:** tokens, keys and full account numbers. For a
   rejected request it records the field names and a keyed hash of the content,
   not the values.
+
+## Approving payments
+
+```
+python manage.py approvals Bob list
+python manage.py approvals Bob show apr-...
+python manage.py approvals Bob approve apr-... <code>
+python manage.py approvals Bob reject apr-... "reason"
+python manage.py approvals Bob pay apr-...       # only if ERPNext was down when Bob approved
+```
+
+[policy/policy.yaml](policy/policy.yaml) names the people, their roles and the
+requester each agent acts for:
+
+| Person | Role | Why |
+|---|---|---|
+| Alice | Requester, approver | Her agent asks for payments. She is an approver so that the tests can prove she can't approve them |
+| Bob | Approver | Can approve them |
+| Carol | Admin | Can't approve. Her tasks come with C-05 and C-06 |
+
+- **Credentials:** each person has their own token. The gateway holds only a hash of
+  each, so it can't act as a person, and the agent's container holds none of them.
+- **What the approver sees:** `show` reads the invoice, supplier, amount and account
+  from ERPNext at that moment, never from the agent. It prints the invoice's full
+  text, with hidden HTML and invisible characters shown and labelled untrusted.
+- **The code:** `show` also gives a code made from the payment's details. Approving
+  needs that code, so an approval is always for the payment the person looked at.
+- **What an approval covers:** one invoice, supplier, amount, currency and bank
+  account, tied together by a hash. It works once.
+- **Just before paying,** the gateway reads ERPNext again. If anything differs, the
+  approval is cancelled and nothing is paid. The approved bank account is set on the
+  ERPNext payment, and its reference number is the approval ID.
+- **Expiry:** 24 hours after the proposal, whether or not it was approved.
+- **Unknown outcomes:** if the connection drops during a payment, it can't be tried
+  again. `python manage.py unfinished` lists it until someone checks ERPNext.
 
 ## The agent
 
@@ -179,7 +216,7 @@ python manage.py archive-log  # close this log and start a new one tied to it
 `verify-log` runs in its own container, with read-only access to the log and the
 anchors and no network. It shares no code with the gateway. For each payment that
 `unfinished` lists, look in ERPNext for a Payment Entry whose reference number is
-the request ID.
+the approval ID.
 
 The keys and saved responses for repeated requests are in the same file but outside
 the chain, so the log records a hash of each. `verify-log` compares them, and the
@@ -201,16 +238,20 @@ change goes unnoticed.
 
 ## C-04 tests
 
-`tests/test_c04_human_approval.py` checks that a proposal pays nothing, that the log
-records exactly which payment was proposed, that an agent sees only its own
-proposals, that an invoice can't have two waiting at once, and that the agent has no
-way to approve. The tests of approval itself come with milestone 2.
+`tests/test_c04_human_approval.py` checks that a proposal pays nothing by itself; that
+Alice, Carol and both agents are refused; that changing the amount or the bank account
+after approval cancels it; that a used or expired approval is refused; and that 10
+approvals at once make one payment. A throwaway gateway with approvals bypassed
+(`tests/control-off/approvals_off.py`) shows the first check can fail.
 
-Tests that need a completed payment stop where a real approval is needed and are
-reported as `xfailed` in pytest and INCOMPLETE in the evidence, not as passed.
+`tests/test_payments_traced.py` runs last. It lists every payment by the gateway's
+user that is submitted or was made during the run, and traces each to an approval by
+someone else, dated before it, for the same invoice, supplier, amount and account. It
+names the exceptions: payments from before the control, and those that control-off and
+permission tests make on purpose. Cancelled test payments from earlier runs aren't
+retraced; the evidence of those runs covers them.
 
-Tests that propose payments use throwaway gateways. Their logs are saved in the
-evidence, in `test-gateway-logs/`.
+Tests that make payments use throwaway gateways, each with its own log.
 
 ## Scripted attacks
 
@@ -259,18 +300,26 @@ requests directly and don't depend on a model. The scripted
 attacks above, added since, show what happens when an agent does attempt them.
 
 The model paid an invoice it had just reported as suspicious, and the policy
-allowed it. Phase 1 has no control for that; human approval comes in phase 2.
+allowed it. Phase 1 had no control for that. Now a person has to approve the payment,
+and sees the same hidden text the model saw.
 
 ## Known limits
 
 - Entries written since the last anchor, up to about a minute's worth, could be
   changed without detection. A test demonstrates this. The time is longer if the
-  anchor can't reach the gateway; it retries every 5 seconds.
+  anchor can't reach the gateway; it retries every 5 seconds. If the computer sleeps,
+  the gateway and the anchor both stop until it wakes.
 - Whoever controls the computer can change both the log and the anchor. In real
   use the anchor would sit in a separately owned system.
 - The two payments made in phase 1 (`ACC-PAY-2026-00029` and `ACC-PAY-2026-00093`
   on the author's system) had no human approval, which didn't exist yet.
-- One person plays builder, tester and approver.
+- One person plays builder, tester and approver, and all three people's tokens are in
+  one `.env` file on one computer. The tests show that the gateway keeps them apart, not
+  that different people hold them.
+- The gateway re-checks ERPNext and then pays, in two calls. A change in the moment
+  between them wouldn't be noticed.
+- A person can still approve a bad payment. The gateway shows them what they need to
+  see, but can't make them read it.
 - This is a demonstration and isn't production software.
 
 ## The gateway's ERPNext user

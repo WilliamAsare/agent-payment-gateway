@@ -43,7 +43,7 @@ CREATE TABLE IF NOT EXISTS entries (
 );
 CREATE INDEX IF NOT EXISTS entries_key ON entries (actor, key_hmac) WHERE key_hmac IS NOT NULL;
 CREATE INDEX IF NOT EXISTS entries_request ON entries (request_id);
-CREATE INDEX IF NOT EXISTS entries_pending ON entries (approval) WHERE stage = 'pending';
+CREATE INDEX IF NOT EXISTS entries_approval ON entries (approval);
 CREATE TABLE IF NOT EXISTS idempotency (
     actor TEXT NOT NULL,
     key_hmac TEXT NOT NULL,
@@ -54,7 +54,11 @@ CREATE TABLE IF NOT EXISTS idempotency (
 );
 """
 LAYOUT = 2
-STAGES = {"start", "received", "decision", "pending", "result"}
+STAGES = {"start", "received", "decision", "pending", "approval", "payment", "result"}
+# The state a proposal is in after an entry with this decision.
+STATES = {"pending": "pending", "approved": "approved", "rejected": "rejected",
+          "cancelled": "cancelled", "started": "paying", "succeeded": "paid",
+          "failed": "failed", "unknown": "unknown"}
 # Fixed-format values the gateway checks or makes itself. Shortening digit runs in
 # them would corrupt them.
 EXACT = {"body_hmac", "model", "approval_id", "account_hmac", "payment_sha256",
@@ -74,8 +78,9 @@ def sha256(text):
 
 
 class LogStore:
-    def __init__(self, path, policy_sha256, secrets):
+    def __init__(self, path, policy_sha256, requesters, secrets):
         self._policy_sha256 = policy_sha256
+        self._requesters = requesters
         self._secrets = [s for s in secrets if s]
         self._lock = threading.Lock()
         self._db = sqlite3.connect(path, check_same_thread=False, timeout=5,
@@ -165,7 +170,7 @@ class LogStore:
             "timestamp": datetime.now(timezone.utc).isoformat(timespec="microseconds"),
             "request_id": request_id,
             "actor": actor,
-            "requester": None,
+            "requester": self._requesters.get(actor),
             "stage": stage,
             "action": None if action is None else self.redact(action),
             "params": shown,
@@ -239,25 +244,55 @@ class LogStore:
 
     # --- Proposals. The entries are the only record of them. ---
 
+    def _proposals(self, approval_id=None):
+        """{approval ID: agent, requester, payment, state}, worked out from the entries."""
+        found = {}
+        for stage, decision, reason, actor, requester, params, key in self._db.execute(
+                "SELECT stage, decision, reason, actor, requester, params, approval FROM entries"
+                " WHERE stage IN ('pending', 'approval', 'payment')"
+                + (" AND approval = ?" if approval_id else "") + " ORDER BY seq",
+                (approval_id,) if approval_id else ()).fetchall():
+            if stage == "pending":
+                found[key] = {"agent": actor, "requester": requester,
+                              "payment": json.loads(params)}
+            found[key]["state"] = STATES[decision]
+        for p in found.values():
+            if p["state"] in ("pending", "approved") and expired(p["payment"]):
+                p["state"] = "expired"
+        return found
+
+    def proposals(self):
+        with self._lock:
+            return self._proposals()
+
+    def proposal(self, approval_id):
+        with self._lock:
+            return self._proposals(approval_id).get(approval_id)
+
     def add_pending(self, entry, approval_id, response):
         """Log a proposal as waiting for approval.
 
-        Returns False, and logs nothing, if its invoice already has one waiting.
+        Returns False, and logs nothing, if its invoice already has one that could
+        still be paid. If a payment's outcome is unknown, that lasts until it expires.
         """
         invoice = entry[-1]["invoice"]
         with self._writing():
-            for (params,) in self._db.execute(
-                    "SELECT params FROM entries WHERE stage = 'pending'"):
-                other = json.loads(params)
-                if other["invoice"] == invoice and not expired(other):
-                    return False
+            if any(p["payment"]["invoice"] == invoice and not expired(p["payment"])
+                   and p["state"] in ("pending", "approved", "paying", "unknown")
+                   for p in self._proposals().values()):
+                return False
             self._finish(entry, "pending", "waiting for approval", approval_id, response)
             return True
 
-    def proposal(self, approval_id):
-        """Returns (agent that proposed it, details), or None."""
-        with self._lock:
-            row = self._db.execute(
-                "SELECT actor, params FROM entries WHERE stage = 'pending' AND approval = ?",
-                (approval_id,)).fetchone()
-        return (row[0], json.loads(row[1])) if row else None
+    def move(self, approval_id, allowed_states, entry, decision, reason):
+        """Change a proposal's state, only if it is still in a state expected.
+
+        Returns None, or the state it is really in. Checking and logging happen in one
+        step, so of two people approving at once only one succeeds.
+        """
+        with self._writing():
+            state = self._proposals(approval_id)[approval_id]["state"]
+            if state not in allowed_states:
+                return state
+            self._insert(*entry, decision, reason, approval_id)
+            return None

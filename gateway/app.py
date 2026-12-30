@@ -9,10 +9,8 @@ import hmac
 import json
 import os
 import re
-import secrets
 import sqlite3
 import uuid
-from datetime import datetime, timedelta, timezone
 
 from fastapi import FastAPI, Request
 from fastapi.concurrency import run_in_threadpool
@@ -20,11 +18,11 @@ from fastapi.responses import JSONResponse
 from pydantic import ValidationError
 
 from actions import ACTIONS, PROPOSE, STATUS
+from approvals import Approvals, PersonRequest
 from erp import Erp, ErpRefused, ErpUnknown
-from log_store import LogStore, expired
+from log_store import LogStore
 from model import ModelError, ModelRelay, ModelRequest
 from policy import Policy
-from proposals import read_payment
 
 MAX_BODY = 16 * 1024
 MAX_MODEL_BODY = 1024 * 1024  # a whole conversation
@@ -35,16 +33,33 @@ env = os.environ
 # Any problem with the policy stops the gateway from starting.
 policy = Policy(env["POLICY_FILE"], [*ACTIONS, MODEL_CALL])
 AGENT_TOKENS = {"ap-agent": env["AGENT_TOKEN"], "ap-readonly": env["READONLY_AGENT_TOKEN"]}
+# Only hashes of people's tokens are here, so the gateway can't act as an approver.
+PERSON_TOKENS = {name: env[f"{name.upper()}_TOKEN_SHA256"] for name in policy.people}
 HMAC_KEY = env["LOG_HMAC_KEY"].encode()
 ANCHOR_TOKEN = env["ANCHOR_TOKEN"]
 if not HMAC_KEY or not ANCHOR_TOKEN or not all(AGENT_TOKENS.values()):
     raise ValueError("agent tokens, ANCHOR_TOKEN and LOG_HMAC_KEY must be set")
-log = LogStore(env["LOG_DB"], policy.sha256,
+if not all(re.fullmatch(r"[0-9a-f]{64}", d) for d in PERSON_TOKENS.values()):
+    raise ValueError("every person in the policy needs a token. Run: python manage.py init")
+# A shared token would let one person act as two, or an agent act as a person.
+known = [*PERSON_TOKENS.values(),
+         *(hashlib.sha256(t.encode()).hexdigest() for t in AGENT_TOKENS.values())]
+if len(set(known)) != len(known):
+    raise ValueError("two people or agents share a token")
+
+
+def keyed_hash(data):
+    # Keyed, because a plain hash of a bank account number could be guessed.
+    return hmac.new(HMAC_KEY, data, hashlib.sha256).hexdigest()
+
+
+log = LogStore(env["LOG_DB"], policy.sha256, {a: policy.requester(a) for a in AGENT_TOKENS},
                [*AGENT_TOKENS.values(), ANCHOR_TOKEN, env["LOG_HMAC_KEY"], env["ERP_API_KEY"],
                 env["ERP_API_SECRET"], env["MODEL_API_KEY"]])
 model = ModelRelay(env["MODEL_PROVIDER"], env["MODEL_NAME"], env["MODEL_API_KEY"],
                    env["MODEL_BASE_URL"])
 erp = Erp(env["ERP_URL"], env["ERP_API_KEY"], env["ERP_API_SECRET"])
+approvals = Approvals(log, erp, policy, keyed_hash)
 
 app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
 
@@ -67,6 +82,11 @@ def log_head(request: Request):
 @app.post("/v1/actions")
 async def actions(request: Request):
     return await answer(request, handle, MAX_BODY)
+
+
+@app.post("/v1/approvals")
+async def people(request: Request):
+    return await answer(request, handle_person, MAX_BODY)
 
 
 @app.post("/v1/model")
@@ -127,11 +147,6 @@ def parse(body):
     return None
 
 
-def keyed_hash(data):
-    # Keyed, because a plain hash of a bank account number could be guessed.
-    return hmac.new(HMAC_KEY, data, hashlib.sha256).hexdigest()
-
-
 def safe_name(text):
     """Names chosen by the agent are logged only if they look like names."""
     return text if re.fullmatch(r"[A-Za-z][A-Za-z0-9_]{0,63}", text) else "[invalid name]"
@@ -169,8 +184,7 @@ def handle(auth_header, body):
             log.write(*received)
         return decide(entry, action, params, shown, request, content_hmac, earlier)
     except sqlite3.Error:
-        # Raised before ERPNext is called, or after a payment whose result
-        # couldn't be logged. The log then shows a decision with no result.
+        # Nothing an agent sends pays anything, so nothing is left half done.
         return 503, {"request_id": request_id, "decision": "refused",
                      "reason": "the log can't be written"}
 
@@ -208,13 +222,13 @@ def decide(entry, action, params, shown, request, content_hmac, earlier):
               reason="allowed by policy", approval=approval_needed(action))
 
     if action == PROPOSE:
-        return propose(entry, params, shown)
+        return approvals.propose(entry, params, shown)
 
     result_entry = (*entry, "result", action, shown)
     response = {"request_id": request_id, "decision": "allowed", "reason": "allowed by policy"}
     try:
         if action == STATUS:
-            result, summary = payment_status(agent, params.approval_id)
+            result, summary = approvals.status_for(agent, params.approval_id)
         else:
             result, summary = ACTIONS[action][1](erp, params, request_id)
     except ErpRefused as e:
@@ -231,46 +245,34 @@ def decide(entry, action, params, shown, request, content_hmac, earlier):
     return 200, response
 
 
-def propose(entry, params, shown):
-    """Log a payment as waiting for approval. Nothing is paid here."""
-    request_id = entry[0]
-    approval_id = "apr-" + secrets.token_hex(16)
+def handle_person(auth_header, body):
+    """An approver's request. Agents' tokens are recognised, refused and logged."""
+    request_id = str(uuid.uuid4())
+    token = auth_header.removeprefix("Bearer ") if auth_header.startswith("Bearer ") else ""
+    digest = hashlib.sha256(token.encode()).hexdigest()
+    person = next((n for n, d in PERSON_TOKENS.items() if hmac.compare_digest(d, digest)), None)
+    entry = (request_id, person or identify(auth_header))
     try:
-        payment = read_payment(erp, params.invoice, keyed_hash)
-        expires = datetime.now(timezone.utc) + timedelta(hours=policy.approval_expires_hours)
-        payment["expires_at"] = expires.isoformat(timespec="seconds")
-        response = {"request_id": request_id, "decision": "pending",
-                    "reason": "waiting for a person to approve it", "approval_id": approval_id,
-                    "result": for_agent(approval_id, payment)}
-        if log.add_pending((*entry, "pending", PROPOSE, payment), approval_id,
-                           {"status": 202, "body": response}):
-            return 202, response
-        status, problem = 422, "the invoice already has a payment waiting for approval"
-    except ErpRefused as e:
-        status, problem = 422, str(e)
-    except ErpUnknown as e:
-        # Only reads were made, so the outcome is certain: nothing was proposed.
-        status, problem = 502, f"{e}; nothing was proposed"
-    response = {"request_id": request_id, "decision": "allowed", "reason": "allowed by policy",
-                "error": problem}
-    log.finish((*entry, "result", PROPOSE, shown), "failed", problem, None,
-               {"status": status, "body": response})
-    return status, response
-
-
-def for_agent(approval_id, payment):
-    return {"approval_id": approval_id,
-            "status": "expired" if expired(payment) else "pending",
-            **{f: payment[f] for f in ("invoice", "supplier", "amount", "currency", "expires_at")}}
-
-
-def payment_status(agent, approval_id):
-    """An agent sees only its own proposals, and can't tell whether others exist."""
-    found = log.proposal(approval_id)
-    if not found or found[0] != agent:
-        raise ErpRefused("this agent has no such proposal")
-    result = for_agent(approval_id, found[1])
-    return result, result["status"]
+        request = PersonRequest.model_validate_json(body) if len(body) <= MAX_BODY else None
+    except ValidationError:
+        request = None
+    action = f"{request.action}_payment" if request else None
+    shown = ({"approval_id": request.approval_id} if request else
+             {"body_hmac": keyed_hash(body), "body_bytes": len(body)})
+    try:
+        log.write(*entry, "received", action, shown)
+        denial = ((403, "agents can't use the approval endpoint") if entry[1] in AGENT_TOKENS
+                  else (401, "unknown person") if not person
+                  else (400, "malformed request") if not request else None)
+        if denial:
+            log.write(*entry, "decision", action, shown, decision="denied", reason=denial[1])
+            return denial[0], {"request_id": request_id, "decision": "denied", "reason": denial[1]}
+        return approvals.handle(entry, policy.roles(person), request)
+    except sqlite3.Error:
+        # If ERPNext had already been asked to pay, the log shows a start with no outcome.
+        return 503, {"request_id": request_id, "decision": "refused",
+                     "reason": "the log can't be written. If a payment had started, its outcome "
+                               "is unknown: run unfinished"}
 
 
 def handle_model(auth_header, body):

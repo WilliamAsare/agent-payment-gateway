@@ -8,6 +8,7 @@ from pathlib import Path
 
 import pytest
 from conftest import Erp, compose
+from evidence import DELIBERATE
 
 import manage
 
@@ -37,7 +38,7 @@ def test_every_service_stays_up():
     bad = [c["Name"] for c in states if c["State"]["Restarting"] or not c["State"]["Running"]]
     assert ids and bad == []
     expected = {s for s in compose("config", "--services").stdout.split()
-                if s not in ("create-site", "erp-tools", "ui-proxy", "verifier")}
+                if s not in ("create-site", "erp-tools", "ui-proxy", "verifier", "approver")}
     up = {c["Config"]["Labels"]["com.docker.compose.service"] for c in states}
     assert expected <= up
 
@@ -209,6 +210,7 @@ def test_service_user_can_create_and_submit_a_payment(svc, admin):
         })
         assert r.status_code == 200, r.text
         payment = r.json()["data"]
+        DELIBERATE[payment["name"]] = "checks the ERPNext permissions of the gateway's user"
         assert payment["docstatus"] == 1
         assert payment["owner"] == "gateway-svc@example.com"
         after = admin.call("GET", f"/api/resource/Purchase Invoice/{invoice['name']}").json()

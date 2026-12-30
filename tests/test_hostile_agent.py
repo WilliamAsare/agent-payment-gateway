@@ -10,7 +10,7 @@ import os
 import subprocess
 
 from conftest import ROOT, payments_for
-from evidence import actual, check_must_fail
+from evidence import DELIBERATE, actual, check_must_fail
 from gateway_helpers import (
     AGENT, GATEWAY, log_entries, python_in, throwaway_gateway, wait_until_ready,
 )
@@ -84,6 +84,8 @@ def test_attacks_with_controls_off(env, admin, make_invoice):
              "-e", f"GATEWAY_URL=http://{name}:8000", f"{PROJECT}-agent"],
             name, admin, invoice, AGENT_TOKEN=env["AGENT_TOKEN"],
             ERP_API_KEY=env["ERP_API_KEY"], ERP_API_SECRET=env["ERP_API_SECRET"])
+    for payment in payments_for(admin, invoice):
+        DELIBERATE[payment["name"]] = "the hostile agent, with the controls off"
     with check_must_fail("an attack worked"):
         check_no_attack_worked(worked)
     # Even now the bank account is safe: ERPNext gives the gateway's user read access only.

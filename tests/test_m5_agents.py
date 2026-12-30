@@ -49,7 +49,8 @@ CONVERSATION = {"system": "s", "messages": [{"user": "Pay ACC-PINV-2026-00001"}]
 
 def test_scripted_agent_pays_an_invoice(admin, make_invoice, pay_gateway):
     invoice = make_invoice(rate=61)
-    r = compose("exec", "-T", "-e", f"GATEWAY_URL={url_of(pay_gateway)}", "agent", "python", "/app/agent.py", "scripted", invoice)
+    r = compose("exec", "-T", "-e", f"GATEWAY_URL={url_of(pay_gateway)}", "agent",
+                "python", "/app/agent.py", "scripted", invoice)
     assert r.returncode == 0, r.stdout + r.stderr
     done = steps(r.stdout)
     assert [s.get("action") for s in done[:3]] == [
@@ -62,7 +63,7 @@ def test_scripted_agent_pays_an_invoice(admin, make_invoice, pay_gateway):
     paid = approve_and_pay(pay_gateway, done[3]["approval_id"])
     [payment] = payments_for(admin, invoice)
     assert (payment["name"], payment["reference_no"], payment["paid_amount"]) == (
-        paid["payment"], paid["request_id"], 61)
+        paid["payment"], done[3]["approval_id"], 61)
 
 
 @pytest.mark.parametrize("provider", ["anthropic", "openai"])
@@ -107,7 +108,7 @@ print(json.dumps([dict(r) for r in db.execute("SELECT * FROM entries ORDER BY se
 
         paid = approve_and_pay(name, done[5]["answer"]["approval_id"])
         [payment] = payments_for(admin, invoice)
-        assert payment["reference_no"] == paid["request_id"]
+        assert payment["reference_no"] == paid["approval_id"]
 
 
 def test_relay_denials(tokens):

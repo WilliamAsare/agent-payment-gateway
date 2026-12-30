@@ -13,6 +13,7 @@ import uuid
 from contextlib import contextmanager
 from pathlib import Path
 
+import manage
 import pytest
 from conftest import ROOT
 from evidence import recorder
@@ -21,12 +22,14 @@ GATEWAY = "agent-payment-gateway-gateway-1"
 AGENT = "agent-payment-gateway-agent-1"
 APPROVAL = "not required: read only"
 MODEL_APPROVAL = "not required: model call"
+# The full log of every throwaway gateway in this test run, by name.
+THROWAWAY_LOGS = {}
 # Runs in a container: sends every request in REQUESTS at the same time.
 CLIENT = """
 import json, urllib.request, urllib.error
 from concurrent.futures import ThreadPoolExecutor
 def send(r):
-    q = urllib.request.Request(URL + "/v1/actions", data=r["body"].encode(), headers=r["headers"])
+    q = urllib.request.Request(URL + r["path"], data=r["body"].encode(), headers=r["headers"])
     try:
         with urllib.request.urlopen(q, timeout=60) as a: return [a.status, json.load(a)]
     except urllib.error.HTTPError as e: return [e.code, json.load(e)]
@@ -46,9 +49,9 @@ def body(action, params=None, key=None):
                        "idempotency_key": key or str(uuid.uuid4())})
 
 
-def send(requests, container=AGENT, url="http://gateway:8000"):
+def send(requests, container=AGENT, url="http://gateway:8000", path="/v1/actions"):
     """requests: list of (token, raw body). Returns a list of (status, response)."""
-    prepared = [{"body": b, "headers": {"Authorization": f"Bearer {t}",
+    prepared = [{"path": path, "body": b, "headers": {"Authorization": f"Bearer {t}",
                                         "Content-Type": "application/json"}} for t, b in requests]
     return [tuple(r) for r in python_in(
         container, f"URL = {url!r}\nREQUESTS = {prepared!r}\n{CLIENT}")]
@@ -76,14 +79,13 @@ def throwaway_gateway(command=(), **variables):
     try:
         yield name
     finally:
-        if recorder:
-            save_log(name)
+        save_log(name)
         subprocess.run(["docker", "rm", "-f", "-v", name], capture_output=True)
 
 
 def save_log(name):
-    """Keep a throwaway gateway's log as evidence: every field of every entry, so its
-    hashes can be recalculated."""
+    """Keep a throwaway gateway's log: every field of every entry, so its hashes can be
+    recalculated. It becomes evidence, and payments are traced to it."""
     with tempfile.TemporaryDirectory() as folder:
         copy = Path(folder, "log.db")
         if subprocess.run(["docker", "cp", f"{name}:/data/log.db", str(copy)],
@@ -93,7 +95,9 @@ def save_log(name):
         db.row_factory = sqlite3.Row
         rows = [dict(r) for r in db.execute("SELECT * FROM entries ORDER BY seq")]
         db.close()
-    recorder.save_log(name, rows)
+    THROWAWAY_LOGS[name] = rows
+    if recorder:
+        recorder.save_log(name, rows)
 
 
 @pytest.fixture(scope="module")
@@ -118,16 +122,31 @@ print(json.dumps([dict(r, params=json.loads(r["params"])) for r in db.execute(
 """) if e["params"]["invoice"] == invoice]
 
 
-def needs_approvals():
-    """Everything after this call in a test needs a person's approval to work.
+def as_person(gateway, person, requests):
+    """Send requests to the approval endpoint, all at once, with a person's own token."""
+    token = manage.read_env()[f"{person.upper()}_TOKEN"]
+    return send([(token, json.dumps(r)) for r in requests], container=gateway,
+                url="http://127.0.0.1:8000", path="/v1/approvals")
 
-    It shows as "xfailed", not passed, until milestone 2 of phase 2 adds approvals.
-    """
-    pytest.xfail("needs a real approval, which milestone 2 adds")
+
+def look(gateway, approval_id, person="Bob"):
+    """What the approver sees, including the code needed to approve."""
+    [(status, r)] = as_person(gateway, person, [{"action": "show", "approval_id": approval_id}])
+    assert status == 200, r
+    return r["result"]
 
 
-def approve_and_pay(name, approval_id):
-    needs_approvals()
+def approval(gateway, approval_id):
+    """A real approval request, made the way a person does: look first, then approve."""
+    return {"action": "approve", "approval_id": approval_id,
+            "code": look(gateway, approval_id)["code"]}
+
+
+def approve_and_pay(gateway, approval_id):
+    """Bob approves. Returns the answer, with the name of the payment."""
+    [(status, r)] = as_person(gateway, "Bob", [approval(gateway, approval_id)])
+    assert (status, r["decision"]) == (200, "paid"), r
+    return r
 
 
 def wait_until_ready(name):

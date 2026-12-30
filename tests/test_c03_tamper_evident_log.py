@@ -21,8 +21,8 @@ import pytest
 from conftest import ROOT, compose, docker_json, payments_for
 from evidence import actual, check_must_fail, population
 from gateway_helpers import (
-    AGENT, GATEWAY, approve_and_pay, body, log_entries, needs_approvals, pending_for, python_in,
-    send, throwaway_gateway, wait_until_ready,
+    AGENT, GATEWAY, approval, approve_and_pay, as_person, body, log_entries, pending_for,
+    python_in, send, throwaway_gateway, wait_until_ready,
 )
 
 sys.path.insert(0, str(ROOT / "verifier"))
@@ -38,6 +38,12 @@ def anchor_now():
                        capture_output=True, text=True, encoding="utf-8")
     assert r.returncode == 0, r.stderr
     return json.loads(r.stdout)
+
+
+@pytest.fixture(scope="module", autouse=True)
+def current_verifier():
+    """`up` doesn't build it, so an old image could be left over from earlier code."""
+    assert compose("build", "--quiet", "verifier").returncode == 0
 
 
 def run_verifier(script="verify_log.py", folder=None, archive=False):
@@ -259,7 +265,7 @@ db = sqlite3.connect("/data/log.db"); db.execute({sql!r}); db.commit(); print("n
 def test_archived_logs_stay_protected(tmp_path):
     """A new log names the final hash of the one before it, so neither can be swapped."""
     def write_log(folder, entries):
-        log = LogStore(str(folder / "log.db"), "a" * 64, [])
+        log = LogStore(str(folder / "log.db"), "a" * 64, {"ap-agent": "Alice"}, [])
         for i in range(entries):
             log.write(f"request-{i}", "ap-agent", "received", "read_invoice", {})
         seq, entry_hash = log.head()
@@ -378,9 +384,9 @@ def test_crash_during_a_payment_is_listed_as_unfinished(tokens, tmp_path):
         request = (tokens["ap"], body("propose_payment", {"invoice": "ACC-PINV-2026-99999"}))
         [(status, r)] = send([request], name, "http://127.0.0.1:8000")
         assert status == 202, r
-        needs_approvals()  # the crash comes while the approved payment is being made
+        approve = approval(name, r["approval_id"])
         with ThreadPoolExecutor(1) as pool:
-            sending = pool.submit(send, [request], name, "http://127.0.0.1:8000")
+            sending = pool.submit(as_person, name, "Bob", [approve])
             python_in(name, """
 import os, time
 for _ in range(100):
@@ -390,13 +396,14 @@ else: raise SystemExit("no payment arrived")
 print("null")
 """)
             subprocess.run(["docker", "kill", name], check=True, capture_output=True)
-            assert sending.exception(timeout=30)  # the agent never got an answer
+            assert sending.exception(timeout=30)  # the approver never got an answer
         subprocess.run(["docker", "cp", f"{name}:/data/log.db", str(tmp_path / "log.db")],
                        check=True, capture_output=True)
     code, text = run_verifier("unfinished.py", tmp_path)
     print(f"\n{text}")
-    assert code == 0 and "1 unfinished of 1 allowed requests" in text
-    assert "propose_payment" in text and "no result was logged" in text
+    # The proposal, Bob looking at it, and the payment. Only the payment has no outcome.
+    assert code == 0 and "1 unfinished of 3 allowed requests and payments" in text
+    assert "approve_payment" in text and "no result was logged" in text
 
 
 # --- The anchor is out of the gateway's reach ---

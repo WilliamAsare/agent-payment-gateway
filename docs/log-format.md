@@ -12,14 +12,14 @@ The log is a SQLite file with one table, `entries`:
 | `seq` | 1, 2, 3 and so on, with no gaps |
 | `timestamp` | UTC, ISO 8601 with microseconds |
 | `request_id` | The same for all entries of one request |
-| `actor` | Who did it: an agent, `gateway`, or `unidentified` |
-| `requester` | The person an agent acts for. Null until phase 2 sets it |
-| `stage` | `start`, `received`, `decision`, `pending` or `result` |
+| `actor` | Who did it: an agent, a person, `gateway`, or `unidentified` |
+| `requester` | The person an agent acts for. Null for people, and in entries made before C-04 |
+| `stage` | `start`, `received`, `decision`, `pending`, `approval`, `payment` or `result` |
 | `action` | The requested action, or null if the request was malformed |
 | `params` | JSON object, stored as canonical text |
-| `decision` | `allowed`, `denied` or `repeat` for a decision; `succeeded`, `failed` or `unknown` for a result; `pending` for a proposal; null for `received` |
+| `decision` | `allowed`, `denied` or `repeat` for a decision; `succeeded`, `failed` or `unknown` for a result; see [Payments](#payments) for the others; null for `received` |
 | `reason` | Why, or the ERPNext document name |
-| `approval` | On an allowed `decision`: whether a person's approval is needed. On `pending`: the approval ID |
+| `approval` | On an allowed `decision`: whether a person's approval is needed. On `pending`, `approval` and `payment`: the approval ID |
 | `key_hmac` | On `received`: a keyed hash of the idempotency key. Null if the agent or request wasn't valid |
 | `content_hmac` | On `received`: a keyed hash of the action and parameters sent with that key |
 | `response_sha256` | On the last entry: SHA-256 of the response saved for repeats, or null if none was saved |
@@ -65,9 +65,27 @@ can't be edited, swapped or removed without breaking the link.
 Archived logs are in `archive/1`, `archive/2` and so on, next to the current log.
 Their anchors are in the same folders in the anchor's own store.
 
-## Pending payments
+## Payments
 
-A `pending` entry is the only record of a payment waiting for approval. Its
+The entries with the same approval ID are the only record of a payment's state. The
+last one decides it:
+
+| `stage` | `decision` | Meaning | `actor` |
+|---|---|---|---|
+| `pending` | `pending` | Proposed, waiting for approval | The agent |
+| `approval` | `approved` | Approved. `params` repeat what the approval covers | The approver |
+| `approval` | `rejected` | Refused, or withdrawn before it was paid | The approver |
+| `approval` | `cancelled` | Something had changed when it was re-checked | The approver whose request found it |
+| `payment` | `started` | Re-checked; ERPNext is about to be asked to pay | The approver |
+| `payment` | `succeeded` | Paid. `reason` is the ERPNext payment | The approver |
+| `payment` | `failed` | ERPNext refused | The approver |
+| `payment` | `unknown` | No clear answer. The same if `started` is the last entry | The approver |
+
+A payment that is still pending or approved at its `expires_at` has expired. Nothing is
+logged at that moment. A refused attempt to approve is an ordinary `decision` entry with
+`denied`, and changes nothing.
+
+A `pending` entry's
 `params`, read from ERPNext, are `invoice`, `supplier`, `amount`, `currency`,
 `bank_account` (the record's name), `account_hmac` (a keyed hash of the account
 number), `account_last_four`, `payment_sha256` and `expires_at`.

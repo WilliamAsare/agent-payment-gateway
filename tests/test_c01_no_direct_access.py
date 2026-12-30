@@ -178,8 +178,9 @@ def test_2_only_expected_containers_share_each_network(erp_url):
             members.setdefault(net, set()).add(service)
     assert members["agent_net"] == {"agent", "gateway"}
     assert members["anchor_net"] == {"anchor", "gateway"}
+    assert members["approver_net"] == {"gateway"}  # the approvers' tool joins only while it runs
     assert members["erp_net"] == {*ERP_PORTS, "queue", "gateway", "ui-proxy"}
-    for net in ("agent_net", "erp_net", "anchor_net"):
+    for net in ("agent_net", "erp_net", "anchor_net", "approver_net"):
         assert docker_json("network", "inspect", f"agent-payment-gateway_{net}")[0]["Internal"]
 
 

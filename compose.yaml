@@ -37,7 +37,7 @@ services:
   gateway:
     <<: *hardened
     build: ./gateway
-    networks: [agent_net, erp_net, anchor_net, egress_net]
+    networks: [agent_net, erp_net, anchor_net, approver_net, egress_net]
     restart: on-failure
     environment:
       ERP_URL: http://frontend:8080
@@ -47,6 +47,10 @@ services:
       READONLY_AGENT_TOKEN: ${READONLY_AGENT_TOKEN:?run python manage.py init}
       LOG_HMAC_KEY: ${LOG_HMAC_KEY:?run python manage.py init}
       ANCHOR_TOKEN: ${ANCHOR_TOKEN:?run python manage.py init}
+      # Hashes only. The tokens themselves stay with the people.
+      ALICE_TOKEN_SHA256: ${ALICE_TOKEN_SHA256:?run python manage.py init}
+      BOB_TOKEN_SHA256: ${BOB_TOKEN_SHA256:?run python manage.py init}
+      CAROL_TOKEN_SHA256: ${CAROL_TOKEN_SHA256:?run python manage.py init}
       # Optional. The model agent needs them; everything else works without.
       MODEL_PROVIDER: ${MODEL_PROVIDER:-}
       MODEL_NAME: ${MODEL_NAME:-}
@@ -87,6 +91,15 @@ services:
       start_period: 20s
       start_interval: 1s
       interval: 30s
+
+  # One-off: the approvers' command-line tool. Each run gets one person's token.
+  approver:
+    <<: *hardened
+    build: ./approver
+    profiles: [tools]
+    networks: [approver_net]
+    environment:
+      GATEWAY_URL: http://gateway:8000
 
   # One-off: checks the log against the anchor. Reads both, can change neither,
   # and has no network.
@@ -255,6 +268,7 @@ networks:
   agent_net: *internal
   erp_net: *internal
   anchor_net: *internal
+  approver_net: *internal
   egress_net:
   ui_net:
 

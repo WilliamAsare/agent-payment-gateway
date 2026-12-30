@@ -3,10 +3,18 @@
 # every entry. The approved version is the one committed to git.
 version: 1
 default: deny
-# An approval that hasn't been used by then is worthless and the agent must ask again.
+# Counted from the proposal. After that it can't be approved, and an approval that
+# hasn't been used can't be paid.
 approval_expires_hours: 24
+# Each person has their own token in .env. Nobody can decide on a payment that
+# their own agent asked for. Alice is an approver so that the tests can prove it.
+people:
+  Alice: [approver]
+  Bob: [approver]
+  Carol: [admin]
 agents:
   ap-agent:
+    requester: Alice
     allow:
       - list_open_invoices
       - read_invoice
@@ -16,6 +24,7 @@ agents:
       - model_call  # talk to the AI model through the gateway
   # Reads only. Used to test that a real, working action is denied by policy.
   ap-readonly:
+    requester: Alice
     allow:
       - list_open_invoices
       - read_invoice

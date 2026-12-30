@@ -70,7 +70,7 @@ def read_supplier(erp, params, request_id):
     }, f"supplier read, {len(accounts)} bank account(s)"
 
 
-# These two work on proposals, which are kept in the log, so app.py carries them out.
+# These two work on proposals, which are kept in the log, so approvals.py carries them out.
 PROPOSE, STATUS = "propose_payment", "payment_status"
 
 ACTIONS = {

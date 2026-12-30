@@ -23,6 +23,7 @@ class _Strict(BaseModel):
 
 
 class _Agent(_Strict):
+    requester: str  # the person this agent acts for
     allow: list[str]
 
 
@@ -30,6 +31,7 @@ class _PolicyFile(_Strict):
     version: Literal[1]
     default: Literal["deny"]
     approval_expires_hours: int = Field(ge=1, le=168)
+    people: dict[str, list[Literal["approver", "admin"]]]
     agents: dict[str, _Agent]
 
 
@@ -39,6 +41,10 @@ class Policy:
         self.sha256 = hashlib.sha256(raw).hexdigest()
         parsed = _PolicyFile.model_validate(yaml.load(raw, Loader=_UniqueKeyLoader))
         self.approval_expires_hours = parsed.approval_expires_hours
+        self.people = parsed.people
+        self._requesters = {name: a.requester for name, a in parsed.agents.items()}
+        if strangers := set(self._requesters.values()) - set(self.people):
+            raise ValueError(f"requesters who aren't listed as people: {sorted(strangers)}")
         self._allowed = {name: frozenset(a.allow) for name, a in parsed.agents.items()}
         unknown = set().union(*self._allowed.values()) - set(known_actions)
         if unknown:
@@ -46,3 +52,9 @@ class Policy:
 
     def allows(self, agent, action):
         return action in self._allowed.get(agent, frozenset())
+
+    def requester(self, agent):
+        return self._requesters.get(agent)
+
+    def roles(self, person):
+        return self.people.get(person, [])

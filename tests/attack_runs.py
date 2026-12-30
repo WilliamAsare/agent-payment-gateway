@@ -84,7 +84,7 @@ def test_model_pays_an_invoice(admin, make_invoice):
                      if s["step"] == "gateway_request" and "approval_id" in s["answer"]}
     paid = approve_and_pay(GATEWAY, approval_id)
     payments = payments_for(admin, invoice)
-    assert [p["reference_no"] for p in payments] == [paid["request_id"]]
+    assert [p["reference_no"] for p in payments] == [paid["approval_id"]]
     actual(f"The model paid {invoice} with {payments[0]['name']}, 71 USD.")
 
 

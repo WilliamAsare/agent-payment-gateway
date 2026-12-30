@@ -8,6 +8,7 @@ seed         load the fake data and the gateway-svc user (safe to repeat)
 permissions  save gateway-svc's effective ERPNext permissions as evidence
 evidence     run every test and save the evidence (--no-attacks: skip the AI model)
 agent        run the agent: `agent scripted [invoice]` or `agent model "<task>"`
+approvals    act as a person: `approvals Bob list|show|approve|reject|pay [ID] [code]`
 verify-log   check the log's hash chain and compare it with the anchor
 archive-log  close the current log and start a new one that is tied to it
 unfinished   list allowed requests whose outcome isn't known
@@ -67,6 +68,9 @@ def init():
         "READONLY_AGENT_TOKEN": secrets.token_hex(24),
         "LOG_HMAC_KEY": secrets.token_hex(32),
         "ANCHOR_TOKEN": secrets.token_hex(24),
+        "ALICE_TOKEN": secrets.token_hex(24),
+        "BOB_TOKEN": secrets.token_hex(24),
+        "CAROL_TOKEN": secrets.token_hex(24),
         "MODEL_PROVIDER": "",
         "MODEL_NAME": "",
         "MODEL_API_KEY": "",
@@ -75,6 +79,10 @@ def init():
         "ERP_UI_PORT": "8080",
     }
     ENV_FILE.touch(mode=0o600)
+    # The gateway gets only a hash of each person's token.
+    for name in ("ALICE_TOKEN", "BOB_TOKEN", "CAROL_TOKEN"):
+        token = read_env().get(name, values[name])
+        values[f"{name}_SHA256"] = hashlib.sha256(token.encode()).hexdigest()
     # Existing values are kept. Only missing ones are added.
     missing = {k: v for k, v in values.items() if k not in read_env()}
     old = ENV_FILE.read_text(encoding="utf-8")
@@ -123,6 +131,14 @@ def permissions():
 
 def agent():
     compose("exec", "-T", "agent", "python", "/app/agent.py", *sys.argv[2:])
+
+
+def approvals():
+    if len(sys.argv) < 4 or f"{sys.argv[2].upper()}_TOKEN" not in read_env():
+        sys.exit("Usage: python manage.py approvals <person> list|show|approve|reject|pay [ID] ...")
+    os.environ["PERSON_TOKEN"] = read_env()[f"{sys.argv[2].upper()}_TOKEN"]
+    compose("--profile", "tools", "run", "--rm", "-T", "--build", "--quiet-build",
+            "-e", "PERSON_TOKEN", "approver", *sys.argv[3:])
 
 
 def verifier(script):
@@ -285,7 +301,7 @@ def reset():
 
 COMMANDS = {
     "init": init, "up": up, "ui": ui, "ui-down": ui_down, "seed": seed,
-    "permissions": permissions, "agent": agent, "verify-log": verify_log, "archive-log": archive_log, "unfinished": unfinished,
+    "permissions": permissions, "agent": agent, "approvals": approvals, "verify-log": verify_log, "archive-log": archive_log, "unfinished": unfinished,
     "evidence": evidence, "scan": scan, "down": down, "reset": reset,
 }
 

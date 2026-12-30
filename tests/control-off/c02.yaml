@@ -1,6 +1,6 @@
 # A throwaway gateway for tests. It has its own empty log volume, so it
 # never touches the real log, and takes its policy code and ERPNext address from the
-# test. With POLICY_CODE set to policy_off.py, C-02 is switched off.
+# test. TEST_POLICY_CODE and TEST_APPROVALS_CODE can switch C-02 and C-04 off.
 services:
   gateway:
     environment:
@@ -14,6 +14,9 @@ services:
     volumes:
       - /data
       - ${TEST_POLICY_CODE:-./gateway/policy.py}:/app/policy.py:ro
+      - ./gateway/policy.py:/app/real_policy.py:ro
+      - ${TEST_APPROVALS_CODE:-./gateway/approvals.py}:/app/approvals.py:ro
+      - ./gateway/approvals.py:/app/real_approvals.py:ro
       - ${TEST_POLICY_DIR:-./policy}:/policy:ro
       - ./tests/fake_erp.py:/tests/fake_erp.py:ro
       - ./tests/fake_model.py:/tests/fake_model.py:ro

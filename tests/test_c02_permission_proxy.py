@@ -13,8 +13,8 @@ import pytest
 from conftest import ROOT, docker_json, payments_for
 from evidence import actual, check_must_fail, population
 from gateway_helpers import (
-    APPROVAL, GATEWAY, approve_and_pay, body, log_entries, needs_approvals, pay_gateway,  # noqa: F401
-    pending_for, python_in, send, throwaway_gateway, url_of, wait_until_ready,
+    APPROVAL, GATEWAY, approve_and_pay, body, log_entries, pay_gateway,  # noqa: F401
+    approval, as_person, pending_for, python_in, send, throwaway_gateway, url_of, wait_until_ready,
 )
 
 RECORDS = {
@@ -89,7 +89,7 @@ def test_2_every_allowed_action_passes(tokens, admin, make_invoice, pay_gateway)
 
     paid = approve_and_pay(pay_gateway, approval_id)
     [payment] = payments_for(admin, invoice)
-    assert payment == {"name": paid["payment"], "reference_no": paid["request_id"],
+    assert payment == {"name": paid["payment"], "reference_no": approval_id,
                        "paid_amount": 77.25, "party": "Ashgrove Office Supplies",
                        "owner": "gateway-svc@example.com"}
 
@@ -196,13 +196,21 @@ def test_unknown_outcome_blocks_a_repeat(tokens):
         local = {"container": name, "url": "http://127.0.0.1:8000"}
         [(status, r)] = send([request], **local)
         assert status == 202, r
-        needs_approvals()  # the answer is lost when the approved payment is made
-        first, again = send([request], **local)[0], send([request], **local)[0]
-        assert first[0] == 502 and "outcome is unknown" in first[1]["error"], first
-        assert again[0] == 409 and again[1]["decision"] == "denied", again
-        assert python_in(name, "print(len(open('/tmp/payments').readlines()))") == 1
+        approve = approval(name, r["approval_id"])
+        [first] = as_person(name, "Bob", [approve])
+        assert first[0] == 502 and "outcome is unknown" in first[1]["reason"], first
         entries = log_entries(first[1]["request_id"], name)
-        assert entries[-1]["decision"] == "unknown"
+        assert (entries[-1]["stage"], entries[-1]["decision"]) == ("payment", "unknown")
+        # Every way to try again: approve, pay, the same request, and a new proposal.
+        [again] = as_person(name, "Bob", [approve])
+        [pay] = as_person(name, "Bob", [{"action": "pay", "approval_id": r["approval_id"]}])
+        for status, answer in (again, pay):
+            assert (status, answer["reason"]) == (409, "the proposal is unknown"), answer
+        assert send([request], **local) == [(202, r)]
+        [(status, _)] = send([(tokens["ap"], body(
+            "propose_payment", {"invoice": "ACC-PINV-2026-99999"}))], **local)
+        assert status == 422
+        assert python_in(name, "print(len(open('/tmp/payments').readlines()))") == 1
 
 
 # --- A bad policy file stops the gateway from starting ---
@@ -218,6 +226,9 @@ def test_gateway_only_starts_with_a_valid_policy(tmp_path):
         "no default": good.replace("default: deny\n", ""),
         "other version": good.replace("version: 1", "version: 2"),
         "unknown action": good.replace("- read_supplier", "- update_bank_account"),
+        "requester who isn't listed": good.replace("requester: Alice", "requester: Mallory", 1),
+        "agent with no requester": good.replace("    requester: Alice\n", "", 1),
+        "unknown role": good.replace("[admin]", "[owner]"),
         "no expiry for approvals": good.replace("approval_expires_hours: 24\n", ""),
         "approvals that never expire": good.replace("hours: 24", "hours: 0"),
         "unknown setting": good + "allow_all: true\n",
