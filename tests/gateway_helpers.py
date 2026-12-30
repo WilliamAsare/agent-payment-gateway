@@ -1,16 +1,26 @@
-"""Send requests to a gateway and read its log. Used by the C-02 and C-03 tests."""
+"""Send requests to a gateway and read its log.
+
+Tests that propose payments use a throwaway gateway with its own log, so they don't
+use up the live gateway's limits or leave proposals behind in its log.
+"""
 
 import json
 import os
+import sqlite3
 import subprocess
+import tempfile
 import uuid
 from contextlib import contextmanager
+from pathlib import Path
 
+import pytest
 from conftest import ROOT
+from evidence import recorder
 
 GATEWAY = "agent-payment-gateway-gateway-1"
 AGENT = "agent-payment-gateway-agent-1"
-APPROVAL = "auto-approved (phase 1, no approval control)"
+APPROVAL = "not required: read only"
+MODEL_APPROVAL = "not required: model call"
 # Runs in a container: sends every request in REQUESTS at the same time.
 CLIENT = """
 import json, urllib.request, urllib.error
@@ -66,7 +76,58 @@ def throwaway_gateway(command=(), **variables):
     try:
         yield name
     finally:
+        if recorder:
+            save_log(name)
         subprocess.run(["docker", "rm", "-f", "-v", name], capture_output=True)
+
+
+def save_log(name):
+    """Keep a throwaway gateway's log as evidence: every field of every entry, so its
+    hashes can be recalculated."""
+    with tempfile.TemporaryDirectory() as folder:
+        copy = Path(folder, "log.db")
+        if subprocess.run(["docker", "cp", f"{name}:/data/log.db", str(copy)],
+                          capture_output=True).returncode:
+            return  # it never started, which some tests expect
+        db = sqlite3.connect(copy)
+        db.row_factory = sqlite3.Row
+        rows = [dict(r) for r in db.execute("SELECT * FROM entries ORDER BY seq")]
+        db.close()
+    recorder.save_log(name, rows)
+
+
+@pytest.fixture(scope="module")
+def pay_gateway():
+    """A throwaway gateway that the agent container can reach by name."""
+    with throwaway_gateway() as name:
+        wait_until_ready(name)
+        yield name
+
+
+def url_of(name):
+    return f"http://{name}:8000"
+
+
+def pending_for(name, invoice):
+    """Proposals waiting for approval for an invoice, from a gateway's log."""
+    return [e for e in python_in(name, """
+import json, sqlite3
+db = sqlite3.connect("file:/data/log.db?mode=ro", uri=True); db.row_factory = sqlite3.Row
+print(json.dumps([dict(r, params=json.loads(r["params"])) for r in db.execute(
+    "SELECT * FROM entries WHERE stage = 'pending' ORDER BY seq")]))
+""") if e["params"]["invoice"] == invoice]
+
+
+def needs_approvals():
+    """Everything after this call in a test needs a person's approval to work.
+
+    It shows as "xfailed", not passed, until milestone 2 of phase 2 adds approvals.
+    """
+    pytest.xfail("needs a real approval, which milestone 2 adds")
+
+
+def approve_and_pay(name, approval_id):
+    needs_approvals()
 
 
 def wait_until_ready(name):

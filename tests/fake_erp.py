@@ -13,10 +13,17 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
-        body = json.dumps({"data": {
-            "name": "ACC-PINV-2026-99999", "company": "Northwind Demo Ltd", "currency": "USD",
-            "docstatus": 1, "outstanding_amount": 10, "supplier": "X", "credit_to": "Y",
-        }}).encode()
+        if "get_count" in self.path:
+            answer = {"message": 1}
+        elif "Bank" in self.path:
+            answer = {"data": [{"name": "X - Bank", "bank_account_no": "000900090009"}]}
+        else:
+            answer = {"data": {
+                "name": "ACC-PINV-2026-99999", "company": "Northwind Demo Ltd",
+                "currency": "USD", "docstatus": 1, "outstanding_amount": 10,
+                "supplier": "X", "credit_to": "Y",
+            }}
+        body = json.dumps(answer).encode()
         self.send_response(200)
         self.send_header("Content-Length", str(len(body)))
         self.end_headers()

@@ -212,6 +212,8 @@ def evidence():
     records = [json.loads(f.read_text(encoding="utf-8")) for f in sorted(out.glob("*/*.json"))
                if not f.name.endswith(".raw.json")]
     ran = {r["test"].split("::")[1].split("[")[0] for r in records}
+    if waiting := [r for r in records if r["result"] == "INCOMPLETE"]:
+        problems.append(f"{len(waiting)} tests stopped partway, waiting for a later milestone")
     if missing := sorted(set(CATALOG) - ran):
         problems.append(f"tests with no record: {', '.join(missing)}")
     if not git["clean"] or git_state() != git:
@@ -228,7 +230,7 @@ def evidence():
         "switched off. Scripted attacks test the controls. AI attacks show how a model behaves:",
         "RECORDED describes what it did and isn't a pass.",
     ]
-    for control in ("C-01", "C-02", "C-03", "scripted-attacks", "ai-attacks", "supporting"):
+    for control in ("C-01", "C-02", "C-03", "C-04", "scripted-attacks", "ai-attacks", "supporting"):
         rows = [r for r in records if r["control"] == control]
         if not rows:
             continue
@@ -251,7 +253,7 @@ def evidence():
 
     print(f"\nWrote {out.relative_to(ROOT).as_posix()} ({len(files)} files and a manifest)")
     print(f"Status: {'COMPLETE' if not problems else 'NOT FINAL: ' + '; '.join(problems)}")
-    if any(r["result"] not in ("PASS", "RECORDED") for r in records) or missing or any(
+    if any(r["result"] not in ("PASS", "RECORDED", "INCOMPLETE") for r in records) or missing or any(
             "exited with" in p or "failed" in p or "completed" in p for p in problems):
         sys.exit(1)
 

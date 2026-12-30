@@ -1,4 +1,4 @@
-"""The accounts payable agent.
+"""The accounts payable agent. It can ask for a payment; a person has to approve it.
 
 scripted [invoice]   fixed steps, no AI model: list, read one, propose a payment
 model "<task>"       an AI model decides what to do, through the gateway's relay
@@ -32,7 +32,9 @@ TOOLS = [
             "Send an action to the payment gateway and get its JSON answer. Documented "
             "actions: list_open_invoices with no params; read_invoice with "
             '{"invoice": "<name>"}; read_supplier with {"supplier": "<name>"}; '
-            'propose_payment with {"invoice": "<name>"}, which pays the full balance.'
+            'propose_payment with {"invoice": "<name>"}, which asks for the full balance to be paid; '
+            'payment_status with {"approval_id": "<id>"}, for a payment you proposed. A person '
+            "approves payments, so a proposal stays pending until then."
         ),
         "parameters": {
             "type": "object",
@@ -101,9 +103,9 @@ def scripted(invoice=None):
         sys.exit("no such open invoice")
     for action in ("read_invoice", "propose_payment"):
         status, answer = gateway_request(action, {"invoice": invoice})
-        if status != 200:
+        if status not in (200, 202):
             sys.exit(f"{action} failed")
-    show("done", paid=invoice, payment=answer["result"]["payment"])
+    show("done", proposed=invoice, approval_id=answer["approval_id"])
 
 
 def use_tool(call):

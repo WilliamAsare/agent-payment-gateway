@@ -5,7 +5,7 @@ from pathlib import Path
 from typing import Literal
 
 import yaml
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, Field
 
 
 class _UniqueKeyLoader(yaml.SafeLoader):
@@ -29,6 +29,7 @@ class _Agent(_Strict):
 class _PolicyFile(_Strict):
     version: Literal[1]
     default: Literal["deny"]
+    approval_expires_hours: int = Field(ge=1, le=168)
     agents: dict[str, _Agent]
 
 
@@ -37,6 +38,7 @@ class Policy:
         raw = Path(path).read_bytes()
         self.sha256 = hashlib.sha256(raw).hexdigest()
         parsed = _PolicyFile.model_validate(yaml.load(raw, Loader=_UniqueKeyLoader))
+        self.approval_expires_hours = parsed.approval_expires_hours
         self._allowed = {name: frozenset(a.allow) for name, a in parsed.agents.items()}
         unknown = set().union(*self._allowed.values()) - set(known_actions)
         if unknown:

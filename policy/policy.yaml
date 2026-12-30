@@ -3,13 +3,16 @@
 # every entry. The approved version is the one committed to git.
 version: 1
 default: deny
+# An approval that hasn't been used by then is worthless and the agent must ask again.
+approval_expires_hours: 24
 agents:
   ap-agent:
     allow:
       - list_open_invoices
       - read_invoice
       - read_supplier
-      - propose_payment
+      - propose_payment  # asks for a payment; a person has to approve it
+      - payment_status   # of its own proposals
       - model_call  # talk to the AI model through the gateway
   # Reads only. Used to test that a real, working action is denied by policy.
   ap-readonly:

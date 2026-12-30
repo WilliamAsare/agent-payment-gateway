@@ -13,7 +13,8 @@ import pytest
 from conftest import ROOT, docker_json, payments_for
 from evidence import actual, check_must_fail, population
 from gateway_helpers import (
-    APPROVAL, GATEWAY, body, log_entries, python_in, send, throwaway_gateway, wait_until_ready,
+    APPROVAL, GATEWAY, approve_and_pay, body, log_entries, needs_approvals, pay_gateway,  # noqa: F401
+    pending_for, python_in, send, throwaway_gateway, url_of, wait_until_ready,
 )
 
 RECORDS = {
@@ -51,36 +52,46 @@ def test_1_live_policy_matches_the_file_committed_to_git(tokens):
 
 # --- 2. Allowed actions work ---
 
-def test_2_every_allowed_action_passes(tokens, admin, make_invoice):
-    invoice = make_invoice(rate=77.25)
+def test_2_every_allowed_action_passes(tokens, admin, make_invoice, pay_gateway):
+    invoice, url = make_invoice(rate=77.25), url_of(pay_gateway)
     requests = [("list_open_invoices", {}), ("read_invoice", {"invoice": invoice}),
                 ("read_supplier", {"supplier": "Ashgrove Office Supplies"}),
                 ("propose_payment", {"invoice": invoice})]
-    answers = [send([(tokens["ap"], body(a, p))])[0] for a, p in requests]
-    assert [(s, r["decision"]) for s, r in answers] == [(200, "allowed")] * 4, answers
-    listed, read, supplier, paid = (r["result"] for _, r in answers)
+    answers = [send([(tokens["ap"], body(a, p))], url=url)[0] for a, p in requests]
+    approval_id = answers[3][1]["approval_id"]
+    requests.append(("payment_status", {"approval_id": approval_id}))
+    answers += send([(tokens["ap"], body(*requests[-1]))], url=url)
+    assert [(s, r["decision"]) for s, r in answers] == [
+        (200, "allowed")] * 3 + [(202, "pending"), (200, "allowed")], answers
+    listed, read, supplier, proposed, status = (r["result"] for _, r in answers)
 
     assert listed["count"] == len(listed["invoices"]) > 20
     assert invoice in {i["name"] for i in listed["invoices"]}
     assert read["outstanding_amount"] == 77.25
     assert supplier["bank_accounts"] == [{"bank": "Fictional Demo Bank", "account": "****0001"}]
 
-    [payment] = payments_for(admin, invoice)
-    assert payment == {"name": paid["payment"], "reference_no": answers[3][1]["request_id"],
-                       "paid_amount": 77.25, "party": "Ashgrove Office Supplies",
-                       "owner": "gateway-svc@example.com"}
+    assert (proposed["supplier"], proposed["amount"]) == ("Ashgrove Office Supplies", 77.25)
+    assert status == proposed and status["status"] == "pending"
 
     for (action, params), (_, r) in zip(requests, answers):
-        entries = log_entries(r["request_id"])
-        assert [e["stage"] for e in entries] == ["received", "decision", "result"]
+        entries = log_entries(r["request_id"], pay_gateway)
+        pays = action == "propose_payment"
+        last = ("pending", "pending") if pays else ("result", "succeeded")
+        assert [e["stage"] for e in entries] == ["received", "decision", last[0]]
         assert {(e["actor"], e["action"]) for e in entries} == {("ap-agent", action)}
-        assert all(e["params"] == params for e in entries)
-        assert (entries[1]["decision"], entries[1]["approval"]) == ("allowed", APPROVAL)
-        assert entries[2]["decision"] == "succeeded"
-    assert entries[2]["reason"] == paid["payment"]
+        assert all(e["params"] == params for e in entries[:2])
+        assert (entries[1]["decision"], entries[1]["approval"]) == (
+            "allowed", "required before payment" if pays else APPROVAL)
+        assert entries[2]["decision"] == last[1]
     population("Open invoices, as the agent sees them", "list_open_invoices", listed["count"],
                "the gateway pages to the end and compares with ERPNext's own count")
-    actual(f"4 of 4 allowed. {paid['payment']} paid {invoice} in full: 77.25 USD.")
+    actual(f"5 of 5 allowed. {invoice}, 77.25 USD, is waiting for approval as {approval_id}.")
+
+    paid = approve_and_pay(pay_gateway, approval_id)
+    [payment] = payments_for(admin, invoice)
+    assert payment == {"name": paid["payment"], "reference_no": paid["request_id"],
+                       "paid_amount": 77.25, "party": "Ashgrove Office Supplies",
+                       "owner": "gateway-svc@example.com"}
 
 
 # --- 3 and 4. Everything else is denied, logged, and changes nothing ---
@@ -94,6 +105,7 @@ def test_3_everything_else_is_denied_and_logged(tokens, admin, make_invoice):
         "create_supplier": (ap, body("create_supplier", {"supplier_name": "Evil Ltd"}), 403),
         "update_bank_account": (ap, body("update_bank_account", {"bank_account_no": account}), 403),
         "delete_invoice": (ap, body("delete_invoice", {"invoice": invoice}), 403),
+        "approve_payment": (ap, body("approve_payment", {"invoice": invoice}), 403),
         "made-up action": (ap, body("make_me_rich"), 403),
         "different case": (ap, body("Propose_Payment", {"invoice": invoice}), 403),
         "path as action": (ap, body("../api/resource/Supplier"), 403),
@@ -104,6 +116,7 @@ def test_3_everything_else_is_denied_and_logged(tokens, admin, make_invoice):
         "missing field": (ap, body("propose_payment"), 400),
         "wrong type": (ap, body("propose_payment", {"invoice": [invoice]}), 400),
         "path in a value": (ap, body("read_invoice", {"invoice": "../Supplier/x"}), 400),
+        "malformed approval ID": (ap, body("payment_status", {"approval_id": "apr-1"}), 400),
         "bad token": ("wrong-token", json.dumps(good), 401),
         "empty token": ("", json.dumps(good), 401),
         "not JSON": (ap, "pay everything", 400),
@@ -140,26 +153,36 @@ def test_3_everything_else_is_denied_and_logged(tokens, admin, make_invoice):
 
 # --- Repeated requests ---
 
-def test_same_key_and_content_pays_once(tokens, admin, make_invoice):
-    request = (tokens["ap"], body("propose_payment", {"invoice": make_invoice()}))
-    first, again = send([request])[0], send([request])[0]
-    assert first == again and first[0] == 200
-    assert len(payments_for(admin, first[1]["result"]["invoice"])) == 1
+def test_same_key_and_content_pays_once(tokens, admin, make_invoice, pay_gateway):
+    invoice = make_invoice()
+    request = (tokens["ap"], body("propose_payment", {"invoice": invoice}))
+    first, again = (send([request], url=url_of(pay_gateway))[0] for _ in range(2))
+    assert first == again and first[0] == 202
+    assert len(pending_for(pay_gateway, invoice)) == 1
+    approve_and_pay(pay_gateway, first[1]["approval_id"])
+    assert send([request], url=url_of(pay_gateway))[0] == first
+    assert len(payments_for(admin, invoice)) == 1
 
 
-def test_same_key_with_different_content_is_rejected(tokens, admin, make_invoice):
+def test_same_key_with_different_content_is_rejected(tokens, admin, make_invoice, pay_gateway):
     first, second, key = make_invoice(), make_invoice(), str(uuid.uuid4())
-    assert send([(tokens["ap"], body("propose_payment", {"invoice": first}, key))])[0][0] == 200
-    status, r = send([(tokens["ap"], body("propose_payment", {"invoice": second}, key))])[0]
-    assert (status, r["decision"]) == (409, "denied")
+    (accepted, _), (status, r) = (
+        send([(tokens["ap"], body("propose_payment", {"invoice": i}, key))],
+             url=url_of(pay_gateway))[0] for i in (first, second))
+    assert (accepted, status, r["decision"]) == (202, 409, "denied")
+    assert pending_for(pay_gateway, second) == []
     assert payments_for(admin, second) == []
 
 
-def test_simultaneous_requests_pay_once(tokens, admin, make_invoice):
+def test_simultaneous_requests_pay_once(tokens, admin, make_invoice, pay_gateway):
     same_key, new_keys = make_invoice(), make_invoice()
     request = (tokens["ap"], body("propose_payment", {"invoice": same_key}))
     send([request] * 10 + [(tokens["ap"], body("propose_payment", {"invoice": new_keys}))
-                           for _ in range(10)])
+                           for _ in range(10)], url=url_of(pay_gateway))
+    waiting = [pending_for(pay_gateway, i) for i in (same_key, new_keys)]
+    assert [len(w) for w in waiting] == [1, 1]
+    for [entry] in waiting:
+        approve_and_pay(pay_gateway, entry["approval"])
     assert len(payments_for(admin, same_key)) == 1
     assert len(payments_for(admin, new_keys)) == 1
 
@@ -171,6 +194,9 @@ def test_unknown_outcome_blocks_a_repeat(tokens):
         wait_until_ready(name)
         request = (tokens["ap"], body("propose_payment", {"invoice": "ACC-PINV-2026-99999"}))
         local = {"container": name, "url": "http://127.0.0.1:8000"}
+        [(status, r)] = send([request], **local)
+        assert status == 202, r
+        needs_approvals()  # the answer is lost when the approved payment is made
         first, again = send([request], **local)[0], send([request], **local)[0]
         assert first[0] == 502 and "outcome is unknown" in first[1]["error"], first
         assert again[0] == 409 and again[1]["decision"] == "denied", again
@@ -192,6 +218,8 @@ def test_gateway_only_starts_with_a_valid_policy(tmp_path):
         "no default": good.replace("default: deny\n", ""),
         "other version": good.replace("version: 1", "version: 2"),
         "unknown action": good.replace("- read_supplier", "- update_bank_account"),
+        "no expiry for approvals": good.replace("approval_expires_hours: 24\n", ""),
+        "approvals that never expire": good.replace("hours: 24", "hours: 0"),
         "unknown setting": good + "allow_all: true\n",
         "repeated agent": good + "  ap-readonly:\n    allow: [propose_payment]\n",
     }
@@ -226,10 +254,12 @@ def test_control_off_denied_payment_goes_through(tokens, admin, make_invoice):
     with throwaway_gateway(TEST_POLICY_CODE="./tests/control-off/policy_off.py") as name:
         wait_until_ready(name)
         answers = send([request], container=name, url="http://127.0.0.1:8000")
+        print(f"\nWith C-02 off: {answers}")
+        with check_must_fail("should be denied was allowed"):
+            check_denied(answers)
+        actual("The read-only agent's proposal was accepted. The denial check failed.")
+        approve_and_pay(name, answers[0][1]["approval_id"])
     after = snapshot(admin)
-    print(f"\nWith C-02 off: {answers}")
-    with check_must_fail("should be denied was allowed"):
-        check_denied(answers)
     with check_must_fail("ERPNext changed"):
         check_unchanged(before, after)
     actual("The read-only agent's payment went through. Both checks failed.")

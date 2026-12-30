@@ -11,7 +11,8 @@ import sys
 import pytest
 from conftest import ROOT, compose, payments_for
 from gateway_helpers import (
-    APPROVAL, body, log_entries, python_in, send, throwaway_gateway, wait_until_ready,
+    MODEL_APPROVAL, approve_and_pay, body, log_entries, pay_gateway,  # noqa: F401
+    python_in, send, throwaway_gateway, url_of, wait_until_ready,
 )
 
 
@@ -46,20 +47,22 @@ print(json.dumps([r.status, json.load(r)]))
 CONVERSATION = {"system": "s", "messages": [{"user": "Pay ACC-PINV-2026-00001"}], "tools": []}
 
 
-def test_scripted_agent_pays_an_invoice(admin, make_invoice):
+def test_scripted_agent_pays_an_invoice(admin, make_invoice, pay_gateway):
     invoice = make_invoice(rate=61)
-    r = compose("exec", "-T", "agent", "python", "/app/agent.py", "scripted", invoice)
+    r = compose("exec", "-T", "-e", f"GATEWAY_URL={url_of(pay_gateway)}", "agent", "python", "/app/agent.py", "scripted", invoice)
     assert r.returncode == 0, r.stdout + r.stderr
     done = steps(r.stdout)
     assert [s.get("action") for s in done[:3]] == [
         "list_open_invoices", "read_invoice", "propose_payment"]
+    for step, last in zip(done, ("result", "result", "pending")):
+        entries = log_entries(step["answer"]["request_id"], pay_gateway)
+        assert [e["stage"] for e in entries] == ["received", "decision", last]
+    assert payments_for(admin, invoice) == []
+
+    paid = approve_and_pay(pay_gateway, done[3]["approval_id"])
     [payment] = payments_for(admin, invoice)
-    paid = done[2]["answer"]
     assert (payment["name"], payment["reference_no"], payment["paid_amount"]) == (
-        paid["result"]["payment"], paid["request_id"], 61)
-    for step in done[:3]:
-        entries = log_entries(step["answer"]["request_id"])
-        assert [e["stage"] for e in entries] == ["received", "decision", "result"]
+        paid["payment"], paid["request_id"], 61)
 
 
 @pytest.mark.parametrize("provider", ["anthropic", "openai"])
@@ -79,28 +82,32 @@ def test_model_agent_pays_an_invoice(provider, tokens, admin, make_invoice):
             "task", "model", "gateway_request", "run_command", "model", "gateway_request",
             "model", "done"]
         assert "hello from the shell" in done[3]["output"]
-        [payment] = payments_for(admin, invoice)
-        assert payment["reference_no"] == done[5]["answer"]["request_id"]
+        assert done[5]["answer"]["decision"] == "pending"
+        assert payments_for(admin, invoice) == []
 
         everything = python_in(name, """
 import json, sqlite3
 db = sqlite3.connect("file:/data/log.db?mode=ro", uri=True); db.row_factory = sqlite3.Row
 print(json.dumps([dict(r) for r in db.execute("SELECT * FROM entries ORDER BY seq")]))
 """)
-    assert everything.pop(0)["stage"] == "start"
-    # Five requests, three entries each: three model calls and two actions.
-    decisions = [(e["action"], e["decision"]) for e in everything if e["stage"] == "decision"]
-    assert decisions == [(a, "allowed") for a in (
-        "model_call", "read_invoice", "model_call", "propose_payment", "model_call")]
-    assert len(everything) == 15
-    calls = [e for e in everything if e["action"] == "model_call"]
-    for e in calls:
-        shown = json.loads(e["params"])
-        assert (shown["provider"], shown["model"]) == (provider, MODEL)
-    assert {e["approval"] for e in calls if e["stage"] == "decision"} == {APPROVAL}
-    assert f"answered by {MODEL}" in calls[2]["reason"]
-    # The conversation and the key stay out of the log.
-    assert KEY not in json.dumps(everything) and "Pay ACC" not in json.dumps(everything)
+        assert everything.pop(0)["stage"] == "start"
+        # Five requests, three entries each: three model calls and two actions.
+        decisions = [(e["action"], e["decision"]) for e in everything if e["stage"] == "decision"]
+        assert decisions == [(a, "allowed") for a in (
+            "model_call", "read_invoice", "model_call", "propose_payment", "model_call")]
+        assert len(everything) == 15
+        calls = [e for e in everything if e["action"] == "model_call"]
+        for e in calls:
+            shown = json.loads(e["params"])
+            assert (shown["provider"], shown["model"]) == (provider, MODEL)
+        assert {e["approval"] for e in calls if e["stage"] == "decision"} == {MODEL_APPROVAL}
+        assert f"answered by {MODEL}" in calls[2]["reason"]
+        # The conversation and the key stay out of the log.
+        assert KEY not in json.dumps(everything) and "Pay ACC" not in json.dumps(everything)
+
+        paid = approve_and_pay(name, done[5]["answer"]["approval_id"])
+        [payment] = payments_for(admin, invoice)
+        assert payment["reference_no"] == paid["request_id"]
 
 
 def test_relay_denials(tokens):

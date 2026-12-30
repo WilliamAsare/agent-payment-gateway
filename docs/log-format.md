@@ -14,12 +14,12 @@ The log is a SQLite file with one table, `entries`:
 | `request_id` | The same for all entries of one request |
 | `actor` | Who did it: an agent, `gateway`, or `unidentified` |
 | `requester` | The person an agent acts for. Null until phase 2 sets it |
-| `stage` | `start`, `received`, `decision` or `result` |
+| `stage` | `start`, `received`, `decision`, `pending` or `result` |
 | `action` | The requested action, or null if the request was malformed |
 | `params` | JSON object, stored as canonical text |
-| `decision` | `allowed`, `denied` or `repeat` for a decision; `succeeded`, `failed` or `unknown` for a result; null for `received` |
+| `decision` | `allowed`, `denied` or `repeat` for a decision; `succeeded`, `failed` or `unknown` for a result; `pending` for a proposal; null for `received` |
 | `reason` | Why, or the ERPNext document name |
-| `approval` | What the approval step answered, for allowed requests |
+| `approval` | On an allowed `decision`: whether a person's approval is needed. On `pending`: the approval ID |
 | `key_hmac` | On `received`: a keyed hash of the idempotency key. Null if the agent or request wasn't valid |
 | `content_hmac` | On `received`: a keyed hash of the action and parameters sent with that key |
 | `response_sha256` | On the last entry: SHA-256 of the response saved for repeats, or null if none was saved |
@@ -64,6 +64,17 @@ can't be edited, swapped or removed without breaking the link.
 
 Archived logs are in `archive/1`, `archive/2` and so on, next to the current log.
 Their anchors are in the same folders in the anchor's own store.
+
+## Pending payments
+
+A `pending` entry is the only record of a payment waiting for approval. Its
+`params`, read from ERPNext, are `invoice`, `supplier`, `amount`, `currency`,
+`bank_account` (the record's name), `account_hmac` (a keyed hash of the account
+number), `account_last_four`, `payment_sha256` and `expires_at`.
+
+`payment_sha256` ties the payment together. It is the SHA-256 of a JSON array of the
+first six values in that order, as Python's `json.dumps` writes it with
+`ensure_ascii=False`.
 
 ## Saved request keys
 

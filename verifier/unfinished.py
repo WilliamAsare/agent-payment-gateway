@@ -1,5 +1,8 @@
 """List allowed requests with no result, or with an unknown one.
 
+A proposal waiting for approval is finished as far as its request goes, so it isn't
+listed.
+
 A payment on this list may or may not exist. Look in ERPNext for a Payment Entry
 whose reference number is the request ID. A request still running also shows.
 
@@ -15,7 +18,7 @@ rows = db.execute("""
     SELECT d.seq, d.timestamp, d.request_id, d.actor, d.action, d.params,
            COALESCE(r.reason, 'no result was logged')
     FROM entries d
-    LEFT JOIN entries r ON r.request_id = d.request_id AND r.stage = 'result'
+    LEFT JOIN entries r ON r.request_id = d.request_id AND r.stage IN ('result', 'pending')
     WHERE d.stage = 'decision' AND d.decision = 'allowed'
       AND (r.seq IS NULL OR r.decision = 'unknown')
     ORDER BY d.seq

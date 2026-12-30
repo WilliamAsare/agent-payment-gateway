@@ -43,6 +43,7 @@ CREATE TABLE IF NOT EXISTS entries (
 );
 CREATE INDEX IF NOT EXISTS entries_key ON entries (actor, key_hmac) WHERE key_hmac IS NOT NULL;
 CREATE INDEX IF NOT EXISTS entries_request ON entries (request_id);
+CREATE INDEX IF NOT EXISTS entries_pending ON entries (approval) WHERE stage = 'pending';
 CREATE TABLE IF NOT EXISTS idempotency (
     actor TEXT NOT NULL,
     key_hmac TEXT NOT NULL,
@@ -53,11 +54,19 @@ CREATE TABLE IF NOT EXISTS idempotency (
 );
 """
 LAYOUT = 2
-STAGES = {"start", "received", "decision", "result"}
+STAGES = {"start", "received", "decision", "pending", "result"}
+# Fixed-format values the gateway checks or makes itself. Shortening digit runs in
+# them would corrupt them.
+EXACT = {"body_hmac", "model", "approval_id", "account_hmac", "payment_sha256",
+         "expires_at"}
 
 
 def canonical(value):
     return json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
+
+
+def expired(proposal):
+    return datetime.now(timezone.utc) >= datetime.fromisoformat(proposal["expires_at"])
 
 
 def sha256(text):
@@ -145,10 +154,9 @@ class LogStore:
         if stage not in STAGES:
             raise ValueError(f"unknown stage {stage}")
         # Reasons are written by the gateway and never quote the agent or ERPNext
-        # records. The hash and the model name, which the agent can't
-        # choose, are left alone because redacting would corrupt them.
+        # records.
         shown = {
-            k: self.redact(v) if isinstance(v, str) and k not in ("body_hmac", "model") else v
+            k: self.redact(v) if isinstance(v, str) and k not in EXACT else v
             for k, v in params.items()
         }
         seq, prev_hash = self._head()
@@ -218,10 +226,38 @@ class LogStore:
 
         Both happen or neither does. Without a response, the key stays blocked.
         """
-        text = json.dumps(response) if response else None
         with self._writing():
-            self._insert(*entry, decision, reason, approval,
-                         response_sha256=sha256(text) if text else None)
-            if text:
-                self._db.execute("UPDATE idempotency SET response = ? WHERE request_id = ?",
-                                 (text, entry[0]))
+            self._finish(entry, decision, reason, approval, response)
+
+    def _finish(self, entry, decision, reason, approval, response):
+        text = json.dumps(response) if response else None
+        self._insert(*entry, decision, reason, approval,
+                     response_sha256=sha256(text) if text else None)
+        if text:
+            self._db.execute("UPDATE idempotency SET response = ? WHERE request_id = ?",
+                             (text, entry[0]))
+
+    # --- Proposals. The entries are the only record of them. ---
+
+    def add_pending(self, entry, approval_id, response):
+        """Log a proposal as waiting for approval.
+
+        Returns False, and logs nothing, if its invoice already has one waiting.
+        """
+        invoice = entry[-1]["invoice"]
+        with self._writing():
+            for (params,) in self._db.execute(
+                    "SELECT params FROM entries WHERE stage = 'pending'"):
+                other = json.loads(params)
+                if other["invoice"] == invoice and not expired(other):
+                    return False
+            self._finish(entry, "pending", "waiting for approval", approval_id, response)
+            return True
+
+    def proposal(self, approval_id):
+        """Returns (agent that proposed it, details), or None."""
+        with self._lock:
+            row = self._db.execute(
+                "SELECT actor, params FROM entries WHERE stage = 'pending' AND approval = ?",
+                (approval_id,)).fetchone()
+        return (row[0], json.loads(row[1])) if row else None

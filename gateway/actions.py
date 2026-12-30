@@ -4,16 +4,11 @@ Each is a fixed function with its own validated inputs. An agent never supplies
 an ERPNext path, document type, amount or account.
 """
 
-import threading
-from datetime import datetime, timezone
 from typing import Annotated
 
 from pydantic import BaseModel, ConfigDict, StringConstraints
 
-from erp import ErpRefused
-
-COMPANY = "Northwind Demo Ltd"
-PAY_FROM = "Operating Account - NDL"
+from proposals import COMPANY, last_four
 
 InvoiceId = Annotated[str, StringConstraints(pattern=r"^ACC-PINV-\d{4}-\d{5}(-\d{1,2})?$")]
 SupplierId = Annotated[str, StringConstraints(pattern=r"^[A-Za-z0-9][A-Za-z0-9 .,&'()-]{0,139}$")]
@@ -25,6 +20,10 @@ class NoParams(BaseModel):
 
 class InvoiceParams(NoParams):
     invoice: InvoiceId
+
+
+class ProposalParams(NoParams):
+    approval_id: Annotated[str, StringConstraints(pattern=r"^apr-[0-9a-f]{32}$")]
 
 
 class SupplierParams(NoParams):
@@ -71,43 +70,13 @@ def read_supplier(erp, params, request_id):
     }, f"supplier read, {len(accounts)} bank account(s)"
 
 
-def last_four(number):
-    number = number or ""
-    return "****" + (number[-4:] if len(number) > 4 else "")
-
-
-_one_payment_at_a_time = threading.Lock()
-
-
-def propose_payment(erp, params, request_id):
-    """Pay an invoice's full balance. Supplier and amount come from ERPNext."""
-    with _one_payment_at_a_time:
-        invoice = erp.get("Purchase Invoice", params.invoice)
-        amount = invoice["outstanding_amount"]
-        if invoice["company"] != COMPANY or invoice["currency"] != "USD":
-            raise ErpRefused("invoice is for another company or currency")
-        if invoice["docstatus"] != 1 or amount <= 0:
-            raise ErpRefused("invoice is not open for payment")
-        # Created already submitted, in one call, so no draft can be left behind.
-        payment = erp.create("Payment Entry", {
-            "docstatus": 1, "payment_type": "Pay", "company": COMPANY,
-            "party_type": "Supplier", "party": invoice["supplier"],
-            "paid_from": PAY_FROM, "paid_to": invoice["credit_to"],
-            "paid_amount": amount, "received_amount": amount,
-            "source_exchange_rate": 1, "target_exchange_rate": 1,
-            # Links the ERPNext payment to the gateway's log.
-            "reference_no": request_id,
-            "reference_date": datetime.now(timezone.utc).date().isoformat(),
-            "references": [{"reference_doctype": "Purchase Invoice",
-                            "reference_name": invoice["name"], "allocated_amount": amount}],
-        })
-    return {"payment": payment["name"], "invoice": invoice["name"],
-            "supplier": invoice["supplier"], "amount": amount, "currency": "USD"}, payment["name"]
-
+# These two work on proposals, which are kept in the log, so app.py carries them out.
+PROPOSE, STATUS = "propose_payment", "payment_status"
 
 ACTIONS = {
     "list_open_invoices": (NoParams, list_open_invoices),
     "read_invoice": (InvoiceParams, read_invoice),
     "read_supplier": (SupplierParams, read_supplier),
-    "propose_payment": (InvoiceParams, propose_payment),
+    PROPOSE: (InvoiceParams, None),
+    STATUS: (ProposalParams, None),
 }

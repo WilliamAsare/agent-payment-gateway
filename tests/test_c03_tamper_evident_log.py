@@ -21,7 +21,8 @@ import pytest
 from conftest import ROOT, compose, docker_json, payments_for
 from evidence import actual, check_must_fail, population
 from gateway_helpers import (
-    AGENT, GATEWAY, body, log_entries, python_in, send, throwaway_gateway, wait_until_ready,
+    AGENT, GATEWAY, approve_and_pay, body, log_entries, needs_approvals, pending_for, python_in,
+    send, throwaway_gateway, wait_until_ready,
 )
 
 sys.path.insert(0, str(ROOT / "verifier"))
@@ -340,11 +341,15 @@ def test_4_unwritable_log_means_no_payment(tokens, admin, make_invoice):
         assert payments_for(admin, invoice) == []
         # The same payment works once the log does, so the log was the reason.
         subprocess.run(["docker", "exec", name, "chmod", "755", "/data"], check=True)
-        [(status, _)] = send([(tokens["ap"], body("propose_payment", {"invoice": invoice}))],
+        assert pending_for(name, invoice) == []
+        [(status, r)] = send([(tokens["ap"], body("propose_payment", {"invoice": invoice}))],
                              container=name, **local)
-        assert status == 200
+        assert status == 202
+        actual("Unwritable log: 2 of 2 requests refused, 0 proposals, 0 payments. Writable "
+               "again: 1 proposal.")
+        approve_and_pay(name, r["approval_id"])
         assert len(payments_for(admin, invoice)) == 1
-    actual("Unwritable log: 2 of 2 requests refused, 0 payments. Writable again: 1 payment.")
+    actual("After approval: 1 payment.")
 
 
 # --- 5. Simultaneous requests ---
@@ -371,6 +376,9 @@ def test_crash_during_a_payment_is_listed_as_unfinished(tokens, tmp_path):
                        check=True)
         wait_until_ready(name)
         request = (tokens["ap"], body("propose_payment", {"invoice": "ACC-PINV-2026-99999"}))
+        [(status, r)] = send([request], name, "http://127.0.0.1:8000")
+        assert status == 202, r
+        needs_approvals()  # the crash comes while the approved payment is being made
         with ThreadPoolExecutor(1) as pool:
             sending = pool.submit(send, [request], name, "http://127.0.0.1:8000")
             python_in(name, """

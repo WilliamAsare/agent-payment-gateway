@@ -9,19 +9,22 @@ import hmac
 import json
 import os
 import re
+import secrets
 import sqlite3
 import uuid
+from datetime import datetime, timedelta, timezone
 
 from fastapi import FastAPI, Request
 from fastapi.concurrency import run_in_threadpool
 from fastapi.responses import JSONResponse
 from pydantic import ValidationError
 
-from actions import ACTIONS
+from actions import ACTIONS, PROPOSE, STATUS
 from erp import Erp, ErpRefused, ErpUnknown
-from log_store import LogStore
+from log_store import LogStore, expired
 from model import ModelError, ModelRelay, ModelRequest
 from policy import Policy
+from proposals import read_payment
 
 MAX_BODY = 16 * 1024
 MAX_MODEL_BODY = 1024 * 1024  # a whole conversation
@@ -83,9 +86,11 @@ async def answer(request, handler, limit):
     return JSONResponse(response, status_code=status)
 
 
-def approval_hook(agent, action, params):
-    """Phase 2 replaces this with a real human approval."""
-    return "auto-approved (phase 1, no approval control)"
+def approval_needed(action):
+    """What the log says about approval when the policy allows a request."""
+    if action == PROPOSE:
+        return "required before payment"
+    return "not required: model call" if action == MODEL_CALL else "not required: read only"
 
 
 def identify(header):
@@ -199,26 +204,73 @@ def decide(entry, action, params, shown, request, content_hmac, earlier):
     if params is None:
         return deny(400, "invalid parameters", save=True)
 
-    approval = approval_hook(agent, action, params)
     log.write(*entry, "decision", action, shown, decision="allowed",
-              reason="allowed by policy", approval=approval)
+              reason="allowed by policy", approval=approval_needed(action))
+
+    if action == PROPOSE:
+        return propose(entry, params, shown)
 
     result_entry = (*entry, "result", action, shown)
     response = {"request_id": request_id, "decision": "allowed", "reason": "allowed by policy"}
     try:
-        result, summary = ACTIONS[action][1](erp, params, request_id)
+        if action == STATUS:
+            result, summary = payment_status(agent, params.approval_id)
+        else:
+            result, summary = ACTIONS[action][1](erp, params, request_id)
     except ErpRefused as e:
         response["error"] = str(e)
         log.finish(result_entry, "failed", str(e), None, {"status": 422, "body": response})
         return 422, response
     except ErpUnknown as e:
-        # No response is saved, so a repeat is refused instead of paying twice.
+        # No response is saved, so a repeat is refused.
         response["error"] = f"{e}; the outcome is unknown"
         log.finish(result_entry, "unknown", str(e), None, None)
         return 502, response
     response["result"] = result
     log.finish(result_entry, "succeeded", summary, None, {"status": 200, "body": response})
     return 200, response
+
+
+def propose(entry, params, shown):
+    """Log a payment as waiting for approval. Nothing is paid here."""
+    request_id = entry[0]
+    approval_id = "apr-" + secrets.token_hex(16)
+    try:
+        payment = read_payment(erp, params.invoice, keyed_hash)
+        expires = datetime.now(timezone.utc) + timedelta(hours=policy.approval_expires_hours)
+        payment["expires_at"] = expires.isoformat(timespec="seconds")
+        response = {"request_id": request_id, "decision": "pending",
+                    "reason": "waiting for a person to approve it", "approval_id": approval_id,
+                    "result": for_agent(approval_id, payment)}
+        if log.add_pending((*entry, "pending", PROPOSE, payment), approval_id,
+                           {"status": 202, "body": response}):
+            return 202, response
+        status, problem = 422, "the invoice already has a payment waiting for approval"
+    except ErpRefused as e:
+        status, problem = 422, str(e)
+    except ErpUnknown as e:
+        # Only reads were made, so the outcome is certain: nothing was proposed.
+        status, problem = 502, f"{e}; nothing was proposed"
+    response = {"request_id": request_id, "decision": "allowed", "reason": "allowed by policy",
+                "error": problem}
+    log.finish((*entry, "result", PROPOSE, shown), "failed", problem, None,
+               {"status": status, "body": response})
+    return status, response
+
+
+def for_agent(approval_id, payment):
+    return {"approval_id": approval_id,
+            "status": "expired" if expired(payment) else "pending",
+            **{f: payment[f] for f in ("invoice", "supplier", "amount", "currency", "expires_at")}}
+
+
+def payment_status(agent, approval_id):
+    """An agent sees only its own proposals, and can't tell whether others exist."""
+    found = log.proposal(approval_id)
+    if not found or found[0] != agent:
+        raise ErpRefused("this agent has no such proposal")
+    result = for_agent(approval_id, found[1])
+    return result, result["status"]
 
 
 def handle_model(auth_header, body):
@@ -260,7 +312,7 @@ def handle_model(auth_header, body):
             return deny(503, "no model is configured")
 
         log.write(*entry, "decision", MODEL_CALL, shown, decision="allowed",
-                  reason="allowed by policy", approval=approval_hook(agent, MODEL_CALL, shown))
+                  reason="allowed by policy", approval=approval_needed(MODEL_CALL))
         response = {"request_id": request_id, "decision": "allowed",
                     "reason": "allowed by policy"}
         try:

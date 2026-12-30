@@ -8,8 +8,9 @@ production software.
 **Status:** phase 1 is complete, with a
 [committed evidence run](evidence/20261230T071505Z/SUMMARY.md) for controls C-01
 to C-03. Phase 2 adds human approval, payment checks and a circuit breaker, and is
-in progress: milestone 0 of 5, which closes gaps left by phase 1, is done. The plans
-are in [PHASE-1-BRIEF.md](PHASE-1-BRIEF.md) and [PHASE-2-BRIEF.md](PHASE-2-BRIEF.md).
+in progress. Milestones 0 and 1 of 5 are done: the gaps left by phase 1 are closed, and
+the agent can now only propose payments. **Nothing can approve a proposal until
+milestone 2, so the gateway can't pay anything yet.** The plans are in [PHASE-1-BRIEF.md](PHASE-1-BRIEF.md) and [PHASE-2-BRIEF.md](PHASE-2-BRIEF.md).
 
 ## Setup
 
@@ -100,18 +101,20 @@ The agent sends `POST /v1/actions` with `action`, `params` and
 
 1. Identifies the agent from its token.
 2. Writes a `received` log entry. If that fails, the request is refused.
-3. Checks the policy and the inputs, and calls the approval hook, which approves
-   everything in phase 1.
-4. Writes a `decision` entry.
-5. If allowed, calls ERPNext and writes a `result` entry.
+3. Checks the policy and the inputs.
+4. Writes a `decision` entry, which also says whether a person's approval is needed.
+5. If allowed, reads from ERPNext and writes a `result` entry. For a payment it
+   writes a `pending` entry instead and answers with an approval ID.
 
 [policy/policy.yaml](policy/policy.yaml) lists what each agent may do. Anything
 else is denied, and the gateway won't start if the file is missing or invalid.
 Changes take effect when the gateway restarts.
 
-- **Payments:** the agent names an invoice and nothing else. The gateway reads
-  the supplier and amount from ERPNext and pays the full balance. The gateway's
-  request ID becomes the payment's reference number in ERPNext.
+- **Payments:** the agent names an invoice and nothing else. The gateway reads the
+  supplier, amount and bank account from ERPNext and logs them as one proposal for
+  the full balance. The supplier must have exactly one active bank account. A
+  proposal expires after the time set in the policy, and each invoice can have only
+  one waiting. The agent can check its own proposals with `payment_status`.
 - **Repeated requests:** the same key and content returns the first response
   without paying again. If the first outcome is unknown, for example because the
   connection dropped, the repeat is refused until someone checks ERPNext.
@@ -122,8 +125,8 @@ Changes take effect when the gateway restarts.
 ## The agent
 
 ```
-python manage.py agent scripted                 # pays the first open invoice
-python manage.py agent scripted ACC-PINV-...    # pays that one
+python manage.py agent scripted                 # proposes paying the first open invoice
+python manage.py agent scripted ACC-PINV-...    # proposes paying that one
 python manage.py agent model "Pay invoice ACC-PINV-..."
 ```
 
@@ -196,6 +199,19 @@ simultaneous requests keep the chain valid, and that a crash mid-payment is
 listed. In the control-off run the attacker can also rewrite the anchors, and the
 change goes unnoticed.
 
+## C-04 tests
+
+`tests/test_c04_human_approval.py` checks that a proposal pays nothing, that the log
+records exactly which payment was proposed, that an agent sees only its own
+proposals, that an invoice can't have two waiting at once, and that the agent has no
+way to approve. The tests of approval itself come with milestone 2.
+
+Tests that need a completed payment stop where a real approval is needed and are
+reported as `xfailed` in pytest and INCOMPLETE in the evidence, not as passed.
+
+Tests that propose payments use throwaway gateways. Their logs are saved in the
+evidence, in `test-gateway-logs/`.
+
 ## Scripted attacks
 
 `tests/hostile_agent.py` is a hostile program with no AI in it. The tests run it
@@ -252,7 +268,8 @@ allowed it. Phase 1 has no control for that; human approval comes in phase 2.
   anchor can't reach the gateway; it retries every 5 seconds.
 - Whoever controls the computer can change both the log and the anchor. In real
   use the anchor would sit in a separately owned system.
-- Payments have no human approval until phase 2.
+- The two payments made in phase 1 (`ACC-PAY-2026-00029` and `ACC-PAY-2026-00093`
+  on the author's system) had no human approval, which didn't exist yet.
 - One person plays builder, tester and approver.
 - This is a demonstration and isn't production software.
 
