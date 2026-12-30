@@ -9,6 +9,7 @@ import os
 import sqlite3
 import subprocess
 import tempfile
+import time
 import uuid
 from contextlib import contextmanager
 from pathlib import Path
@@ -158,3 +159,39 @@ for _ in range(100):
 else: raise SystemExit("gateway did not start")
 print("null")
 """)
+
+
+@contextmanager
+def erpnext_away(gateway):
+    """Cut a throwaway gateway off from ERPNext, so an approval can't be paid yet."""
+    network = "agent-payment-gateway_erp_net"
+    subprocess.run(["docker", "network", "disconnect", network, gateway], check=True)
+    try:
+        # The gateway drops idle connections after 5 seconds. On an open one it would wait
+        # out its full 30-second timeout.
+        time.sleep(5.5)
+        yield
+    finally:
+        subprocess.run(["docker", "network", "connect", network, gateway], check=True)
+
+
+def tool(gateway, person_token, *args):
+    """The real command-line tool, in its own container."""
+    return subprocess.run(
+        ["docker", "compose", "--profile", "tools", "run", "--rm", "-T", "--no-deps",
+         "-e", "PERSON_TOKEN", "-e", f"GATEWAY_URL={url_of(gateway)}", "approver", *args],
+        cwd=ROOT, env={**os.environ, "PERSON_TOKEN": person_token},
+        capture_output=True, text=True, encoding="utf-8")
+
+
+@contextmanager
+def changed_record(admin, path, **values):
+    """Change an ERPNext record for one test, and always change it back."""
+    old = admin.call("GET", f"/api/resource/{path}").json()["data"]
+    try:
+        r = admin.call("PUT", f"/api/resource/{path}", json=values)
+        assert r.status_code == 200, r.text
+        yield
+    finally:
+        r = admin.call("PUT", f"/api/resource/{path}", json={f: old.get(f) for f in values})
+        assert r.status_code == 200, r.text

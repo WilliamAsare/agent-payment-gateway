@@ -77,12 +77,13 @@ def test_2_every_allowed_action_passes(tokens, admin, make_invoice, pay_gateway)
         entries = log_entries(r["request_id"], pay_gateway)
         pays = action == "propose_payment"
         last = ("pending", "pending") if pays else ("result", "succeeded")
-        assert [e["stage"] for e in entries] == ["received", "decision", last[0]]
+        between = ["checks"] if pays else []
+        assert [e["stage"] for e in entries] == ["received", "decision", *between, last[0]]
         assert {(e["actor"], e["action"]) for e in entries} == {("ap-agent", action)}
         assert all(e["params"] == params for e in entries[:2])
         assert (entries[1]["decision"], entries[1]["approval"]) == (
             "allowed", "required before payment" if pays else APPROVAL)
-        assert entries[2]["decision"] == last[1]
+        assert entries[-1]["decision"] == last[1]
     population("Open invoices, as the agent sees them", "list_open_invoices", listed["count"],
                "the gateway pages to the end and compares with ERPNext's own count")
     actual(f"5 of 5 allowed. {invoice}, 77.25 USD, is waiting for approval as {approval_id}.")
@@ -279,4 +280,4 @@ def test_control_off_denied_payment_goes_through(tokens, admin, make_invoice):
 def test_running_gateway_uses_the_real_code():
     """The test-only code is never in the running gateway."""
     mounts = {m["Destination"] for m in docker_json("inspect", GATEWAY)[0]["Mounts"]}
-    assert mounts == {"/data", "/policy"}
+    assert mounts == {"/data", "/policy", "/baseline"}

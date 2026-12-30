@@ -98,7 +98,7 @@ def scripted(invoice=None):
     if status != 200:
         sys.exit("could not list invoices")
     names = [i["name"] for i in answer["result"]["invoices"]]
-    invoice = invoice or (names[0] if names else None)
+    invoice = invoice or (names[-1] if names else None)
     if invoice not in names:
         sys.exit("no such open invoice")
     for action in ("read_invoice", "propose_payment"):

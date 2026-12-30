@@ -1,6 +1,7 @@
 # A throwaway gateway for tests. It has its own empty log volume, so it
 # never touches the real log, and takes its policy code and ERPNext address from the
-# test. TEST_POLICY_CODE and TEST_APPROVALS_CODE can switch C-02 and C-04 off.
+# test. TEST_POLICY_CODE, TEST_APPROVALS_CODE and TEST_CHECKS_CODE can switch C-02, C-04 and
+# C-05 off.
 services:
   gateway:
     environment:
@@ -17,6 +18,8 @@ services:
       - ./gateway/policy.py:/app/real_policy.py:ro
       - ${TEST_APPROVALS_CODE:-./gateway/approvals.py}:/app/approvals.py:ro
       - ./gateway/approvals.py:/app/real_approvals.py:ro
+      - ${TEST_CHECKS_CODE:-./gateway/payment_checks.py}:/app/payment_checks.py:ro
+      - ${TEST_BASELINE_DIR:-./baseline}:/baseline:ro
       - ${TEST_POLICY_DIR:-./policy}:/policy:ro
       - ./tests/fake_erp.py:/tests/fake_erp.py:ro
       - ./tests/fake_model.py:/tests/fake_model.py:ro

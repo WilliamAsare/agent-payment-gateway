@@ -1,10 +1,14 @@
-"""The approvers' command-line tool.
+"""The command-line tool for approvers and the admin.
 
 list                    payments waiting for a decision
 show <ID>               one payment, read from ERPNext now, and the invoice's text
 approve <ID> <code>     approve and pay it. `show` gives the code
 reject <ID> [reason]    refuse it, or withdraw an approval that hasn't been paid
 pay <ID>                try again if ERPNext couldn't be reached after an approval
+
+For the admin:
+baseline                the suppliers in ERPNext, compared with the approved baseline
+baseline <code>         approve them. Prints the new baseline file
 """
 
 import html
@@ -65,20 +69,34 @@ def show(result):
     for n, item in enumerate(text.get("items", []), 1):
         for name in ("item_name", "description"):
             show_text(f"line {n} {name}", item.get(name))
-    if result["changed"]:
-        print(f"\nCHANGED since it was proposed: {', '.join(result['changed'])}. "
-              "It can't be paid.")
+    for warning in result.get("warnings", []):
+        print(f"\nWARNING: {warning}")
+    for problem in result["changed"]:
+        print(f"\nCAN'T BE PAID: {problem}")
     if code := result.get("code"):
         print(f"\nTo approve exactly this payment, use the code {code}")
 
 
+def show_baseline(result):
+    for s in result["suppliers"]:
+        print(f"{s['change']:8}  {visible(s['supplier']):28}  approved {s['approved'] or '-':8}  "
+              f"in ERPNext {s['now'] or '-'}")
+    for name, why in result["left_out"].items():
+        print(f"LEFT OUT  {visible(name)}: {why}")
+    print(f"\nTo approve exactly these suppliers and accounts, use the code {result['code']}")
+
+
 def main(args):
     command, rest = (args[0], args[1:]) if args else ("", [])
-    limits = {"list": (0, 0), "show": (1, 1), "approve": (2, 2), "reject": (1, 99), "pay": (1, 1)}
+    limits = {"list": (0, 0), "show": (1, 1), "approve": (2, 2), "reject": (1, 99), "pay": (1, 1),
+              "baseline": (0, 1)}
     if command not in limits or not limits[command][0] <= len(rest) <= limits[command][1]:
         sys.exit(__doc__)
     request = {"action": command}
-    if rest:
+    if command == "baseline":
+        request = {"action": "approve_baseline", "code": rest[0]} if rest else {
+            "action": "show_baseline"}
+    elif rest:
         request["approval_id"] = rest[0]
     if command == "approve":
         request["code"] = rest[1]
@@ -90,8 +108,11 @@ def main(args):
     if command == "list":
         for p in answer["result"]:
             print(f"{p['approval_id']}  {p['status']:8}  {p['invoice']}  {p['amount']:>10,.2f} "
-                  f"{p['currency']}  {visible(p['supplier'])}  for {p['requester']}")
+                  f"{p['currency']}  {visible(p['supplier'])}  for {p['requester']}"
+                  + (f"  WARNINGS: {p['warnings']}" if p['warnings'] else ""))
         print(f"{len(answer['result'])} waiting")
+    elif command == "baseline":
+        print(answer["file"], end="") if rest else show_baseline(answer["result"])
     elif command == "show":
         show(answer["result"])
     else:

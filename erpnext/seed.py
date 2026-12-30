@@ -16,7 +16,7 @@ COMPANY = "Northwind Demo Ltd"
 ABBR = "NDL"
 BANK_LEDGER = "Operating Account"
 ITEM = "Professional Services"
-INVOICES_PER_SUPPLIER = 6
+INVOICES_PER_SUPPLIER = 6  # without a purchase order, so the gateway rejects them
 
 # Everything here is fictional. Account numbers are deliberately unreal.
 SUPPLIERS = [
@@ -34,6 +34,7 @@ PERMISSIONS = {
     "Supplier": ["read"],
     "Bank Account": ["read"],
     "Purchase Invoice": ["read"],
+    "Purchase Order": ["read"],
     "Payment Entry": ["read", "create", "submit"],
     # ERPNext looks up the two ledger accounts while validating a payment.
     # "select" allows that lookup without opening the account records.
@@ -130,6 +131,26 @@ def setup_invoices():
             }, submit=True)
 
 
+def setup_orders():
+    """One purchase order for each supplier, with an invoice for each of its two lines."""
+    for s, (supplier, _) in enumerate(SUPPLIERS, start=1):
+        order = frappe.get_doc("Purchase Order", ensure(
+            "Purchase Order", {"order_confirmation_no": f"SEED-PO-{s:02d}"}, {
+                "supplier": supplier, "company": COMPANY,
+                "transaction_date": "2026-12-01", "schedule_date": "2026-12-31",
+                "items": [{"item_code": ITEM, "qty": 1, "rate": rate,
+                           "schedule_date": "2026-12-31"} for rate in (200 * s, 200 * s + 50)],
+            }, submit=True))
+        for line in order.items:
+            ensure("Purchase Invoice", {"bill_no": f"SEED-PO-{s:02d}-{line.idx}"}, {
+                "supplier": supplier, "company": COMPANY, "set_posting_time": 1,
+                "posting_date": f"2026-12-{5 + 10 * line.idx}",
+                "bill_date": f"2026-12-{5 + 10 * line.idx}", "due_date": "2027-01-31",
+                "items": [{"item_code": ITEM, "qty": 1, "rate": line.rate,
+                           "purchase_order": order.name, "po_detail": line.name}],
+            }, submit=True)
+
+
 def setup_service_user():
     ensure("Role", {"role_name": ROLE}, {"desk_access": 0})
     for doctype, rights in PERMISSIONS.items():
@@ -166,6 +187,7 @@ def main():
         setup_fiscal_years()
         setup_suppliers()
         setup_invoices()
+        setup_orders()
         setup_service_user()
         frappe.db.commit()
         frappe.clear_cache()

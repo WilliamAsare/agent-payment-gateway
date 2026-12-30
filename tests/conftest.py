@@ -2,6 +2,7 @@ import json
 import subprocess
 import sys
 import uuid
+from datetime import datetime, timezone
 from pathlib import Path
 
 import pytest
@@ -122,26 +123,51 @@ def svc(erp_url, env):
 def make_invoice(admin):
     """Create invoices for one test, so the seeded ones stay unpaid.
 
-    Cancels them and any payments made against them at the end.
+    Each gets its own purchase order for the same amount, unless `order` is False or
+    another invoice's order from `make.order_of`. Everything is cancelled at the end.
     """
-    made = []
+    invoices, orders, order_of = [], [], {}
 
-    def make(rate=42.5, supplier="Ashgrove Office Supplies", description=None):
-        r = admin.call("POST", "/api/resource/Purchase Invoice", json={
-            "supplier": supplier, "company": "Northwind Demo Ltd", "docstatus": 1,
-            "bill_no": f"TEST-{uuid.uuid4()}",
-            "items": [{"item_code": "Professional Services", "qty": 1, "rate": rate,
-                       **({"description": description} if description else {})}],
-        })
+    def create(doctype, values):
+        r = admin.call("POST", f"/api/resource/{doctype}", json={
+            "company": "Northwind Demo Ltd", "docstatus": 1, **values})
         assert r.status_code == 200, r.text
-        made.append(r.json()["data"]["name"])
-        return made[-1]
+        return r.json()["data"]
 
+    def make(rate=42.5, supplier="Ashgrove Office Supplies", description=None, order=True,
+             ordered=1, bill_no=None, day=None, charge=0):
+        item = {"item_code": "Professional Services", "qty": 1, "rate": rate}
+        day = day or datetime.now(timezone.utc).date().isoformat()
+        if order is True:
+            order = create("Purchase Order", {
+                "supplier": supplier, "transaction_date": day, "schedule_date": day,
+                "items": [{**item, "qty": ordered, "schedule_date": day}]})
+            orders.append(order["name"])
+        if order:
+            item |= {"purchase_order": order["name"], "po_detail": order["items"][0]["name"]}
+        if charge:
+            tax = admin.list("Account", filters=[["account_type", "=", "Tax"],
+                                                 ["is_group", "=", 0]])[0]["name"]
+        invoice = create("Purchase Invoice", {
+            "supplier": supplier, "set_posting_time": 1, "posting_date": day, "bill_date": day,
+            "bill_no": f"TEST-{uuid.uuid4()}" if bill_no is None else bill_no,
+            "items": [{**item, **({"description": description} if description else {})}],
+            **({"taxes": [{"category": "Total", "add_deduct_tax": "Add",
+                           "charge_type": "Actual", "account_head": tax,
+                           "description": "Handling", "tax_amount": charge}]} if charge else {}),
+        })["name"]
+        invoices.append(invoice)
+        order_of[invoice] = order
+        return invoice
+
+    make.order_of = order_of
     yield make
-    for invoice in made:
+    for invoice in invoices:
         for payment in payments_for(admin, invoice):
             cancel(admin, "Payment Entry", payment["name"])
         cancel(admin, "Purchase Invoice", invoice)
+    for order in orders:
+        cancel(admin, "Purchase Order", order)
 
 
 def payments_for(admin, invoice):

@@ -44,8 +44,12 @@ class Erp:
     def create(self, doctype, values):
         return self._call("POST", f"/api/resource/{quote(doctype)}", json=values)["data"]
 
-    def list_all(self, doctype, fields, filters):
-        """Every matching record, checked against ERPNext's own count."""
+    def list_all(self, doctype, fields, filters, one_per_line=False):
+        """Every matching record, checked against ERPNext's own count.
+
+        A filter on a record's lines returns the record once for each matching line.
+        `one_per_line` expects that, and returns each record once.
+        """
         rows = []
         while True:
             batch = self._call("GET", f"/api/resource/{quote(doctype)}", params={
@@ -59,6 +63,7 @@ class Erp:
         count = self._call("GET", "/api/method/frappe.client.get_count", params={
             "doctype": doctype, "filters": json.dumps(filters),
         })["message"]
-        if not len(rows) == len({r["name"] for r in rows}) == count:
+        unique = {r["name"]: r for r in rows}
+        if len(rows) != count or not one_per_line and len(unique) != count:
             raise ErpRefused(f"incomplete list: read {len(rows)} of {count} records")
-        return rows
+        return list(unique.values())

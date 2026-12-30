@@ -55,9 +55,9 @@ def test_scripted_agent_pays_an_invoice(admin, make_invoice, pay_gateway):
     done = steps(r.stdout)
     assert [s.get("action") for s in done[:3]] == [
         "list_open_invoices", "read_invoice", "propose_payment"]
-    for step, last in zip(done, ("result", "result", "pending")):
+    for step, last in zip(done, (["result"], ["result"], ["checks", "pending"])):
         entries = log_entries(step["answer"]["request_id"], pay_gateway)
-        assert [e["stage"] for e in entries] == ["received", "decision", last]
+        assert [e["stage"] for e in entries] == ["received", "decision", *last]
     assert payments_for(admin, invoice) == []
 
     paid = approve_and_pay(pay_gateway, done[3]["approval_id"])
@@ -92,11 +92,12 @@ db = sqlite3.connect("file:/data/log.db?mode=ro", uri=True); db.row_factory = sq
 print(json.dumps([dict(r) for r in db.execute("SELECT * FROM entries ORDER BY seq")]))
 """)
         assert everything.pop(0)["stage"] == "start"
-        # Five requests, three entries each: three model calls and two actions.
+        # Five requests, three entries each: three model calls and two actions. The
+        # payment has one more, for its checks.
         decisions = [(e["action"], e["decision"]) for e in everything if e["stage"] == "decision"]
         assert decisions == [(a, "allowed") for a in (
             "model_call", "read_invoice", "model_call", "propose_payment", "model_call")]
-        assert len(everything) == 15
+        assert len(everything) == 16
         calls = [e for e in everything if e["action"] == "model_call"]
         for e in calls:
             shown = json.loads(e["params"])

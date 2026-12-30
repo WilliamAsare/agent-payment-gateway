@@ -19,6 +19,7 @@ from pydantic import ValidationError
 
 from actions import ACTIONS, PROPOSE, STATUS
 from approvals import Approvals, PersonRequest
+from baseline import Baseline
 from erp import Erp, ErpRefused, ErpUnknown
 from log_store import LogStore
 from model import ModelError, ModelRelay, ModelRequest
@@ -31,6 +32,7 @@ UNIDENTIFIED = "unidentified"
 
 env = os.environ
 # Any problem with the policy stops the gateway from starting.
+baseline = Baseline(env["BASELINE_FILE"])
 policy = Policy(env["POLICY_FILE"], [*ACTIONS, MODEL_CALL])
 AGENT_TOKENS = {"ap-agent": env["AGENT_TOKEN"], "ap-readonly": env["READONLY_AGENT_TOKEN"]}
 # Only hashes of people's tokens are here, so the gateway can't act as an approver.
@@ -55,11 +57,11 @@ def keyed_hash(data):
 
 log = LogStore(env["LOG_DB"], policy.sha256, {a: policy.requester(a) for a in AGENT_TOKENS},
                [*AGENT_TOKENS.values(), ANCHOR_TOKEN, env["LOG_HMAC_KEY"], env["ERP_API_KEY"],
-                env["ERP_API_SECRET"], env["MODEL_API_KEY"]])
+                env["ERP_API_SECRET"], env["MODEL_API_KEY"]], baseline.sha256)
 model = ModelRelay(env["MODEL_PROVIDER"], env["MODEL_NAME"], env["MODEL_API_KEY"],
                    env["MODEL_BASE_URL"])
 erp = Erp(env["ERP_URL"], env["ERP_API_KEY"], env["ERP_API_SECRET"])
-approvals = Approvals(log, erp, policy, keyed_hash)
+approvals = Approvals(log, erp, policy, baseline, keyed_hash)
 
 app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
 
@@ -256,7 +258,7 @@ def handle_person(auth_header, body):
         request = PersonRequest.model_validate_json(body) if len(body) <= MAX_BODY else None
     except ValidationError:
         request = None
-    action = f"{request.action}_payment" if request else None
+    action = request.label if request else None
     shown = ({"approval_id": request.approval_id} if request else
              {"body_hmac": keyed_hash(body), "body_bytes": len(body)})
     try:

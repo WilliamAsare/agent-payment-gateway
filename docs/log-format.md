@@ -14,17 +14,18 @@ The log is a SQLite file with one table, `entries`:
 | `request_id` | The same for all entries of one request |
 | `actor` | Who did it: an agent, a person, `gateway`, or `unidentified` |
 | `requester` | The person an agent acts for. Null for people, and in entries made before C-04 |
-| `stage` | `start`, `received`, `decision`, `pending`, `approval`, `payment` or `result` |
+| `stage` | `start`, `received`, `decision`, `checks`, `pending`, `approval`, `payment` or `result` |
 | `action` | The requested action, or null if the request was malformed |
 | `params` | JSON object, stored as canonical text |
-| `decision` | `allowed`, `denied` or `repeat` for a decision; `succeeded`, `failed` or `unknown` for a result; see [Payments](#payments) for the others; null for `received` |
+| `decision` | `allowed`, `denied` or `repeat` for a decision; `succeeded`, `failed` or `unknown` for a result; `passed` or `rejected` for checks; see [Payments](#payments) for the others; null for `received` |
 | `reason` | Why, or the ERPNext document name |
 | `approval` | On an allowed `decision`: whether a person's approval is needed. On `pending`, `approval` and `payment`: the approval ID |
 | `key_hmac` | On `received`: a keyed hash of the idempotency key. Null if the agent or request wasn't valid |
 | `content_hmac` | On `received`: a keyed hash of the action and parameters sent with that key |
 | `response_sha256` | On the last entry: SHA-256 of the response saved for repeats, or null if none was saved |
 | `policy_sha256` | SHA-256 of the policy file in force |
-| `limits_sha256`, `baseline_sha256` | The same for the limits and the supplier baseline. Null until they exist |
+| `baseline_sha256` | The same for the supplier baseline. Null if there is none |
+| `limits_sha256` | The same for the limits. Null until they exist |
 | `prev_hash` | `entry_hash` of the entry before. For entry 1, 64 zeros |
 | `entry_hash` | The hash of this entry |
 
@@ -65,6 +66,18 @@ can't be edited, swapped or removed without breaking the link.
 Archived logs are in `archive/1`, `archive/2` and so on, next to the current log.
 Their anchors are in the same folders in the anchor's own store.
 
+## Payment checks
+
+Each proposal has one `checks` entry. Its `params` hold the `invoice`, the `problems`,
+which reject the payment, and the `warnings`, which are passed on to the approver. Both
+are empty lists if there are none.
+
+## The supplier baseline
+
+When an admin approves a baseline, the `decision` entry for `approve_baseline` holds its
+SHA-256 in `params`, as `new_baseline_sha256`. Later entries have that value in
+`baseline_sha256` once it is in force.
+
 ## Payments
 
 The entries with the same approval ID are the only record of a payment's state. The
@@ -88,7 +101,7 @@ logged at that moment. A refused attempt to approve is an ordinary `decision` en
 A `pending` entry's
 `params`, read from ERPNext, are `invoice`, `supplier`, `amount`, `currency`,
 `bank_account` (the record's name), `account_hmac` (a keyed hash of the account
-number), `account_last_four`, `payment_sha256` and `expires_at`.
+number), `account_last_four`, `payment_sha256`, `expires_at` and `warnings`.
 
 `payment_sha256` ties the payment together. It is the SHA-256 of a JSON array of the
 first six values in that order, as Python's `json.dumps` writes it with

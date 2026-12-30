@@ -9,6 +9,7 @@ is what makes an approval work only once.
     approved -> cancelled, if anything changed
 """
 
+import hashlib
 import secrets
 import threading
 from datetime import datetime, timedelta, timezone
@@ -16,8 +17,10 @@ from typing import Annotated, Literal
 
 from pydantic import BaseModel, ConfigDict, StringConstraints
 
+import baseline as baselines
 from actions import PROPOSE, InvoiceParams, read_invoice
 from erp import ErpRefused, ErpUnknown
+from payment_checks import check
 from proposals import COMPANY, COVERED, read_payment
 
 PAY_FROM = "Operating Account - NDL"
@@ -30,41 +33,60 @@ class PersonRequest(BaseModel):
     """What an approver can send."""
 
     model_config = ConfigDict(extra="forbid", strict=True)
-    action: Literal["list", "show", "approve", "reject", "pay"]
+    action: Literal["list", "show", "approve", "reject", "pay",
+                    "show_baseline", "approve_baseline"]
     approval_id: ApprovalId | None = None
     code: Annotated[str, StringConstraints(max_length=64)] | None = None
     note: Annotated[str, StringConstraints(max_length=200)] | None = None
 
+    @property
+    def label(self):
+        """The action's name in the log."""
+        return self.action if self.action.endswith("_baseline") else f"{self.action}_payment"
+
 
 class Approvals:
-    def __init__(self, log, erp, policy, keyed_hash):
-        self._log, self._erp, self._policy, self._keyed_hash = log, erp, policy, keyed_hash
+    def __init__(self, log, erp, policy, baseline, keyed_hash):
+        self._log, self._erp, self._policy = log, erp, policy
+        self._baseline, self._keyed_hash = baseline, keyed_hash
         self._one_payment_at_a_time = threading.Lock()
 
     # --- For agents ---
 
     def propose(self, entry, params, shown):
-        """Log a payment as waiting for approval. Nothing is paid here."""
+        """Check a payment and log it as waiting for approval. Nothing is paid here."""
         request_id = entry[0]
         approval_id = "apr-" + secrets.token_hex(16)
+        status, warnings = 422, []
         try:
-            payment, _ = read_payment(self._erp, params.invoice, self._keyed_hash)
-            expires = datetime.now(timezone.utc) + timedelta(
-                hours=self._policy.approval_expires_hours)
-            payment["expires_at"] = expires.isoformat(timespec="seconds")
-            response = {"request_id": request_id, "decision": "pending",
-                        "reason": "waiting for a person to approve it",
-                        "approval_id": approval_id,
-                        "result": self._for_agent(approval_id, "pending", payment)}
-            if self._log.add_pending((*entry, "pending", PROPOSE, payment), approval_id,
-                                     {"status": 202, "body": response}):
-                return 202, response
-            status, problem = 422, "the invoice already has a payment waiting"
+            payment, invoice = read_payment(self._erp, params.invoice, self._keyed_hash)
+            problems, warnings = check(self._erp, self._baseline, invoice, payment)
         except ErpRefused as e:
-            status, problem = 422, str(e)
+            problems = [str(e)]
         except ErpUnknown as e:
-            # Only reads were made, so the outcome is certain: nothing was proposed.
-            status, problem = 502, f"{e}; nothing was proposed"
+            status, problems = 502, [f"a check couldn't be completed: {e}"]
+        found = {**shown, "problems": problems, "warnings": warnings}
+        if problems:
+            response = {"request_id": request_id, "decision": "rejected",
+                        "reason": "; ".join(problems)}
+            self._log.finish((*entry, "checks", PROPOSE, found), "rejected",
+                             response["reason"], None, {"status": status, "body": response})
+            return status, response
+        self._log.write(*entry, "checks", PROPOSE, found, decision="passed",
+                        reason=f"every check passed, {len(warnings)} warnings")
+
+        expires = datetime.now(timezone.utc) + timedelta(
+            hours=self._policy.approval_expires_hours)
+        payment["expires_at"] = expires.isoformat(timespec="seconds")
+        payment["warnings"] = warnings
+        response = {"request_id": request_id, "decision": "pending",
+                    "reason": "waiting for a person to approve it",
+                    "approval_id": approval_id,
+                    "result": self._for_agent(approval_id, "pending", payment)}
+        if self._log.add_pending((*entry, "pending", PROPOSE, payment), approval_id,
+                                 {"status": 202, "body": response}):
+            return 202, response
+        status, problem = 422, "the invoice already has a payment waiting"
         response = {"request_id": request_id, "decision": "allowed",
                     "reason": "allowed by policy", "error": problem}
         self._log.finish((*entry, "result", PROPOSE, shown), "failed", problem, None,
@@ -89,7 +111,7 @@ class Approvals:
     def handle(self, entry, roles, request):
         """Carry out an identified person's request. `entry` is (request ID, person)."""
         request_id, person = entry
-        action = f"{request.action}_payment"
+        action = request.label
         shown = {"approval_id": request.approval_id}
         if request.note:
             shown["note"] = request.note
@@ -101,11 +123,16 @@ class Approvals:
             self._log.write(*entry, "decision", action, shown, decision="denied", reason=reason)
             return answer(status, "denied", reason)
 
+        if request.action.endswith("_baseline"):
+            if "admin" not in roles:
+                return deny(403, "only an admin may do this")
+            return self._supplier_baseline(entry, action, request, answer, deny)
         if "approver" not in roles:
             return deny(403, "only an approver may do this")
         if request.action == "list":
             waiting = [{"approval_id": i, "requester": p["requester"], "agent": p["agent"],
-                        "status": p["state"], **{f: p["payment"][f] for f in
+                        "status": p["state"], "warnings": len(p["payment"].get("warnings", [])),
+                        **{f: p["payment"][f] for f in
                         ("invoice", "supplier", "amount", "currency", "expires_at")}}
                        for i, p in self._log.proposals().items()
                        if p["state"] in ("pending", "approved")]
@@ -154,9 +181,9 @@ class Approvals:
                   "requester": proposal["requester"], "agent": proposal["agent"],
                   "expires_at": old["expires_at"]}
         try:
-            new, _ = read_payment(self._erp, old["invoice"], self._keyed_hash)
+            new, invoice = read_payment(self._erp, old["invoice"], self._keyed_hash)
             result["payment"] = {f: v for f, v in new.items() if f != "account_hmac"}
-            result["changed"] = self._differences(old, new)
+            result["changed"], result["warnings"] = self._recheck(old, new, invoice)
         except ErpRefused as e:
             result["changed"] = [str(e)]
         except ErpUnknown as e:
@@ -178,6 +205,43 @@ class Approvals:
         return [f for f in COVERED if old[f] != new[f]] or (
             [] if old["payment_sha256"] == new["payment_sha256"] else ["payment"])
 
+    def _recheck(self, old, new, invoice):
+        """Returns (what stops this payment now, warnings)."""
+        if changed := self._differences(old, new):
+            return [f"changed since it was proposed: {', '.join(changed)}"], []
+        problems, warnings = check(self._erp, self._baseline, invoice, new)
+        # The approver has to have seen every warning.
+        return problems + [f"new since it was proposed: {w}" for w in warnings
+                           if w not in old.get("warnings", [])], warnings
+
+    def _supplier_baseline(self, entry, action, request, answer, deny):
+        """Show an admin the suppliers in ERPNext, or approve them as the new baseline."""
+        try:
+            new, left_out = baselines.read_suppliers(self._erp, self._keyed_hash)
+        except (ErpRefused, ErpUnknown) as e:
+            self._log.write(*entry, "decision", action, {}, decision="failed", reason=str(e))
+            return answer(502, "failed", str(e))
+        code = baselines.code_for(new)
+        if request.action == "show_baseline":
+            old = {n: s.model_dump() for n, s in (self._baseline.suppliers or {}).items()}
+            rows = [{"supplier": n, "now": new.get(n, {}).get("account_last_four"),
+                     "approved": old.get(n, {}).get("account_last_four"),
+                     "change": ("new" if n not in old else "removed" if n not in new
+                                else "none" if old[n] == new[n] else "CHANGED")}
+                    for n in sorted({*old, *new})]
+            self._log.write(*entry, "decision", action, {}, decision="allowed",
+                            reason="read only")
+            return answer(200, "allowed", "read only", result={
+                "suppliers": rows, "left_out": left_out, "code": code})
+        if not secrets.compare_digest((request.code or "").encode(), code.encode()):
+            return deny(409, "the code doesn't match the suppliers now in ERPNext. Look again")
+        text = baselines.as_file(entry[1], new)
+        # The log ties the file's hash to the admin who approved it.
+        self._log.write(*entry, "decision", action, {
+            "new_baseline_sha256": hashlib.sha256(text.encode()).hexdigest(),
+            "suppliers": len(new)}, decision="allowed", reason="approved by an admin")
+        return answer(200, "approved", "takes effect when the gateway restarts", file=text)
+
     def _pay(self, entry, action, shown, approval_id, proposal, answer):
         """Re-check an approved payment against ERPNext, then pay it."""
         def move(allowed_state, stage, decision, reason):
@@ -186,10 +250,9 @@ class Approvals:
 
         with self._one_payment_at_a_time:
             try:
-                now, ledger = read_payment(self._erp, proposal["payment"]["invoice"],
-                                           self._keyed_hash)
-                changed = self._differences(proposal["payment"], now)
-                problem = f"changed since it was proposed: {', '.join(changed)}" if changed else None
+                now, invoice = read_payment(self._erp, proposal["payment"]["invoice"],
+                                            self._keyed_hash)
+                problem = "; ".join(self._recheck(proposal["payment"], now, invoice)[0])
             except ErpRefused as e:
                 problem = str(e)
             except ErpUnknown as e:
@@ -212,7 +275,7 @@ class Approvals:
                     "docstatus": 1, "payment_type": "Pay", "company": COMPANY,
                     "party_type": "Supplier", "party": now["supplier"],
                     "party_bank_account": now["bank_account"],
-                    "paid_from": PAY_FROM, "paid_to": ledger,
+                    "paid_from": PAY_FROM, "paid_to": invoice["credit_to"],
                     "paid_amount": now["amount"], "received_amount": now["amount"],
                     "source_exchange_rate": 1, "target_exchange_rate": 1,
                     # Links the ERPNext payment to its approval in the log.

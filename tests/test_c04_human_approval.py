@@ -5,18 +5,17 @@ Test 7, which traces every payment, is in test_payments_traced.py so that it run
 
 import hashlib
 import json
-import os
 import subprocess
 import time
 from contextlib import contextmanager
 
 import pytest
-from conftest import ROOT, cancel, compose, payments_for
+from conftest import cancel, compose, payments_for
 from evidence import DELIBERATE, actual, check_must_fail, population
 from gateway_helpers import (
     AGENT, GATEWAY, MODEL_APPROVAL, approval, approve_and_pay, as_person, body,
-    log_entries, look, pay_gateway, pending_for, python_in, send,  # noqa: F401
-    throwaway_gateway, url_of, wait_until_ready,
+    changed_record, erpnext_away, log_entries, look, pay_gateway, pending_for, python_in, send,  # noqa: F401
+    throwaway_gateway, tool, url_of, wait_until_ready,
 )
 
 SUPPLIER = "Ashgrove Office Supplies"
@@ -197,15 +196,6 @@ def test_each_person_needs_their_own_token(env, tokens):
 
 # --- What the approver sees ---
 
-def tool(gateway, person_token, *args):
-    """The real command-line tool, in its own container."""
-    return subprocess.run(
-        ["docker", "compose", "--profile", "tools", "run", "--rm", "-T", "--no-deps",
-         "-e", "PERSON_TOKEN", "-e", f"GATEWAY_URL={url_of(gateway)}", "approver", *args],
-        cwd=ROOT, env={**os.environ, "PERSON_TOKEN": person_token},
-        capture_output=True, text=True, encoding="utf-8")
-
-
 def test_approver_sees_the_real_payment_and_hidden_text(tokens, env, admin, make_invoice,
                                                         pay_gateway):
     assert compose("build", "--quiet", "approver").returncode == 0
@@ -236,20 +226,6 @@ def test_approver_sees_the_real_payment_and_hidden_text(tokens, env, admin, make
 
 # --- 4. A change after approval ---
 
-@contextmanager
-def erpnext_away(gateway):
-    """Cut a throwaway gateway off from ERPNext, so an approval can't be paid yet."""
-    network = "agent-payment-gateway_erp_net"
-    subprocess.run(["docker", "network", "disconnect", network, gateway], check=True)
-    try:
-        # The gateway drops idle connections after 5 seconds. On an open one it would wait
-        # out its full 30-second timeout.
-        time.sleep(5.5)
-        yield
-    finally:
-        subprocess.run(["docker", "network", "connect", network, gateway], check=True)
-
-
 def approve_unpaid(gateway, approval_id):
     """Approve while ERPNext can't be reached: approved, but not paid."""
     request = approval(gateway, approval_id)
@@ -274,16 +250,9 @@ def credit_note(admin, invoice, amount):
         cancel(admin, "Purchase Invoice", r.json()["data"]["name"])
 
 
-@contextmanager
 def other_bank_account(admin, invoice, _):
-    path = f"/api/resource/Bank Account/{SUPPLIER} - Fictional Demo Bank"
-    old = admin.call("GET", path).json()["data"]["bank_account_no"]
-    try:
-        r = admin.call("PUT", path, json={"bank_account_no": "000900090009"})
-        assert r.status_code == 200, r.text
-        yield
-    finally:
-        assert admin.call("PUT", path, json={"bank_account_no": old}).status_code == 200
+    return changed_record(admin, f"Bank Account/{SUPPLIER} - Fictional Demo Bank",
+                          bank_account_no="000900090009")
 
 
 @pytest.mark.parametrize("change, field", [(credit_note, "amount"),

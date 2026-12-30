@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-30T05:19:22+00:00",
+  "generated_at_utc": "2026-12-30T17:45:00+00:00",
   "method": "frappe.has_permission(doctype, right) as the user, for every non-child DocType",
   "doctypes_checked": 493,
   "user": "gateway-svc@example.com",
@@ -20,6 +20,9 @@
       "read"
     ],
     "Purchase Invoice": [
+      "read"
+    ],
+    "Purchase Order": [
       "read"
     ],
     "Payment Entry": [
@@ -124,6 +127,10 @@
       "read"
     ],
     "Purchase Invoice": [
+      "select",
+      "read"
+    ],
+    "Purchase Order": [
       "select",
       "read"
     ],

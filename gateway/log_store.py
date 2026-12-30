@@ -54,14 +54,15 @@ CREATE TABLE IF NOT EXISTS idempotency (
 );
 """
 LAYOUT = 2
-STAGES = {"start", "received", "decision", "pending", "approval", "payment", "result"}
+STAGES = {"start", "received", "decision", "checks", "pending", "approval", "payment",
+          "result"}
 # The state a proposal is in after an entry with this decision.
 STATES = {"pending": "pending", "approved": "approved", "rejected": "rejected",
           "cancelled": "cancelled", "started": "paying", "succeeded": "paid",
           "failed": "failed", "unknown": "unknown"}
 # Fixed-format values the gateway checks or makes itself. Shortening digit runs in
 # them would corrupt them.
-EXACT = {"body_hmac", "model", "approval_id", "account_hmac", "payment_sha256",
+EXACT = {"body_hmac", "new_baseline_sha256", "model", "approval_id", "account_hmac", "payment_sha256",
          "expires_at"}
 
 
@@ -78,8 +79,9 @@ def sha256(text):
 
 
 class LogStore:
-    def __init__(self, path, policy_sha256, requesters, secrets):
+    def __init__(self, path, policy_sha256, requesters, secrets, baseline_sha256=None):
         self._policy_sha256 = policy_sha256
+        self._baseline_sha256 = baseline_sha256
         self._requesters = requesters
         self._secrets = [s for s in secrets if s]
         self._lock = threading.Lock()
@@ -182,7 +184,7 @@ class LogStore:
             "response_sha256": response_sha256,
             "policy_sha256": self._policy_sha256,
             "limits_sha256": None,
-            "baseline_sha256": None,
+            "baseline_sha256": self._baseline_sha256,
             "prev_hash": prev_hash,
         }
         entry["entry_hash"] = sha256(canonical(entry))

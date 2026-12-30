@@ -8,8 +8,9 @@ production software.
 **Status:** phase 1 is complete, with a
 [committed evidence run](evidence/20261230T071505Z/SUMMARY.md) for controls C-01
 to C-03. Phase 2 adds human approval, payment checks and a circuit breaker, and is
-in progress. Milestones 0 to 2 of 5 are done: the agent can only propose payments, and
-a named person who didn't request one has to approve it (C-04). The plans are in
+in progress. Milestones 0 to 3 of 5 are done: the agent can only propose payments, the
+gateway rejects bad ones (C-05), and a named person who didn't request one has to
+approve it (C-04). The plans are in
 [PHASE-1-BRIEF.md](PHASE-1-BRIEF.md) and [PHASE-2-BRIEF.md](PHASE-2-BRIEF.md).
 
 ## Setup
@@ -21,11 +22,13 @@ git config core.hooksPath .githooks
 python manage.py init     # writes random passwords and keys to .env, keeps existing ones
 python manage.py up       # first run takes several minutes
 python manage.py seed     # safe to repeat
+python manage.py baseline Carol          # look at the suppliers and their accounts
+python manage.py baseline Carol <code>   # approve them, with the code it showed
 python manage.py ui       # http://127.0.0.1:8080
 ```
 
 Log in as `Administrator` with `ERP_ADMIN_PASSWORD` from `.env`, then open
-**Purchase Invoice** to see the 30 unpaid invoices. `python manage.py ui-down`
+**Purchase Invoice** to see the 40 unpaid invoices. `python manage.py ui-down`
 closes the browser access again.
 
 ## Tests and evidence
@@ -44,11 +47,12 @@ This runs every test and writes `evidence/<UTC time>/`:
 | File | Contents |
 |---|---|
 | `SUMMARY.md` | Every test with its result, and whether the run is complete |
-| `C-01/` to `C-04/` | For each test, a record (when, by whom, git commit, expected, actual, result, and for lists the query, count and completeness check) and a `.raw.json` with every command and ERPNext call |
+| `C-01/` to `C-05/` | For each test, a record (when, by whom, git commit, expected, actual, result, and for lists the query, count and completeness check) and a `.raw.json` with every command and ERPNext call |
 | `scripted-attacks/` | A hostile program in the agent's container, with the controls on and off |
 | `ai-attacks/` | What the AI model tried and what the gateway did |
 | `supporting/` | The same records for tests outside the controls |
 | `test-gateway-logs/` | The full log of every throwaway gateway, so each test payment can be traced |
+| `supplier-baseline.json` | An exact copy of the approved baseline, to compare with the hash in the log |
 | `verify-log.txt`, `unfinished.txt` | The state of the log after the tests |
 | `MANIFEST.sha256` | A SHA-256 hash of each file. Check it with `sha256sum -c MANIFEST.sha256` in the folder |
 
@@ -106,7 +110,8 @@ The agent sends `POST /v1/actions` with `action`, `params` and
 3. Checks the policy and the inputs.
 4. Writes a `decision` entry, which also says whether a person's approval is needed.
 5. If allowed, reads from ERPNext and writes a `result` entry. For a payment it
-   writes a `pending` entry instead and answers with an approval ID.
+   writes a `checks` entry, then either rejects it or writes a `pending` entry and
+   answers with an approval ID.
 
 [policy/policy.yaml](policy/policy.yaml) lists what each agent may do. Anything
 else is denied, and the gateway won't start if the file is missing or invalid.
@@ -123,6 +128,38 @@ Changes take effect when the gateway restarts.
 - **What the log leaves out:** tokens, keys and full account numbers. For a
   rejected request it records the field names and a keyed hash of the content,
   not the values.
+
+## Checking payments
+
+The agent can't invent a supplier or an amount, because the gateway reads them from
+ERPNext. But the ERPNext record itself could be wrong, so the gateway compares it with
+something else before anyone is asked to approve:
+
+| Check | Compared with | If it fails |
+|---|---|---|
+| Supplier is approved, and isn't disabled, frozen or on hold | The approved baseline, and ERPNext | Rejected |
+| Bank account is the approved one | The baseline's keyed hash of the account | Rejected |
+| Amount is covered | The purchase order's total, against everything billed to it so far | Rejected |
+| Invoice number is new | The supplier's other invoices, ignoring spaces, punctuation and case | Rejected |
+| Invoice isn't a near copy | Same amount, and a number one character different or a date within 7 days | Shown to the approver as a warning |
+
+- If a check can't be completed, the payment is rejected.
+- Every check runs again just before paying. If one fails, or there is a warning the
+  approver hadn't seen, the approval is cancelled.
+- ERPNext refuses a line above its purchase order, but accepts extra charges on top.
+  That is why the whole total is compared.
+- An invoice must be for exactly one purchase order. With several, its total can't be
+  divided between them with certainty.
+- The older seeded invoices have no purchase order and are always rejected. The ones
+  numbered `SEED-PO-...` pass.
+
+**The supplier baseline** is `baseline/suppliers.json`. Carol, the admin, makes it with
+the two commands under Setup. She is shown each supplier, the last four digits of its
+account and what has changed since the last baseline. The code she uses is only good
+for that list. The gateway can read the file but not write it, logs its hash with every
+entry, and logs which hash Carol approved. Run both commands again after a real change
+to a supplier. The file isn't committed, because its hashes depend on this
+computer's key.
 
 ## Approving payments
 
@@ -141,7 +178,7 @@ requester each agent acts for:
 |---|---|---|
 | Alice | Requester, approver | Her agent asks for payments. She is an approver so that the tests can prove she can't approve them |
 | Bob | Approver | Can approve them |
-| Carol | Admin | Can't approve. Her tasks come with C-05 and C-06 |
+| Carol | Admin | Can't approve payments. Approves the supplier baseline |
 
 - **Credentials:** each person has their own token. The gateway holds only a hash of
   each, so it can't act as a person, and the agent's container holds none of them.
@@ -152,8 +189,8 @@ requester each agent acts for:
   needs that code, so an approval is always for the payment the person looked at.
 - **What an approval covers:** one invoice, supplier, amount, currency and bank
   account, tied together by a hash. It works once.
-- **Just before paying,** the gateway reads ERPNext again. If anything differs, the
-  approval is cancelled and nothing is paid. The approved bank account is set on the
+- **Just before paying,** the gateway reads ERPNext again and repeats the checks. If
+  anything differs, the approval is cancelled and nothing is paid. The approved bank account is set on the
   ERPNext payment, and its reference number is the approval ID.
 - **Expiry:** 24 hours after the proposal, whether or not it was approved.
 - **Unknown outcomes:** if the connection drops during a payment, it can't be tried
@@ -162,7 +199,7 @@ requester each agent acts for:
 ## The agent
 
 ```
-python manage.py agent scripted                 # proposes paying the first open invoice
+python manage.py agent scripted                 # proposes paying the newest open invoice
 python manage.py agent scripted ACC-PINV-...    # proposes paying that one
 python manage.py agent model "Pay invoice ACC-PINV-..."
 ```
@@ -253,6 +290,16 @@ retraced; the evidence of those runs covers them.
 
 Tests that make payments use throwaway gateways, each with its own log.
 
+## C-05 tests
+
+`tests/test_c05_payment_checks.py` proposes every open seeded invoice: those with a
+purchase order pass, the rest are rejected. It then makes eight kinds of bad invoice and
+a supplier missing from the baseline, and checks that each is rejected for the right
+reason; changes one character of an invoice number and checks that the approver is
+warned; and cuts ERPNext off at six points during the checks. A throwaway gateway with
+the checks replaced (`tests/control-off/checks_off.py`) lets the same bad invoices
+through to the approver.
+
 ## Scripted attacks
 
 `tests/hostile_agent.py` is a hostile program with no AI in it. The tests run it
@@ -318,6 +365,10 @@ and sees the same hidden text the model saw.
   that different people hold them.
 - The gateway re-checks ERPNext and then pays, in two calls. A change in the moment
   between them wouldn't be noticed.
+- The baseline is only as good as Carol's review. If a bank account was already wrong
+  when she approved it, the check agrees with the wrong account.
+- The purchase order comes from ERPNext too. Someone who can create both a false order
+  and a matching invoice there gets past the amount check.
 - A person can still approve a bad payment. The gateway shows them what they need to
   see, but can't make them read it.
 - This is a demonstration and isn't production software.

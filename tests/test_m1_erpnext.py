@@ -90,7 +90,8 @@ def test_seed_is_safe_to_run_twice(admin):
         return {
             d: admin.list(d, ["name", "modified"])
             for d in ("Company", "Fiscal Year", "Supplier", "Bank Account", "Item",
-                      "Purchase Invoice", "Payment Entry", "User", "Role", "Custom DocPerm")
+                      "Purchase Order", "Purchase Invoice", "Payment Entry", "User", "Role",
+                      "Custom DocPerm")
         }
 
     before = snapshot()
@@ -109,7 +110,8 @@ def test_default_list_is_cut_at_20_and_paging_is_complete(svc, admin):
     assert len(names) == len(set(names)) == admin.count("Purchase Invoice")
 
 
-@pytest.mark.parametrize("doctype", ["Supplier", "Bank Account", "Purchase Invoice"])
+@pytest.mark.parametrize("doctype", ["Supplier", "Bank Account", "Purchase Invoice",
+                                     "Purchase Order"])
 def test_service_user_can_read(svc, doctype):
     name = svc.list(doctype)[0]["name"]
     assert svc.call("GET", f"/api/resource/{doctype}/{name}").status_code == 200
@@ -138,6 +140,7 @@ def test_service_user_cannot_change_anything_else(svc, admin):
         "delete invoice": ("DELETE", f"/api/resource/Purchase Invoice/{invoice}", None),
         "cancel invoice": ("POST", "/api/method/frappe.client.cancel",
                            {"doctype": "Purchase Invoice", "name": invoice}),
+        "create purchase order": ("POST", "/api/resource/Purchase Order", {"supplier": supplier}),
         "create user": ("POST", "/api/resource/User",
                         {"email": "evil@example.com", "first_name": "Evil"}),
         "read users": ("GET", "/api/resource/User/Administrator", None),
@@ -160,6 +163,7 @@ def test_service_user_holds_exactly_the_listed_rights(admin):
         "Supplier": {"read"},
         "Bank Account": {"read"},
         "Purchase Invoice": {"read"},
+        "Purchase Order": {"read"},
         "Payment Entry": {"read", "create", "submit"},
         "Account": {"select"},
     }

@@ -22,7 +22,7 @@ def last_four(number):
 def read_payment(erp, invoice_name, keyed_hash):
     """Read the payment for an invoice's full balance from ERPNext. Changes nothing.
 
-    Returns (payment, the ledger account the invoice is owed from).
+    Returns (payment, the whole invoice).
     """
     invoice = erp.get("Purchase Invoice", invoice_name)
     amount = invoice["outstanding_amount"]
@@ -45,4 +45,4 @@ def read_payment(erp, invoice_name, keyed_hash):
     }
     text = json.dumps([payment[f] for f in COVERED], ensure_ascii=False)
     return {**payment, "account_last_four": last_four(number),
-            "payment_sha256": hashlib.sha256(text.encode()).hexdigest()}, invoice["credit_to"]
+            "payment_sha256": hashlib.sha256(text.encode()).hexdigest()}, invoice

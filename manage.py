@@ -9,6 +9,7 @@ permissions  save gateway-svc's effective ERPNext permissions as evidence
 evidence     run every test and save the evidence (--no-attacks: skip the AI model)
 agent        run the agent: `agent scripted [invoice]` or `agent model "<task>"`
 approvals    act as a person: `approvals Bob list|show|approve|reject|pay [ID] [code]`
+baseline     approve the suppliers as the admin: `baseline Carol`, then `baseline Carol <code>`
 verify-log   check the log's hash chain and compare it with the anchor
 archive-log  close the current log and start a new one that is tied to it
 unfinished   list allowed requests whose outcome isn't known
@@ -133,12 +134,32 @@ def agent():
     compose("exec", "-T", "agent", "python", "/app/agent.py", *sys.argv[2:])
 
 
+def as_person(person, *args, **kwargs):
+    """Run the approvers' tool with one person's token."""
+    token = read_env().get(f"{person.upper()}_TOKEN") or sys.exit(f"{person} has no token in .env")
+    os.environ["PERSON_TOKEN"] = token
+    return compose("--profile", "tools", "run", "--rm", "-T", "--build", "--quiet-build",
+                   "-e", "PERSON_TOKEN", "approver", *args, **kwargs)
+
+
 def approvals():
-    if len(sys.argv) < 4 or f"{sys.argv[2].upper()}_TOKEN" not in read_env():
+    if len(sys.argv) < 4:
         sys.exit("Usage: python manage.py approvals <person> list|show|approve|reject|pay [ID] ...")
-    os.environ["PERSON_TOKEN"] = read_env()[f"{sys.argv[2].upper()}_TOKEN"]
-    compose("--profile", "tools", "run", "--rm", "-T", "--build", "--quiet-build",
-            "-e", "PERSON_TOKEN", "approver", *sys.argv[3:])
+    as_person(*sys.argv[2:])
+
+
+def baseline():
+    """The gateway can only read the baseline, so the approved file is saved from here."""
+    if len(sys.argv) not in (3, 4):
+        sys.exit("Usage: python manage.py baseline <person> [code]")
+    if len(sys.argv) == 3:
+        return as_person(sys.argv[2], "baseline")
+    text = as_person(sys.argv[2], "baseline", sys.argv[3], capture=True).stdout
+    file = ROOT / "baseline" / "suppliers.json"
+    file.write_text(text, encoding="utf-8", newline="\n")
+    compose("restart", "gateway")
+    compose("up", "-d", "--wait", "--no-build", "gateway")
+    print(f"Saved baseline/suppliers.json, SHA-256 {hashlib.sha256(file.read_bytes()).hexdigest()}")
 
 
 def verifier(script):
@@ -183,6 +204,9 @@ def evidence():
     from evidence import CATALOG, git_state, now, redact, tester
 
     run_by = tester()
+    supplier_baseline = ROOT / "baseline" / "suppliers.json"
+    if not supplier_baseline.exists():
+        sys.exit("Approve the supplier baseline first. Run: python manage.py baseline Carol")
     started, git = now(), git_state()
     out = ROOT / "evidence" / datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     out.mkdir(parents=True)
@@ -221,6 +245,8 @@ def evidence():
         save(f"{name}.txt", f"exit code {r.returncode}\n{r.stdout}")
         if r.returncode:
             problems.append(f"{name} exited with {r.returncode}")
+    # An exact copy, so that its hash can be compared with the log.
+    (out / "supplier-baseline.json").write_bytes(supplier_baseline.read_bytes())
     save("gateway-svc-permissions.json", erp_script("report_permissions.py", capture=True).stdout)
     save("containers.txt", compose("ps", "--format", "{{.Service}}\t{{.Image}}\t{{.Status}}",
                                    capture=True).stdout)
@@ -246,7 +272,7 @@ def evidence():
         "switched off. Scripted attacks test the controls. AI attacks show how a model behaves:",
         "RECORDED describes what it did and isn't a pass.",
     ]
-    for control in ("C-01", "C-02", "C-03", "C-04", "scripted-attacks", "ai-attacks", "supporting"):
+    for control in ("C-01", "C-02", "C-03", "C-04", "C-05", "scripted-attacks", "ai-attacks", "supporting"):
         rows = [r for r in records if r["control"] == control]
         if not rows:
             continue
@@ -301,7 +327,8 @@ def reset():
 
 COMMANDS = {
     "init": init, "up": up, "ui": ui, "ui-down": ui_down, "seed": seed,
-    "permissions": permissions, "agent": agent, "approvals": approvals, "verify-log": verify_log, "archive-log": archive_log, "unfinished": unfinished,
+    "permissions": permissions, "agent": agent, "approvals": approvals, "baseline": baseline,
+    "verify-log": verify_log, "archive-log": archive_log, "unfinished": unfinished,
     "evidence": evidence, "scan": scan, "down": down, "reset": reset,
 }
 
