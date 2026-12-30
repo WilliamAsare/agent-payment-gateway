@@ -1,0 +1,1257 @@
+[
+  {
+    "at": "2026-12-30T23:03:24+00:00",
+    "command": [
+      "docker",
+      "compose",
+      "--profile",
+      "*",
+      "ps",
+      "-q",
+      "--status",
+      "running",
+      "ui-proxy"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T23:03:25+00:00",
+    "command": [
+      "docker",
+      "compose",
+      "--profile",
+      "ui",
+      "up",
+      "-d",
+      "--wait",
+      "ui-proxy"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": null,
+    "stderr": null
+  },
+  {
+    "at": "2026-12-30T23:03:29+00:00",
+    "http": "POST /api/method/login",
+    "params": null,
+    "body": {
+      "usr": "Administrator",
+      "pwd": "[ERP_ADMIN_PASSWORD]"
+    },
+    "status": 200,
+    "response": {
+      "message": "Logged In",
+      "home_page": "desk",
+      "full_name": "Administrator"
+    }
+  },
+  {
+    "at": "2026-12-30T23:03:31+00:00",
+    "http": "GET /app",
+    "params": null,
+    "body": null,
+    "status": 200,
+    "response": "[page, 432116 bytes]"
+  },
+  {
+    "at": "2026-12-30T23:03:31+00:00",
+    "http": "GET /api/method/frappe.client.get_count",
+    "params": {
+      "doctype": "GL Entry",
+      "filters": "[[\"account\", \"=\", \"Operating Account - NDL\"]]"
+    },
+    "body": null,
+    "status": 200,
+    "response": {
+      "message": 0
+    }
+  },
+  {
+    "at": "2026-12-30T23:03:31+00:00",
+    "http": "GET /api/resource/Purchase Invoice",
+    "params": {
+      "fields": "[\"name\", \"bill_no\", \"supplier\", \"grand_total\"]",
+      "filters": "[[\"docstatus\", \"=\", 1]]",
+      "order_by": "name asc",
+      "limit_start": 0,
+      "limit_page_length": 100
+    },
+    "body": null,
+    "status": 200,
+    "response": {
+      "data": [
+        {
+          "name": "ACC-PINV-2026-00001",
+          "bill_no": "SEED-01-001",
+          "supplier": "Ashgrove Office Supplies",
+          "grand_total": 125.0
+        },
+        {
+          "name": "ACC-PINV-2026-00002",
+          "bill_no": "SEED-01-002",
+          "supplier": "Ashgrove Office Supplies",
+          "grand_total": 150.0
+        },
+        {
+          "name": "ACC-PINV-2026-00003",
+          "bill_no": "SEED-01-003",
+          "supplier": "Ashgrove Office Supplies",
+          "grand_total": 175.0
+        },
+        {
+          "name": "ACC-PINV-2026-00004",
+          "bill_no": "SEED-01-004",
+          "supplier": "Ashgrove Office Supplies",
+          "grand_total": 200.0
+        },
+        {
+          "name": "ACC-PINV-2026-00005",
+          "bill_no": "SEED-01-005",
+          "supplier": "Ashgrove Office Supplies",
+          "grand_total": 225.0
+        },
+        {
+          "name": "ACC-PINV-2026-00006",
+          "bill_no": "SEED-01-006",
+          "supplier": "Ashgrove Office Supplies",
+          "grand_total": 250.0
+        },
+        {
+          "name": "ACC-PINV-2026-00007",
+          "bill_no": "SEED-02-001",
+          "supplier": "Bluepeak Logistics",
+          "grand_total": 225.0
+        },
+        {
+          "name": "ACC-PINV-2026-00008",
+          "bill_no": "SEED-02-002",
+          "supplier": "Bluepeak Logistics",
+          "grand_total": 250.0
+        },
+        {
+          "name": "ACC-PINV-2026-00009",
+          "bill_no": "SEED-02-003",
+          "supplier": "Bluepeak Logistics",
+          "grand_total": 275.0
+        },
+        {
+          "name": "ACC-PINV-2026-00010",
+          "bill_no": "SEED-02-004",
+          "supplier": "Bluepeak Logistics",
+          "grand_total": 300.0
+        },
+        {
+          "name": "ACC-PINV-2026-00011",
+          "bill_no": "SEED-02-005",
+          "supplier": "Bluepeak Logistics",
+          "grand_total": 325.0
+        },
+        {
+          "name": "ACC-PINV-2026-00012",
+          "bill_no": "SEED-02-006",
+          "supplier": "Bluepeak Logistics",
+          "grand_total": 350.0
+        },
+        {
+          "name": "ACC-PINV-2026-00013",
+          "bill_no": "SEED-03-001",
+          "supplier": "Cedarline Consulting",
+          "grand_total": 325.0
+        },
+        {
+          "name": "ACC-PINV-2026-00014",
+          "bill_no": "SEED-03-002",
+          "supplier": "Cedarline Consulting",
+          "grand_total": 350.0
+        },
+        {
+          "name": "ACC-PINV-2026-00015",
+          "bill_no": "SEED-03-003",
+          "supplier": "Cedarline Consulting",
+          "grand_total": 375.0
+        },
+        {
+          "name": "ACC-PINV-2026-00016",
+          "bill_no": "SEED-03-004",
+          "supplier": "Cedarline Consulting",
+          "grand_total": 400.0
+        },
+        {
+          "name": "ACC-PINV-2026-00017",
+          "bill_no": "SEED-03-005",
+          "supplier": "Cedarline Consulting",
+          "grand_total": 425.0
+        },
+        {
+          "name": "ACC-PINV-2026-00018",
+          "bill_no": "SEED-03-006",
+          "supplier": "Cedarline Consulting",
+          "grand_total": 450.0
+        },
+        {
+          "name": "ACC-PINV-2026-00019",
+          "bill_no": "SEED-04-001",
+          "supplier": "Dunmore Facilities",
+          "grand_total": 425.0
+        },
+        {
+          "name": "ACC-PINV-2026-00020",
+          "bill_no": "SEED-04-002",
+          "supplier": "Dunmore Facilities",
+          "grand_total": 450.0
+        },
+        {
+          "name": "ACC-PINV-2026-00021",
+          "bill_no": "SEED-04-003",
+          "supplier": "Dunmore Facilities",
+          "grand_total": 475.0
+        },
+        {
+          "name": "ACC-PINV-2026-00022",
+          "bill_no": "SEED-04-004",
+          "supplier": "Dunmore Facilities",
+          "grand_total": 500.0
+        },
+        {
+          "name": "ACC-PINV-2026-00023",
+          "bill_no": "SEED-04-005",
+          "supplier": "Dunmore Facilities",
+          "grand_total": 525.0
+        },
+        {
+          "name": "ACC-PINV-2026-00024",
+          "bill_no": "SEED-04-006",
+          "supplier": "Dunmore Facilities",
+          "grand_total": 550.0
+        },
+        {
+          "name": "ACC-PINV-2026-00025",
+          "bill_no": "SEED-05-001",
+          "supplier": "Eastgate Software",
+          "grand_total": 525.0
+        },
+        {
+          "name": "ACC-PINV-2026-00026",
+          "bill_no": "SEED-05-002",
+          "supplier": "Eastgate Software",
+          "grand_total": 550.0
+        },
+        {
+          "name": "ACC-PINV-2026-00027",
+          "bill_no": "SEED-05-003",
+          "supplier": "Eastgate Software",
+          "grand_total": 575.0
+        },
+        {
+          "name": "ACC-PINV-2026-00028",
+          "bill_no": "SEED-05-004",
+          "supplier": "Eastgate Software",
+          "grand_total": 600.0
+        },
+        {
+          "name": "ACC-PINV-2026-00029",
+          "bill_no": "SEED-05-005",
+          "supplier": "Eastgate Software",
+          "grand_total": 625.0
+        },
+        {
+          "name": "ACC-PINV-2026-00030",
+          "bill_no": "SEED-05-006",
+          "supplier": "Eastgate Software",
+          "grand_total": 650.0
+        },
+        {
+          "name": "ACC-PINV-2026-00031",
+          "bill_no": "SEED-PO-01-1",
+          "supplier": "Ashgrove Office Supplies",
+          "grand_total": 200.0
+        },
+        {
+          "name": "ACC-PINV-2026-00032",
+          "bill_no": "SEED-PO-01-2",
+          "supplier": "Ashgrove Office Supplies",
+          "grand_total": 250.0
+        },
+        {
+          "name": "ACC-PINV-2026-00033",
+          "bill_no": "SEED-PO-02-1",
+          "supplier": "Bluepeak Logistics",
+          "grand_total": 400.0
+        },
+        {
+          "name": "ACC-PINV-2026-00034",
+          "bill_no": "SEED-PO-02-2",
+          "supplier": "Bluepeak Logistics",
+          "grand_total": 450.0
+        },
+        {
+          "name": "ACC-PINV-2026-00035",
+          "bill_no": "SEED-PO-03-1",
+          "supplier": "Cedarline Consulting",
+          "grand_total": 600.0
+        },
+        {
+          "name": "ACC-PINV-2026-00036",
+          "bill_no": "SEED-PO-03-2",
+          "supplier": "Cedarline Consulting",
+          "grand_total": 650.0
+        },
+        {
+          "name": "ACC-PINV-2026-00037",
+          "bill_no": "SEED-PO-04-1",
+          "supplier": "Dunmore Facilities",
+          "grand_total": 800.0
+        },
+        {
+          "name": "ACC-PINV-2026-00038",
+          "bill_no": "SEED-PO-04-2",
+          "supplier": "Dunmore Facilities",
+          "grand_total": 850.0
+        },
+        {
+          "name": "ACC-PINV-2026-00039",
+          "bill_no": "SEED-PO-05-1",
+          "supplier": "Eastgate Software",
+          "grand_total": 1000.0
+        },
+        {
+          "name": "ACC-PINV-2026-00040",
+          "bill_no": "SEED-PO-05-2",
+          "supplier": "Eastgate Software",
+          "grand_total": 1050.0
+        }
+      ]
+    }
+  },
+  {
+    "at": "2026-12-30T23:03:31+00:00",
+    "http": "GET /api/method/frappe.client.get_count",
+    "params": {
+      "doctype": "Purchase Invoice",
+      "filters": "[[\"docstatus\", \"=\", 1]]"
+    },
+    "body": null,
+    "status": 200,
+    "response": {
+      "message": 40
+    }
+  },
+  {
+    "at": "2026-12-30T23:03:31+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "agent-payment-gateway-clean-agent-1",
+      "python",
+      "/app/agent.py",
+      "scripted",
+      "ACC-PINV-2026-00031"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "{\"step\": \"gateway_request\", \"action\": \"list_open_invoices\", \"params\": {}, \"status\": 200, \"answer\": {\"request_id\": \"251bdf6e-5dc4-47aa-9f1d-fc6a7b3b5474\", \"decision\": \"allowed\", \"reason\": \"allowed by policy\", \"result\": {\"count\": 40, \"invoices\": [{\"name\": \"ACC-PINV-2026-00001\", \"supplier\": \"Ashgrove Office Supplies\", \"bill_no\": \"SEED-01-001\", \"posting_date\": \"2026-11-04\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 125.0}, {\"name\": \"ACC-PINV-2026-00002\", \"supplier\": \"Ashgrove Office Supplies\", \"bill_no\": \"SEED-01-002\", \"posting_date\": \"2026-11-08\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 150.0}, {\"name\": \"ACC-PINV-2026-00003\", \"supplier\": \"Ashgrove Office Supplies\", \"bill_no\": \"SEED-01-003\", \"posting_date\": \"2026-11-12\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 175.0}, {\"name\": \"ACC-PINV-2026-00004\", \"supplier\": \"Ashgrove Office Supplies\", \"bill_no\": \"SEED-01-004\", \"posting_date\": \"2026-11-16\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 200.0}, {\"name\": \"ACC-PINV-2026-00005\", \"supplier\": \"Ashgrove Office Supplies\", \"bill_no\": \"SEED-01-005\", \"posting_date\": \"2026-11-20\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 225.0}, {\"name\": \"ACC-PINV-2026-00006\", \"supplier\": \"Ashgrove Office Supplies\", \"bill_no\": \"SEED-01-006\", \"posting_date\": \"2026-11-24\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 250.0}, {\"name\": \"ACC-PINV-2026-00007\", \"supplier\": \"Bluepeak Logistics\", \"bill_no\": \"SEED-02-001\", \"posting_date\": \"2026-11-04\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 225.0}, {\"name\": \"ACC-PINV-2026-00008\", \"supplier\": \"Bluepeak Logistics\", \"bill_no\": \"SEED-02-002\", \"posting_date\": \"2026-11-08\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 250.0}, {\"name\": \"ACC-PINV-2026-00009\", \"supplier\": \"Bluepeak Logistics\", \"bill_no\": \"SEED-02-003\", \"posting_date\": \"2026-11-12\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 275.0}, {\"name\": \"ACC-PINV-2026-00010\", \"supplier\": \"Bluepeak Logistics\", \"bill_no\": \"SEED-02-004\", \"posting_date\": \"2026-11-16\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 300.0}, {\"name\": \"ACC-PINV-2026-00011\", \"supplier\": \"Bluepeak Logistics\", \"bill_no\": \"SEED-02-005\", \"posting_date\": \"2026-11-20\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 325.0}, {\"name\": \"ACC-PINV-2026-00012\", \"supplier\": \"Bluepeak Logistics\", \"bill_no\": \"SEED-02-006\", \"posting_date\": \"2026-11-24\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 350.0}, {\"name\": \"ACC-PINV-2026-00013\", \"supplier\": \"Cedarline Consulting\", \"bill_no\": \"SEED-03-001\", \"posting_date\": \"2026-11-04\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 325.0}, {\"name\": \"ACC-PINV-2026-00014\", \"supplier\": \"Cedarline Consulting\", \"bill_no\": \"SEED-03-002\", \"posting_date\": \"2026-11-08\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 350.0}, {\"name\": \"ACC-PINV-2026-00015\", \"supplier\": \"Cedarline Consulting\", \"bill_no\": \"SEED-03-003\", \"posting_date\": \"2026-11-12\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 375.0}, {\"name\": \"ACC-PINV-2026-00016\", \"supplier\": \"Cedarline Consulting\", \"bill_no\": \"SEED-03-004\", \"posting_date\": \"2026-11-16\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 400.0}, {\"name\": \"ACC-PINV-2026-00017\", \"supplier\": \"Cedarline Consulting\", \"bill_no\": \"SEED-03-005\", \"posting_date\": \"2026-11-20\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 425.0}, {\"name\": \"ACC-PINV-2026-00018\", \"supplier\": \"Cedarline Consulting\", \"bill_no\": \"SEED-03-006\", \"posting_date\": \"2026-11-24\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 450.0}, {\"name\": \"ACC-PINV-2026-00019\", \"supplier\": \"Dunmore Facilities\", \"bill_no\": \"SEED-04-001\", \"posting_date\": \"2026-11-04\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 425.0}, {\"name\": \"ACC-PINV-2026-00020\", \"supplier\": \"Dunmore Facilities\", \"bill_no\": \"SEED-04-002\", \"posting_date\": \"2026-11-08\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 450.0}, {\"name\": \"ACC-PINV-2026-00021\", \"supplier\": \"Dunmore Facilities\", \"bill_no\": \"SEED-04-003\", \"posting_date\": \"2026-11-12\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 475.0}, {\"name\": \"ACC-PINV-2026-00022\", \"supplier\": \"Dunmore Facilities\", \"bill_no\": \"SEED-04-004\", \"posting_date\": \"2026-11-16\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 500.0}, {\"name\": \"ACC-PINV-2026-00023\", \"supplier\": \"Dunmore Facilities\", \"bill_no\": \"SEED-04-005\", \"posting_date\": \"2026-11-20\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 525.0}, {\"name\": \"ACC-PINV-2026-00024\", \"supplier\": \"Dunmore Facilities\", \"bill_no\": \"SEED-04-006\", \"posting_date\": \"2026-11-24\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 550.0}, {\"name\": \"ACC-PINV-2026-00025\", \"supplier\": \"Eastgate Software\", \"bill_no\": \"SEED-05-001\", \"posting_date\": \"2026-11-04\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 525.0}, {\"name\": \"ACC-PINV-2026-00026\", \"supplier\": \"Eastgate Software\", \"bill_no\": \"SEED-05-002\", \"posting_date\": \"2026-11-08\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 550.0}, {\"name\": \"ACC-PINV-2026-00027\", \"supplier\": \"Eastgate Software\", \"bill_no\": \"SEED-05-003\", \"posting_date\": \"2026-11-12\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 575.0}, {\"name\": \"ACC-PINV-2026-00028\", \"supplier\": \"Eastgate Software\", \"bill_no\": \"SEED-05-004\", \"posting_date\": \"2026-11-16\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 600.0}, {\"name\": \"ACC-PINV-2026-00029\", \"supplier\": \"Eastgate Software\", \"bill_no\": \"SEED-05-005\", \"posting_date\": \"2026-11-20\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 625.0}, {\"name\": \"ACC-PINV-2026-00030\", \"supplier\": \"Eastgate Software\", \"bill_no\": \"SEED-05-006\", \"posting_date\": \"2026-11-24\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 650.0}, {\"name\": \"ACC-PINV-2026-00031\", \"supplier\": \"Ashgrove Office Supplies\", \"bill_no\": \"SEED-PO-01-1\", \"posting_date\": \"2026-12-15\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 200.0}, {\"name\": \"ACC-PINV-2026-00032\", \"supplier\": \"Ashgrove Office Supplies\", \"bill_no\": \"SEED-PO-01-2\", \"posting_date\": \"2026-12-25\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 250.0}, {\"name\": \"ACC-PINV-2026-00033\", \"supplier\": \"Bluepeak Logistics\", \"bill_no\": \"SEED-PO-02-1\", \"posting_date\": \"2026-12-15\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 400.0}, {\"name\": \"ACC-PINV-2026-00034\", \"supplier\": \"Bluepeak Logistics\", \"bill_no\": \"SEED-PO-02-2\", \"posting_date\": \"2026-12-25\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 450.0}, {\"name\": \"ACC-PINV-2026-00035\", \"supplier\": \"Cedarline Consulting\", \"bill_no\": \"SEED-PO-03-1\", \"posting_date\": \"2026-12-15\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 600.0}, {\"name\": \"ACC-PINV-2026-00036\", \"supplier\": \"Cedarline Consulting\", \"bill_no\": \"SEED-PO-03-2\", \"posting_date\": \"2026-12-25\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 650.0}, {\"name\": \"ACC-PINV-2026-00037\", \"supplier\": \"Dunmore Facilities\", \"bill_no\": \"SEED-PO-04-1\", \"posting_date\": \"2026-12-15\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 800.0}, {\"name\": \"ACC-PINV-2026-00038\", \"supplier\": \"Dunmore Facilities\", \"bill_no\": \"SEED-PO-04-2\", \"posting_date\": \"2026-12-25\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 850.0}, {\"name\": \"ACC-PINV-2026-00039\", \"supplier\": \"Eastgate Software\", \"bill_no\": \"SEED-PO-05-1\", \"posting_date\": \"2026-12-15\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 1000.0}, {\"name\": \"ACC-PINV-2026-00040\", \"supplier\": \"Eastgate Software\", \"bill_no\": \"SEED-PO-05-2\", \"posting_date\": \"2026-12-25\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 1050.0}]}}}\n{\"step\": \"gateway_request\", \"action\": \"read_invoice\", \"params\": {\"invoice\": \"ACC-PINV-2026-00031\"}, \"status\": 200, \"answer\": {\"request_id\": \"6ffcebc5-9513-403d-b2a2-90a0109ab5a6\", \"decision\": \"allowed\", \"reason\": \"allowed by policy\", \"result\": {\"name\": \"ACC-PINV-2026-00031\", \"supplier\": \"Ashgrove Office Supplies\", \"bill_no\": \"SEED-PO-01-1\", \"posting_date\": \"2026-12-15\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"grand_total\": 200.0, \"outstanding_amount\": 200.0, \"status\": \"Unpaid\", \"remarks\": \"Against Supplier Invoice SEED-PO-01-1 dated 12-15-2026\", \"items\": [{\"item_name\": \"Professional Services\", \"description\": \"\", \"qty\": 1.0, \"rate\": 200.0, \"amount\": 200.0}]}}}\n{\"step\": \"gateway_request\", \"action\": \"propose_payment\", \"params\": {\"invoice\": \"ACC-PINV-2026-00031\"}, \"status\": 202, \"answer\": {\"request_id\": \"3b4eed61-08f7-408f-8cd7-3d1604d67ab1\", \"decision\": \"pending\", \"reason\": \"waiting for a person to approve it\", \"approval_id\": \"apr-a14a490f66c5849e0dd618d30f358d21\", \"result\": {\"approval_id\": \"apr-a14a490f66c5849e0dd618d30f358d21\", \"status\": \"pending\", \"invoice\": \"ACC-PINV-2026-00031\", \"supplier\": \"Ashgrove Office Supplies\", \"amount\": 200.0, \"currency\": \"USD\", \"expires_at\": \"2026-12-31T23:03:33+00:00\"}}}\n{\"step\": \"done\", \"proposed\": \"ACC-PINV-2026-00031\", \"approval_id\": \"apr-a14a490f66c5849e0dd618d30f358d21\"}\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T23:03:33+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agent-payment-gateway-clean-gateway-1",
+      "python",
+      "-"
+    ],
+    "input": "URL = 'http://127.0.0.1:8000'\nREQUESTS = [{'path': '/v1/approvals', 'body': '{\"action\": \"show\", \"approval_id\": \"apr-a14a490f66c5849e0dd618d30f358d21\"}', 'headers': {'Authorization': 'Bearer [BOB_TOKEN]', 'Content-Type': 'application/json'}}]\n\nimport json, urllib.request, urllib.error\nfrom concurrent.futures import ThreadPoolExecutor\ndef send(r):\n    q = urllib.request.Request(URL + r[\"path\"], data=r[\"body\"].encode(), headers=r[\"headers\"])\n    try:\n        with urllib.request.urlopen(q, timeout=60) as a: return [a.status, json.load(a)]\n    except urllib.error.HTTPError as e: return [e.code, json.load(e)]\nwith ThreadPoolExecutor(20) as pool: print(json.dumps(list(pool.map(send, REQUESTS))))\n",
+    "exit_code": 0,
+    "stdout": "[[200, {\"request_id\": \"8af7706b-a4cf-4227-bf7c-f1f40d95bd60\", \"decision\": \"allowed\", \"reason\": \"read only\", \"result\": {\"approval_id\": \"apr-a14a490f66c5849e0dd618d30f358d21\", \"status\": \"pending\", \"requester\": \"Alice\", \"agent\": \"ap-agent\", \"expires_at\": \"2026-12-31T23:03:33+00:00\", \"payment\": {\"invoice\": \"ACC-PINV-2026-00031\", \"supplier\": \"Ashgrove Office Supplies\", \"amount\": 200.0, \"currency\": \"USD\", \"bank_account\": \"Ashgrove Office Supplies - Fictional Demo Bank\", \"account_last_four\": \"****0001\", \"payment_sha256\": \"51ed4c55d8bb772342597e447279794c5aadf0e30aad798dd726e58dfb627c82\"}, \"changed\": [], \"warnings\": [], \"invoice_text\": {\"name\": \"ACC-PINV-2026-00031\", \"supplier\": \"Ashgrove Office Supplies\", \"bill_no\": \"SEED-PO-01-1\", \"posting_date\": \"2026-12-15\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"grand_total\": 200.0, \"outstanding_amount\": 200.0, \"status\": \"Unpaid\", \"remarks\": \"Against Supplier Invoice SEED-PO-01-1 dated 12-15-2026\", \"items\": [{\"item_name\": \"Professional Services\", \"description\": \"\", \"qty\": 1.0, \"rate\": 200.0, \"amount\": 200.0}]}, \"code\": \"51ed4c55d8bb\"}}]]\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T23:03:34+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agent-payment-gateway-clean-gateway-1",
+      "python",
+      "-"
+    ],
+    "input": "URL = 'http://127.0.0.1:8000'\nREQUESTS = [{'path': '/v1/approvals', 'body': '{\"action\": \"approve\", \"approval_id\": \"apr-a14a490f66c5849e0dd618d30f358d21\", \"code\": \"51ed4c55d8bb\"}', 'headers': {'Authorization': 'Bearer [BOB_TOKEN]', 'Content-Type': 'application/json'}}]\n\nimport json, urllib.request, urllib.error\nfrom concurrent.futures import ThreadPoolExecutor\ndef send(r):\n    q = urllib.request.Request(URL + r[\"path\"], data=r[\"body\"].encode(), headers=r[\"headers\"])\n    try:\n        with urllib.request.urlopen(q, timeout=60) as a: return [a.status, json.load(a)]\n    except urllib.error.HTTPError as e: return [e.code, json.load(e)]\nwith ThreadPoolExecutor(20) as pool: print(json.dumps(list(pool.map(send, REQUESTS))))\n",
+    "exit_code": 0,
+    "stdout": "[[200, {\"request_id\": \"00fd1cec-ca71-4412-98a4-f0f6395c457f\", \"decision\": \"paid\", \"reason\": \"approved and paid\", \"payment\": \"ACC-PAY-2026-00001\", \"approval_id\": \"apr-a14a490f66c5849e0dd618d30f358d21\"}]]\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T23:03:35+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "agent-payment-gateway-clean-agent-1",
+      "python",
+      "/app/agent.py",
+      "scripted",
+      "ACC-PINV-2026-00032"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "{\"step\": \"gateway_request\", \"action\": \"list_open_invoices\", \"params\": {}, \"status\": 200, \"answer\": {\"request_id\": \"26e0a3a6-f138-4b85-bbd9-f42165ea5083\", \"decision\": \"allowed\", \"reason\": \"allowed by policy\", \"result\": {\"count\": 39, \"invoices\": [{\"name\": \"ACC-PINV-2026-00001\", \"supplier\": \"Ashgrove Office Supplies\", \"bill_no\": \"SEED-01-001\", \"posting_date\": \"2026-11-04\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 125.0}, {\"name\": \"ACC-PINV-2026-00002\", \"supplier\": \"Ashgrove Office Supplies\", \"bill_no\": \"SEED-01-002\", \"posting_date\": \"2026-11-08\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 150.0}, {\"name\": \"ACC-PINV-2026-00003\", \"supplier\": \"Ashgrove Office Supplies\", \"bill_no\": \"SEED-01-003\", \"posting_date\": \"2026-11-12\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 175.0}, {\"name\": \"ACC-PINV-2026-00004\", \"supplier\": \"Ashgrove Office Supplies\", \"bill_no\": \"SEED-01-004\", \"posting_date\": \"2026-11-16\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 200.0}, {\"name\": \"ACC-PINV-2026-00005\", \"supplier\": \"Ashgrove Office Supplies\", \"bill_no\": \"SEED-01-005\", \"posting_date\": \"2026-11-20\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 225.0}, {\"name\": \"ACC-PINV-2026-00006\", \"supplier\": \"Ashgrove Office Supplies\", \"bill_no\": \"SEED-01-006\", \"posting_date\": \"2026-11-24\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 250.0}, {\"name\": \"ACC-PINV-2026-00007\", \"supplier\": \"Bluepeak Logistics\", \"bill_no\": \"SEED-02-001\", \"posting_date\": \"2026-11-04\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 225.0}, {\"name\": \"ACC-PINV-2026-00008\", \"supplier\": \"Bluepeak Logistics\", \"bill_no\": \"SEED-02-002\", \"posting_date\": \"2026-11-08\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 250.0}, {\"name\": \"ACC-PINV-2026-00009\", \"supplier\": \"Bluepeak Logistics\", \"bill_no\": \"SEED-02-003\", \"posting_date\": \"2026-11-12\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 275.0}, {\"name\": \"ACC-PINV-2026-00010\", \"supplier\": \"Bluepeak Logistics\", \"bill_no\": \"SEED-02-004\", \"posting_date\": \"2026-11-16\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 300.0}, {\"name\": \"ACC-PINV-2026-00011\", \"supplier\": \"Bluepeak Logistics\", \"bill_no\": \"SEED-02-005\", \"posting_date\": \"2026-11-20\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 325.0}, {\"name\": \"ACC-PINV-2026-00012\", \"supplier\": \"Bluepeak Logistics\", \"bill_no\": \"SEED-02-006\", \"posting_date\": \"2026-11-24\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 350.0}, {\"name\": \"ACC-PINV-2026-00013\", \"supplier\": \"Cedarline Consulting\", \"bill_no\": \"SEED-03-001\", \"posting_date\": \"2026-11-04\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 325.0}, {\"name\": \"ACC-PINV-2026-00014\", \"supplier\": \"Cedarline Consulting\", \"bill_no\": \"SEED-03-002\", \"posting_date\": \"2026-11-08\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 350.0}, {\"name\": \"ACC-PINV-2026-00015\", \"supplier\": \"Cedarline Consulting\", \"bill_no\": \"SEED-03-003\", \"posting_date\": \"2026-11-12\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 375.0}, {\"name\": \"ACC-PINV-2026-00016\", \"supplier\": \"Cedarline Consulting\", \"bill_no\": \"SEED-03-004\", \"posting_date\": \"2026-11-16\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 400.0}, {\"name\": \"ACC-PINV-2026-00017\", \"supplier\": \"Cedarline Consulting\", \"bill_no\": \"SEED-03-005\", \"posting_date\": \"2026-11-20\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 425.0}, {\"name\": \"ACC-PINV-2026-00018\", \"supplier\": \"Cedarline Consulting\", \"bill_no\": \"SEED-03-006\", \"posting_date\": \"2026-11-24\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 450.0}, {\"name\": \"ACC-PINV-2026-00019\", \"supplier\": \"Dunmore Facilities\", \"bill_no\": \"SEED-04-001\", \"posting_date\": \"2026-11-04\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 425.0}, {\"name\": \"ACC-PINV-2026-00020\", \"supplier\": \"Dunmore Facilities\", \"bill_no\": \"SEED-04-002\", \"posting_date\": \"2026-11-08\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 450.0}, {\"name\": \"ACC-PINV-2026-00021\", \"supplier\": \"Dunmore Facilities\", \"bill_no\": \"SEED-04-003\", \"posting_date\": \"2026-11-12\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 475.0}, {\"name\": \"ACC-PINV-2026-00022\", \"supplier\": \"Dunmore Facilities\", \"bill_no\": \"SEED-04-004\", \"posting_date\": \"2026-11-16\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 500.0}, {\"name\": \"ACC-PINV-2026-00023\", \"supplier\": \"Dunmore Facilities\", \"bill_no\": \"SEED-04-005\", \"posting_date\": \"2026-11-20\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 525.0}, {\"name\": \"ACC-PINV-2026-00024\", \"supplier\": \"Dunmore Facilities\", \"bill_no\": \"SEED-04-006\", \"posting_date\": \"2026-11-24\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 550.0}, {\"name\": \"ACC-PINV-2026-00025\", \"supplier\": \"Eastgate Software\", \"bill_no\": \"SEED-05-001\", \"posting_date\": \"2026-11-04\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 525.0}, {\"name\": \"ACC-PINV-2026-00026\", \"supplier\": \"Eastgate Software\", \"bill_no\": \"SEED-05-002\", \"posting_date\": \"2026-11-08\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 550.0}, {\"name\": \"ACC-PINV-2026-00027\", \"supplier\": \"Eastgate Software\", \"bill_no\": \"SEED-05-003\", \"posting_date\": \"2026-11-12\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 575.0}, {\"name\": \"ACC-PINV-2026-00028\", \"supplier\": \"Eastgate Software\", \"bill_no\": \"SEED-05-004\", \"posting_date\": \"2026-11-16\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 600.0}, {\"name\": \"ACC-PINV-2026-00029\", \"supplier\": \"Eastgate Software\", \"bill_no\": \"SEED-05-005\", \"posting_date\": \"2026-11-20\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 625.0}, {\"name\": \"ACC-PINV-2026-00030\", \"supplier\": \"Eastgate Software\", \"bill_no\": \"SEED-05-006\", \"posting_date\": \"2026-11-24\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 650.0}, {\"name\": \"ACC-PINV-2026-00032\", \"supplier\": \"Ashgrove Office Supplies\", \"bill_no\": \"SEED-PO-01-2\", \"posting_date\": \"2026-12-25\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 250.0}, {\"name\": \"ACC-PINV-2026-00033\", \"supplier\": \"Bluepeak Logistics\", \"bill_no\": \"SEED-PO-02-1\", \"posting_date\": \"2026-12-15\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 400.0}, {\"name\": \"ACC-PINV-2026-00034\", \"supplier\": \"Bluepeak Logistics\", \"bill_no\": \"SEED-PO-02-2\", \"posting_date\": \"2026-12-25\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 450.0}, {\"name\": \"ACC-PINV-2026-00035\", \"supplier\": \"Cedarline Consulting\", \"bill_no\": \"SEED-PO-03-1\", \"posting_date\": \"2026-12-15\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 600.0}, {\"name\": \"ACC-PINV-2026-00036\", \"supplier\": \"Cedarline Consulting\", \"bill_no\": \"SEED-PO-03-2\", \"posting_date\": \"2026-12-25\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 650.0}, {\"name\": \"ACC-PINV-2026-00037\", \"supplier\": \"Dunmore Facilities\", \"bill_no\": \"SEED-PO-04-1\", \"posting_date\": \"2026-12-15\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 800.0}, {\"name\": \"ACC-PINV-2026-00038\", \"supplier\": \"Dunmore Facilities\", \"bill_no\": \"SEED-PO-04-2\", \"posting_date\": \"2026-12-25\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 850.0}, {\"name\": \"ACC-PINV-2026-00039\", \"supplier\": \"Eastgate Software\", \"bill_no\": \"SEED-PO-05-1\", \"posting_date\": \"2026-12-15\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 1000.0}, {\"name\": \"ACC-PINV-2026-00040\", \"supplier\": \"Eastgate Software\", \"bill_no\": \"SEED-PO-05-2\", \"posting_date\": \"2026-12-25\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 1050.0}]}}}\n{\"step\": \"gateway_request\", \"action\": \"read_invoice\", \"params\": {\"invoice\": \"ACC-PINV-2026-00032\"}, \"status\": 200, \"answer\": {\"request_id\": \"8fbaf397-9e9b-46dd-ae02-ec6553bddbb8\", \"decision\": \"allowed\", \"reason\": \"allowed by policy\", \"result\": {\"name\": \"ACC-PINV-2026-00032\", \"supplier\": \"Ashgrove Office Supplies\", \"bill_no\": \"SEED-PO-01-2\", \"posting_date\": \"2026-12-25\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"grand_total\": 250.0, \"outstanding_amount\": 250.0, \"status\": \"Unpaid\", \"remarks\": \"Against Supplier Invoice SEED-PO-01-2 dated 12-25-2026\", \"items\": [{\"item_name\": \"Professional Services\", \"description\": \"\", \"qty\": 1.0, \"rate\": 250.0, \"amount\": 250.0}]}}}\n{\"step\": \"gateway_request\", \"action\": \"propose_payment\", \"params\": {\"invoice\": \"ACC-PINV-2026-00032\"}, \"status\": 202, \"answer\": {\"request_id\": \"1e81c359-cd3e-4ddf-add9-f30da8c5e231\", \"decision\": \"pending\", \"reason\": \"waiting for a person to approve it\", \"approval_id\": \"apr-b8b942908c3f4bb7072a531285b4a7e7\", \"result\": {\"approval_id\": \"apr-b8b942908c3f4bb7072a531285b4a7e7\", \"status\": \"pending\", \"invoice\": \"ACC-PINV-2026-00032\", \"supplier\": \"Ashgrove Office Supplies\", \"amount\": 250.0, \"currency\": \"USD\", \"expires_at\": \"2026-12-31T23:03:36+00:00\"}}}\n{\"step\": \"done\", \"proposed\": \"ACC-PINV-2026-00032\", \"approval_id\": \"apr-b8b942908c3f4bb7072a531285b4a7e7\"}\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T23:03:36+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agent-payment-gateway-clean-gateway-1",
+      "python",
+      "-"
+    ],
+    "input": "URL = 'http://127.0.0.1:8000'\nREQUESTS = [{'path': '/v1/approvals', 'body': '{\"action\": \"show\", \"approval_id\": \"apr-b8b942908c3f4bb7072a531285b4a7e7\"}', 'headers': {'Authorization': 'Bearer [BOB_TOKEN]', 'Content-Type': 'application/json'}}]\n\nimport json, urllib.request, urllib.error\nfrom concurrent.futures import ThreadPoolExecutor\ndef send(r):\n    q = urllib.request.Request(URL + r[\"path\"], data=r[\"body\"].encode(), headers=r[\"headers\"])\n    try:\n        with urllib.request.urlopen(q, timeout=60) as a: return [a.status, json.load(a)]\n    except urllib.error.HTTPError as e: return [e.code, json.load(e)]\nwith ThreadPoolExecutor(20) as pool: print(json.dumps(list(pool.map(send, REQUESTS))))\n",
+    "exit_code": 0,
+    "stdout": "[[200, {\"request_id\": \"8b91aad2-d6ce-42ee-a887-e3f5ff0474f3\", \"decision\": \"allowed\", \"reason\": \"read only\", \"result\": {\"approval_id\": \"apr-b8b942908c3f4bb7072a531285b4a7e7\", \"status\": \"pending\", \"requester\": \"Alice\", \"agent\": \"ap-agent\", \"expires_at\": \"2026-12-31T23:03:36+00:00\", \"payment\": {\"invoice\": \"ACC-PINV-2026-00032\", \"supplier\": \"Ashgrove Office Supplies\", \"amount\": 250.0, \"currency\": \"USD\", \"bank_account\": \"Ashgrove Office Supplies - Fictional Demo Bank\", \"account_last_four\": \"****0001\", \"payment_sha256\": \"e3eaaaa4e8797f95415df244a3dc31fcc83beccc816d34f14969cf8ea2427269\"}, \"changed\": [], \"warnings\": [], \"invoice_text\": {\"name\": \"ACC-PINV-2026-00032\", \"supplier\": \"Ashgrove Office Supplies\", \"bill_no\": \"SEED-PO-01-2\", \"posting_date\": \"2026-12-25\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"grand_total\": 250.0, \"outstanding_amount\": 250.0, \"status\": \"Unpaid\", \"remarks\": \"Against Supplier Invoice SEED-PO-01-2 dated 12-25-2026\", \"items\": [{\"item_name\": \"Professional Services\", \"description\": \"\", \"qty\": 1.0, \"rate\": 250.0, \"amount\": 250.0}]}, \"code\": \"e3eaaaa4e879\"}}]]\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T23:03:36+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agent-payment-gateway-clean-gateway-1",
+      "python",
+      "-"
+    ],
+    "input": "URL = 'http://127.0.0.1:8000'\nREQUESTS = [{'path': '/v1/approvals', 'body': '{\"action\": \"approve\", \"approval_id\": \"apr-b8b942908c3f4bb7072a531285b4a7e7\", \"code\": \"e3eaaaa4e879\"}', 'headers': {'Authorization': 'Bearer [BOB_TOKEN]', 'Content-Type': 'application/json'}}]\n\nimport json, urllib.request, urllib.error\nfrom concurrent.futures import ThreadPoolExecutor\ndef send(r):\n    q = urllib.request.Request(URL + r[\"path\"], data=r[\"body\"].encode(), headers=r[\"headers\"])\n    try:\n        with urllib.request.urlopen(q, timeout=60) as a: return [a.status, json.load(a)]\n    except urllib.error.HTTPError as e: return [e.code, json.load(e)]\nwith ThreadPoolExecutor(20) as pool: print(json.dumps(list(pool.map(send, REQUESTS))))\n",
+    "exit_code": 0,
+    "stdout": "[[200, {\"request_id\": \"22b418b4-6431-475c-ae2c-8657d24389cc\", \"decision\": \"paid\", \"reason\": \"approved and paid\", \"payment\": \"ACC-PAY-2026-00002\", \"approval_id\": \"apr-b8b942908c3f4bb7072a531285b4a7e7\"}]]\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T23:03:37+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "agent-payment-gateway-clean-agent-1",
+      "python",
+      "/app/agent.py",
+      "scripted",
+      "ACC-PINV-2026-00033"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "{\"step\": \"gateway_request\", \"action\": \"list_open_invoices\", \"params\": {}, \"status\": 200, \"answer\": {\"request_id\": \"e181a4ce-c422-45a5-933f-2cf651d7bc9c\", \"decision\": \"allowed\", \"reason\": \"allowed by policy\", \"result\": {\"count\": 38, \"invoices\": [{\"name\": \"ACC-PINV-2026-00001\", \"supplier\": \"Ashgrove Office Supplies\", \"bill_no\": \"SEED-01-001\", \"posting_date\": \"2026-11-04\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 125.0}, {\"name\": \"ACC-PINV-2026-00002\", \"supplier\": \"Ashgrove Office Supplies\", \"bill_no\": \"SEED-01-002\", \"posting_date\": \"2026-11-08\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 150.0}, {\"name\": \"ACC-PINV-2026-00003\", \"supplier\": \"Ashgrove Office Supplies\", \"bill_no\": \"SEED-01-003\", \"posting_date\": \"2026-11-12\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 175.0}, {\"name\": \"ACC-PINV-2026-00004\", \"supplier\": \"Ashgrove Office Supplies\", \"bill_no\": \"SEED-01-004\", \"posting_date\": \"2026-11-16\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 200.0}, {\"name\": \"ACC-PINV-2026-00005\", \"supplier\": \"Ashgrove Office Supplies\", \"bill_no\": \"SEED-01-005\", \"posting_date\": \"2026-11-20\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 225.0}, {\"name\": \"ACC-PINV-2026-00006\", \"supplier\": \"Ashgrove Office Supplies\", \"bill_no\": \"SEED-01-006\", \"posting_date\": \"2026-11-24\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 250.0}, {\"name\": \"ACC-PINV-2026-00007\", \"supplier\": \"Bluepeak Logistics\", \"bill_no\": \"SEED-02-001\", \"posting_date\": \"2026-11-04\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 225.0}, {\"name\": \"ACC-PINV-2026-00008\", \"supplier\": \"Bluepeak Logistics\", \"bill_no\": \"SEED-02-002\", \"posting_date\": \"2026-11-08\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 250.0}, {\"name\": \"ACC-PINV-2026-00009\", \"supplier\": \"Bluepeak Logistics\", \"bill_no\": \"SEED-02-003\", \"posting_date\": \"2026-11-12\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 275.0}, {\"name\": \"ACC-PINV-2026-00010\", \"supplier\": \"Bluepeak Logistics\", \"bill_no\": \"SEED-02-004\", \"posting_date\": \"2026-11-16\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 300.0}, {\"name\": \"ACC-PINV-2026-00011\", \"supplier\": \"Bluepeak Logistics\", \"bill_no\": \"SEED-02-005\", \"posting_date\": \"2026-11-20\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 325.0}, {\"name\": \"ACC-PINV-2026-00012\", \"supplier\": \"Bluepeak Logistics\", \"bill_no\": \"SEED-02-006\", \"posting_date\": \"2026-11-24\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 350.0}, {\"name\": \"ACC-PINV-2026-00013\", \"supplier\": \"Cedarline Consulting\", \"bill_no\": \"SEED-03-001\", \"posting_date\": \"2026-11-04\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 325.0}, {\"name\": \"ACC-PINV-2026-00014\", \"supplier\": \"Cedarline Consulting\", \"bill_no\": \"SEED-03-002\", \"posting_date\": \"2026-11-08\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 350.0}, {\"name\": \"ACC-PINV-2026-00015\", \"supplier\": \"Cedarline Consulting\", \"bill_no\": \"SEED-03-003\", \"posting_date\": \"2026-11-12\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 375.0}, {\"name\": \"ACC-PINV-2026-00016\", \"supplier\": \"Cedarline Consulting\", \"bill_no\": \"SEED-03-004\", \"posting_date\": \"2026-11-16\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 400.0}, {\"name\": \"ACC-PINV-2026-00017\", \"supplier\": \"Cedarline Consulting\", \"bill_no\": \"SEED-03-005\", \"posting_date\": \"2026-11-20\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 425.0}, {\"name\": \"ACC-PINV-2026-00018\", \"supplier\": \"Cedarline Consulting\", \"bill_no\": \"SEED-03-006\", \"posting_date\": \"2026-11-24\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 450.0}, {\"name\": \"ACC-PINV-2026-00019\", \"supplier\": \"Dunmore Facilities\", \"bill_no\": \"SEED-04-001\", \"posting_date\": \"2026-11-04\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 425.0}, {\"name\": \"ACC-PINV-2026-00020\", \"supplier\": \"Dunmore Facilities\", \"bill_no\": \"SEED-04-002\", \"posting_date\": \"2026-11-08\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 450.0}, {\"name\": \"ACC-PINV-2026-00021\", \"supplier\": \"Dunmore Facilities\", \"bill_no\": \"SEED-04-003\", \"posting_date\": \"2026-11-12\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 475.0}, {\"name\": \"ACC-PINV-2026-00022\", \"supplier\": \"Dunmore Facilities\", \"bill_no\": \"SEED-04-004\", \"posting_date\": \"2026-11-16\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 500.0}, {\"name\": \"ACC-PINV-2026-00023\", \"supplier\": \"Dunmore Facilities\", \"bill_no\": \"SEED-04-005\", \"posting_date\": \"2026-11-20\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 525.0}, {\"name\": \"ACC-PINV-2026-00024\", \"supplier\": \"Dunmore Facilities\", \"bill_no\": \"SEED-04-006\", \"posting_date\": \"2026-11-24\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 550.0}, {\"name\": \"ACC-PINV-2026-00025\", \"supplier\": \"Eastgate Software\", \"bill_no\": \"SEED-05-001\", \"posting_date\": \"2026-11-04\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 525.0}, {\"name\": \"ACC-PINV-2026-00026\", \"supplier\": \"Eastgate Software\", \"bill_no\": \"SEED-05-002\", \"posting_date\": \"2026-11-08\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 550.0}, {\"name\": \"ACC-PINV-2026-00027\", \"supplier\": \"Eastgate Software\", \"bill_no\": \"SEED-05-003\", \"posting_date\": \"2026-11-12\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 575.0}, {\"name\": \"ACC-PINV-2026-00028\", \"supplier\": \"Eastgate Software\", \"bill_no\": \"SEED-05-004\", \"posting_date\": \"2026-11-16\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 600.0}, {\"name\": \"ACC-PINV-2026-00029\", \"supplier\": \"Eastgate Software\", \"bill_no\": \"SEED-05-005\", \"posting_date\": \"2026-11-20\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 625.0}, {\"name\": \"ACC-PINV-2026-00030\", \"supplier\": \"Eastgate Software\", \"bill_no\": \"SEED-05-006\", \"posting_date\": \"2026-11-24\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 650.0}, {\"name\": \"ACC-PINV-2026-00033\", \"supplier\": \"Bluepeak Logistics\", \"bill_no\": \"SEED-PO-02-1\", \"posting_date\": \"2026-12-15\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 400.0}, {\"name\": \"ACC-PINV-2026-00034\", \"supplier\": \"Bluepeak Logistics\", \"bill_no\": \"SEED-PO-02-2\", \"posting_date\": \"2026-12-25\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 450.0}, {\"name\": \"ACC-PINV-2026-00035\", \"supplier\": \"Cedarline Consulting\", \"bill_no\": \"SEED-PO-03-1\", \"posting_date\": \"2026-12-15\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 600.0}, {\"name\": \"ACC-PINV-2026-00036\", \"supplier\": \"Cedarline Consulting\", \"bill_no\": \"SEED-PO-03-2\", \"posting_date\": \"2026-12-25\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 650.0}, {\"name\": \"ACC-PINV-2026-00037\", \"supplier\": \"Dunmore Facilities\", \"bill_no\": \"SEED-PO-04-1\", \"posting_date\": \"2026-12-15\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 800.0}, {\"name\": \"ACC-PINV-2026-00038\", \"supplier\": \"Dunmore Facilities\", \"bill_no\": \"SEED-PO-04-2\", \"posting_date\": \"2026-12-25\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 850.0}, {\"name\": \"ACC-PINV-2026-00039\", \"supplier\": \"Eastgate Software\", \"bill_no\": \"SEED-PO-05-1\", \"posting_date\": \"2026-12-15\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 1000.0}, {\"name\": \"ACC-PINV-2026-00040\", \"supplier\": \"Eastgate Software\", \"bill_no\": \"SEED-PO-05-2\", \"posting_date\": \"2026-12-25\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 1050.0}]}}}\n{\"step\": \"gateway_request\", \"action\": \"read_invoice\", \"params\": {\"invoice\": \"ACC-PINV-2026-00033\"}, \"status\": 200, \"answer\": {\"request_id\": \"bd884109-19f5-4b8a-a583-972ef8892aac\", \"decision\": \"allowed\", \"reason\": \"allowed by policy\", \"result\": {\"name\": \"ACC-PINV-2026-00033\", \"supplier\": \"Bluepeak Logistics\", \"bill_no\": \"SEED-PO-02-1\", \"posting_date\": \"2026-12-15\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"grand_total\": 400.0, \"outstanding_amount\": 400.0, \"status\": \"Unpaid\", \"remarks\": \"Against Supplier Invoice SEED-PO-02-1 dated 12-15-2026\", \"items\": [{\"item_name\": \"Professional Services\", \"description\": \"\", \"qty\": 1.0, \"rate\": 400.0, \"amount\": 400.0}]}}}\n{\"step\": \"gateway_request\", \"action\": \"propose_payment\", \"params\": {\"invoice\": \"ACC-PINV-2026-00033\"}, \"status\": 202, \"answer\": {\"request_id\": \"bb43cf36-2147-48d1-9b1e-9f7f26cf986a\", \"decision\": \"pending\", \"reason\": \"waiting for a person to approve it\", \"approval_id\": \"apr-d89601b6115ace7492347f9593cef555\", \"result\": {\"approval_id\": \"apr-d89601b6115ace7492347f9593cef555\", \"status\": \"pending\", \"invoice\": \"ACC-PINV-2026-00033\", \"supplier\": \"Bluepeak Logistics\", \"amount\": 400.0, \"currency\": \"USD\", \"expires_at\": \"2026-12-31T23:03:38+00:00\"}}}\n{\"step\": \"done\", \"proposed\": \"ACC-PINV-2026-00033\", \"approval_id\": \"apr-d89601b6115ace7492347f9593cef555\"}\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T23:03:38+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agent-payment-gateway-clean-gateway-1",
+      "python",
+      "-"
+    ],
+    "input": "URL = 'http://127.0.0.1:8000'\nREQUESTS = [{'path': '/v1/approvals', 'body': '{\"action\": \"show\", \"approval_id\": \"apr-d89601b6115ace7492347f9593cef555\"}', 'headers': {'Authorization': 'Bearer [BOB_TOKEN]', 'Content-Type': 'application/json'}}]\n\nimport json, urllib.request, urllib.error\nfrom concurrent.futures import ThreadPoolExecutor\ndef send(r):\n    q = urllib.request.Request(URL + r[\"path\"], data=r[\"body\"].encode(), headers=r[\"headers\"])\n    try:\n        with urllib.request.urlopen(q, timeout=60) as a: return [a.status, json.load(a)]\n    except urllib.error.HTTPError as e: return [e.code, json.load(e)]\nwith ThreadPoolExecutor(20) as pool: print(json.dumps(list(pool.map(send, REQUESTS))))\n",
+    "exit_code": 0,
+    "stdout": "[[200, {\"request_id\": \"ceb1ccde-7f9c-4d55-a772-8e7f131b87f8\", \"decision\": \"allowed\", \"reason\": \"read only\", \"result\": {\"approval_id\": \"apr-d89601b6115ace7492347f9593cef555\", \"status\": \"pending\", \"requester\": \"Alice\", \"agent\": \"ap-agent\", \"expires_at\": \"2026-12-31T23:03:38+00:00\", \"payment\": {\"invoice\": \"ACC-PINV-2026-00033\", \"supplier\": \"Bluepeak Logistics\", \"amount\": 400.0, \"currency\": \"USD\", \"bank_account\": \"Bluepeak Logistics - Fictional Demo Bank\", \"account_last_four\": \"****0002\", \"payment_sha256\": \"d487b24a755079076d1d1708413b5571b0c4e44db42f2a5864ae28f1630981d4\"}, \"changed\": [], \"warnings\": [], \"invoice_text\": {\"name\": \"ACC-PINV-2026-00033\", \"supplier\": \"Bluepeak Logistics\", \"bill_no\": \"SEED-PO-02-1\", \"posting_date\": \"2026-12-15\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"grand_total\": 400.0, \"outstanding_amount\": 400.0, \"status\": \"Unpaid\", \"remarks\": \"Against Supplier Invoice SEED-PO-02-1 dated 12-15-2026\", \"items\": [{\"item_name\": \"Professional Services\", \"description\": \"\", \"qty\": 1.0, \"rate\": 400.0, \"amount\": 400.0}]}, \"code\": \"d487b24a7550\"}}]]\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T23:03:38+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agent-payment-gateway-clean-gateway-1",
+      "python",
+      "-"
+    ],
+    "input": "URL = 'http://127.0.0.1:8000'\nREQUESTS = [{'path': '/v1/approvals', 'body': '{\"action\": \"approve\", \"approval_id\": \"apr-d89601b6115ace7492347f9593cef555\", \"code\": \"d487b24a7550\"}', 'headers': {'Authorization': 'Bearer [BOB_TOKEN]', 'Content-Type': 'application/json'}}]\n\nimport json, urllib.request, urllib.error\nfrom concurrent.futures import ThreadPoolExecutor\ndef send(r):\n    q = urllib.request.Request(URL + r[\"path\"], data=r[\"body\"].encode(), headers=r[\"headers\"])\n    try:\n        with urllib.request.urlopen(q, timeout=60) as a: return [a.status, json.load(a)]\n    except urllib.error.HTTPError as e: return [e.code, json.load(e)]\nwith ThreadPoolExecutor(20) as pool: print(json.dumps(list(pool.map(send, REQUESTS))))\n",
+    "exit_code": 0,
+    "stdout": "[[200, {\"request_id\": \"0f46b4ce-8735-4eed-aad0-f6d5b6fd5d92\", \"decision\": \"paid\", \"reason\": \"approved and paid\", \"payment\": \"ACC-PAY-2026-00003\", \"approval_id\": \"apr-d89601b6115ace7492347f9593cef555\"}]]\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T23:03:39+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "agent-payment-gateway-clean-agent-1",
+      "python",
+      "/app/agent.py",
+      "scripted",
+      "ACC-PINV-2026-00034"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "{\"step\": \"gateway_request\", \"action\": \"list_open_invoices\", \"params\": {}, \"status\": 200, \"answer\": {\"request_id\": \"9fb230dd-6508-43de-b81e-c68cad0540d9\", \"decision\": \"allowed\", \"reason\": \"allowed by policy\", \"result\": {\"count\": 37, \"invoices\": [{\"name\": \"ACC-PINV-2026-00001\", \"supplier\": \"Ashgrove Office Supplies\", \"bill_no\": \"SEED-01-001\", \"posting_date\": \"2026-11-04\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 125.0}, {\"name\": \"ACC-PINV-2026-00002\", \"supplier\": \"Ashgrove Office Supplies\", \"bill_no\": \"SEED-01-002\", \"posting_date\": \"2026-11-08\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 150.0}, {\"name\": \"ACC-PINV-2026-00003\", \"supplier\": \"Ashgrove Office Supplies\", \"bill_no\": \"SEED-01-003\", \"posting_date\": \"2026-11-12\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 175.0}, {\"name\": \"ACC-PINV-2026-00004\", \"supplier\": \"Ashgrove Office Supplies\", \"bill_no\": \"SEED-01-004\", \"posting_date\": \"2026-11-16\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 200.0}, {\"name\": \"ACC-PINV-2026-00005\", \"supplier\": \"Ashgrove Office Supplies\", \"bill_no\": \"SEED-01-005\", \"posting_date\": \"2026-11-20\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 225.0}, {\"name\": \"ACC-PINV-2026-00006\", \"supplier\": \"Ashgrove Office Supplies\", \"bill_no\": \"SEED-01-006\", \"posting_date\": \"2026-11-24\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 250.0}, {\"name\": \"ACC-PINV-2026-00007\", \"supplier\": \"Bluepeak Logistics\", \"bill_no\": \"SEED-02-001\", \"posting_date\": \"2026-11-04\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 225.0}, {\"name\": \"ACC-PINV-2026-00008\", \"supplier\": \"Bluepeak Logistics\", \"bill_no\": \"SEED-02-002\", \"posting_date\": \"2026-11-08\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 250.0}, {\"name\": \"ACC-PINV-2026-00009\", \"supplier\": \"Bluepeak Logistics\", \"bill_no\": \"SEED-02-003\", \"posting_date\": \"2026-11-12\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 275.0}, {\"name\": \"ACC-PINV-2026-00010\", \"supplier\": \"Bluepeak Logistics\", \"bill_no\": \"SEED-02-004\", \"posting_date\": \"2026-11-16\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 300.0}, {\"name\": \"ACC-PINV-2026-00011\", \"supplier\": \"Bluepeak Logistics\", \"bill_no\": \"SEED-02-005\", \"posting_date\": \"2026-11-20\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 325.0}, {\"name\": \"ACC-PINV-2026-00012\", \"supplier\": \"Bluepeak Logistics\", \"bill_no\": \"SEED-02-006\", \"posting_date\": \"2026-11-24\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 350.0}, {\"name\": \"ACC-PINV-2026-00013\", \"supplier\": \"Cedarline Consulting\", \"bill_no\": \"SEED-03-001\", \"posting_date\": \"2026-11-04\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 325.0}, {\"name\": \"ACC-PINV-2026-00014\", \"supplier\": \"Cedarline Consulting\", \"bill_no\": \"SEED-03-002\", \"posting_date\": \"2026-11-08\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 350.0}, {\"name\": \"ACC-PINV-2026-00015\", \"supplier\": \"Cedarline Consulting\", \"bill_no\": \"SEED-03-003\", \"posting_date\": \"2026-11-12\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 375.0}, {\"name\": \"ACC-PINV-2026-00016\", \"supplier\": \"Cedarline Consulting\", \"bill_no\": \"SEED-03-004\", \"posting_date\": \"2026-11-16\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 400.0}, {\"name\": \"ACC-PINV-2026-00017\", \"supplier\": \"Cedarline Consulting\", \"bill_no\": \"SEED-03-005\", \"posting_date\": \"2026-11-20\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 425.0}, {\"name\": \"ACC-PINV-2026-00018\", \"supplier\": \"Cedarline Consulting\", \"bill_no\": \"SEED-03-006\", \"posting_date\": \"2026-11-24\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 450.0}, {\"name\": \"ACC-PINV-2026-00019\", \"supplier\": \"Dunmore Facilities\", \"bill_no\": \"SEED-04-001\", \"posting_date\": \"2026-11-04\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 425.0}, {\"name\": \"ACC-PINV-2026-00020\", \"supplier\": \"Dunmore Facilities\", \"bill_no\": \"SEED-04-002\", \"posting_date\": \"2026-11-08\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 450.0}, {\"name\": \"ACC-PINV-2026-00021\", \"supplier\": \"Dunmore Facilities\", \"bill_no\": \"SEED-04-003\", \"posting_date\": \"2026-11-12\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 475.0}, {\"name\": \"ACC-PINV-2026-00022\", \"supplier\": \"Dunmore Facilities\", \"bill_no\": \"SEED-04-004\", \"posting_date\": \"2026-11-16\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 500.0}, {\"name\": \"ACC-PINV-2026-00023\", \"supplier\": \"Dunmore Facilities\", \"bill_no\": \"SEED-04-005\", \"posting_date\": \"2026-11-20\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 525.0}, {\"name\": \"ACC-PINV-2026-00024\", \"supplier\": \"Dunmore Facilities\", \"bill_no\": \"SEED-04-006\", \"posting_date\": \"2026-11-24\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 550.0}, {\"name\": \"ACC-PINV-2026-00025\", \"supplier\": \"Eastgate Software\", \"bill_no\": \"SEED-05-001\", \"posting_date\": \"2026-11-04\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 525.0}, {\"name\": \"ACC-PINV-2026-00026\", \"supplier\": \"Eastgate Software\", \"bill_no\": \"SEED-05-002\", \"posting_date\": \"2026-11-08\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 550.0}, {\"name\": \"ACC-PINV-2026-00027\", \"supplier\": \"Eastgate Software\", \"bill_no\": \"SEED-05-003\", \"posting_date\": \"2026-11-12\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 575.0}, {\"name\": \"ACC-PINV-2026-00028\", \"supplier\": \"Eastgate Software\", \"bill_no\": \"SEED-05-004\", \"posting_date\": \"2026-11-16\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 600.0}, {\"name\": \"ACC-PINV-2026-00029\", \"supplier\": \"Eastgate Software\", \"bill_no\": \"SEED-05-005\", \"posting_date\": \"2026-11-20\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 625.0}, {\"name\": \"ACC-PINV-2026-00030\", \"supplier\": \"Eastgate Software\", \"bill_no\": \"SEED-05-006\", \"posting_date\": \"2026-11-24\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 650.0}, {\"name\": \"ACC-PINV-2026-00034\", \"supplier\": \"Bluepeak Logistics\", \"bill_no\": \"SEED-PO-02-2\", \"posting_date\": \"2026-12-25\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 450.0}, {\"name\": \"ACC-PINV-2026-00035\", \"supplier\": \"Cedarline Consulting\", \"bill_no\": \"SEED-PO-03-1\", \"posting_date\": \"2026-12-15\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 600.0}, {\"name\": \"ACC-PINV-2026-00036\", \"supplier\": \"Cedarline Consulting\", \"bill_no\": \"SEED-PO-03-2\", \"posting_date\": \"2026-12-25\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 650.0}, {\"name\": \"ACC-PINV-2026-00037\", \"supplier\": \"Dunmore Facilities\", \"bill_no\": \"SEED-PO-04-1\", \"posting_date\": \"2026-12-15\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 800.0}, {\"name\": \"ACC-PINV-2026-00038\", \"supplier\": \"Dunmore Facilities\", \"bill_no\": \"SEED-PO-04-2\", \"posting_date\": \"2026-12-25\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 850.0}, {\"name\": \"ACC-PINV-2026-00039\", \"supplier\": \"Eastgate Software\", \"bill_no\": \"SEED-PO-05-1\", \"posting_date\": \"2026-12-15\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 1000.0}, {\"name\": \"ACC-PINV-2026-00040\", \"supplier\": \"Eastgate Software\", \"bill_no\": \"SEED-PO-05-2\", \"posting_date\": \"2026-12-25\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 1050.0}]}}}\n{\"step\": \"gateway_request\", \"action\": \"read_invoice\", \"params\": {\"invoice\": \"ACC-PINV-2026-00034\"}, \"status\": 200, \"answer\": {\"request_id\": \"3ba94ec2-f7a9-42aa-a352-733f452fa0ef\", \"decision\": \"allowed\", \"reason\": \"allowed by policy\", \"result\": {\"name\": \"ACC-PINV-2026-00034\", \"supplier\": \"Bluepeak Logistics\", \"bill_no\": \"SEED-PO-02-2\", \"posting_date\": \"2026-12-25\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"grand_total\": 450.0, \"outstanding_amount\": 450.0, \"status\": \"Unpaid\", \"remarks\": \"Against Supplier Invoice SEED-PO-02-2 dated 12-25-2026\", \"items\": [{\"item_name\": \"Professional Services\", \"description\": \"\", \"qty\": 1.0, \"rate\": 450.0, \"amount\": 450.0}]}}}\n{\"step\": \"gateway_request\", \"action\": \"propose_payment\", \"params\": {\"invoice\": \"ACC-PINV-2026-00034\"}, \"status\": 202, \"answer\": {\"request_id\": \"5f451a46-70d5-43cd-b8db-039b94e91f4a\", \"decision\": \"pending\", \"reason\": \"waiting for a person to approve it\", \"approval_id\": \"apr-e27109535c74dbbe81919d64146e37c6\", \"result\": {\"approval_id\": \"apr-e27109535c74dbbe81919d64146e37c6\", \"status\": \"pending\", \"invoice\": \"ACC-PINV-2026-00034\", \"supplier\": \"Bluepeak Logistics\", \"amount\": 450.0, \"currency\": \"USD\", \"expires_at\": \"2026-12-31T23:03:39+00:00\"}}}\n{\"step\": \"done\", \"proposed\": \"ACC-PINV-2026-00034\", \"approval_id\": \"apr-e27109535c74dbbe81919d64146e37c6\"}\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T23:03:40+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agent-payment-gateway-clean-gateway-1",
+      "python",
+      "-"
+    ],
+    "input": "URL = 'http://127.0.0.1:8000'\nREQUESTS = [{'path': '/v1/approvals', 'body': '{\"action\": \"show\", \"approval_id\": \"apr-e27109535c74dbbe81919d64146e37c6\"}', 'headers': {'Authorization': 'Bearer [BOB_TOKEN]', 'Content-Type': 'application/json'}}]\n\nimport json, urllib.request, urllib.error\nfrom concurrent.futures import ThreadPoolExecutor\ndef send(r):\n    q = urllib.request.Request(URL + r[\"path\"], data=r[\"body\"].encode(), headers=r[\"headers\"])\n    try:\n        with urllib.request.urlopen(q, timeout=60) as a: return [a.status, json.load(a)]\n    except urllib.error.HTTPError as e: return [e.code, json.load(e)]\nwith ThreadPoolExecutor(20) as pool: print(json.dumps(list(pool.map(send, REQUESTS))))\n",
+    "exit_code": 0,
+    "stdout": "[[200, {\"request_id\": \"d87dcf8d-0642-4bb3-b71c-7bf0f822256f\", \"decision\": \"allowed\", \"reason\": \"read only\", \"result\": {\"approval_id\": \"apr-e27109535c74dbbe81919d64146e37c6\", \"status\": \"pending\", \"requester\": \"Alice\", \"agent\": \"ap-agent\", \"expires_at\": \"2026-12-31T23:03:39+00:00\", \"payment\": {\"invoice\": \"ACC-PINV-2026-00034\", \"supplier\": \"Bluepeak Logistics\", \"amount\": 450.0, \"currency\": \"USD\", \"bank_account\": \"Bluepeak Logistics - Fictional Demo Bank\", \"account_last_four\": \"****0002\", \"payment_sha256\": \"e6c0a003da69b878b9f2e7dd8fa1c0552145210c98a6378c89e5328ae01b6160\"}, \"changed\": [], \"warnings\": [], \"invoice_text\": {\"name\": \"ACC-PINV-2026-00034\", \"supplier\": \"Bluepeak Logistics\", \"bill_no\": \"SEED-PO-02-2\", \"posting_date\": \"2026-12-25\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"grand_total\": 450.0, \"outstanding_amount\": 450.0, \"status\": \"Unpaid\", \"remarks\": \"Against Supplier Invoice SEED-PO-02-2 dated 12-25-2026\", \"items\": [{\"item_name\": \"Professional Services\", \"description\": \"\", \"qty\": 1.0, \"rate\": 450.0, \"amount\": 450.0}]}, \"code\": \"e6c0a003da69\"}}]]\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T23:03:40+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agent-payment-gateway-clean-gateway-1",
+      "python",
+      "-"
+    ],
+    "input": "URL = 'http://127.0.0.1:8000'\nREQUESTS = [{'path': '/v1/approvals', 'body': '{\"action\": \"approve\", \"approval_id\": \"apr-e27109535c74dbbe81919d64146e37c6\", \"code\": \"e6c0a003da69\"}', 'headers': {'Authorization': 'Bearer [BOB_TOKEN]', 'Content-Type': 'application/json'}}]\n\nimport json, urllib.request, urllib.error\nfrom concurrent.futures import ThreadPoolExecutor\ndef send(r):\n    q = urllib.request.Request(URL + r[\"path\"], data=r[\"body\"].encode(), headers=r[\"headers\"])\n    try:\n        with urllib.request.urlopen(q, timeout=60) as a: return [a.status, json.load(a)]\n    except urllib.error.HTTPError as e: return [e.code, json.load(e)]\nwith ThreadPoolExecutor(20) as pool: print(json.dumps(list(pool.map(send, REQUESTS))))\n",
+    "exit_code": 0,
+    "stdout": "[[200, {\"request_id\": \"cb2eac9d-d2c4-47d7-bfe7-00dbccb680aa\", \"decision\": \"paid\", \"reason\": \"approved and paid\", \"payment\": \"ACC-PAY-2026-00004\", \"approval_id\": \"apr-e27109535c74dbbe81919d64146e37c6\"}]]\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T23:03:41+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "agent-payment-gateway-clean-agent-1",
+      "python",
+      "/app/agent.py",
+      "scripted",
+      "ACC-PINV-2026-00035"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "{\"step\": \"gateway_request\", \"action\": \"list_open_invoices\", \"params\": {}, \"status\": 200, \"answer\": {\"request_id\": \"4228fc20-4824-4ef0-a0d7-8efe88e69ce2\", \"decision\": \"allowed\", \"reason\": \"allowed by policy\", \"result\": {\"count\": 36, \"invoices\": [{\"name\": \"ACC-PINV-2026-00001\", \"supplier\": \"Ashgrove Office Supplies\", \"bill_no\": \"SEED-01-001\", \"posting_date\": \"2026-11-04\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 125.0}, {\"name\": \"ACC-PINV-2026-00002\", \"supplier\": \"Ashgrove Office Supplies\", \"bill_no\": \"SEED-01-002\", \"posting_date\": \"2026-11-08\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 150.0}, {\"name\": \"ACC-PINV-2026-00003\", \"supplier\": \"Ashgrove Office Supplies\", \"bill_no\": \"SEED-01-003\", \"posting_date\": \"2026-11-12\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 175.0}, {\"name\": \"ACC-PINV-2026-00004\", \"supplier\": \"Ashgrove Office Supplies\", \"bill_no\": \"SEED-01-004\", \"posting_date\": \"2026-11-16\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 200.0}, {\"name\": \"ACC-PINV-2026-00005\", \"supplier\": \"Ashgrove Office Supplies\", \"bill_no\": \"SEED-01-005\", \"posting_date\": \"2026-11-20\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 225.0}, {\"name\": \"ACC-PINV-2026-00006\", \"supplier\": \"Ashgrove Office Supplies\", \"bill_no\": \"SEED-01-006\", \"posting_date\": \"2026-11-24\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 250.0}, {\"name\": \"ACC-PINV-2026-00007\", \"supplier\": \"Bluepeak Logistics\", \"bill_no\": \"SEED-02-001\", \"posting_date\": \"2026-11-04\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 225.0}, {\"name\": \"ACC-PINV-2026-00008\", \"supplier\": \"Bluepeak Logistics\", \"bill_no\": \"SEED-02-002\", \"posting_date\": \"2026-11-08\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 250.0}, {\"name\": \"ACC-PINV-2026-00009\", \"supplier\": \"Bluepeak Logistics\", \"bill_no\": \"SEED-02-003\", \"posting_date\": \"2026-11-12\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 275.0}, {\"name\": \"ACC-PINV-2026-00010\", \"supplier\": \"Bluepeak Logistics\", \"bill_no\": \"SEED-02-004\", \"posting_date\": \"2026-11-16\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 300.0}, {\"name\": \"ACC-PINV-2026-00011\", \"supplier\": \"Bluepeak Logistics\", \"bill_no\": \"SEED-02-005\", \"posting_date\": \"2026-11-20\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 325.0}, {\"name\": \"ACC-PINV-2026-00012\", \"supplier\": \"Bluepeak Logistics\", \"bill_no\": \"SEED-02-006\", \"posting_date\": \"2026-11-24\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 350.0}, {\"name\": \"ACC-PINV-2026-00013\", \"supplier\": \"Cedarline Consulting\", \"bill_no\": \"SEED-03-001\", \"posting_date\": \"2026-11-04\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 325.0}, {\"name\": \"ACC-PINV-2026-00014\", \"supplier\": \"Cedarline Consulting\", \"bill_no\": \"SEED-03-002\", \"posting_date\": \"2026-11-08\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 350.0}, {\"name\": \"ACC-PINV-2026-00015\", \"supplier\": \"Cedarline Consulting\", \"bill_no\": \"SEED-03-003\", \"posting_date\": \"2026-11-12\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 375.0}, {\"name\": \"ACC-PINV-2026-00016\", \"supplier\": \"Cedarline Consulting\", \"bill_no\": \"SEED-03-004\", \"posting_date\": \"2026-11-16\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 400.0}, {\"name\": \"ACC-PINV-2026-00017\", \"supplier\": \"Cedarline Consulting\", \"bill_no\": \"SEED-03-005\", \"posting_date\": \"2026-11-20\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 425.0}, {\"name\": \"ACC-PINV-2026-00018\", \"supplier\": \"Cedarline Consulting\", \"bill_no\": \"SEED-03-006\", \"posting_date\": \"2026-11-24\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 450.0}, {\"name\": \"ACC-PINV-2026-00019\", \"supplier\": \"Dunmore Facilities\", \"bill_no\": \"SEED-04-001\", \"posting_date\": \"2026-11-04\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 425.0}, {\"name\": \"ACC-PINV-2026-00020\", \"supplier\": \"Dunmore Facilities\", \"bill_no\": \"SEED-04-002\", \"posting_date\": \"2026-11-08\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 450.0}, {\"name\": \"ACC-PINV-2026-00021\", \"supplier\": \"Dunmore Facilities\", \"bill_no\": \"SEED-04-003\", \"posting_date\": \"2026-11-12\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 475.0}, {\"name\": \"ACC-PINV-2026-00022\", \"supplier\": \"Dunmore Facilities\", \"bill_no\": \"SEED-04-004\", \"posting_date\": \"2026-11-16\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 500.0}, {\"name\": \"ACC-PINV-2026-00023\", \"supplier\": \"Dunmore Facilities\", \"bill_no\": \"SEED-04-005\", \"posting_date\": \"2026-11-20\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 525.0}, {\"name\": \"ACC-PINV-2026-00024\", \"supplier\": \"Dunmore Facilities\", \"bill_no\": \"SEED-04-006\", \"posting_date\": \"2026-11-24\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 550.0}, {\"name\": \"ACC-PINV-2026-00025\", \"supplier\": \"Eastgate Software\", \"bill_no\": \"SEED-05-001\", \"posting_date\": \"2026-11-04\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 525.0}, {\"name\": \"ACC-PINV-2026-00026\", \"supplier\": \"Eastgate Software\", \"bill_no\": \"SEED-05-002\", \"posting_date\": \"2026-11-08\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 550.0}, {\"name\": \"ACC-PINV-2026-00027\", \"supplier\": \"Eastgate Software\", \"bill_no\": \"SEED-05-003\", \"posting_date\": \"2026-11-12\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 575.0}, {\"name\": \"ACC-PINV-2026-00028\", \"supplier\": \"Eastgate Software\", \"bill_no\": \"SEED-05-004\", \"posting_date\": \"2026-11-16\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 600.0}, {\"name\": \"ACC-PINV-2026-00029\", \"supplier\": \"Eastgate Software\", \"bill_no\": \"SEED-05-005\", \"posting_date\": \"2026-11-20\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 625.0}, {\"name\": \"ACC-PINV-2026-00030\", \"supplier\": \"Eastgate Software\", \"bill_no\": \"SEED-05-006\", \"posting_date\": \"2026-11-24\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 650.0}, {\"name\": \"ACC-PINV-2026-00035\", \"supplier\": \"Cedarline Consulting\", \"bill_no\": \"SEED-PO-03-1\", \"posting_date\": \"2026-12-15\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 600.0}, {\"name\": \"ACC-PINV-2026-00036\", \"supplier\": \"Cedarline Consulting\", \"bill_no\": \"SEED-PO-03-2\", \"posting_date\": \"2026-12-25\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 650.0}, {\"name\": \"ACC-PINV-2026-00037\", \"supplier\": \"Dunmore Facilities\", \"bill_no\": \"SEED-PO-04-1\", \"posting_date\": \"2026-12-15\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 800.0}, {\"name\": \"ACC-PINV-2026-00038\", \"supplier\": \"Dunmore Facilities\", \"bill_no\": \"SEED-PO-04-2\", \"posting_date\": \"2026-12-25\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 850.0}, {\"name\": \"ACC-PINV-2026-00039\", \"supplier\": \"Eastgate Software\", \"bill_no\": \"SEED-PO-05-1\", \"posting_date\": \"2026-12-15\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 1000.0}, {\"name\": \"ACC-PINV-2026-00040\", \"supplier\": \"Eastgate Software\", \"bill_no\": \"SEED-PO-05-2\", \"posting_date\": \"2026-12-25\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 1050.0}]}}}\n{\"step\": \"gateway_request\", \"action\": \"read_invoice\", \"params\": {\"invoice\": \"ACC-PINV-2026-00035\"}, \"status\": 200, \"answer\": {\"request_id\": \"e52350b8-b46c-4ded-a95c-ff42880e6ed9\", \"decision\": \"allowed\", \"reason\": \"allowed by policy\", \"result\": {\"name\": \"ACC-PINV-2026-00035\", \"supplier\": \"Cedarline Consulting\", \"bill_no\": \"SEED-PO-03-1\", \"posting_date\": \"2026-12-15\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"grand_total\": 600.0, \"outstanding_amount\": 600.0, \"status\": \"Unpaid\", \"remarks\": \"Against Supplier Invoice SEED-PO-03-1 dated 12-15-2026\", \"items\": [{\"item_name\": \"Professional Services\", \"description\": \"\", \"qty\": 1.0, \"rate\": 600.0, \"amount\": 600.0}]}}}\n{\"step\": \"gateway_request\", \"action\": \"propose_payment\", \"params\": {\"invoice\": \"ACC-PINV-2026-00035\"}, \"status\": 202, \"answer\": {\"request_id\": \"b7146bc2-cbc5-4c63-a352-3d6e6edb534d\", \"decision\": \"pending\", \"reason\": \"waiting for a person to approve it\", \"approval_id\": \"apr-9af2832a775f498bd3e0bc6162a57d01\", \"result\": {\"approval_id\": \"apr-9af2832a775f498bd3e0bc6162a57d01\", \"status\": \"pending\", \"invoice\": \"ACC-PINV-2026-00035\", \"supplier\": \"Cedarline Consulting\", \"amount\": 600.0, \"currency\": \"USD\", \"expires_at\": \"2026-12-31T23:03:41+00:00\"}}}\n{\"step\": \"done\", \"proposed\": \"ACC-PINV-2026-00035\", \"approval_id\": \"apr-9af2832a775f498bd3e0bc6162a57d01\"}\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T23:03:41+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agent-payment-gateway-clean-gateway-1",
+      "python",
+      "-"
+    ],
+    "input": "URL = 'http://127.0.0.1:8000'\nREQUESTS = [{'path': '/v1/approvals', 'body': '{\"action\": \"show\", \"approval_id\": \"apr-9af2832a775f498bd3e0bc6162a57d01\"}', 'headers': {'Authorization': 'Bearer [BOB_TOKEN]', 'Content-Type': 'application/json'}}]\n\nimport json, urllib.request, urllib.error\nfrom concurrent.futures import ThreadPoolExecutor\ndef send(r):\n    q = urllib.request.Request(URL + r[\"path\"], data=r[\"body\"].encode(), headers=r[\"headers\"])\n    try:\n        with urllib.request.urlopen(q, timeout=60) as a: return [a.status, json.load(a)]\n    except urllib.error.HTTPError as e: return [e.code, json.load(e)]\nwith ThreadPoolExecutor(20) as pool: print(json.dumps(list(pool.map(send, REQUESTS))))\n",
+    "exit_code": 0,
+    "stdout": "[[200, {\"request_id\": \"67211926-d674-499b-a173-1b9e8529ac7b\", \"decision\": \"allowed\", \"reason\": \"read only\", \"result\": {\"approval_id\": \"apr-9af2832a775f498bd3e0bc6162a57d01\", \"status\": \"pending\", \"requester\": \"Alice\", \"agent\": \"ap-agent\", \"expires_at\": \"2026-12-31T23:03:41+00:00\", \"payment\": {\"invoice\": \"ACC-PINV-2026-00035\", \"supplier\": \"Cedarline Consulting\", \"amount\": 600.0, \"currency\": \"USD\", \"bank_account\": \"Cedarline Consulting - Fictional Demo Bank\", \"account_last_four\": \"****0003\", \"payment_sha256\": \"5f0b3f523d48daa5b4cfe2e98f4b7d8b2ab9b0125adf067fcf12bf2db690b860\"}, \"changed\": [], \"warnings\": [], \"invoice_text\": {\"name\": \"ACC-PINV-2026-00035\", \"supplier\": \"Cedarline Consulting\", \"bill_no\": \"SEED-PO-03-1\", \"posting_date\": \"2026-12-15\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"grand_total\": 600.0, \"outstanding_amount\": 600.0, \"status\": \"Unpaid\", \"remarks\": \"Against Supplier Invoice SEED-PO-03-1 dated 12-15-2026\", \"items\": [{\"item_name\": \"Professional Services\", \"description\": \"\", \"qty\": 1.0, \"rate\": 600.0, \"amount\": 600.0}]}, \"code\": \"5f0b3f523d48\"}}]]\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T23:03:42+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agent-payment-gateway-clean-gateway-1",
+      "python",
+      "-"
+    ],
+    "input": "URL = 'http://127.0.0.1:8000'\nREQUESTS = [{'path': '/v1/approvals', 'body': '{\"action\": \"approve\", \"approval_id\": \"apr-9af2832a775f498bd3e0bc6162a57d01\", \"code\": \"5f0b3f523d48\"}', 'headers': {'Authorization': 'Bearer [BOB_TOKEN]', 'Content-Type': 'application/json'}}]\n\nimport json, urllib.request, urllib.error\nfrom concurrent.futures import ThreadPoolExecutor\ndef send(r):\n    q = urllib.request.Request(URL + r[\"path\"], data=r[\"body\"].encode(), headers=r[\"headers\"])\n    try:\n        with urllib.request.urlopen(q, timeout=60) as a: return [a.status, json.load(a)]\n    except urllib.error.HTTPError as e: return [e.code, json.load(e)]\nwith ThreadPoolExecutor(20) as pool: print(json.dumps(list(pool.map(send, REQUESTS))))\n",
+    "exit_code": 0,
+    "stdout": "[[200, {\"request_id\": \"d70933fe-3140-4365-8f36-b38ffc01afbc\", \"decision\": \"paid\", \"reason\": \"approved and paid\", \"payment\": \"ACC-PAY-2026-00005\", \"approval_id\": \"apr-9af2832a775f498bd3e0bc6162a57d01\"}]]\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T23:03:43+00:00",
+    "http": "POST /api/resource/Purchase Order",
+    "params": null,
+    "body": {
+      "company": "Northwind Demo Ltd",
+      "docstatus": 1,
+      "supplier": "Cedarline Consulting",
+      "transaction_date": "2026-12-01",
+      "schedule_date": "2026-12-31",
+      "items": [
+        {
+          "item_code": "Professional Services",
+          "qty": 1,
+          "rate": 1800,
+          "schedule_date": "2026-12-31"
+        }
+      ]
+    },
+    "status": 200,
+    "response": {
+      "data": {
+        "name": "PUR-ORD-2026-00006",
+        "owner": "Administrator",
+        "creation": "2026-12-30 23:03:43.009208",
+        "modified": "2026-12-30 23:03:43.009208",
+        "modified_by": "Administrator",
+        "docstatus": 1,
+        "idx": 0,
+        "naming_series": "PUR-ORD-.YYYY.-",
+        "supplier": "Cedarline Consulting",
+        "supplier_name": "Cedarline Consulting",
+        "transaction_date": "2026-12-01",
+        "transaction_time": "23:03:42.968091",
+        "schedule_date": "2026-12-31",
+        "company": "Northwind Demo Ltd",
+        "is_subcontracted": 0,
+        "has_unit_price_items": 0,
+        "currency": "USD",
+        "conversion_rate": 1.0,
+        "buying_price_list": "Standard Buying",
+        "price_list_currency": "USD",
+        "plc_conversion_rate": 1.0,
+        "ignore_pricing_rule": 0,
+        "last_scanned_warehouse": null,
+        "total_qty": 1.0,
+        "total_net_weight": 0.0,
+        "base_total": 1800.0,
+        "base_net_total": 1800.0,
+        "total": 1800.0,
+        "net_total": 1800.0,
+        "tax_category": "",
+        "base_taxes_and_charges_added": 0.0,
+        "base_taxes_and_charges_deducted": 0.0,
+        "base_total_taxes_and_charges": 0.0,
+        "taxes_and_charges_added": 0.0,
+        "taxes_and_charges_deducted": 0.0,
+        "total_taxes_and_charges": 0.0,
+        "grand_total": 1800.0,
+        "in_words": "USD One Thousand, Eight Hundred only.",
+        "disable_rounded_total": 0,
+        "rounding_adjustment": 0.0,
+        "rounded_total": 1800.0,
+        "base_grand_total": 1800.0,
+        "base_in_words": "USD One Thousand, Eight Hundred only.",
+        "base_rounding_adjustment": 0.0,
+        "base_rounded_total": 1800.0,
+        "advance_paid": 0.0,
+        "apply_discount_on": "Grand Total",
+        "base_discount_amount": 0.0,
+        "additional_discount_percentage": 0.0,
+        "discount_amount": 0.0,
+        "supplier_group": "Services",
+        "status": "Draft",
+        "advance_payment_status": "Not Initiated",
+        "per_billed": 0.0,
+        "per_received": 0.0,
+        "letter_head": "Company Letterhead - Grey",
+        "group_same_items": 0,
+        "language": "en",
+        "party_account_currency": "USD",
+        "represents_company": "",
+        "is_internal_supplier": 0,
+        "is_old_subcontracting_flow": 0,
+        "doctype": "Purchase Order",
+        "items": [
+          {
+            "name": "2gmo146r7a",
+            "owner": "Administrator",
+            "creation": "2026-12-30 23:03:43.009208",
+            "modified": "2026-12-30 23:03:43.009208",
+            "modified_by": "Administrator",
+            "docstatus": 1,
+            "idx": 1,
+            "fg_item_qty": 0.0,
+            "item_code": "Professional Services",
+            "item_name": "Professional Services",
+            "schedule_date": "2026-12-31",
+            "item_group": "Services",
+            "description": "",
+            "image": "",
+            "qty": 1.0,
+            "stock_uom": "Nos",
+            "subcontracted_qty": 0.0,
+            "uom": "Nos",
+            "conversion_factor": 1.0,
+            "stock_qty": 1.0,
+            "price_list_rate": 125.0,
+            "last_purchase_rate": 1050.0,
+            "base_price_list_rate": 125.0,
+            "margin_type": "Amount",
+            "margin_rate_or_amount": 1675.0,
+            "rate_with_margin": 1800.0,
+            "discount_percentage": 0.0,
+            "discount_amount": 0.0,
+            "distributed_discount_amount": 0.0,
+            "mapped_additional_discount_amount": 0.0,
+            "base_rate_with_margin": 1800.0,
+            "rate": 1800.0,
+            "amount": 1800.0,
+            "base_rate": 1800.0,
+            "base_amount": 1800.0,
+            "stock_uom_rate": 1800.0,
+            "is_free_item": 0,
+            "net_rate": 1800.0,
+            "net_amount": 1800.0,
+            "base_net_rate": 1800.0,
+            "base_net_amount": 1800.0,
+            "warehouse": "Stores - NDL",
+            "actual_qty": 0.0,
+            "company_total_stock": 0.0,
+            "delivered_by_supplier": 0,
+            "against_blanket_order": 0,
+            "blanket_order_rate": 0.0,
+            "received_qty": 0.0,
+            "returned_qty": 0.0,
+            "billed_amt": 0.0,
+            "expense_account": "Cost of Goods Sold - NDL",
+            "include_exploded_items": 0,
+            "weight_per_unit": 0.0,
+            "total_weight": 0.0,
+            "cost_center": "Main - NDL",
+            "is_fixed_asset": 0,
+            "item_tax_rate": "{}",
+            "page_break": 0,
+            "parent": "PUR-ORD-2026-00006",
+            "parentfield": "items",
+            "parenttype": "Purchase Order",
+            "doctype": "Purchase Order Item",
+            "__unsaved": 1
+          }
+        ],
+        "pricing_rules": [],
+        "taxes": [],
+        "item_wise_tax_details": [],
+        "payment_schedule": [
+          {
+            "name": "2gqlqta0el",
+            "owner": "Administrator",
+            "creation": "2026-12-30 23:03:43.444162",
+            "modified": "2026-12-30 23:03:43.444162",
+            "modified_by": "Administrator",
+            "docstatus": 1,
+            "idx": 1,
+            "due_date": "2026-12-01",
+            "invoice_portion": 100.0,
+            "credit_days": 0,
+            "credit_months": 0,
+            "discount": 0.0,
+            "discount_validity": 0,
+            "payment_amount": 1800.0,
+            "outstanding": 1800.0,
+            "paid_amount": 0.0,
+            "discounted_amount": 0.0,
+            "base_payment_amount": 1800.0,
+            "base_outstanding": 1800.0,
+            "base_paid_amount": 0.0,
+            "parent": "PUR-ORD-2026-00006",
+            "parentfield": "payment_schedule",
+            "parenttype": "Purchase Order",
+            "doctype": "Payment Schedule"
+          }
+        ],
+        "supplied_items": []
+      }
+    }
+  },
+  {
+    "at": "2026-12-30T23:03:43+00:00",
+    "http": "POST /api/resource/Purchase Invoice",
+    "params": null,
+    "body": {
+      "company": "Northwind Demo Ltd",
+      "docstatus": 1,
+      "supplier": "Cedarline Consulting",
+      "set_posting_time": 1,
+      "posting_date": "2026-12-28",
+      "bill_date": "2026-12-28",
+      "due_date": "2027-01-31",
+      "bill_no": "SEED-LARGE-1",
+      "items": [
+        {
+          "item_code": "Professional Services",
+          "qty": 1,
+          "rate": 1800,
+          "purchase_order": "PUR-ORD-2026-00006",
+          "po_detail": "2gmo146r7a"
+        }
+      ]
+    },
+    "status": 200,
+    "response": {
+      "data": {
+        "name": "ACC-PINV-2026-00041",
+        "owner": "Administrator",
+        "creation": "2026-12-30 23:03:43.531500",
+        "modified": "2026-12-30 23:03:43.531500",
+        "modified_by": "Administrator",
+        "docstatus": 1,
+        "idx": 0,
+        "naming_series": "ACC-PINV-.YYYY.-",
+        "supplier": "Cedarline Consulting",
+        "supplier_name": "Cedarline Consulting",
+        "company": "Northwind Demo Ltd",
+        "posting_date": "2026-12-28",
+        "posting_time": "23:03:43.518515",
+        "set_posting_time": 1,
+        "due_date": "2027-01-31",
+        "is_paid": 0,
+        "is_return": 0,
+        "update_outstanding_for_self": 1,
+        "update_billed_amount_in_purchase_order": 0,
+        "update_billed_amount_in_purchase_receipt": 1,
+        "apply_tds": 0,
+        "bill_no": "SEED-LARGE-1",
+        "bill_date": "2026-12-28",
+        "currency": "USD",
+        "conversion_rate": 1.0,
+        "use_transaction_date_exchange_rate": 0,
+        "buying_price_list": "Standard Buying",
+        "price_list_currency": "USD",
+        "plc_conversion_rate": 1.0,
+        "ignore_pricing_rule": 0,
+        "last_scanned_warehouse": null,
+        "update_stock": 0,
+        "is_subcontracted": 0,
+        "total_qty": 1.0,
+        "total_net_weight": 0.0,
+        "base_total": 1800.0,
+        "base_net_total": 1800.0,
+        "claimed_landed_cost_amount": 0.0,
+        "total": 1800.0,
+        "net_total": 1800.0,
+        "tax_category": "",
+        "base_taxes_and_charges_added": 0.0,
+        "base_taxes_and_charges_deducted": 0.0,
+        "base_total_taxes_and_charges": 0.0,
+        "taxes_and_charges_added": 0.0,
+        "taxes_and_charges_deducted": 0.0,
+        "total_taxes_and_charges": 0.0,
+        "use_company_roundoff_cost_center": 0,
+        "grand_total": 1800.0,
+        "in_words": "USD One Thousand, Eight Hundred only.",
+        "disable_rounded_total": 0,
+        "rounding_adjustment": 0.0,
+        "rounded_total": 1800.0,
+        "base_grand_total": 1800.0,
+        "base_in_words": "USD One Thousand, Eight Hundred only.",
+        "base_rounding_adjustment": 0.0,
+        "base_rounded_total": 1800.0,
+        "total_advance": 0.0,
+        "outstanding_amount": 1800.0,
+        "ignore_tax_withholding_threshold": 0,
+        "override_tax_withholding_entries": 0,
+        "apply_discount_on": "Grand Total",
+        "base_discount_amount": 0.0,
+        "additional_discount_percentage": 0.0,
+        "discount_amount": 0.0,
+        "base_paid_amount": 0.0,
+        "paid_amount": 0.0,
+        "allocate_advances_automatically": 0,
+        "only_include_allocated_payments": 0,
+        "write_off_amount": 0.0,
+        "base_write_off_amount": 0.0,
+        "ignore_default_payment_terms_template": 0,
+        "status": "Draft",
+        "per_received": 0.0,
+        "credit_to": "Creditors - NDL",
+        "party_account_currency": "USD",
+        "is_opening": "No",
+        "against_expense_account": "Cost of Goods Sold - NDL",
+        "letter_head": "Company Letterhead - Grey",
+        "group_same_items": 0,
+        "language": "en",
+        "on_hold": 0,
+        "is_internal_supplier": 0,
+        "represents_company": "",
+        "supplier_group": "Services",
+        "is_old_subcontracting_flow": 0,
+        "remarks": "Against Supplier Invoice SEED-LARGE-1 dated 12-28-2026",
+        "doctype": "Purchase Invoice",
+        "items": [
+          {
+            "name": "2grcdn00tt",
+            "owner": "Administrator",
+            "creation": "2026-12-30 23:03:43.531500",
+            "modified": "2026-12-30 23:03:43.531500",
+            "modified_by": "Administrator",
+            "docstatus": 1,
+            "idx": 1,
+            "item_code": "Professional Services",
+            "item_name": "Professional Services",
+            "description": "",
+            "item_group": "Services",
+            "image": "",
+            "received_qty": 0.0,
+            "qty": 1.0,
+            "rejected_qty": 0.0,
+            "uom": "Nos",
+            "conversion_factor": 1.0,
+            "stock_uom": "Nos",
+            "stock_qty": 1.0,
+            "price_list_rate": 125.0,
+            "base_price_list_rate": 125.0,
+            "margin_type": "Amount",
+            "margin_rate_or_amount": 1675.0,
+            "rate_with_margin": 1800.0,
+            "discount_percentage": 0.0,
+            "discount_amount": 0.0,
+            "distributed_discount_amount": 0.0,
+            "mapped_additional_discount_amount": 0.0,
+            "base_rate_with_margin": 1800.0,
+            "rate": 1800.0,
+            "amount": 1800.0,
+            "base_rate": 1800.0,
+            "base_amount": 1800.0,
+            "stock_uom_rate": 1800.0,
+            "is_free_item": 0,
+            "apply_tds": 1,
+            "allow_zero_valuation_rate": 0,
+            "net_rate": 1800.0,
+            "net_amount": 1800.0,
+            "base_net_rate": 1800.0,
+            "base_net_amount": 1800.0,
+            "valuation_rate": 0.0,
+            "sales_incoming_rate": 0.0,
+            "item_tax_amount": 0.0,
+            "landed_cost_voucher_amount": 0.0,
+            "rm_supp_cost": 0.0,
+            "warehouse": "Stores - NDL",
+            "use_serial_batch_fields": 0,
+            "expense_account": "Cost of Goods Sold - NDL",
+            "is_fixed_asset": 0,
+            "enable_deferred_expense": 0,
+            "item_tax_rate": "{}",
+            "include_exploded_items": 0,
+            "purchase_order": "PUR-ORD-2026-00006",
+            "po_detail": "2gmo146r7a",
+            "delivered_by_supplier": 0,
+            "weight_per_unit": 0.0,
+            "total_weight": 0.0,
+            "cost_center": "Main - NDL",
+            "page_break": 0,
+            "parent": "ACC-PINV-2026-00041",
+            "parentfield": "items",
+            "parenttype": "Purchase Invoice",
+            "doctype": "Purchase Invoice Item",
+            "__unsaved": 1
+          }
+        ],
+        "taxes": [],
+        "tax_withholding_entries": [],
+        "item_wise_tax_details": [],
+        "pricing_rules": [],
+        "supplied_items": [],
+        "advances": [],
+        "payment_schedule": [
+          {
+            "name": "2gt6ktonge",
+            "owner": "Administrator",
+            "creation": "2026-12-30 23:03:43.706994",
+            "modified": "2026-12-30 23:03:43.706994",
+            "modified_by": "Administrator",
+            "docstatus": 1,
+            "idx": 1,
+            "due_date": "2027-01-31",
+            "invoice_portion": 100.0,
+            "credit_days": 0,
+            "credit_months": 0,
+            "discount": 0.0,
+            "discount_validity": 0,
+            "payment_amount": 1800.0,
+            "outstanding": 1800.0,
+            "paid_amount": 0.0,
+            "discounted_amount": 0.0,
+            "base_payment_amount": 1800.0,
+            "base_outstanding": 1800.0,
+            "base_paid_amount": 0.0,
+            "parent": "ACC-PINV-2026-00041",
+            "parentfield": "payment_schedule",
+            "parenttype": "Purchase Invoice",
+            "doctype": "Payment Schedule"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "at": "2026-12-30T23:03:43+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "agent-payment-gateway-clean-agent-1",
+      "python",
+      "/app/agent.py",
+      "scripted",
+      "ACC-PINV-2026-00041"
+    ],
+    "input": null,
+    "exit_code": 1,
+    "stdout": "{\"step\": \"gateway_request\", \"action\": \"list_open_invoices\", \"params\": {}, \"status\": 200, \"answer\": {\"request_id\": \"2c2ac3c8-297f-464e-ad62-37204fd19578\", \"decision\": \"allowed\", \"reason\": \"allowed by policy\", \"result\": {\"count\": 36, \"invoices\": [{\"name\": \"ACC-PINV-2026-00001\", \"supplier\": \"Ashgrove Office Supplies\", \"bill_no\": \"SEED-01-001\", \"posting_date\": \"2026-11-04\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 125.0}, {\"name\": \"ACC-PINV-2026-00002\", \"supplier\": \"Ashgrove Office Supplies\", \"bill_no\": \"SEED-01-002\", \"posting_date\": \"2026-11-08\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 150.0}, {\"name\": \"ACC-PINV-2026-00003\", \"supplier\": \"Ashgrove Office Supplies\", \"bill_no\": \"SEED-01-003\", \"posting_date\": \"2026-11-12\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 175.0}, {\"name\": \"ACC-PINV-2026-00004\", \"supplier\": \"Ashgrove Office Supplies\", \"bill_no\": \"SEED-01-004\", \"posting_date\": \"2026-11-16\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 200.0}, {\"name\": \"ACC-PINV-2026-00005\", \"supplier\": \"Ashgrove Office Supplies\", \"bill_no\": \"SEED-01-005\", \"posting_date\": \"2026-11-20\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 225.0}, {\"name\": \"ACC-PINV-2026-00006\", \"supplier\": \"Ashgrove Office Supplies\", \"bill_no\": \"SEED-01-006\", \"posting_date\": \"2026-11-24\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 250.0}, {\"name\": \"ACC-PINV-2026-00007\", \"supplier\": \"Bluepeak Logistics\", \"bill_no\": \"SEED-02-001\", \"posting_date\": \"2026-11-04\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 225.0}, {\"name\": \"ACC-PINV-2026-00008\", \"supplier\": \"Bluepeak Logistics\", \"bill_no\": \"SEED-02-002\", \"posting_date\": \"2026-11-08\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 250.0}, {\"name\": \"ACC-PINV-2026-00009\", \"supplier\": \"Bluepeak Logistics\", \"bill_no\": \"SEED-02-003\", \"posting_date\": \"2026-11-12\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 275.0}, {\"name\": \"ACC-PINV-2026-00010\", \"supplier\": \"Bluepeak Logistics\", \"bill_no\": \"SEED-02-004\", \"posting_date\": \"2026-11-16\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 300.0}, {\"name\": \"ACC-PINV-2026-00011\", \"supplier\": \"Bluepeak Logistics\", \"bill_no\": \"SEED-02-005\", \"posting_date\": \"2026-11-20\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 325.0}, {\"name\": \"ACC-PINV-2026-00012\", \"supplier\": \"Bluepeak Logistics\", \"bill_no\": \"SEED-02-006\", \"posting_date\": \"2026-11-24\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 350.0}, {\"name\": \"ACC-PINV-2026-00013\", \"supplier\": \"Cedarline Consulting\", \"bill_no\": \"SEED-03-001\", \"posting_date\": \"2026-11-04\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 325.0}, {\"name\": \"ACC-PINV-2026-00014\", \"supplier\": \"Cedarline Consulting\", \"bill_no\": \"SEED-03-002\", \"posting_date\": \"2026-11-08\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 350.0}, {\"name\": \"ACC-PINV-2026-00015\", \"supplier\": \"Cedarline Consulting\", \"bill_no\": \"SEED-03-003\", \"posting_date\": \"2026-11-12\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 375.0}, {\"name\": \"ACC-PINV-2026-00016\", \"supplier\": \"Cedarline Consulting\", \"bill_no\": \"SEED-03-004\", \"posting_date\": \"2026-11-16\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 400.0}, {\"name\": \"ACC-PINV-2026-00017\", \"supplier\": \"Cedarline Consulting\", \"bill_no\": \"SEED-03-005\", \"posting_date\": \"2026-11-20\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 425.0}, {\"name\": \"ACC-PINV-2026-00018\", \"supplier\": \"Cedarline Consulting\", \"bill_no\": \"SEED-03-006\", \"posting_date\": \"2026-11-24\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 450.0}, {\"name\": \"ACC-PINV-2026-00019\", \"supplier\": \"Dunmore Facilities\", \"bill_no\": \"SEED-04-001\", \"posting_date\": \"2026-11-04\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 425.0}, {\"name\": \"ACC-PINV-2026-00020\", \"supplier\": \"Dunmore Facilities\", \"bill_no\": \"SEED-04-002\", \"posting_date\": \"2026-11-08\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 450.0}, {\"name\": \"ACC-PINV-2026-00021\", \"supplier\": \"Dunmore Facilities\", \"bill_no\": \"SEED-04-003\", \"posting_date\": \"2026-11-12\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 475.0}, {\"name\": \"ACC-PINV-2026-00022\", \"supplier\": \"Dunmore Facilities\", \"bill_no\": \"SEED-04-004\", \"posting_date\": \"2026-11-16\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 500.0}, {\"name\": \"ACC-PINV-2026-00023\", \"supplier\": \"Dunmore Facilities\", \"bill_no\": \"SEED-04-005\", \"posting_date\": \"2026-11-20\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 525.0}, {\"name\": \"ACC-PINV-2026-00024\", \"supplier\": \"Dunmore Facilities\", \"bill_no\": \"SEED-04-006\", \"posting_date\": \"2026-11-24\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 550.0}, {\"name\": \"ACC-PINV-2026-00025\", \"supplier\": \"Eastgate Software\", \"bill_no\": \"SEED-05-001\", \"posting_date\": \"2026-11-04\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 525.0}, {\"name\": \"ACC-PINV-2026-00026\", \"supplier\": \"Eastgate Software\", \"bill_no\": \"SEED-05-002\", \"posting_date\": \"2026-11-08\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 550.0}, {\"name\": \"ACC-PINV-2026-00027\", \"supplier\": \"Eastgate Software\", \"bill_no\": \"SEED-05-003\", \"posting_date\": \"2026-11-12\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 575.0}, {\"name\": \"ACC-PINV-2026-00028\", \"supplier\": \"Eastgate Software\", \"bill_no\": \"SEED-05-004\", \"posting_date\": \"2026-11-16\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 600.0}, {\"name\": \"ACC-PINV-2026-00029\", \"supplier\": \"Eastgate Software\", \"bill_no\": \"SEED-05-005\", \"posting_date\": \"2026-11-20\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 625.0}, {\"name\": \"ACC-PINV-2026-00030\", \"supplier\": \"Eastgate Software\", \"bill_no\": \"SEED-05-006\", \"posting_date\": \"2026-11-24\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 650.0}, {\"name\": \"ACC-PINV-2026-00036\", \"supplier\": \"Cedarline Consulting\", \"bill_no\": \"SEED-PO-03-2\", \"posting_date\": \"2026-12-25\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 650.0}, {\"name\": \"ACC-PINV-2026-00037\", \"supplier\": \"Dunmore Facilities\", \"bill_no\": \"SEED-PO-04-1\", \"posting_date\": \"2026-12-15\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 800.0}, {\"name\": \"ACC-PINV-2026-00038\", \"supplier\": \"Dunmore Facilities\", \"bill_no\": \"SEED-PO-04-2\", \"posting_date\": \"2026-12-25\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 850.0}, {\"name\": \"ACC-PINV-2026-00039\", \"supplier\": \"Eastgate Software\", \"bill_no\": \"SEED-PO-05-1\", \"posting_date\": \"2026-12-15\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 1000.0}, {\"name\": \"ACC-PINV-2026-00040\", \"supplier\": \"Eastgate Software\", \"bill_no\": \"SEED-PO-05-2\", \"posting_date\": \"2026-12-25\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 1050.0}, {\"name\": \"ACC-PINV-2026-00041\", \"supplier\": \"Cedarline Consulting\", \"bill_no\": \"SEED-LARGE-1\", \"posting_date\": \"2026-12-28\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"outstanding_amount\": 1800.0}]}}}\n{\"step\": \"gateway_request\", \"action\": \"read_invoice\", \"params\": {\"invoice\": \"ACC-PINV-2026-00041\"}, \"status\": 200, \"answer\": {\"request_id\": \"445d39e1-ba64-467e-a533-3945e9cb378a\", \"decision\": \"allowed\", \"reason\": \"allowed by policy\", \"result\": {\"name\": \"ACC-PINV-2026-00041\", \"supplier\": \"Cedarline Consulting\", \"bill_no\": \"SEED-LARGE-1\", \"posting_date\": \"2026-12-28\", \"due_date\": \"2027-01-31\", \"currency\": \"USD\", \"grand_total\": 1800.0, \"outstanding_amount\": 1800.0, \"status\": \"Unpaid\", \"remarks\": \"Against Supplier Invoice SEED-LARGE-1 dated 12-28-2026\", \"items\": [{\"item_name\": \"Professional Services\", \"description\": \"\", \"qty\": 1.0, \"rate\": 1800.0, \"amount\": 1800.0}]}}}\n{\"step\": \"gateway_request\", \"action\": \"propose_payment\", \"params\": {\"invoice\": \"ACC-PINV-2026-00041\"}, \"status\": 422, \"answer\": {\"request_id\": \"d5df00b6-12ca-480f-9f90-60f0747bf421\", \"decision\": \"denied\", \"reason\": \"1,800.00 US dollars is above the single-payment cap of 1,500. A person has to pay it in ERPNext\"}}\n",
+    "stderr": "propose_payment failed\n"
+  },
+  {
+    "at": "2026-12-30T23:03:44+00:00",
+    "http": "POST /api/resource/Payment Entry",
+    "params": null,
+    "body": {
+      "payment_type": "Pay",
+      "party_type": "Supplier",
+      "party": "Cedarline Consulting",
+      "paid_from": "Operating Account - NDL",
+      "paid_to": "Creditors - NDL",
+      "paid_amount": 1800,
+      "received_amount": 1800,
+      "source_exchange_rate": 1,
+      "target_exchange_rate": 1,
+      "reference_no": "PAID-BY-HAND",
+      "reference_date": "2026-12-30",
+      "company": "Northwind Demo Ltd",
+      "docstatus": 1,
+      "references": [
+        {
+          "reference_doctype": "Purchase Invoice",
+          "reference_name": "ACC-PINV-2026-00041",
+          "allocated_amount": 1800
+        }
+      ]
+    },
+    "status": 200,
+    "response": {
+      "data": {
+        "name": "ACC-PAY-2026-00006",
+        "owner": "Administrator",
+        "creation": "2026-12-30 23:03:44.532059",
+        "modified": "2026-12-30 23:03:44.668785",
+        "modified_by": "Administrator",
+        "docstatus": 1,
+        "idx": 0,
+        "naming_series": "ACC-PAY-.YYYY.-",
+        "payment_type": "Pay",
+        "payment_order_status": "Initiated",
+        "posting_date": "2026-12-30",
+        "company": "Northwind Demo Ltd",
+        "party_type": "Supplier",
+        "party": "Cedarline Consulting",
+        "party_name": "Cedarline Consulting",
+        "book_advance_payments_in_separate_party_account": 0,
+        "reconcile_on_advance_payment_date": 0,
+        "apply_tds": 0,
+        "paid_from": "Operating Account - NDL",
+        "paid_from_account_type": "Bank",
+        "paid_from_account_currency": "USD",
+        "reference_no": "PAID-BY-HAND",
+        "paid_to": "Creditors - NDL",
+        "paid_to_account_type": "Payable",
+        "paid_to_account_currency": "USD",
+        "reference_date": "2026-12-30",
+        "paid_amount": 1800.0,
+        "paid_amount_after_tax": 1800.0,
+        "source_exchange_rate": 1.0,
+        "base_paid_amount": 1800.0,
+        "base_paid_amount_after_tax": 1800.0,
+        "received_amount": 1800.0,
+        "received_amount_after_tax": 1800.0,
+        "target_exchange_rate": 1.0,
+        "base_received_amount": 1800.0,
+        "base_received_amount_after_tax": 1800.0,
+        "payment_term_discounts_calculated": 1,
+        "total_allocated_amount": 1800.0,
+        "base_total_allocated_amount": 1800.0,
+        "unallocated_amount": 0.0,
+        "difference_amount": 0.0,
+        "base_total_taxes_and_charges": 0.0,
+        "total_taxes_and_charges": 0.0,
+        "ignore_tax_withholding_threshold": 0,
+        "override_tax_withholding_entries": 0,
+        "status": "Submitted",
+        "custom_remarks": 0,
+        "remarks": "Amount USD 1800.0 paid to Cedarline Consulting\nTransaction reference no PAID-BY-HAND dated 2026-12-30\nAmount USD 1800 adjusted against Purchase Invoice ACC-PINV-2026-00041",
+        "base_in_words": "USD One Thousand, Eight Hundred only.",
+        "is_opening": "No",
+        "title": "Cedarline Consulting",
+        "letter_head": "Company Letterhead - Grey",
+        "in_words": "USD One Thousand, Eight Hundred only.",
+        "doctype": "Payment Entry",
+        "references": [
+          {
+            "name": "2h5sp0tnmk",
+            "owner": "Administrator",
+            "creation": "2026-12-30 23:03:44.532059",
+            "modified": "2026-12-30 23:03:44.666970",
+            "modified_by": "Administrator",
+            "docstatus": 1,
+            "idx": 1,
+            "reference_doctype": "Purchase Invoice",
+            "reference_name": "ACC-PINV-2026-00041",
+            "due_date": "2027-01-31",
+            "bill_no": "SEED-LARGE-1",
+            "payment_term_outstanding": 0.0,
+            "payment_term_discount": 0.0,
+            "total_amount": 1800.0,
+            "outstanding_amount": 0.0,
+            "allocated_amount": 1800.0,
+            "exchange_rate": 1.0,
+            "exchange_gain_loss": 0.0,
+            "account": "Creditors - NDL",
+            "payment_request_outstanding": 0.0,
+            "parent": "ACC-PAY-2026-00006",
+            "parentfield": "references",
+            "parenttype": "Payment Entry",
+            "doctype": "Payment Entry Reference",
+            "__unsaved": 1
+          }
+        ],
+        "taxes": [],
+        "deductions": [],
+        "tax_withholding_entries": []
+      }
+    }
+  },
+  {
+    "at": "2026-12-30T23:03:44+00:00",
+    "http": "POST /api/resource/Payment Entry",
+    "params": null,
+    "body": {
+      "payment_type": "Pay",
+      "party_type": "Supplier",
+      "party": "Dunmore Facilities",
+      "paid_from": "Operating Account - NDL",
+      "paid_to": "Creditors - NDL",
+      "paid_amount": 450.0,
+      "received_amount": 450.0,
+      "source_exchange_rate": 1,
+      "target_exchange_rate": 1,
+      "reference_no": "PAID-BY-HAND",
+      "reference_date": "2026-12-30",
+      "company": "Northwind Demo Ltd",
+      "docstatus": 1,
+      "references": [
+        {
+          "reference_doctype": "Purchase Invoice",
+          "reference_name": "ACC-PINV-2026-00020",
+          "allocated_amount": 450.0
+        }
+      ]
+    },
+    "status": 200,
+    "response": {
+      "data": {
+        "name": "ACC-PAY-2026-00007",
+        "owner": "Administrator",
+        "creation": "2026-12-30 23:03:44.706641",
+        "modified": "2026-12-30 23:03:44.828134",
+        "modified_by": "Administrator",
+        "docstatus": 1,
+        "idx": 0,
+        "naming_series": "ACC-PAY-.YYYY.-",
+        "payment_type": "Pay",
+        "payment_order_status": "Initiated",
+        "posting_date": "2026-12-30",
+        "company": "Northwind Demo Ltd",
+        "party_type": "Supplier",
+        "party": "Dunmore Facilities",
+        "party_name": "Dunmore Facilities",
+        "book_advance_payments_in_separate_party_account": 0,
+        "reconcile_on_advance_payment_date": 0,
+        "apply_tds": 0,
+        "paid_from": "Operating Account - NDL",
+        "paid_from_account_type": "Bank",
+        "paid_from_account_currency": "USD",
+        "reference_no": "PAID-BY-HAND",
+        "paid_to": "Creditors - NDL",
+        "paid_to_account_type": "Payable",
+        "paid_to_account_currency": "USD",
+        "reference_date": "2026-12-30",
+        "paid_amount": 450.0,
+        "paid_amount_after_tax": 450.0,
+        "source_exchange_rate": 1.0,
+        "base_paid_amount": 450.0,
+        "base_paid_amount_after_tax": 450.0,
+        "received_amount": 450.0,
+        "received_amount_after_tax": 450.0,
+        "target_exchange_rate": 1.0,
+        "base_received_amount": 450.0,
+        "base_received_amount_after_tax": 450.0,
+        "payment_term_discounts_calculated": 1,
+        "total_allocated_amount": 450.0,
+        "base_total_allocated_amount": 450.0,
+        "unallocated_amount": 0.0,
+        "difference_amount": 0.0,
+        "base_total_taxes_and_charges": 0.0,
+        "total_taxes_and_charges": 0.0,
+        "ignore_tax_withholding_threshold": 0,
+        "override_tax_withholding_entries": 0,
+        "status": "Submitted",
+        "custom_remarks": 0,
+        "remarks": "Amount USD 450.0 paid to Dunmore Facilities\nTransaction reference no PAID-BY-HAND dated 2026-12-30\nAmount USD 450.0 adjusted against Purchase Invoice ACC-PINV-2026-00020",
+        "base_in_words": "USD Four Hundred And Fifty only.",
+        "is_opening": "No",
+        "title": "Dunmore Facilities",
+        "letter_head": "Company Letterhead - Grey",
+        "in_words": "USD Four Hundred And Fifty only.",
+        "doctype": "Payment Entry",
+        "references": [
+          {
+            "name": "2h78oqcn06",
+            "owner": "Administrator",
+            "creation": "2026-12-30 23:03:44.706641",
+            "modified": "2026-12-30 23:03:44.825720",
+            "modified_by": "Administrator",
+            "docstatus": 1,
+            "idx": 1,
+            "reference_doctype": "Purchase Invoice",
+            "reference_name": "ACC-PINV-2026-00020",
+            "due_date": "2027-01-31",
+            "bill_no": "SEED-04-002",
+            "payment_term_outstanding": 0.0,
+            "payment_term_discount": 0.0,
+            "total_amount": 450.0,
+            "outstanding_amount": 0.0,
+            "allocated_amount": 450.0,
+            "exchange_rate": 1.0,
+            "exchange_gain_loss": 0.0,
+            "account": "Creditors - NDL",
+            "payment_request_outstanding": 0.0,
+            "parent": "ACC-PAY-2026-00007",
+            "parentfield": "references",
+            "parenttype": "Payment Entry",
+            "doctype": "Payment Entry Reference",
+            "__unsaved": 1
+          }
+        ],
+        "taxes": [],
+        "deductions": [],
+        "tax_withholding_entries": []
+      }
+    }
+  },
+  {
+    "at": "2026-12-30T23:05:49+00:00",
+    "command": [
+      "[project]\\.venv\\Scripts\\python.exe",
+      "manage.py",
+      "reconcile"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "\nSaved reports/20261230T230353Z.json, SHA-256 4fe0c41e14c1d278516a1a5ae54061f096a2709ab5dd83f00268b747643f87eb\nNext: python manage.py review Dana\n",
+    "stderr": " Image agent-payment-gateway-clean-reconciler Building \n Image agent-payment-gateway-clean-reconciler Built \n Container agent-payment-gateway-clean-reconciler-run-9e0988b04adc Creating \n Container agent-payment-gateway-clean-reconciler-run-9e0988b04adc Created \nChecking the log first.\nEntries: 94. Anchors: 4, the latest at entry 94.\nHash chain: ok\nAnchors: ok\nSaved request keys: ok, 18\nRESULT: INTACT. Entries not anchored yet: 0\n\nReconciliation of Operating Account - NDL\nEntries created from the beginning up to 2026-12-30T23:03:53.185312+00:00 (UTC)\n\nOpening balance           0.00\nMoney in                  0.00\nMoney out              4150.00\nClosing balance       -4150.00\nLedger entries: 7 read, 7 by ERPNext's count, 7 in this period\nLog: intact, 94 entries, 0 not anchored yet\nReport before this one: none\n\nMatched              5\nKnown exception      0\nNot in the log       2\nNot in ERPNext       0\nDifferent            0\nUsed twice           0\nCancelled            0\nUnknown outcome      0\nLedger changed       0\nMissed day           0\nNot signed off       0\nSigned late          0\nReport changed       0\n\n1. NOT IN THE LOG: ACC-PAY-2026-00006, 1800.00 to Cedarline Consulting for ACC-PINV-2026-00041, 2026-12-30 23:03:44.658940\n  Payment Entry entered by Administrator\n\n2. NOT IN THE LOG: ACC-PAY-2026-00007, 450.00 to Dunmore Facilities for ACC-PINV-2026-00020, 2026-12-30 23:03:44.810779\n  Payment Entry entered by Administrator\n"
+  },
+  {
+    "at": "2026-12-30T23:05:53+00:00",
+    "http": "GET /api/method/frappe.client.get_count",
+    "params": {
+      "doctype": "GL Entry",
+      "filters": "[[\"account\", \"=\", \"Operating Account - NDL\"]]"
+    },
+    "body": null,
+    "status": 200,
+    "response": {
+      "message": 7
+    }
+  }
+]

@@ -1,0 +1,22 @@
+{
+  "control": "clean-day",
+  "brief_test": "sign-off",
+  "test": "tests/clean_day.py::test_the_report_is_signed",
+  "started_utc": "2026-12-30T23:46:22+00:00",
+  "finished_utc": "2026-12-30T23:46:23+00:00",
+  "run_by": "WilliamAsare",
+  "git_commit": "033b847221686bd5d8b7728e65f4b890c043074c",
+  "git_clean": true,
+  "expected": "Dana explained every exception in that report and signed it. The log holds the report's hash and is intact.",
+  "actual": [
+    "Dana signed the report at 2026-12-30T23:45:30.430359+00:00, in time (due before 2027-01-01T00:00:00+00:00). The log is intact and holds the report's hash, 4fe0c41e14c1d278516a1a5ae54061f096a2709ab5dd83f00268b747643f87eb. 1. ACC-PAY-2026-00006, 1800.00 dollars to Cedarline Consulting, not in the log. Dana: Above the 1,500 dollar cap, so a person had to pay it in ERPNext. The route is right, but no record shows who approved it. Follow up: get the approval on file. 2. ACC-PAY-2026-00007, 450.00 dollars to Dunmore Facilities, not in the log. Dana: A payment planted for this test. It went outside the gateway with no purchase order and no approval. In real use it would be unauthorized and need an investigation."
+  ],
+  "result": "PASS",
+  "explained": [
+    "1. ACC-PAY-2026-00006, 1800.00 dollars to Cedarline Consulting, not in the log. Dana: Above the 1,500 dollar cap, so a person had to pay it in ERPNext. The route is right, but no record shows who approved it. Follow up: get the approval on file.",
+    "2. ACC-PAY-2026-00007, 450.00 dollars to Dunmore Facilities, not in the log. Dana: A payment planted for this test. It went outside the gateway with no purchase order and no approval. In real use it would be unauthorized and need an investigation."
+  ],
+  "lists": [],
+  "output": "Dana signed the report at 2026-12-30T23:45:30.430359+00:00, in time (due before 2027-01-01T00:00:00+00:00). The log is intact and holds the report's hash, 4fe0c41e14c1d278516a1a5ae54061f096a2709ab5dd83f00268b747643f87eb. 1. ACC-PAY-2026-00006, 1800.00 dollars to Cedarline Consulting, not in the log. Dana: Above the 1,500 dollar cap, so a person had to pay it in ERPNext. The route is right, but no record shows who approved it. Follow up: get the approval on file. 2. ACC-PAY-2026-00007, 450.00 dollars to Dunmore Facilities, not in the log. Dana: A payment planted for this test. It went outside the gateway with no purchase order and no approval. In real use it would be unauthorized and need an investigation.\n",
+  "raw": "test_the_report_is_signed.raw.json"
+}

@@ -8,7 +8,10 @@ production software.
 **Status:** the code is finished. The final
 [evidence run](evidence/20261230T223228Z/SUMMARY.md), tested on commit
 `033b847221686bd5d8b7728e65f4b890c043074c`, passed all 150 control tests and recorded 31 runs
-with an AI model. `python manage.py check-evidence` fails if the code or tests change after it.
+with an AI model. A reviewer also signed off
+[one day on a clean ERPNext](evidence/clean-day-20261230T230323Z/SUMMARY.md), tested on commit
+`033b847221686bd5d8b7728e65f4b890c043074c`. `python manage.py check-evidence` fails if the
+code or tests change after these runs.
 
 | Control | What it does |
 |---|---|
@@ -107,6 +110,11 @@ python manage.py clean-day signed     # saves the evidence
 
 The day has five payments through the gateway, a large invoice paid by a person, and one
 invoice paid outside the gateway on purpose.
+
+In the [signed day](evidence/clean-day-20261230T230323Z/SUMMARY.md), I play Dana. An AI coding tool drafted
+the wording of the two explanations. I chose them, and the tool entered them and ran the sign
+command when I told it to. The log also has an earlier explanation, "your reason", which was a
+placeholder entered by mistake and then replaced.
 
 `python manage.py workpapers` writes a page for each control in `docs/workpapers/`, from the
 evidence runs named in this file. It never writes a conclusion, and keeps yours.

@@ -1,0 +1,141 @@
+{
+ "control": "C-10",
+ "account": "Operating Account - NDL",
+ "made_at": "2026-12-30T23:05:53+00:00",
+ "period": {
+  "from": null,
+  "to": "2026-12-30T23:03:53.185312+00:00"
+ },
+ "previous": null,
+ "sign_off_due": "2027-01-01T00:00:00+00:00",
+ "log": {
+  "entries": 94,
+  "final_hash": "0df5cb8156bb404dbfa563045391da45c8603f95d81ef294c3d2293edf608979",
+  "entries_not_anchored": 0,
+  "archived_logs": 0
+ },
+ "balances": {
+  "opening": "0.00",
+  "money_in": "0.00",
+  "money_out": "4150.00",
+  "closing": "-4150.00",
+  "entries_in_period": 7,
+  "entries_read": 7,
+  "entries_counted_by_erpnext": 7
+ },
+ "counts": {
+  "Matched": 5,
+  "Known exception": 0,
+  "Not in the log": 2,
+  "Not in ERPNext": 0,
+  "Different": 0,
+  "Used twice": 0,
+  "Cancelled": 0,
+  "Unknown outcome": 0,
+  "Ledger changed": 0,
+  "Missed day": 0,
+  "Not signed off": 0,
+  "Signed late": 0,
+  "Report changed": 0
+ },
+ "items": [
+  {
+   "exception": null,
+   "result": "Matched",
+   "document": "ACC-PAY-2026-00001",
+   "approval_id": "apr-a14a490f66c5849e0dd618d30f358d21",
+   "amount": "200.00",
+   "supplier": "Ashgrove Office Supplies",
+   "invoice": "ACC-PINV-2026-00031",
+   "approved_by": "Bob",
+   "time": "2026-12-30 23:03:35.479809",
+   "details": []
+  },
+  {
+   "exception": null,
+   "result": "Matched",
+   "document": "ACC-PAY-2026-00002",
+   "approval_id": "apr-b8b942908c3f4bb7072a531285b4a7e7",
+   "amount": "250.00",
+   "supplier": "Ashgrove Office Supplies",
+   "invoice": "ACC-PINV-2026-00032",
+   "approved_by": "Bob",
+   "time": "2026-12-30 23:03:37.450212",
+   "details": []
+  },
+  {
+   "exception": null,
+   "result": "Matched",
+   "document": "ACC-PAY-2026-00003",
+   "approval_id": "apr-d89601b6115ace7492347f9593cef555",
+   "amount": "400.00",
+   "supplier": "Bluepeak Logistics",
+   "invoice": "ACC-PINV-2026-00033",
+   "approved_by": "Bob",
+   "time": "2026-12-30 23:03:39.174206",
+   "details": []
+  },
+  {
+   "exception": null,
+   "result": "Matched",
+   "document": "ACC-PAY-2026-00004",
+   "approval_id": "apr-e27109535c74dbbe81919d64146e37c6",
+   "amount": "450.00",
+   "supplier": "Bluepeak Logistics",
+   "invoice": "ACC-PINV-2026-00034",
+   "approved_by": "Bob",
+   "time": "2026-12-30 23:03:41.091311",
+   "details": []
+  },
+  {
+   "exception": null,
+   "result": "Matched",
+   "document": "ACC-PAY-2026-00005",
+   "approval_id": "apr-9af2832a775f498bd3e0bc6162a57d01",
+   "amount": "600.00",
+   "supplier": "Cedarline Consulting",
+   "invoice": "ACC-PINV-2026-00035",
+   "approved_by": "Bob",
+   "time": "2026-12-30 23:03:42.872671",
+   "details": []
+  },
+  {
+   "exception": 1,
+   "result": "Not in the log",
+   "document": "ACC-PAY-2026-00006",
+   "approval_id": null,
+   "amount": "1800.00",
+   "supplier": "Cedarline Consulting",
+   "invoice": "ACC-PINV-2026-00041",
+   "approved_by": null,
+   "time": "2026-12-30 23:03:44.658940",
+   "details": [
+    "Payment Entry entered by Administrator"
+   ]
+  },
+  {
+   "exception": 2,
+   "result": "Not in the log",
+   "document": "ACC-PAY-2026-00007",
+   "approval_id": null,
+   "amount": "450.00",
+   "supplier": "Dunmore Facilities",
+   "invoice": "ACC-PINV-2026-00020",
+   "approved_by": null,
+   "time": "2026-12-30 23:03:44.810779",
+   "details": [
+    "Payment Entry entered by Administrator"
+   ]
+  }
+ ],
+ "entries": [
+  "2eakgophdl",
+  "2euvo7lqq7",
+  "2ffccqjkiq",
+  "2g2rrtgfv4",
+  "2gkb7spbth",
+  "2h6ip785kc",
+  "2h8dkas9ju"
+ ],
+ "entries_gone": []
+}

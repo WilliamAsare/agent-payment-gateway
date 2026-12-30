@@ -1,0 +1,6 @@
+exit code 0
+Entries: 112. Anchors: 45, the latest at entry 112.
+Hash chain: ok
+Anchors: ok
+Saved request keys: ok, 18
+RESULT: INTACT. Entries not anchored yet: 0
