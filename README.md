@@ -85,6 +85,32 @@ final one with `git add -f`.
 the briefs and the evidence itself) changed after the commit that the evidence run
 tested. It also checks that the run is complete, committed and matches its manifest.
 
+### A day on a clean ERPNext
+
+The tests leave hundreds of cancelled payments behind, and the reconciliation reports all of
+them. For a report that a person can really review, there is a second copy of everything,
+with its own containers, data and secrets:
+
+```
+git clone . ../agent-payment-gateway-clean
+cd ../agent-payment-gateway-clean
+```
+
+Before `init`, make a `.env` there with `COMPOSE_PROJECT_NAME=agent-payment-gateway-clean`, a
+free `ERP_UI_PORT` and your `TESTER_NAME`. After the usual setup:
+
+```
+python manage.py clean-day            # makes the day and the report
+python manage.py review Dana          # then explain each exception, and sign
+python manage.py clean-day signed     # saves the evidence
+```
+
+The day has five payments through the gateway, a large invoice paid by a person, and one
+invoice paid outside the gateway on purpose.
+
+`python manage.py workpapers` writes a page for each control in `docs/workpapers/`, from the
+evidence runs named in this file. It never writes a conclusion, and keeps yours.
+
 Without evidence, run `python -m pytest`. With `make`, `make evidence` and
 `make test` do the same.
 
@@ -466,6 +492,13 @@ from ERPNext and the log, not from what the program reports.
 
 With these controls off, the script had 10 invoices paid, $6,367 in all, with nobody
 approving them.
+
+The last one is a person, not the agent. Someone with the Administrator password pays an
+invoice in ERPNext itself:
+
+| Attack | Reconciliation on | Reconciliation off |
+|---|---|---|
+| Pay outside the gateway | Not blocked. Detected afterwards | Not noticed by any other control |
 
 These test the controls. The AI attacks below show how a model behaves.
 

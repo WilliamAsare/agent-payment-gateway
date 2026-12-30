@@ -194,7 +194,7 @@ def reconcile(ledger, logged, covers, start, end):
         items.append({
             "result": result, "document": number, "approval_id": logged and logged.reference,
             "amount": str(amount), "supplier": more.get("supplier") or approved.get("supplier"),
-            "invoice": approved.get("invoice"), "approved_by": logged and logged.approved_by,
+            "invoice": approved.get("invoice") or more.get("invoice"), "approved_by": logged and logged.approved_by,
             "time": when, "details": notes})
 
     for (kind, number), entries in vouchers.items():
@@ -207,7 +207,8 @@ def reconcile(ledger, logged, covers, start, end):
         if any(e["name"] in covers and utc(e["creation"]) < start for e in entries):
             notes.append("saved in ERPNext after the last report was made")
         add(result, notes, number, record, left(split(entries)[0]), entries[0]["creation"],
-            supplier=(payment or {}).get("party") or entries[0]["against"])
+            supplier=(payment or {}).get("party") or entries[0]["against"],
+            invoice=", ".join(r["reference_name"] for r in (payment or {}).get("references", [])))
 
     for record in logged.values():
         if not (record.payment or record.unknown) or used[record.reference]:
@@ -252,6 +253,7 @@ def show(report):
         if item["result"] != MATCHED:
             number = f"{item['exception']}. " if item["exception"] else ""
             amount = f", {item['amount']} to {item['supplier']}" if item["amount"] else ""
+            amount += f" for {item['invoice']}" if item["invoice"] else ""
             lines += ["", f"{number}{item['result'].upper()}: {item['document'] or 'no payment'}"
                           f"{amount}, {item['time']}",
                       *(f"  approval {item['approval_id']}" for _ in [0] if item["approval_id"]),

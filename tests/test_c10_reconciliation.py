@@ -661,7 +661,8 @@ def test_12_a_large_invoice_paid_by_a_person(tokens, env, admin, make_invoice, c
     assert report["items"][0]["amount"] == "1800.00"
 
     before = review_tool(own_gateway, env, path, "report")
-    assert f"1. Not in the log: {name}, 1800.00" in before.stdout, before.stderr
+    assert (f"1. Not in the log: {name}, 1800.00 to {SUPPLIERS[0]} for {invoice}, "
+            in before.stdout), before.stderr
     assert "OPEN: needs an explanation" in before.stdout and "1 open" in before.stdout
     early = review_tool(own_gateway, env, path, "sign-report")
     assert early.returncode == 1 and "no explanation yet for exception 1" in early.stderr

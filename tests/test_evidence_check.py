@@ -78,6 +78,21 @@ def test_changed_code_or_tests_need_a_new_evidence_run(repo):
            "were reported.")
 
 
+def test_every_run_that_the_readme_names_is_checked(repo):
+    root, write, commit, git = repo
+    second = RUN.replace("/", "/clean-day-")
+    readme = (root / "README.md").read_text(encoding="utf-8")
+    for name in ("SUMMARY.md", "MANIFEST.sha256"):
+        write(f"{second}/{name}", (root / RUN / name).read_text(encoding="utf-8"))
+    write("README.md", readme + readme.replace(RUN, second))
+    commit()
+    assert [r for r, _ in manage.named_runs(root)] == [RUN, second]
+    assert manage.evidence_problems(root) == []
+    write(f"{second}/SUMMARY.md", "changed\n")
+    commit()
+    assert "the evidence files don't match their manifest" in manage.evidence_problems(root)
+
+
 def test_evidence_that_does_not_support_the_readme(repo):
     root, write, commit, git = repo
     readme = (root / "README.md").read_text(encoding="utf-8")

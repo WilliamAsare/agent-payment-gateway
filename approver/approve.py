@@ -107,6 +107,8 @@ def show_report(text, review):
     still_open = 0
     for item in (i for i in report["items"] if i["exception"] is not None):
         amount = f", {item['amount']} to {visible(item['supplier'])}" if item["amount"] else ""
+        if item["invoice"]:
+            amount += f" for {visible(item['invoice'])}"
         print(f"\n{item['exception']}. {item['result']}: {visible(item['document'])}{amount}, "
               f"{item['time']}")
         for detail in item["details"]:

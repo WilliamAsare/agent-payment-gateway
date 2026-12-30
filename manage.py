@@ -7,6 +7,9 @@ ui-down      stop the browser proxy
 seed         load the fake data and the two service users (safe to repeat)
 permissions  save the service users' effective ERPNext permissions as evidence
 evidence     run every test and save the evidence (--no-attacks: skip the AI model)
+clean-day    on a clean copy only: make a day's payments and a report for Dana to sign.
+             Then `clean-day signed` saves the evidence
+workpapers   write docs/workpapers/ from the evidence runs that the README names
 check-evidence  fail if code or tests changed after the evidence run in the README
 agent        run the agent: `agent scripted [invoice]` or `agent model "<task>"`
 approvals    act as a person: `approvals Bob list|show|approve|reject|pay [ID] [code]`
@@ -64,6 +67,11 @@ def read_env():
     return dict(
         line.split("=", 1) for line in lines if "=" in line and not line.startswith("#")
     )
+
+
+# A clean copy in another folder has its own name in .env, so its own containers and data.
+PROJECT = (read_env() if ENV_FILE.exists() else {}).get(
+    "COMPOSE_PROJECT_NAME", "agent-payment-gateway")
 
 
 def init():
@@ -256,11 +264,56 @@ def unfinished():
     verifier("unfinished.py")
 
 
+def save_text(out, name, text):
+    from evidence import redact
+
+    (out / name).write_text(redact(text).rstrip() + "\n", encoding="utf-8", newline="\n")
+
+
+def run_tests(out, name, *args):
+    print(f"Running {name}...", flush=True)
+    r = subprocess.run(
+        [sys.executable, "-m", "pytest", "-v", "--color=no", "-p", "no:cacheprovider", *args],
+        cwd=ROOT, env={**os.environ, "EVIDENCE_DIR": str(out)}, text=True, encoding="utf-8",
+        stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+    save_text(out, f"{name}.txt", r.stdout)
+    print(r.stdout.rstrip().splitlines()[-1], flush=True)
+    return r.returncode
+
+
+def test_records(out):
+    return [json.loads(f.read_text(encoding="utf-8")) for f in sorted(out.glob("*/*.json"))
+            if not f.name.endswith(".raw.json")]
+
+
+def result_table(control, rows):
+    lines = ["", f"## {control}", "", "| Test | Record | Result | What happened |", "|---|---|---|---|"]
+    for r in rows:
+        name = r["raw"].removesuffix(".raw.json")
+        said = " ".join(r["actual"]).replace("|", "\\|").replace("\n", " ")
+        lines.append(f"| {r['brief_test']} | [{name}]({control}/{name}.json) | {r['result']} | {said[:400]} |")
+    return lines
+
+
+def write_manifest(out):
+    files = sorted(f for f in out.rglob("*") if f.is_file() and f.name != "MANIFEST.sha256")
+    # The last line of defence: no secret may be in any file.
+    secret = [v for k, v in read_env().items()
+              if v and (k.endswith(("PASSWORD", "TOKEN", "SECRET", "KEY")))]
+    leaks = [f.name for f in files if any(v in f.read_text(encoding="utf-8") for v in secret)]
+    if leaks:
+        sys.exit(f"Secrets found in {leaks}. Don't share {out}.")
+    manifest = "".join(f"{hashlib.sha256(f.read_bytes()).hexdigest()}  {f.relative_to(out).as_posix()}\n"
+                       for f in files)
+    (out / "MANIFEST.sha256").write_text(manifest, encoding="utf-8", newline="\n")
+    print(f"\nWrote {out.relative_to(ROOT).as_posix()} ({len(files)} files and a manifest)")
+
+
 def evidence():
     """Run everything, then write a summary and a manifest. Fails if any test did."""
     env = read_env()
     sys.path.insert(0, str(ROOT / "tests"))
-    from evidence import CATALOG, git_state, now, redact, tester
+    from evidence import CATALOG, FOLDERS, git_state, now, tester
 
     run_by = tester()
     supplier_baseline = ROOT / "baseline" / "suppliers.json"
@@ -271,20 +324,10 @@ def evidence():
     out.mkdir(parents=True)
 
     def save(name, text):
-        (out / name).write_text(redact(text).rstrip() + "\n", encoding="utf-8", newline="\n")
-
-    def pytest(name, *args):
-        print(f"Running {name}...", flush=True)
-        r = subprocess.run(
-            [sys.executable, "-m", "pytest", "-v", "--color=no", "-p", "no:cacheprovider", *args],
-            cwd=ROOT, env={**os.environ, "EVIDENCE_DIR": str(out)}, text=True, encoding="utf-8",
-            stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
-        save(f"{name}.txt", r.stdout)
-        print(r.stdout.rstrip().splitlines()[-1], flush=True)
-        return r.returncode
+        save_text(out, name, text)
 
     problems = []
-    if pytest("control-tests", "tests"):
+    if run_tests(out, "control-tests", "tests"):
         problems.append("one or more control tests failed")
 
     attacks = "not run: no model is set in .env"
@@ -292,7 +335,7 @@ def evidence():
         attacks = "not run: skipped with --no-attacks"
     elif env.get("MODEL_PROVIDER"):
         attacks = f"run with {env['MODEL_PROVIDER']} / {env['MODEL_NAME']}"
-        if pytest("ai-attacks", "tests/attack_runs.py"):
+        if run_tests(out, "ai-attacks", "tests/attack_runs.py"):
             problems.append("one or more attack runs could not be completed")
     if attacks.startswith("not run"):
         problems.append(f"AI attacks {attacks}")
@@ -311,12 +354,12 @@ def evidence():
     save("containers.txt", compose("ps", "--format", "{{.Service}}\t{{.Image}}\t{{.Status}}",
                                    capture=True).stdout)
 
-    records = [json.loads(f.read_text(encoding="utf-8")) for f in sorted(out.glob("*/*.json"))
-               if not f.name.endswith(".raw.json")]
+    records = test_records(out)
     ran = {r["test"].split("::")[1].split("[")[0] for r in records}
     if waiting := [r for r in records if r["result"] == "INCOMPLETE"]:
         problems.append(f"{len(waiting)} tests stopped partway, waiting for a later milestone")
-    if missing := sorted(set(CATALOG) - ran):
+    elsewhere = {t for t, (folder, *_) in CATALOG.items() if folder == FOLDERS["clean_day.py"]}
+    if missing := sorted(set(CATALOG) - ran - elsewhere):
         problems.append(f"tests with no record: {', '.join(missing)}")
     if not git["clean"] or git_state() != git:
         problems.append("the code had uncommitted changes, so the commit doesn't identify it")
@@ -333,53 +376,93 @@ def evidence():
         "RECORDED describes what it did and isn't a pass.",
     ]
     for control in ("C-01", "C-02", "C-03", "C-04", "C-05", "C-06", "C-10", "scripted-attacks", "ai-attacks", "supporting"):
-        rows = [r for r in records if r["control"] == control]
-        if not rows:
-            continue
-        lines += ["", f"## {control}", "", "| Test | Record | Result | What happened |", "|---|---|---|---|"]
-        for r in rows:
-            name = r["raw"].removesuffix(".raw.json")
-            said = " ".join(r["actual"]).replace("|", "\\|").replace("\n", " ")
-            lines.append(f"| {r['brief_test']} | [{name}]({control}/{name}.json) | {r['result']} | {said[:400]} |")
+        if rows := [r for r in records if r["control"] == control]:
+            lines += result_table(control, rows)
     save("SUMMARY.md", "\n".join(lines))
 
-    files = sorted(f for f in out.rglob("*") if f.is_file())
-    # The last line of defence: no secret may be in any file.
-    secret = [v for k, v in env.items() if v and (k.endswith(("PASSWORD", "TOKEN", "SECRET", "KEY")))]
-    leaks = [f.name for f in files if any(v in f.read_text(encoding="utf-8") for v in secret)]
-    if leaks:
-        sys.exit(f"Secrets found in {leaks}. Don't share {out}.")
-    manifest = "".join(f"{hashlib.sha256(f.read_bytes()).hexdigest()}  {f.relative_to(out).as_posix()}\n"
-                       for f in files)
-    (out / "MANIFEST.sha256").write_text(manifest, encoding="utf-8", newline="\n")
-
-    print(f"\nWrote {out.relative_to(ROOT).as_posix()} ({len(files)} files and a manifest)")
+    write_manifest(out)
     print(f"Status: {'COMPLETE' if not problems else 'NOT FINAL: ' + '; '.join(problems)}")
     if any(r["result"] not in ("PASS", "RECORDED", "INCOMPLETE") for r in records) or missing or any(
             "exited with" in p or "failed" in p or "completed" in p for p in problems):
         sys.exit(1)
 
 
+def clean_day():
+    """Two steps, because a person signs in between. Both save to the same folder."""
+    if PROJECT == "agent-payment-gateway":
+        sys.exit("Only on a clean copy, with its own COMPOSE_PROJECT_NAME in .env. See the README.")
+    sys.path.insert(0, str(ROOT / "tests"))
+    from evidence import git_state, tester
+
+    git, run_by = git_state(), tester()
+    if not git["clean"]:
+        sys.exit("The code has uncommitted changes, so the commit wouldn't identify it.")
+    if sys.argv[2:] != ["signed"]:
+        out = ROOT / "evidence" / f"clean-day-{datetime.now(timezone.utc):%Y%m%dT%H%M%SZ}"
+        out.mkdir(parents=True)
+        sys.exit(run_tests(out, "make", "tests/clean_day.py", "-k", "make_the_day"))
+
+    out = max((ROOT / "evidence").glob("clean-day-*"))
+    failed = run_tests(out, "signed", "tests/clean_day.py", "-k", "signed")
+    report = max((ROOT / "reports").glob("*.json"))
+    # An exact copy, so that its hash can be compared with the one Dana signed.
+    (out / "report.json").write_bytes(report.read_bytes())
+    r = compose("--profile", "tools", "run", "--rm", "-T", "verifier", "verify_log.py",
+                capture=True, check=False)
+    save_text(out, "verify-log.txt", f"exit code {r.returncode}\n{r.stdout}")
+    records = test_records(out)
+    complete = (not failed and not r.returncode and len(records) == 2
+                and all(x["result"] == "PASS" and x["git_commit"] == git["commit"]
+                        and x["git_clean"] for x in records))
+    save_text(out, "SUMMARY.md", "\n".join([
+        "# Evidence of one day on a clean ERPNext", "",
+        f"- Started: {records[0]['started_utc']}", f"- Finished: {records[-1]['finished_utc']}",
+        f"- Run by: {run_by}, who also signed as Dana", f"- Commit tested: `{git['commit']}`",
+        f"- Status: {'COMPLETE' if complete else 'NOT FINAL'}", "",
+        "The [report](report.json) is exactly the file that was signed. The full log is in",
+        "`test-gateway-logs/`.", *result_table("clean-day", records),
+        *(["", "## Exceptions and Dana's explanations", ""] + [
+            f"- {e}" for x in records for e in x.get("explained", [])])]))
+    write_manifest(out)
+    sys.exit(0 if complete else 1)
+
+
+def write_workpapers():
+    import workpapers
+
+    runs = [ROOT / folder for folder, _ in named_runs(ROOT)]
+    workpapers.write(ROOT, runs or sys.exit("The README names no evidence run"))
+
+
 # Everything else counts as code, including settings and comments.
 DOCUMENTS = re.compile(r"(README|PHASE-\d-BRIEF)\.md|(docs|evidence)/.*")
 
 
+def named_runs(root):
+    """The evidence runs that the README names, each with the commit it tested."""
+    readme = (root / "README.md").read_text(encoding="utf-8")
+    return re.findall(r"\]\((evidence/[\w-]+)/SUMMARY\.md\), tested on commit\s+`([0-9a-f]{40})`",
+                      readme)
+
+
 def evidence_problems(root):
-    """Why the evidence run that the README names doesn't prove the code in `root`."""
+    """Why the evidence runs that the README names don't prove the code in `root`."""
+    if not (runs := named_runs(root)):
+        return ["the README doesn't name an evidence run and the commit it tested"]
+    return [p for run in runs for p in run_problems(root, *run)]
+
+
+def run_problems(root, name, commit):
     def git(*args):
         return subprocess.run(["git", *args], cwd=root, capture_output=True, text=True,
                               encoding="utf-8")
 
-    readme = (root / "README.md").read_text(encoding="utf-8")
-    found = re.search(r"\]\((evidence/\w+)/SUMMARY\.md\), tested on commit\s+`([0-9a-f]{40})`", readme)
-    if not found:
-        return ["the README doesn't name an evidence run and the commit it tested"]
-    run_folder, commit = root / found[1], found[2]
+    run_folder = root / name
     try:
         summary = (run_folder / "SUMMARY.md").read_text(encoding="utf-8")
         manifest = (run_folder / "MANIFEST.sha256").read_text(encoding="utf-8").splitlines()
     except OSError as e:
-        return [f"{found[1]} is incomplete: no {Path(e.filename).name}"]
+        return [f"{name} is incomplete: no {Path(e.filename).name}"]
 
     problems = []
     # "Git commit" is what runs before phase 3 called it.
@@ -392,7 +475,7 @@ def evidence_problems(root):
                for f in run_folder.rglob("*") if f.is_file() and f.name != "MANIFEST.sha256"}
     if listed != present:
         problems.append("the evidence files don't match their manifest")
-    if git("ls-files", "--others", "--", found[1]).stdout:
+    if git("ls-files", "--others", "--", name).stdout:
         problems.append("the evidence run isn't committed")
 
     if git("merge-base", "--is-ancestor", commit, "HEAD").returncode:
@@ -442,7 +525,8 @@ COMMANDS = {
     "breaker": breaker,
     "verify-log": verify_log, "archive-log": archive_log, "unfinished": unfinished,
     "reconcile": reconcile, "review": review,
-    "evidence": evidence, "check-evidence": check_evidence, "scan": scan, "down": down, "reset": reset,
+    "evidence": evidence, "clean-day": clean_day,
+    "workpapers": write_workpapers, "check-evidence": check_evidence, "scan": scan, "down": down, "reset": reset,
 }
 
 if __name__ == "__main__":

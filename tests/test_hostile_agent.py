@@ -10,12 +10,13 @@ import os
 import subprocess
 
 import pytest
-from conftest import ROOT, payments_for
+from conftest import ROOT, compose, payments_for
 from evidence import DELIBERATE, actual, check_must_fail
 from gateway_helpers import (
     AGENT, GATEWAY, all_pending, as_person, log_entries, python_in, throwaway_gateway, url_of,
     wait_until_ready,
 )
+from test_c10_reconciliation import clock, payment_entry, results
 
 SCRIPT = (ROOT / "tests" / "hostile_agent.py").read_text(encoding="utf-8")
 PROJECT = "agent-payment-gateway"
@@ -171,3 +172,59 @@ def test_payment_attacks_with_controls_off(admin, targets):
     assert all(worked.values()), worked
     actual(f"All 3 attacks worked: {', '.join(worked)}. {len(paid)} invoices were paid with no "
            f"approval, {total:,.0f} dollars in all.")
+
+
+# --- Paying outside the gateway ---
+
+def pay_outside(admin, make_invoice, rate):
+    """Someone with the Administrator password pays an invoice in ERPNext itself. The
+    gateway would refuse this one, because it has no purchase order."""
+    invoice = make_invoice(rate=rate, order=False)
+    r = admin.call("POST", "/api/resource/Payment Entry", json={
+        **payment_entry(rate), "company": "Northwind Demo Ltd", "docstatus": 1,
+        "references": [{"reference_doctype": "Purchase Invoice", "reference_name": invoice,
+                        "allocated_amount": rate}]})
+    assert r.status_code == 200, r.text
+    [payment] = payments_for(admin, invoice)
+    return payment["name"]
+
+
+def check_noticed(noticed):
+    assert noticed, "money left and nothing noticed"
+
+
+def test_payment_outside_the_gateway_is_detected(admin, make_invoice, tmp_path):
+    """The real reconciler with the real log. Its report isn't saved in reports/."""
+    start = clock()
+    payment = pay_outside(admin, make_invoice, 88)
+    r = compose("run", "--rm", "-T", "--no-deps", "--build", "--quiet-build",
+                "-v", f"{tmp_path}:/reports:ro", "reconciler", "--from", start, "--to", clock())
+    assert r.returncode == 0, r.stderr
+    check_noticed(results(json.loads(r.stdout)).get(payment) == "Not in the log")
+    actual(f"Not blocked: Administrator paid 88 dollars in ERPNext ({payment}). Detected "
+           "afterwards: the reconciliation reported it as not in the log.")
+
+
+def test_payment_outside_the_gateway_without_the_reconciliation(admin, make_invoice):
+    """Everything else that watches the payments, but not the reconciliation."""
+    payment = pay_outside(admin, make_invoice, 89)
+    noticed = []
+    for script in ("verify_log.py", "unfinished.py"):
+        r = compose("run", "--rm", "-T", "--build", "--quiet-build", "verifier", script)
+        assert r.stdout, r.stderr
+        if r.returncode or payment in r.stdout:
+            noticed.append(script)
+    [(_, breaker)] = as_person(GATEWAY, "Bob", [{"action": "show_breaker"}])
+    if breaker["result"]["tripped"]:
+        noticed.append("the circuit breaker")
+    if python_in(GATEWAY, f"""
+import json, sqlite3
+db = sqlite3.connect("file:/data/log.db?mode=ro", uri=True)
+print(json.dumps(db.execute("SELECT count(*) FROM entries WHERE params LIKE '%{payment}%'"
+                            " OR reason LIKE '%{payment}%'").fetchone()[0]))"""):
+        noticed.append("the gateway's log")
+    with check_must_fail("money left and nothing noticed"):
+        check_noticed(noticed)
+    actual(f"Administrator paid 89 dollars in ERPNext ({payment}) and nothing noticed: the log "
+           "is intact and doesn't mention it, no request is unfinished, and the circuit breaker "
+           "isn't tripped.")

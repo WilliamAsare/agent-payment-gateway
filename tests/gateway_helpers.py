@@ -20,8 +20,8 @@ import pytest
 from conftest import ROOT
 from evidence import recorder
 
-GATEWAY = "agent-payment-gateway-gateway-1"
-AGENT = "agent-payment-gateway-agent-1"
+GATEWAY = f"{manage.PROJECT}-gateway-1"
+AGENT = f"{manage.PROJECT}-agent-1"
 APPROVAL = "not required: read only"
 MODEL_APPROVAL = "not required: model call"
 # The full log of every throwaway gateway in this test run, by name.
