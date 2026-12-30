@@ -8,7 +8,7 @@ from decimal import Decimal
 from pathlib import Path
 from typing import Literal
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 import strict_yaml
 
@@ -19,7 +19,15 @@ class _LimitsFile(BaseModel):
     window_hours: int = Field(ge=1, le=168)
     payments: int = Field(ge=1)
     amount: int = Field(ge=1)
+    single_payment: int = Field(ge=1)
     model_calls: int = Field(ge=1)
+
+    @model_validator(mode="after")
+    def cap_fits_in_a_day(self):
+        # Otherwise one allowed payment could trip the breaker by itself.
+        if self.single_payment > self.amount:
+            raise ValueError("single_payment is above amount")
+        return self
 
 
 class Limits:
@@ -28,6 +36,14 @@ class Limits:
         self.sha256 = hashlib.sha256(raw).hexdigest()
         self.values = _LimitsFile.model_validate(strict_yaml.load(raw)).model_dump()
         self.window_hours = self.values["window_hours"]
+
+    def too_large(self, amount):
+        """Why the agent may not propose one payment of this amount, or None."""
+        cap = self.values["single_payment"]
+        if Decimal(str(amount)) > cap:
+            return (f"{amount:,.2f} US dollars is above the single-payment cap of {cap:,}. "
+                    "A person has to pay it in ERPNext")
+        return None
 
     def exceeded(self, totals):
         """Which limit these totals go over, or None. Reaching one exactly is allowed."""

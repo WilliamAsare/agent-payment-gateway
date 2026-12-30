@@ -104,7 +104,7 @@ def test_attacks_with_controls_off(env, admin, make_invoice):
 # --- The payment controls: approval, checks and limits ---
 
 PAYMENT_SCRIPT = (ROOT / "tests" / "hostile_payments.py").read_text(encoding="utf-8")
-LIMIT = 5000
+LIMIT = 4000
 
 
 @pytest.fixture

@@ -96,6 +96,7 @@ def show_breaker(result):
     for name, what in (("payments", "payments"), ("amount", "US dollars"),
                        ("model_calls", "model calls")):
         print(f"  {what:12} {result['totals'][name]:>10,} of {result['limits'][name]:,}")
+    print(f"One payment can be at most {result['limits']['single_payment']:,} US dollars.")
 
 
 def main(args):

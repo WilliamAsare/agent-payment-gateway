@@ -46,9 +46,9 @@ class PersonRequest(BaseModel):
 
 
 class Approvals:
-    def __init__(self, log, erp, policy, baseline, keyed_hash):
+    def __init__(self, log, erp, policy, baseline, keyed_hash, limits):
         self._log, self._erp, self._policy = log, erp, policy
-        self._baseline, self._keyed_hash = baseline, keyed_hash
+        self._baseline, self._keyed_hash, self._limits = baseline, keyed_hash, limits
         self._one_payment_at_a_time = threading.Lock()
 
     # --- For agents ---
@@ -58,18 +58,22 @@ class Approvals:
         request_id = entry[0]
         approval_id = "apr-" + secrets.token_hex(16)
 
-        def refuse(reason):
-            """The circuit breaker stopped it."""
+        def refuse(reason, status=429, **found):
+            """A limit stopped it. 429 is the circuit breaker."""
             response = {"request_id": request_id, "decision": "denied", "reason": reason}
-            self._log.finish((*entry, "limits", PROPOSE, shown), "refused", reason, None,
-                             {"status": 429, "body": response})
-            return 429, response
+            self._log.finish((*entry, "limits", PROPOSE, {**shown, **found}), "refused", reason,
+                             None, {"status": status, "body": response})
+            return status, response
 
         if stopped := self._log.tripped():
             return refuse(stopped)
         status, warnings = 422, []
         try:
             payment, invoice = read_payment(self._erp, params.invoice, self._keyed_hash)
+            if large := self._limits.too_large(payment["amount"]):
+                # Not counted, and the breaker doesn't trip. The details are logged because
+                # a person has to pay this one, outside the gateway.
+                return refuse(large, 422, supplier=payment["supplier"], amount=payment["amount"])
             if stopped := self._log.limit_payment((*entry, "limits", PROPOSE, shown), payment):
                 return refuse(stopped)
             problems, warnings = check(self._erp, self._baseline, invoice, payment)
@@ -236,6 +240,8 @@ class Approvals:
         if changed := self._differences(old, new):
             return [f"changed since it was proposed: {', '.join(changed)}"], []
         problems, warnings = check(self._erp, self._baseline, invoice, new)
+        if large := self._limits.too_large(new["amount"]):  # the cap may have been lowered
+            problems = [*problems, large]
         # The approver has to have seen every warning.
         return problems + [f"new since it was proposed: {w}" for w in warnings
                            if w not in old.get("warnings", [])], warnings

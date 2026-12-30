@@ -7,6 +7,7 @@ ui-down      stop the browser proxy
 seed         load the fake data and the gateway-svc user (safe to repeat)
 permissions  save gateway-svc's effective ERPNext permissions as evidence
 evidence     run every test and save the evidence (--no-attacks: skip the AI model)
+check-evidence  fail if code or tests changed after the evidence run in the README
 agent        run the agent: `agent scripted [invoice]` or `agent model "<task>"`
 approvals    act as a person: `approvals Bob list|show|approve|reject|pay [ID] [code]`
 breaker      show the limits and totals, or reset the circuit breaker: `breaker Carol [reason]`
@@ -22,6 +23,7 @@ reset        stop everything and delete this project's data, including the log
 import hashlib
 import json
 import os
+import re
 import secrets
 import subprocess
 import sys
@@ -271,7 +273,7 @@ def evidence():
     lines = [
         "# Evidence summary", "",
         f"- Started: {started}", f"- Finished: {now()}", f"- Run by: {run_by}",
-        f"- Git commit: `{git['commit']}`{'' if git['clean'] else ' plus uncommitted changes'}",
+        f"- Commit tested: `{git['commit']}`{'' if git['clean'] else ' plus uncommitted changes'}",
         f"- AI attack runs: {attacks}",
         f"- Status: {'COMPLETE' if not problems else 'NOT FINAL'}",
         *(f"  - {p}" for p in problems), "",
@@ -307,6 +309,57 @@ def evidence():
         sys.exit(1)
 
 
+# Everything else counts as code, including settings and comments.
+DOCUMENTS = re.compile(r"(README|PHASE-\d-BRIEF)\.md|(docs|evidence)/.*")
+
+
+def evidence_problems(root):
+    """Why the evidence run that the README names doesn't prove the code in `root`."""
+    def git(*args):
+        return subprocess.run(["git", *args], cwd=root, capture_output=True, text=True,
+                              encoding="utf-8")
+
+    readme = (root / "README.md").read_text(encoding="utf-8")
+    found = re.search(r"\]\((evidence/\w+)/SUMMARY\.md\), tested on commit\s+`([0-9a-f]{40})`", readme)
+    if not found:
+        return ["the README doesn't name an evidence run and the commit it tested"]
+    run_folder, commit = root / found[1], found[2]
+    try:
+        summary = (run_folder / "SUMMARY.md").read_text(encoding="utf-8")
+        manifest = (run_folder / "MANIFEST.sha256").read_text(encoding="utf-8").splitlines()
+    except OSError as e:
+        return [f"{found[1]} is incomplete: no {Path(e.filename).name}"]
+
+    problems = []
+    # "Git commit" is what runs before phase 3 called it.
+    if not re.search(rf"^- (Commit tested|Git commit): `{commit}`$", summary, re.M):
+        problems.append("SUMMARY.md and the README name different commits")
+    if "- Status: COMPLETE\n" not in summary:
+        problems.append("the evidence run isn't COMPLETE")
+    listed = dict(reversed(line.split("  ", 1)) for line in manifest)
+    present = {f.relative_to(run_folder).as_posix(): hashlib.sha256(f.read_bytes()).hexdigest()
+               for f in run_folder.rglob("*") if f.is_file() and f.name != "MANIFEST.sha256"}
+    if listed != present:
+        problems.append("the evidence files don't match their manifest")
+    if git("ls-files", "--others", "--", found[1]).stdout:
+        problems.append("the evidence run isn't committed")
+
+    if git("merge-base", "--is-ancestor", commit, "HEAD").returncode:
+        return [*problems, "the tested commit isn't part of this branch's history"]
+    # -z and --no-renames: exact names, and a renamed file counts under both.
+    changed = {*git("diff", "--name-only", "--no-renames", "-z", commit).stdout.split("\0"),
+               *git("ls-files", "--others", "--exclude-standard", "-z").stdout.split("\0")} - {""}
+    if code := sorted(f for f in changed if not DOCUMENTS.fullmatch(f)):
+        problems.append(f"changed since the tested commit: {', '.join(code)}")
+    return problems
+
+
+def check_evidence():
+    if problems := evidence_problems(ROOT):
+        sys.exit("The evidence doesn't cover this code:\n" + "\n".join(f"- {p}" for p in problems))
+    print("The code and tests are the ones the evidence run tested.")
+
+
 def scan():
     args = ["git", "--no-banner", "--redact"]
     if "--staged" in sys.argv:
@@ -337,7 +390,7 @@ COMMANDS = {
     "permissions": permissions, "agent": agent, "approvals": approvals, "baseline": baseline,
     "breaker": breaker,
     "verify-log": verify_log, "archive-log": archive_log, "unfinished": unfinished,
-    "evidence": evidence, "scan": scan, "down": down, "reset": reset,
+    "evidence": evidence, "check-evidence": check_evidence, "scan": scan, "down": down, "reset": reset,
 }
 
 if __name__ == "__main__":

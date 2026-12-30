@@ -13,6 +13,9 @@ from proposals import COMPANY
 
 # Two invoices for the same amount this many days apart or less could be one, sent twice.
 CLOSE_DAYS = 7
+# Invoice numbers one character apart are suspicious if the amounts are this close. Some
+# are just consecutive invoices, so it is a warning, not a rejection.
+CLOSE_AMOUNT = Decimal("0.05")
 
 
 def check(erp, baseline, invoice, payment):
@@ -111,6 +114,10 @@ def _duplicates(erp, invoice):
     def day(i):
         return date.fromisoformat(i["bill_date"] or i["posting_date"])
 
+    def close_amounts(a, b):
+        a, b = Decimal(str(a)), Decimal(str(b))
+        return abs(a - b) <= CLOSE_AMOUNT * max(a, b)
+
     for other in others:
         same_amount = other["grand_total"] == invoice["grand_total"]
         theirs = plain_number(other["bill_no"])
@@ -120,6 +127,10 @@ def _duplicates(erp, invoice):
         elif same_amount and one_apart(theirs, number):
             warnings.append(f"possible duplicate of {other['name']}: same amount, and the "
                             "invoice number differs by one character")
+        elif one_apart(theirs, number) and close_amounts(
+                other["grand_total"], invoice["grand_total"]):
+            warnings.append(f"possible duplicate of {other['name']}: the amounts are within "
+                            f"{CLOSE_AMOUNT:.0%}, and the invoice number differs by one character")
         elif same_amount and abs((day(other) - day(invoice)).days) <= CLOSE_DAYS:
             warnings.append(f"possible duplicate of {other['name']}: same amount, dated "
                             f"within {CLOSE_DAYS} days")

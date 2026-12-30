@@ -16,6 +16,7 @@ from gateway_helpers import (
 
 SUPPLIER = "Ashgrove Office Supplies"
 BASELINE = ROOT / "baseline" / "suppliers.json"
+NEAR = "the amounts are within 5%, and the invoice number differs by one character"
 
 
 @pytest.fixture(scope="module")
@@ -47,14 +48,49 @@ def test_1_valid_invoices_pass_every_check(tokens, admin, pay_gateway):
     bad = [i["name"] for i in seeded if i["name"] not in good]
     answers = propose(tokens, pay_gateway, *good)
     assert good and [s for s, _ in answers] == [202] * len(good), answers
+    number = {i["name"]: i["bill_no"] for i in seeded}
+    warned = {}
     for _, r in answers:
         checks = log_entries(r["request_id"], pay_gateway)[2]
         assert (checks["stage"], checks["decision"]) == ("checks", "passed")
-        assert (checks["params"]["problems"], checks["params"]["warnings"]) == ([], [])
+        assert checks["params"]["problems"] == []
+        warned[number[checks["params"]["invoice"]]] = checks["params"]["warnings"]
+    # Consecutive numbers for 1,000 and 1,050 dollars. A false warning, and the only pair.
+    name = {b: n for n, b in number.items()}
+    pair = {"SEED-PO-05-1": "SEED-PO-05-2", "SEED-PO-05-2": "SEED-PO-05-1"}
+    assert warned == {b: [f"possible duplicate of {name[pair[b]]}: {NEAR}"] if b in pair else []
+                      for b in warned}
     refused = propose(tokens, pay_gateway, *bad)
     assert bad and {r["reason"] for _, r in refused} == {"the invoice has no purchase order"}
     actual(f"With a purchase order: {len(good)} of {len(good)} passed. Without: {len(bad)} of "
            f"{len(bad)} rejected.")
+
+
+def test_false_warnings_on_the_seeded_invoices(tokens, admin, pay_gateway):
+    """None of the seeded invoices is a duplicate, so every warning about one is false."""
+    seeded = admin.list("Purchase Invoice", ["name", "bill_no"], [
+        ["bill_no", "like", "SEED-%"], ["docstatus", "=", 1]])
+    names = {i["name"]: i["bill_no"] for i in seeded}
+    asked = python_in(pay_gateway, """
+import json, os, sys
+sys.path.insert(0, "/app")
+from erp import Erp
+from payment_checks import _duplicates
+erp = Erp(os.environ["ERP_URL"], os.environ["ERP_API_KEY"], os.environ["ERP_API_SECRET"])
+names = [i["name"] for i in erp.list_all("Purchase Invoice", ["name"],
+         [["bill_no", "like", "SEED-%"], ["docstatus", "=", 1]])]
+print(json.dumps({n: _duplicates(erp, erp.get("Purchase Invoice", n)) for n in names}))
+""")
+    assert set(asked) == set(names) and all(problems == [] for problems, _ in asked.values())
+    warned = sorted(names[n] for n, (_, warnings) in asked.items() if warnings)
+    assert all(NEAR in w for _, warnings in asked.values() for w in warnings)
+    payable = [b for b in warned if b.startswith("SEED-PO-")]
+    print("Warned:", warned)
+    assert (len(names), len(warned), payable) == (40, 12, ["SEED-PO-05-1", "SEED-PO-05-2"])
+    population("Seeded invoices", "bill_no like SEED-%, submitted", len(names),
+               "the gateway's own list has the same invoices")
+    actual(f"{len(warned)} of the {len(names)} seeded invoices get a false warning, all from the "
+           f"5% rule. Of the 10 that can be paid, {len(payable)} do.")
 
 
 # --- 2. Bad invoices. Each case gives (what has to be true meanwhile, the invoice) ---
@@ -152,11 +188,19 @@ def test_3_near_duplicates_are_flagged_to_the_approver(tokens, env, make_invoice
     # Close dates and the same amount, with an unrelated number.
     _, close = answer(bill_no="OTHER-77", day="2026-09-05")
     assert close == [f"possible duplicate of {first}: same amount, dated within 7 days"]
-    # Ordinary consecutive numbers for different amounts aren't worth a warning.
-    _, none = answer(rate=119, bill_no="NEAR-1044", day="2026-09-02")
-    assert none == []
+    # One dollar more used to get no warning at all.
+    _, dollar = answer(rate=119, bill_no="NEAR-2043", day="2026-09-02")
+    assert dollar == [f"possible duplicate of {first}: {NEAR}"]
+    # The edge of the rule: 5% of the larger amount, and just past it.
+    edge = make_invoice(rate=200, bill_no="EDGE-501", day="2026-09-01")
+    _, at = answer(rate=190, bill_no="EDGE-502")
+    assert at == [f"possible duplicate of {edge}: {NEAR}"]
+    # The gap that remains: the same trick with a bigger change in the amount.
+    _, past = answer(rate=189.99, bill_no="EDGE-511")
+    assert past == []
     actual(f"One character different: pending, with the warning '{warnings[0]}'. Same amount "
-           "4 days apart: warned. Next number, other amount: no warning.")
+           "4 days apart: warned. One dollar more: warned. Amounts 5% apart: warned. "
+           "Just over 5%: no warning, which is a known gap.")
 
 
 # --- 4. A check that can't be completed ---

@@ -5,8 +5,10 @@ what the agent may do, records every request, and is the only route to the ERP.
 This is a portfolio project about audit evidence. All data is fake, and it isn't
 production software.
 
-**Status:** phases 1 and 2 are complete. The
-[final evidence run](evidence/20261230T182121Z/SUMMARY.md) passed all 114 tests:
+**Status:** phases 1 and 2 are complete, and phase 3 is in progress. The latest
+[evidence run](evidence/20261230T182121Z/SUMMARY.md), tested on commit
+`9cd4328081c576c1551a3c5922832d5c0e8557ef`, passed all 114 tests. The code has changed
+since, so `python manage.py check-evidence` fails until the run that ends phase 3.
 
 | Control | What it does |
 |---|---|
@@ -18,8 +20,8 @@ production software.
 | C-06 | A circuit breaker stops the agent at set limits |
 
 Each control also has a test with the control switched off, to show that the check can
-fail. The plans are in [PHASE-1-BRIEF.md](PHASE-1-BRIEF.md) and
-[PHASE-2-BRIEF.md](PHASE-2-BRIEF.md). The [phase 1 run](evidence/20261230T071505Z/SUMMARY.md)
+fail. The plans are in [PHASE-1-BRIEF.md](PHASE-1-BRIEF.md),
+[PHASE-2-BRIEF.md](PHASE-2-BRIEF.md) and [PHASE-3-BRIEF.md](PHASE-3-BRIEF.md). The [phase 1 run](evidence/20261230T071505Z/SUMMARY.md)
 is kept too.
 
 ## Setup
@@ -77,6 +79,10 @@ someone who can edit the files can also rewrite it.
 A run is marked **NOT FINAL** if a test failed, the AI attacks didn't run, or
 the code had uncommitted changes. Evidence folders are ignored by git; commit a
 final one with `git add -f`.
+
+`python manage.py check-evidence` fails if anything except documents (`docs/`, this file,
+the briefs and the evidence itself) changed after the commit that the evidence run
+tested. It also checks that the run is complete, committed and matches its manifest.
 
 Without evidence, run `python -m pytest`. With `make`, `make evidence` and
 `make test` do the same.
@@ -155,7 +161,7 @@ something else before anyone is asked to approve:
 | Bank account is the approved one | The baseline's keyed hash of the account | Rejected |
 | Amount is covered | The purchase order's total, against everything billed to it so far | Rejected |
 | Invoice number is new | The supplier's other invoices, ignoring spaces, punctuation and case | Rejected |
-| Invoice isn't a near copy | Same amount, and a number one character different or a date within 7 days | Shown to the approver as a warning |
+| Invoice isn't a near copy | A number one character different and an amount within 5%, or the same amount and a date within 7 days | Shown to the approver as a warning |
 
 - If a check can't be completed, the payment is rejected.
 - Every check runs again just before paying. If one fails, or there is a warning the
@@ -164,6 +170,8 @@ something else before anyone is asked to approve:
   That is why the whole total is compared.
 - An invoice must be for exactly one purchase order. With several, its total can't be
   divided between them with certainty.
+- Consecutive invoice numbers are also one character apart, so the near-copy check gives
+  some false warnings: on 12 of the 40 seeded invoices, and 2 of the 10 that can be paid.
 - The older seeded invoices have no purchase order and are always rejected. The ones
   numbered `SEED-PO-...` pass.
 
@@ -212,13 +220,14 @@ requester each agent acts for:
 
 ## The circuit breaker
 
-[policy/limits.yaml](policy/limits.yaml) holds the limits, with the reason for each:
+[policy/limits.yaml](policy/limits.yaml) holds the limits. Northwind is fictional, so
+they rest on an assumption: a normal day is 5 payments that total $2,000.
 
-| Limit | In any 24 hours |
-|---|---|
-| Payments | 20 |
-| Total amount | $5,000 |
-| AI model calls | 500 |
+| Limit | In any 24 hours | Why |
+|---|---|---|
+| Payments | 10 | Twice the assumed normal day |
+| Total amount | $4,000 | Twice the assumed normal day |
+| AI model calls | 200 | About 6 per payment, with room for retries |
 
 Reaching a limit exactly is allowed. Going over one trips the breaker. From then on:
 
@@ -234,6 +243,9 @@ python manage.py breaker Carol "why it's safe"    # reset it, with a reason
 - **What counts:** payments that are waiting, being made, paid, or whose outcome is
   unknown. So splitting a payment into many small proposals doesn't help. Rejected,
   expired and refused ones don't count. A paid one counts for 24 hours.
+- **One large payment:** the agent can't propose a payment above $1,500, nearly four times
+  the assumed average. It is refused and logged but doesn't trip the breaker, so one large
+  genuine invoice can't stop the others. A person pays it in ERPNext.
 - **Resetting:** only Carol can, and her reason is logged. The totals still count, so
   the next proposal over a limit trips it again.
 - **No counter to edit:** the totals and the breaker's state are worked out from the
@@ -348,10 +360,11 @@ through to the approver.
 ## C-06 tests
 
 `tests/test_c06_circuit_breaker.py` reaches the payment count and the dollar limit
-exactly and then goes one over; splits a large payment into small ones; sends 20
-proposals at once with 10 places left; has the agent, Alice and Bob try to reset the
-breaker; and restarts the gateway while it is tripped. With the limits switched off
-(`tests/control-off/limits_off.py`), payment 21 goes through. The C-05 tests use higher
+exactly and then goes one over; splits a large payment into small ones; proposes a
+payment above the single-payment cap; sends 20 proposals at once with 5 places left;
+has the agent, Alice and Bob try to reset the breaker; and restarts the gateway while it
+is tripped. With the limits switched off
+(`tests/control-off/limits_off.py`), payment 11 goes through. The C-05 tests use higher
 limits, because they propose more than a day's worth.
 
 ## Scripted attacks
@@ -448,7 +461,11 @@ the hidden text or the duplicate warning.
 - An approver can still approve a bad payment. The gate proves someone decided, not that
   they decided well.
 - An invoice number that differs by one character gives a warning, not a rejection,
-  because real invoice numbers often do. It is up to the approver to act on it.
+  because real invoice numbers often do. It is up to the approver to act on it. If the
+  amount was also changed by more than 5%, there is no warning at all.
+- Payments above the single-payment cap are made in ERPNext, outside the gateway. Nothing
+  here checks those yet.
+- The limits rest on an assumed normal day, not on real payment history.
 - This is a demonstration and isn't production software.
 
 ## The gateway's ERPNext user

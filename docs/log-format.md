@@ -76,8 +76,9 @@ The last entry with stage `breaker` says whether it is tripped. Its `decision` i
   request.
 - `reset`: `actor` is the admin, and `note` in `params` is the reason given.
 
-A proposal the breaker refused ends with a `limits` entry, `refused`. A refused model call
-ends with an ordinary `denied` decision.
+A proposal the breaker refused ends with a `limits` entry, `refused`. So does one above
+the single-payment cap; its `params` also hold the `supplier` and `amount`, and the breaker
+doesn't trip. A refused model call ends with an ordinary `denied` decision.
 
 The totals can be recalculated from the entries. For payments, take the latest state of
 each approval ID. Count it if it is pending or approved and hasn't expired, or if its

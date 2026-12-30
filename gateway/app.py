@@ -63,7 +63,7 @@ log = LogStore(env["LOG_DB"], policy.sha256, {a: policy.requester(a) for a in AG
 model = ModelRelay(env["MODEL_PROVIDER"], env["MODEL_NAME"], env["MODEL_API_KEY"],
                    env["MODEL_BASE_URL"])
 erp = Erp(env["ERP_URL"], env["ERP_API_KEY"], env["ERP_API_SECRET"])
-approvals = Approvals(log, erp, policy, baseline, keyed_hash)
+approvals = Approvals(log, erp, policy, baseline, keyed_hash, limits)
 
 app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
 

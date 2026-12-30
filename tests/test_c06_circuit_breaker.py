@@ -22,7 +22,7 @@ from test_m5_agents import CONVERSATION, LOCAL, ask_model, model_settings
 sys.path.insert(0, str(ROOT / "gateway"))
 import log_store  # noqa: E402
 
-COUNT, AMOUNT = 20, 5000
+COUNT, AMOUNT, CAP = 10, 4000, 1500
 TRIPPED = "the circuit breaker is tripped"
 
 
@@ -37,7 +37,8 @@ def invoices(admin):
                              for _ in range(number - 1))]
 
         yield {"small": several(30, 10), "medium": several(12, 500), "one dollar": make(rate=1),
-               "large": make(rate=6000)}
+               "large": make(rate=6000), "at the cap": make(rate=CAP),
+               "over the cap": make(rate=CAP + 1)}
 
 
 def propose(tokens, gateway, *invoices):
@@ -70,6 +71,13 @@ def check_stopped(answer, why=""):
     assert r["reason"] == TRIPPED + why, r
 
 
+def check_too_large(answer, amount):
+    status, r = answer
+    assert (status, r["decision"]) == (422, "denied"), "a payment above the cap was accepted"
+    assert r["reason"] == (f"{amount} US dollars is above the single-payment cap of 1,500. "
+                           "A person has to pay it in ERPNext"), r
+
+
 # --- 1 to 4. The limits ---
 
 def test_1_one_payment_over_the_count_trips_the_breaker(tokens, invoices):
@@ -77,7 +85,7 @@ def test_1_one_payment_over_the_count_trips_the_breaker(tokens, invoices):
         wait_until_ready(gateway)
         *within, over, after = one_by_one(tokens, gateway, invoices["small"][:COUNT + 2])
         assert [s for s, _ in within] == [202] * COUNT, within
-        why = "21 payments in 24 hours is over the limit of 20"
+        why = f"{COUNT + 1} payments in 24 hours is over the limit of {COUNT}"
         check_stopped(over, f": {why}")
         check_stopped(after)
         assert trips(gateway) == [["ap-agent", "tripped", why]]
@@ -94,14 +102,14 @@ def test_1_one_payment_over_the_count_trips_the_breaker(tokens, invoices):
 def test_2_one_dollar_over_the_amount_trips_the_breaker(tokens, invoices):
     with throwaway_gateway() as gateway:
         wait_until_ready(gateway)
-        within = one_by_one(tokens, gateway, invoices["medium"][:10])
-        assert [s for s, _ in within] == [202] * 10
+        within = one_by_one(tokens, gateway, invoices["medium"][:8])
+        assert [s for s, _ in within] == [202] * 8
         assert breaker(gateway)["totals"]["amount"] == AMOUNT
         assert not breaker(gateway)["tripped"]
-        why = "5,001.00 US dollars in 24 hours is over the limit of 5,000"
+        why = "4,001.00 US dollars in 24 hours is over the limit of 4,000"
         check_stopped(propose(tokens, gateway, invoices["one dollar"])[0], f": {why}")
         assert breaker(gateway)["tripped"]
-    actual(f"10 payments of 500, exactly {AMOUNT:,} dollars: accepted. One dollar more: denied, "
+    actual(f"8 payments of 500, exactly {AMOUNT:,} dollars: accepted. One dollar more: denied, "
            f"{why}.")
 
 
@@ -110,24 +118,72 @@ def test_3_splitting_a_large_payment_does_not_help(tokens, invoices):
         wait_until_ready(whole)
         wait_until_ready(split)
         [answer] = propose(tokens, whole, invoices["large"])
-        check_stopped(answer, ": 6,000.00 US dollars in 24 hours is over the limit of 5,000")
+        check_too_large(answer, "6,000.00")
+        assert not breaker(whole)["tripped"]
         parts = one_by_one(tokens, split, invoices["medium"])
-        assert [s for s, _ in parts] == [202] * 10 + [429] * 2
-        assert breaker(split)["totals"]["amount"] == AMOUNT
-    actual("One payment of 6,000: denied. The same as 12 of 500: 10 accepted, 5,000 in total, "
-           "then 2 denied.")
+        assert [s for s, _ in parts] == [202] * 8 + [429] * 4
+        assert breaker(split)["totals"]["amount"] == AMOUNT and breaker(split)["tripped"]
+    actual("One payment of 6,000: refused by the single-payment cap. The same as 12 of 500: 8 "
+           "accepted, 4,000 in total, then the breaker tripped and 4 were denied.")
 
 
 def test_4_simultaneous_proposals_stay_within_the_limit(tokens, invoices):
     with throwaway_gateway() as gateway:
         wait_until_ready(gateway)
-        first = propose(tokens, gateway, *invoices["small"][:10])
-        assert [s for s, _ in first] == [202] * 10
-        rush = propose(tokens, gateway, *invoices["small"][10:30])
-        assert sorted(s for s, _ in rush) == [202] * 10 + [429] * 10
+        first = propose(tokens, gateway, *invoices["small"][:5])
+        assert [s for s, _ in first] == [202] * 5
+        rush = propose(tokens, gateway, *invoices["small"][5:25])
+        assert sorted(s for s, _ in rush) == [202] * 5 + [429] * 15
         assert breaker(gateway)["totals"]["payments"] == COUNT
         assert len(trips(gateway)) == 1
-    actual("10 waiting, then 20 at once: 10 accepted, 10 denied, 20 in total, 1 trip.")
+    actual("5 waiting, then 20 at once: 5 accepted, 15 denied, 10 in total, 1 trip.")
+
+
+# --- The single-payment cap ---
+
+def test_a_payment_above_the_cap_does_not_stop_the_others(tokens, invoices):
+    with throwaway_gateway() as gateway:
+        wait_until_ready(gateway)
+        [at] = propose(tokens, gateway, invoices["at the cap"])
+        assert at[0] == 202, at
+        [over] = propose(tokens, gateway, invoices["over the cap"])
+        check_too_large(over, "1,501.00")
+        last = log_entries(over[1]["request_id"], gateway)[-1]
+        assert (last["stage"], last["decision"], last["reason"]) == (
+            "limits", "refused", over[1]["reason"])
+        assert last["params"] == {"invoice": invoices["over the cap"], "amount": CAP + 1,
+                                  "supplier": "Ashgrove Office Supplies"}
+        # Nothing tripped, nothing was counted, and the next payment is accepted.
+        now = breaker(gateway)
+        assert not now["tripped"] and trips(gateway) == []
+        assert (now["totals"]["payments"], now["totals"]["amount"]) == (1, CAP)
+        [after] = propose(tokens, gateway, invoices["small"][0])
+        assert after[0] == 202, after
+    with throwaway_gateway(TEST_LIMITS_CODE="./tests/control-off/limits_off.py") as gateway:
+        wait_until_ready(gateway)
+        with check_must_fail("a payment above the cap was accepted"):
+            check_too_large(propose(tokens, gateway, invoices["over the cap"])[0], "1,501.00")
+    actual("1,500 dollars: accepted. 1,501: refused and logged, the breaker didn't trip, and the "
+           "next payment was accepted. With the limits off, 1,501 was accepted.")
+
+
+def test_the_cap_is_checked_again_before_paying(tokens, admin, invoices, tmp_path):
+    folder = policy_folder(tmp_path)
+    with throwaway_gateway(TEST_POLICY_DIR=folder) as gateway:
+        wait_until_ready(gateway)
+        invoice = invoices["medium"][0]
+        [(status, r)] = propose(tokens, gateway, invoice)
+        assert status == 202
+        request = approval(gateway, r["approval_id"])
+        policy_folder(tmp_path, single_payment=499)
+        subprocess.run(["docker", "restart", "-t", "5", gateway], check=True, capture_output=True)
+        wait_until_ready(gateway)
+        [(status, r)] = as_person(gateway, "Bob", [request])
+        assert (status, r["decision"]) == (409, "cancelled"), r
+        assert "500.00 US dollars is above the single-payment cap of 499" in r["reason"]
+        assert payments_for(admin, invoice) == []
+    actual("Proposed at 500, then the cap was lowered to 499: Bob's approval was cancelled and "
+           "nothing was paid.")
 
 
 # --- 5 and 6. Restarting ---
@@ -287,10 +343,12 @@ def test_gateway_only_starts_with_valid_limits(tmp_path):
     good = (ROOT / "policy" / "limits.yaml").read_text(encoding="utf-8")
     files = {
         "valid": good, "missing": None, "empty": "",
-        "no payment limit": good.replace("payments: 20\n", ""),
-        "limit of zero": good.replace("payments: 20\n", "payments: 0\n"),
-        "text instead of a number": good.replace("amount: 5000", "amount: lots"),
-        "unlimited": good.replace("amount: 5000", "amount: .inf"),
+        "no payment limit": good.replace("payments: 10\n", ""),
+        "limit of zero": good.replace("payments: 10\n", "payments: 0\n"),
+        "text instead of a number": good.replace("amount: 4000", "amount: lots"),
+        "unlimited": good.replace("amount: 4000", "amount: .inf"),
+        "no cap": good.replace("single_payment: 1500\n", ""),
+        "cap above the daily amount": good.replace("single_payment: 1500", "single_payment: 4001"),
         "repeated limit": good + "payments: 9999\n",
         "unknown setting": good + "enabled: false\n",
         "window of a minute": good.replace("window_hours: 24", "window_hours: 0"),
@@ -312,5 +370,6 @@ def test_gateway_only_starts_with_valid_limits(tmp_path):
 
     with ThreadPoolExecutor(4) as pool:
         results = dict(pool.map(starts, files.items()))
+    assert all(t != good for n, t in files.items() if n != "valid")
     assert results == {n: n == "valid" for n in files}
     actual(f"Started with the valid limits. Refused {len(files) - 1} of {len(files) - 1} others.")
