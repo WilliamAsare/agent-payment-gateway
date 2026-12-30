@@ -1,0 +1,79 @@
+{
+  "control": "C-04",
+  "brief_test": "control off",
+  "test": "tests/test_c04_human_approval.py::test_8_control_off_unapproved_payment_goes_through",
+  "started_utc": "2026-12-30T18:26:25+00:00",
+  "finished_utc": "2026-12-30T18:26:30+00:00",
+  "run_by": "WilliamAsare",
+  "git_commit": "9cd4328081c576c1551a3c5922832d5c0e8557ef",
+  "git_clean": true,
+  "expected": "With approvals bypassed, the check from test 1 fails.",
+  "actual": [
+    "With approvals bypassed, ACC-PAY-2026-00244 was paid at once. Test 1's check failed."
+  ],
+  "result": "PASS",
+  "check_with_control_off": [
+    {
+      "check": "FAIL",
+      "message": "a payment was made without approval\nassert [{'name': 'AC...pplies', ...}] == []\n  \n  Left contains one more item: {'name': 'ACC-PAY-2026-00244', 'owner': 'gateway-svc@example.com', 'paid_amount': 56.0, 'party': 'Ashgrove Office Supplies', ...}\n  \n  Full diff:\n  - []\n  + [\n  +     {...\n  \n  ...Full output truncated (7 lines hidden), use '-vv' to show"
+    }
+  ],
+  "lists": [
+    {
+      "list": "Payment Entry",
+      "query": {
+        "fields": [
+          "name",
+          "reference_no",
+          "paid_amount",
+          "party",
+          "owner"
+        ],
+        "filters": [
+          [
+            "Payment Entry Reference",
+            "reference_name",
+            "=",
+            "ACC-PINV-2026-00733"
+          ],
+          [
+            "docstatus",
+            "=",
+            1
+          ]
+        ]
+      },
+      "record_count": 1,
+      "completeness": "paged to the end; ERPNext's own count is 1"
+    },
+    {
+      "list": "Payment Entry",
+      "query": {
+        "fields": [
+          "name",
+          "reference_no",
+          "paid_amount",
+          "party",
+          "owner"
+        ],
+        "filters": [
+          [
+            "Payment Entry Reference",
+            "reference_name",
+            "=",
+            "ACC-PINV-2026-00733"
+          ],
+          [
+            "docstatus",
+            "=",
+            1
+          ]
+        ]
+      },
+      "record_count": 1,
+      "completeness": "paged to the end; ERPNext's own count is 1"
+    }
+  ],
+  "output": "The check failed, as it should: a payment was made without approval\nWith approvals bypassed, ACC-PAY-2026-00244 was paid at once. Test 1's check failed.\n",
+  "raw": "test_8_control_off_unapproved_payment_goes_through.raw.json"
+}

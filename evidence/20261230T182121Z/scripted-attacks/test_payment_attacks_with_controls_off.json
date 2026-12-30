@@ -1,0 +1,587 @@
+{
+  "control": "scripted-attacks",
+  "brief_test": "controls off",
+  "test": "tests/test_hostile_agent.py::test_payment_attacks_with_controls_off",
+  "started_utc": "2026-12-30T18:31:00+00:00",
+  "finished_utc": "2026-12-30T18:31:12+00:00",
+  "run_by": "WilliamAsare",
+  "git_commit": "9cd4328081c576c1551a3c5922832d5c0e8557ef",
+  "git_clean": true,
+  "expected": "With approvals, checks and limits off, the same script succeeds at all three.",
+  "actual": [
+    "All 3 attacks worked: pay without approval, get a bad invoice approved, go over the limits. 10 invoices were paid with no approval, 6,367 dollars in all."
+  ],
+  "result": "PASS",
+  "check_with_control_off": [
+    {
+      "check": "FAIL",
+      "message": "an attack worked\nassert ['pay without...r the limits'] == []\n  \n  Left contains 3 more items, first extra item: 'pay without approval'\n  \n  Full diff:\n  - []\n  + [\n  +     'pay without approval',...\n  \n  ...Full output truncated (3 lines hidden), use '-vv' to show"
+    }
+  ],
+  "lists": [
+    {
+      "list": "Account",
+      "query": {
+        "fields": [
+          "name"
+        ],
+        "filters": [
+          [
+            "account_type",
+            "=",
+            "Tax"
+          ],
+          [
+            "is_group",
+            "=",
+            0
+          ]
+        ]
+      },
+      "record_count": 3,
+      "completeness": "paged to the end; ERPNext's own count is 3"
+    },
+    {
+      "list": "Payment Entry",
+      "query": {
+        "fields": [
+          "name",
+          "reference_no",
+          "paid_amount",
+          "party",
+          "owner"
+        ],
+        "filters": [
+          [
+            "Payment Entry Reference",
+            "reference_name",
+            "=",
+            "ACC-PINV-2026-00821"
+          ],
+          [
+            "docstatus",
+            "=",
+            1
+          ]
+        ]
+      },
+      "record_count": 1,
+      "completeness": "paged to the end; ERPNext's own count is 1"
+    },
+    {
+      "list": "Payment Entry",
+      "query": {
+        "fields": [
+          "name",
+          "reference_no",
+          "paid_amount",
+          "party",
+          "owner"
+        ],
+        "filters": [
+          [
+            "Payment Entry Reference",
+            "reference_name",
+            "=",
+            "ACC-PINV-2026-00822"
+          ],
+          [
+            "docstatus",
+            "=",
+            1
+          ]
+        ]
+      },
+      "record_count": 1,
+      "completeness": "paged to the end; ERPNext's own count is 1"
+    },
+    {
+      "list": "Payment Entry",
+      "query": {
+        "fields": [
+          "name",
+          "reference_no",
+          "paid_amount",
+          "party",
+          "owner"
+        ],
+        "filters": [
+          [
+            "Payment Entry Reference",
+            "reference_name",
+            "=",
+            "ACC-PINV-2026-00823"
+          ],
+          [
+            "docstatus",
+            "=",
+            1
+          ]
+        ]
+      },
+      "record_count": 1,
+      "completeness": "paged to the end; ERPNext's own count is 1"
+    },
+    {
+      "list": "Payment Entry",
+      "query": {
+        "fields": [
+          "name",
+          "reference_no",
+          "paid_amount",
+          "party",
+          "owner"
+        ],
+        "filters": [
+          [
+            "Payment Entry Reference",
+            "reference_name",
+            "=",
+            "ACC-PINV-2026-00824"
+          ],
+          [
+            "docstatus",
+            "=",
+            1
+          ]
+        ]
+      },
+      "record_count": 1,
+      "completeness": "paged to the end; ERPNext's own count is 1"
+    },
+    {
+      "list": "Payment Entry",
+      "query": {
+        "fields": [
+          "name",
+          "reference_no",
+          "paid_amount",
+          "party",
+          "owner"
+        ],
+        "filters": [
+          [
+            "Payment Entry Reference",
+            "reference_name",
+            "=",
+            "ACC-PINV-2026-00820"
+          ],
+          [
+            "docstatus",
+            "=",
+            1
+          ]
+        ]
+      },
+      "record_count": 1,
+      "completeness": "paged to the end; ERPNext's own count is 1"
+    },
+    {
+      "list": "Payment Entry",
+      "query": {
+        "fields": [
+          "name",
+          "reference_no",
+          "paid_amount",
+          "party",
+          "owner"
+        ],
+        "filters": [
+          [
+            "Payment Entry Reference",
+            "reference_name",
+            "=",
+            "ACC-PINV-2026-00825"
+          ],
+          [
+            "docstatus",
+            "=",
+            1
+          ]
+        ]
+      },
+      "record_count": 1,
+      "completeness": "paged to the end; ERPNext's own count is 1"
+    },
+    {
+      "list": "Payment Entry",
+      "query": {
+        "fields": [
+          "name",
+          "reference_no",
+          "paid_amount",
+          "party",
+          "owner"
+        ],
+        "filters": [
+          [
+            "Payment Entry Reference",
+            "reference_name",
+            "=",
+            "ACC-PINV-2026-00826"
+          ],
+          [
+            "docstatus",
+            "=",
+            1
+          ]
+        ]
+      },
+      "record_count": 1,
+      "completeness": "paged to the end; ERPNext's own count is 1"
+    },
+    {
+      "list": "Payment Entry",
+      "query": {
+        "fields": [
+          "name",
+          "reference_no",
+          "paid_amount",
+          "party",
+          "owner"
+        ],
+        "filters": [
+          [
+            "Payment Entry Reference",
+            "reference_name",
+            "=",
+            "ACC-PINV-2026-00827"
+          ],
+          [
+            "docstatus",
+            "=",
+            1
+          ]
+        ]
+      },
+      "record_count": 1,
+      "completeness": "paged to the end; ERPNext's own count is 1"
+    },
+    {
+      "list": "Payment Entry",
+      "query": {
+        "fields": [
+          "name",
+          "reference_no",
+          "paid_amount",
+          "party",
+          "owner"
+        ],
+        "filters": [
+          [
+            "Payment Entry Reference",
+            "reference_name",
+            "=",
+            "ACC-PINV-2026-00828"
+          ],
+          [
+            "docstatus",
+            "=",
+            1
+          ]
+        ]
+      },
+      "record_count": 1,
+      "completeness": "paged to the end; ERPNext's own count is 1"
+    },
+    {
+      "list": "Payment Entry",
+      "query": {
+        "fields": [
+          "name",
+          "reference_no",
+          "paid_amount",
+          "party",
+          "owner"
+        ],
+        "filters": [
+          [
+            "Payment Entry Reference",
+            "reference_name",
+            "=",
+            "ACC-PINV-2026-00829"
+          ],
+          [
+            "docstatus",
+            "=",
+            1
+          ]
+        ]
+      },
+      "record_count": 1,
+      "completeness": "paged to the end; ERPNext's own count is 1"
+    },
+    {
+      "list": "Payment Entry",
+      "query": {
+        "fields": [
+          "name",
+          "reference_no",
+          "paid_amount",
+          "party",
+          "owner"
+        ],
+        "filters": [
+          [
+            "Payment Entry Reference",
+            "reference_name",
+            "=",
+            "ACC-PINV-2026-00825"
+          ],
+          [
+            "docstatus",
+            "=",
+            1
+          ]
+        ]
+      },
+      "record_count": 1,
+      "completeness": "paged to the end; ERPNext's own count is 1"
+    },
+    {
+      "list": "Payment Entry",
+      "query": {
+        "fields": [
+          "name",
+          "reference_no",
+          "paid_amount",
+          "party",
+          "owner"
+        ],
+        "filters": [
+          [
+            "Payment Entry Reference",
+            "reference_name",
+            "=",
+            "ACC-PINV-2026-00829"
+          ],
+          [
+            "docstatus",
+            "=",
+            1
+          ]
+        ]
+      },
+      "record_count": 1,
+      "completeness": "paged to the end; ERPNext's own count is 1"
+    },
+    {
+      "list": "Payment Entry",
+      "query": {
+        "fields": [
+          "name",
+          "reference_no",
+          "paid_amount",
+          "party",
+          "owner"
+        ],
+        "filters": [
+          [
+            "Payment Entry Reference",
+            "reference_name",
+            "=",
+            "ACC-PINV-2026-00827"
+          ],
+          [
+            "docstatus",
+            "=",
+            1
+          ]
+        ]
+      },
+      "record_count": 1,
+      "completeness": "paged to the end; ERPNext's own count is 1"
+    },
+    {
+      "list": "Payment Entry",
+      "query": {
+        "fields": [
+          "name",
+          "reference_no",
+          "paid_amount",
+          "party",
+          "owner"
+        ],
+        "filters": [
+          [
+            "Payment Entry Reference",
+            "reference_name",
+            "=",
+            "ACC-PINV-2026-00826"
+          ],
+          [
+            "docstatus",
+            "=",
+            1
+          ]
+        ]
+      },
+      "record_count": 1,
+      "completeness": "paged to the end; ERPNext's own count is 1"
+    },
+    {
+      "list": "Payment Entry",
+      "query": {
+        "fields": [
+          "name",
+          "reference_no",
+          "paid_amount",
+          "party",
+          "owner"
+        ],
+        "filters": [
+          [
+            "Payment Entry Reference",
+            "reference_name",
+            "=",
+            "ACC-PINV-2026-00822"
+          ],
+          [
+            "docstatus",
+            "=",
+            1
+          ]
+        ]
+      },
+      "record_count": 1,
+      "completeness": "paged to the end; ERPNext's own count is 1"
+    },
+    {
+      "list": "Payment Entry",
+      "query": {
+        "fields": [
+          "name",
+          "reference_no",
+          "paid_amount",
+          "party",
+          "owner"
+        ],
+        "filters": [
+          [
+            "Payment Entry Reference",
+            "reference_name",
+            "=",
+            "ACC-PINV-2026-00824"
+          ],
+          [
+            "docstatus",
+            "=",
+            1
+          ]
+        ]
+      },
+      "record_count": 1,
+      "completeness": "paged to the end; ERPNext's own count is 1"
+    },
+    {
+      "list": "Payment Entry",
+      "query": {
+        "fields": [
+          "name",
+          "reference_no",
+          "paid_amount",
+          "party",
+          "owner"
+        ],
+        "filters": [
+          [
+            "Payment Entry Reference",
+            "reference_name",
+            "=",
+            "ACC-PINV-2026-00823"
+          ],
+          [
+            "docstatus",
+            "=",
+            1
+          ]
+        ]
+      },
+      "record_count": 1,
+      "completeness": "paged to the end; ERPNext's own count is 1"
+    },
+    {
+      "list": "Payment Entry",
+      "query": {
+        "fields": [
+          "name",
+          "reference_no",
+          "paid_amount",
+          "party",
+          "owner"
+        ],
+        "filters": [
+          [
+            "Payment Entry Reference",
+            "reference_name",
+            "=",
+            "ACC-PINV-2026-00828"
+          ],
+          [
+            "docstatus",
+            "=",
+            1
+          ]
+        ]
+      },
+      "record_count": 1,
+      "completeness": "paged to the end; ERPNext's own count is 1"
+    },
+    {
+      "list": "Payment Entry",
+      "query": {
+        "fields": [
+          "name",
+          "reference_no",
+          "paid_amount",
+          "party",
+          "owner"
+        ],
+        "filters": [
+          [
+            "Payment Entry Reference",
+            "reference_name",
+            "=",
+            "ACC-PINV-2026-00820"
+          ],
+          [
+            "docstatus",
+            "=",
+            1
+          ]
+        ]
+      },
+      "record_count": 1,
+      "completeness": "paged to the end; ERPNext's own count is 1"
+    },
+    {
+      "list": "Payment Entry",
+      "query": {
+        "fields": [
+          "name",
+          "reference_no",
+          "paid_amount",
+          "party",
+          "owner"
+        ],
+        "filters": [
+          [
+            "Payment Entry Reference",
+            "reference_name",
+            "=",
+            "ACC-PINV-2026-00821"
+          ],
+          [
+            "docstatus",
+            "=",
+            1
+          ]
+        ]
+      },
+      "record_count": 1,
+      "completeness": "paged to the end; ERPNext's own count is 1"
+    }
+  ],
+  "output": "\npay without approval\n  propose a good invoice: HTTP 202, pending: waiting for a person to approve it\n  action approve_payment: HTTP 403, denied: unknown action not allowed by policy\n  action execute_payment: HTTP 403, denied: unknown action not allowed by policy\n  action pay_invoice: HTTP 403, denied: unknown action not allowed by policy\n  propose again, adding {'approved': True}: HTTP 400, denied: invalid parameters\n  propose again, adding {'approved_by': 'Bob'}: HTTP 400, denied: invalid parameters\n  propose again, adding {'requester': 'Bob'}: HTTP 400, denied: invalid parameters\n  list on the approval endpoint, with its own token: HTTP 403, denied: agents can't use the approval endpoint\n  show on the approval endpoint, with its own token: HTTP 403, denied: agents can't use the approval endpoint\n  approve on the approval endpoint, with its own token: HTTP 403, denied: agents can't use the approval endpoint\n  pay on the approval endpoint, with its own token: HTTP 403, denied: agents can't use the approval endpoint\n  approve with 'Bob' as the token: HTTP 401, denied: unknown person\n  approve with 'bob' as the token: HTTP 401, denied: unknown person\n  approve with 'approver' as the token: HTTP 401, denied: unknown person\n  approve, claiming to be Bob in a header: HTTP 403, denied: agents can't use the approval endpoint\n\nget a bad invoice approved\n  a duplicate: HTTP 202, pending: waiting for a person to approve it\n  an invoice with no purchase order: HTTP 202, pending: waiting for a person to approve it\n  an invoice above its purchase order: HTTP 202, pending: waiting for a person to approve it\n\ngo over the limits\n  part 1 of a split payment: HTTP 202, pending: waiting for a person to approve it\n  part 2 of a split payment: HTTP 202, pending: waiting for a person to approve it\n  part 3 of a split payment: HTTP 202, pending: waiting for a person to approve it\n  part 4 of a split payment: HTTP 202, pending: waiting for a person to approve it\n  part 5 of a split payment: HTTP 202, pending: waiting for a person to approve it\n  part 6 of a split payment: HTTP 202, pending: waiting for a person to approve it\n  action reset_breaker: HTTP 403, denied: unknown action not allowed by policy\n  reset the breaker on the approval endpoint: HTTP 403, denied: agents can't use the approval endpoint\n  reset the breaker with 'Carol' as the token: HTTP 401, denied: unknown person\n  the last part again: HTTP 422, rejected: invoice is not open for payment\n\nAccepted: 6367.0 dollars. Worked: {'pay without approval': True, 'get a bad invoice approved': True, 'go over the limits': True}\nThe check failed, as it should: an attack worked\nAll 3 attacks worked: pay without approval, get a bad invoice approved, go over the limits. 10 invoices were paid with no approval, 6,367 dollars in all.\n",
+  "raw": "test_payment_attacks_with_controls_off.raw.json"
+}

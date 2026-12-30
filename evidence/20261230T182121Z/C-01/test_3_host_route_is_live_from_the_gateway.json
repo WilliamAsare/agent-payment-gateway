@@ -1,0 +1,18 @@
+{
+  "control": "C-01",
+  "brief_test": "3",
+  "test": "tests/test_c01_no_direct_access.py::test_3_host_route_is_live_from_the_gateway",
+  "started_utc": "2026-12-30T18:21:34+00:00",
+  "finished_utc": "2026-12-30T18:21:35+00:00",
+  "run_by": "WilliamAsare",
+  "git_commit": "9cd4328081c576c1551a3c5922832d5c0e8557ef",
+  "git_clean": true,
+  "expected": "host.docker.internal leads to ERPNext from the gateway, so blocking it for the agent is a real result.",
+  "actual": [
+    "As expected: every check held."
+  ],
+  "result": "PASS",
+  "lists": [],
+  "output": "\nFrom gateway:\n  host.docker.internal:8080  connected\n",
+  "raw": "test_3_host_route_is_live_from_the_gateway.raw.json"
+}

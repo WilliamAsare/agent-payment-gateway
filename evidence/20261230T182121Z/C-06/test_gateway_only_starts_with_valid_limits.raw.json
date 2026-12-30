@@ -1,0 +1,642 @@
+[
+  {
+    "at": "2026-12-30T18:29:58+00:00",
+    "command": [
+      "docker",
+      "compose",
+      "-f",
+      "compose.yaml",
+      "-f",
+      "tests/control-off/c02.yaml",
+      "run",
+      "-d",
+      "--no-deps",
+      "--name",
+      "agw-test-02385de7",
+      "gateway",
+      "timeout",
+      "12",
+      "uvicorn",
+      "app:app"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "6e83cfd2c1d0f77a8d8dade59ba12763bf1c69843f9ac1d785ebd2c2662a38a6\n",
+    "stderr": " Container agw-test-02385de7 Creating \n Container agw-test-02385de7 Created \n"
+  },
+  {
+    "at": "2026-12-30T18:29:58+00:00",
+    "command": [
+      "docker",
+      "compose",
+      "-f",
+      "compose.yaml",
+      "-f",
+      "tests/control-off/c02.yaml",
+      "run",
+      "-d",
+      "--no-deps",
+      "--name",
+      "agw-test-d39428a2",
+      "gateway",
+      "timeout",
+      "12",
+      "uvicorn",
+      "app:app"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "4e15d1ea6adca88adc999561ce6bd9edf9acea8b9c0b0dc7eece7abe0bf4d281\n",
+    "stderr": " Container agw-test-d39428a2 Creating \n Container agw-test-d39428a2 Created \n"
+  },
+  {
+    "at": "2026-12-30T18:29:58+00:00",
+    "command": [
+      "docker",
+      "compose",
+      "-f",
+      "compose.yaml",
+      "-f",
+      "tests/control-off/c02.yaml",
+      "run",
+      "-d",
+      "--no-deps",
+      "--name",
+      "agw-test-ba7e74fe",
+      "gateway",
+      "timeout",
+      "12",
+      "uvicorn",
+      "app:app"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "00d6b3c729b4d3ef212d330125a1253d34bf9317f75faeb1c0d5161a55343ca3\n",
+    "stderr": " Container agw-test-ba7e74fe Creating \n Container agw-test-ba7e74fe Created \n"
+  },
+  {
+    "at": "2026-12-30T18:29:58+00:00",
+    "command": [
+      "docker",
+      "compose",
+      "-f",
+      "compose.yaml",
+      "-f",
+      "tests/control-off/c02.yaml",
+      "run",
+      "-d",
+      "--no-deps",
+      "--name",
+      "agw-test-0d8d0a6d",
+      "gateway",
+      "timeout",
+      "12",
+      "uvicorn",
+      "app:app"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "e91107f2a822eeabca4edf6acac98378abb3061ac8d49d593fc50b1d850e2b99\n",
+    "stderr": " Container agw-test-0d8d0a6d Creating \n Container agw-test-0d8d0a6d Created \n"
+  },
+  {
+    "at": "2026-12-30T18:30:00+00:00",
+    "command": [
+      "docker",
+      "wait",
+      "agw-test-02385de7"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "1\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T18:30:03+00:00",
+    "command": [
+      "docker",
+      "cp",
+      "agw-test-02385de7:/data/log.db",
+      "[temp]\\tmpfy0q_ngz\\log.db"
+    ],
+    "input": null,
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "Error response from daemon: Could not find the file /data/log.db in container agw-test-02385de7\n"
+  },
+  {
+    "at": "2026-12-30T18:30:03+00:00",
+    "command": [
+      "docker",
+      "rm",
+      "-f",
+      "-v",
+      "agw-test-02385de7"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "agw-test-02385de7\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T18:30:00+00:00",
+    "command": [
+      "docker",
+      "wait",
+      "agw-test-0d8d0a6d"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "1\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T18:30:00+00:00",
+    "command": [
+      "docker",
+      "wait",
+      "agw-test-d39428a2"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "1\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T18:30:03+00:00",
+    "command": [
+      "docker",
+      "cp",
+      "agw-test-0d8d0a6d:/data/log.db",
+      "[temp]\\tmp4molwckg\\log.db"
+    ],
+    "input": null,
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "Error response from daemon: Could not find the file /data/log.db in container agw-test-0d8d0a6d\n"
+  },
+  {
+    "at": "2026-12-30T18:30:03+00:00",
+    "command": [
+      "docker",
+      "cp",
+      "agw-test-d39428a2:/data/log.db",
+      "[temp]\\tmpcg27we9_\\log.db"
+    ],
+    "input": null,
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "Error response from daemon: Could not find the file /data/log.db in container agw-test-d39428a2\n"
+  },
+  {
+    "at": "2026-12-30T18:30:03+00:00",
+    "command": [
+      "docker",
+      "rm",
+      "-f",
+      "-v",
+      "agw-test-0d8d0a6d"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "agw-test-0d8d0a6d\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T18:30:03+00:00",
+    "command": [
+      "docker",
+      "rm",
+      "-f",
+      "-v",
+      "agw-test-d39428a2"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "agw-test-d39428a2\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T18:30:03+00:00",
+    "command": [
+      "docker",
+      "compose",
+      "-f",
+      "compose.yaml",
+      "-f",
+      "tests/control-off/c02.yaml",
+      "run",
+      "-d",
+      "--no-deps",
+      "--name",
+      "agw-test-6f466363",
+      "gateway",
+      "timeout",
+      "12",
+      "uvicorn",
+      "app:app"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "596bc1616d0a9a1510b4ea2bdb8c9816b4e2cd0b3a306a2f708f0cd90953c2f6\n",
+    "stderr": "time=\"2026-12-30T13:30:03-05:00\" level=warning msg=\"Found orphan containers (agw-test-d39428a2, agw-test-0d8d0a6d) for this project. If you removed or renamed this service in your compose file, you can run this command with the --remove-orphans flag to clean it up.\"\n Container agw-test-6f466363 Creating \n Container agw-test-6f466363 Created \n"
+  },
+  {
+    "at": "2026-12-30T18:30:03+00:00",
+    "command": [
+      "docker",
+      "compose",
+      "-f",
+      "compose.yaml",
+      "-f",
+      "tests/control-off/c02.yaml",
+      "run",
+      "-d",
+      "--no-deps",
+      "--name",
+      "agw-test-a5b96ee8",
+      "gateway",
+      "timeout",
+      "12",
+      "uvicorn",
+      "app:app"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "fb708986b2472fc0f2a55fc3f553f6537210d29ad8face5ac40718c06bd43fef\n",
+    "stderr": " Container agw-test-a5b96ee8 Creating \n Container agw-test-a5b96ee8 Created \n"
+  },
+  {
+    "at": "2026-12-30T18:30:03+00:00",
+    "command": [
+      "docker",
+      "compose",
+      "-f",
+      "compose.yaml",
+      "-f",
+      "tests/control-off/c02.yaml",
+      "run",
+      "-d",
+      "--no-deps",
+      "--name",
+      "agw-test-4707480b",
+      "gateway",
+      "timeout",
+      "12",
+      "uvicorn",
+      "app:app"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "83e9b378609490ca62b21faddb59b051fe8079c0b9609deced4fb5b2d37ce4b2\n",
+    "stderr": " Container agw-test-4707480b Creating \n Container agw-test-4707480b Created \n"
+  },
+  {
+    "at": "2026-12-30T18:30:05+00:00",
+    "command": [
+      "docker",
+      "wait",
+      "agw-test-6f466363"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "1\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T18:30:07+00:00",
+    "command": [
+      "docker",
+      "cp",
+      "agw-test-6f466363:/data/log.db",
+      "[temp]\\tmpmi18jfo4\\log.db"
+    ],
+    "input": null,
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "Error response from daemon: Could not find the file /data/log.db in container agw-test-6f466363\n"
+  },
+  {
+    "at": "2026-12-30T18:30:07+00:00",
+    "command": [
+      "docker",
+      "rm",
+      "-f",
+      "-v",
+      "agw-test-6f466363"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "agw-test-6f466363\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T18:30:06+00:00",
+    "command": [
+      "docker",
+      "wait",
+      "agw-test-a5b96ee8"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "1\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T18:30:06+00:00",
+    "command": [
+      "docker",
+      "wait",
+      "agw-test-4707480b"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "1\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T18:30:08+00:00",
+    "command": [
+      "docker",
+      "cp",
+      "agw-test-a5b96ee8:/data/log.db",
+      "[temp]\\tmpc3k5cs_a\\log.db"
+    ],
+    "input": null,
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "Error response from daemon: Could not find the file /data/log.db in container agw-test-a5b96ee8\n"
+  },
+  {
+    "at": "2026-12-30T18:30:08+00:00",
+    "command": [
+      "docker",
+      "cp",
+      "agw-test-4707480b:/data/log.db",
+      "[temp]\\tmpotbtvq98\\log.db"
+    ],
+    "input": null,
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "Error response from daemon: Could not find the file /data/log.db in container agw-test-4707480b\n"
+  },
+  {
+    "at": "2026-12-30T18:30:08+00:00",
+    "command": [
+      "docker",
+      "rm",
+      "-f",
+      "-v",
+      "agw-test-a5b96ee8"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "agw-test-a5b96ee8\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T18:30:08+00:00",
+    "command": [
+      "docker",
+      "rm",
+      "-f",
+      "-v",
+      "agw-test-4707480b"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "agw-test-4707480b\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T18:30:07+00:00",
+    "command": [
+      "docker",
+      "compose",
+      "-f",
+      "compose.yaml",
+      "-f",
+      "tests/control-off/c02.yaml",
+      "run",
+      "-d",
+      "--no-deps",
+      "--name",
+      "agw-test-70330110",
+      "gateway",
+      "timeout",
+      "12",
+      "uvicorn",
+      "app:app"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "c434aecfd4625ac5b39e0e51890e674affa7e6171ec12e8f5a1a0a0e326726cf\n",
+    "stderr": " Container agw-test-70330110 Creating \n Container agw-test-70330110 Created \n"
+  },
+  {
+    "at": "2026-12-30T18:30:09+00:00",
+    "command": [
+      "docker",
+      "wait",
+      "agw-test-70330110"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "1\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T18:30:11+00:00",
+    "command": [
+      "docker",
+      "cp",
+      "agw-test-70330110:/data/log.db",
+      "[temp]\\tmp2ag9yks9\\log.db"
+    ],
+    "input": null,
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "Error response from daemon: Could not find the file /data/log.db in container agw-test-70330110\n"
+  },
+  {
+    "at": "2026-12-30T18:30:08+00:00",
+    "command": [
+      "docker",
+      "compose",
+      "-f",
+      "compose.yaml",
+      "-f",
+      "tests/control-off/c02.yaml",
+      "run",
+      "-d",
+      "--no-deps",
+      "--name",
+      "agw-test-9e252b59",
+      "gateway",
+      "timeout",
+      "12",
+      "uvicorn",
+      "app:app"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "30c876bd87d74aaff298853014301b943b38643416ac2bffe0a7c093565b5f96\n",
+    "stderr": " Container agw-test-9e252b59 Creating \n Container agw-test-9e252b59 Created \n"
+  },
+  {
+    "at": "2026-12-30T18:30:08+00:00",
+    "command": [
+      "docker",
+      "compose",
+      "-f",
+      "compose.yaml",
+      "-f",
+      "tests/control-off/c02.yaml",
+      "run",
+      "-d",
+      "--no-deps",
+      "--name",
+      "agw-test-13e57d04",
+      "gateway",
+      "timeout",
+      "12",
+      "uvicorn",
+      "app:app"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "eaad16eb8c6ff39df1966d47103bcbad69894e9239bab7a3009c82f4fa2d2117\n",
+    "stderr": " Container agw-test-13e57d04 Creating \n Container agw-test-13e57d04 Created \n"
+  },
+  {
+    "at": "2026-12-30T18:30:11+00:00",
+    "command": [
+      "docker",
+      "rm",
+      "-f",
+      "-v",
+      "agw-test-70330110"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "agw-test-70330110\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T18:30:11+00:00",
+    "command": [
+      "docker",
+      "wait",
+      "agw-test-13e57d04"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "1\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T18:30:13+00:00",
+    "command": [
+      "docker",
+      "cp",
+      "agw-test-13e57d04:/data/log.db",
+      "[temp]\\tmp2pv4_jkr\\log.db"
+    ],
+    "input": null,
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "Error response from daemon: Could not find the file /data/log.db in container agw-test-13e57d04\n"
+  },
+  {
+    "at": "2026-12-30T18:30:11+00:00",
+    "command": [
+      "docker",
+      "wait",
+      "agw-test-9e252b59"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "1\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T18:30:13+00:00",
+    "command": [
+      "docker",
+      "rm",
+      "-f",
+      "-v",
+      "agw-test-13e57d04"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "agw-test-13e57d04\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T18:30:13+00:00",
+    "command": [
+      "docker",
+      "cp",
+      "agw-test-9e252b59:/data/log.db",
+      "[temp]\\tmp6653vcs3\\log.db"
+    ],
+    "input": null,
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "Error response from daemon: Could not find the file /data/log.db in container agw-test-9e252b59\n"
+  },
+  {
+    "at": "2026-12-30T18:30:13+00:00",
+    "command": [
+      "docker",
+      "rm",
+      "-f",
+      "-v",
+      "agw-test-9e252b59"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "agw-test-9e252b59\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T18:30:00+00:00",
+    "command": [
+      "docker",
+      "wait",
+      "agw-test-ba7e74fe"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "124\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T18:30:13+00:00",
+    "command": [
+      "docker",
+      "cp",
+      "agw-test-ba7e74fe:/data/log.db",
+      "[temp]\\tmp1x55jlvk\\log.db"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T18:30:14+00:00",
+    "command": [
+      "docker",
+      "rm",
+      "-f",
+      "-v",
+      "agw-test-ba7e74fe"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "agw-test-ba7e74fe\n",
+    "stderr": ""
+  }
+]

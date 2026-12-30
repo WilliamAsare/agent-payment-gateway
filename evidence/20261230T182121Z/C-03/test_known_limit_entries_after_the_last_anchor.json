@@ -1,0 +1,18 @@
+{
+  "control": "C-03",
+  "brief_test": "known limit",
+  "test": "tests/test_c03_tamper_evident_log.py::test_known_limit_entries_after_the_last_anchor",
+  "started_utc": "2026-12-30T18:23:17+00:00",
+  "finished_utc": "2026-12-30T18:23:18+00:00",
+  "run_by": "WilliamAsare",
+  "git_commit": "9cd4328081c576c1551a3c5922832d5c0e8557ef",
+  "git_clean": true,
+  "expected": "A change to an entry newer than the last anchor is NOT detected. This is a stated limit.",
+  "actual": [
+    "The change was not detected, as the stated limit says."
+  ],
+  "result": "PASS",
+  "lists": [],
+  "output": "The change was not detected, as the stated limit says.\n",
+  "raw": "test_known_limit_entries_after_the_last_anchor.raw.json"
+}

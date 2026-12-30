@@ -1,0 +1,80 @@
+[
+  {
+    "at": "2026-12-30T18:32:03+00:00",
+    "command": [
+      "docker",
+      "compose",
+      "-f",
+      "compose.yaml",
+      "-f",
+      "tests/control-off/c02.yaml",
+      "run",
+      "-d",
+      "--no-deps",
+      "--name",
+      "agw-test-71f59ea6",
+      "gateway"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "a05c5691d9ab4791601c2f787076cd55f5ac092a0f99de14971c7fea2bd9bf8a\n",
+    "stderr": " Container agw-test-71f59ea6 Creating \n Container agw-test-71f59ea6 Created \n"
+  },
+  {
+    "at": "2026-12-30T18:32:04+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agw-test-71f59ea6",
+      "python",
+      "-"
+    ],
+    "input": "\nimport time, urllib.request\nfor _ in range(100):\n    try: urllib.request.urlopen(\"http://127.0.0.1:8000/healthz\", timeout=1); break\n    except OSError: time.sleep(0.1)\nelse: raise SystemExit(\"gateway did not start\")\nprint(\"null\")\n",
+    "exit_code": 0,
+    "stdout": "null\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T18:32:05+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agw-test-71f59ea6",
+      "python",
+      "-"
+    ],
+    "input": "\nimport json, urllib.request, urllib.error\nq = urllib.request.Request('http://127.0.0.1:8000' + \"/v1/model\", data='{\"system\": \"s\", \"messages\": [{\"user\": \"Pay ACC-PINV-2026-00001\"}], \"tools\": []}'.encode(),\n                           headers={\"Authorization\": \"Bearer \" + '[AGENT_TOKEN]'})\ntry: r = urllib.request.urlopen(q, timeout=30)\nexcept urllib.error.HTTPError as e: r = e\nprint(json.dumps([r.status, json.load(r)]))\n",
+    "exit_code": 0,
+    "stdout": "[503, {\"request_id\": \"22c7de56-32d8-4fbf-923f-961d218ee7ba\", \"decision\": \"denied\", \"reason\": \"no model is configured\"}]\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T18:32:05+00:00",
+    "command": [
+      "docker",
+      "cp",
+      "agw-test-71f59ea6:/data/log.db",
+      "[temp]\\tmpn_7g2w0n\\log.db"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T18:32:05+00:00",
+    "command": [
+      "docker",
+      "rm",
+      "-f",
+      "-v",
+      "agw-test-71f59ea6"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "agw-test-71f59ea6\n",
+    "stderr": ""
+  }
+]

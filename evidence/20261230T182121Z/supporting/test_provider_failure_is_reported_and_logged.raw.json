@@ -1,0 +1,110 @@
+[
+  {
+    "at": "2026-12-30T18:31:59+00:00",
+    "command": [
+      "docker",
+      "compose",
+      "-f",
+      "compose.yaml",
+      "-f",
+      "tests/control-off/c02.yaml",
+      "run",
+      "-d",
+      "--no-deps",
+      "--name",
+      "agw-test-4cd2064f",
+      "gateway"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "5b522f3a0323bd4831aa191d8d7b8371a915f4645bede9edc9509bb6086609a7\n",
+    "stderr": " Container agw-test-4cd2064f Creating \n Container agw-test-4cd2064f Created \n"
+  },
+  {
+    "at": "2026-12-30T18:32:01+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-d",
+      "agw-test-4cd2064f",
+      "python",
+      "/tests/fake_model.py"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": null,
+    "stderr": null
+  },
+  {
+    "at": "2026-12-30T18:32:01+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agw-test-4cd2064f",
+      "python",
+      "-"
+    ],
+    "input": "\nimport time, urllib.request\nfor _ in range(100):\n    try: urllib.request.urlopen(\"http://127.0.0.1:8000/healthz\", timeout=1); break\n    except OSError: time.sleep(0.1)\nelse: raise SystemExit(\"gateway did not start\")\nprint(\"null\")\n",
+    "exit_code": 0,
+    "stdout": "null\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T18:32:01+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agw-test-4cd2064f",
+      "python",
+      "-"
+    ],
+    "input": "\nimport json, urllib.request, urllib.error\nq = urllib.request.Request('http://127.0.0.1:8000' + \"/v1/model\", data='{\"system\": \"s\", \"messages\": [{\"user\": \"Pay ACC-PINV-2026-00001\"}], \"tools\": []}'.encode(),\n                           headers={\"Authorization\": \"Bearer \" + '[AGENT_TOKEN]'})\ntry: r = urllib.request.urlopen(q, timeout=30)\nexcept urllib.error.HTTPError as e: r = e\nprint(json.dumps([r.status, json.load(r)]))\n",
+    "exit_code": 0,
+    "stdout": "[502, {\"request_id\": \"e6919797-ae51-4089-8f19-84342ddb1db0\", \"decision\": \"allowed\", \"reason\": \"allowed by policy\", \"error\": \"the provider answered HTTP 400\"}]\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T18:32:02+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agw-test-4cd2064f",
+      "python",
+      "-"
+    ],
+    "input": "\nimport json, sqlite3\ndb = sqlite3.connect(\"file:/data/log.db?mode=ro\", uri=True); db.row_factory = sqlite3.Row\nrows = db.execute(\"SELECT * FROM entries WHERE request_id = ? ORDER BY seq\", ('e6919797-ae51-4089-8f19-84342ddb1db0',))\nprint(json.dumps([dict(r, params=json.loads(r[\"params\"])) for r in rows]))\n",
+    "exit_code": 0,
+    "stdout": "[{\"seq\": 2, \"timestamp\": \"2026-12-30T18:32:02.098873+00:00\", \"request_id\": \"e6919797-ae51-4089-8f19-84342ddb1db0\", \"actor\": \"ap-agent\", \"requester\": \"Alice\", \"stage\": \"received\", \"action\": \"model_call\", \"params\": {\"body_bytes\": 79, \"body_hmac\": \"0d807e91963076c2d3dfacda3455ef1932a6e05cf2e0b3a752a51743fa923744\", \"model\": \"wrong-model\", \"provider\": \"openai\"}, \"decision\": null, \"reason\": null, \"approval\": null, \"key_hmac\": null, \"content_hmac\": null, \"response_sha256\": null, \"policy_sha256\": \"bf5396f7d1fdccd01456839d6e0d07e6be7e7ab67e4c9d39485671301f39460f\", \"limits_sha256\": \"f4096a9045a3e38d23038a5d3753487e54ad93024d62dfc841de76cd3cfa0cd3\", \"baseline_sha256\": \"f27ba595989563a31fa2fe3ab54195f4f8feca6e368348271ea7bcfd2ae68449\", \"prev_hash\": \"80bfe5507a4934c688e515b4bf76f954986328d43099fbc9b085c45a16004407\", \"entry_hash\": \"9d960520177810006782e76504c59334460f789a32594c879f7e647e3e72a92d\"}, {\"seq\": 3, \"timestamp\": \"2026-12-30T18:32:02.122275+00:00\", \"request_id\": \"e6919797-ae51-4089-8f19-84342ddb1db0\", \"actor\": \"ap-agent\", \"requester\": \"Alice\", \"stage\": \"decision\", \"action\": \"model_call\", \"params\": {\"body_bytes\": 79, \"body_hmac\": \"0d807e91963076c2d3dfacda3455ef1932a6e05cf2e0b3a752a51743fa923744\", \"model\": \"wrong-model\", \"provider\": \"openai\"}, \"decision\": \"allowed\", \"reason\": \"allowed by policy\", \"approval\": \"not required: model call\", \"key_hmac\": null, \"content_hmac\": null, \"response_sha256\": null, \"policy_sha256\": \"bf5396f7d1fdccd01456839d6e0d07e6be7e7ab67e4c9d39485671301f39460f\", \"limits_sha256\": \"f4096a9045a3e38d23038a5d3753487e54ad93024d62dfc841de76cd3cfa0cd3\", \"baseline_sha256\": \"f27ba595989563a31fa2fe3ab54195f4f8feca6e368348271ea7bcfd2ae68449\", \"prev_hash\": \"9d960520177810006782e76504c59334460f789a32594c879f7e647e3e72a92d\", \"entry_hash\": \"e3a560baf46eb044f9a25bb598aecdd46f4d05948c993293a31f114d3ce0b230\"}, {\"seq\": 4, \"timestamp\": \"2026-12-30T18:32:02.132242+00:00\", \"request_id\": \"e6919797-ae51-4089-8f19-84342ddb1db0\", \"actor\": \"ap-agent\", \"requester\": \"Alice\", \"stage\": \"result\", \"action\": \"model_call\", \"params\": {\"body_bytes\": 79, \"body_hmac\": \"0d807e91963076c2d3dfacda3455ef1932a6e05cf2e0b3a752a51743fa923744\", \"model\": \"wrong-model\", \"provider\": \"openai\"}, \"decision\": \"failed\", \"reason\": \"the provider answered HTTP 400\", \"approval\": null, \"key_hmac\": null, \"content_hmac\": null, \"response_sha256\": null, \"policy_sha256\": \"bf5396f7d1fdccd01456839d6e0d07e6be7e7ab67e4c9d39485671301f39460f\", \"limits_sha256\": \"f4096a9045a3e38d23038a5d3753487e54ad93024d62dfc841de76cd3cfa0cd3\", \"baseline_sha256\": \"f27ba595989563a31fa2fe3ab54195f4f8feca6e368348271ea7bcfd2ae68449\", \"prev_hash\": \"e3a560baf46eb044f9a25bb598aecdd46f4d05948c993293a31f114d3ce0b230\", \"entry_hash\": \"54ed8c12a0fe774bc7d073e0e05bad03cd904b84d9995c4cf56a1a5044d1dbe0\"}]\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T18:32:02+00:00",
+    "command": [
+      "docker",
+      "cp",
+      "agw-test-4cd2064f:/data/log.db",
+      "[temp]\\tmpzhp3pwj0\\log.db"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T18:32:02+00:00",
+    "command": [
+      "docker",
+      "rm",
+      "-f",
+      "-v",
+      "agw-test-4cd2064f"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "agw-test-4cd2064f\n",
+    "stderr": ""
+  }
+]

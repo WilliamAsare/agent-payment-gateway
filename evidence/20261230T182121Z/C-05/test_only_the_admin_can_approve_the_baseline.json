@@ -1,0 +1,18 @@
+{
+  "control": "C-05",
+  "brief_test": "baseline",
+  "test": "tests/test_c05_payment_checks.py::test_only_the_admin_can_approve_the_baseline",
+  "started_utc": "2026-12-30T18:27:47+00:00",
+  "finished_utc": "2026-12-30T18:27:50+00:00",
+  "run_by": "WilliamAsare",
+  "git_commit": "9cd4328081c576c1551a3c5922832d5c0e8557ef",
+  "git_clean": true,
+  "expected": "Bob and the agent are refused. Carol needs the code for the list she was shown. A changed account is pointed out to her.",
+  "actual": [
+    "Alice, Bob and the agent were refused. Carol was shown the changed account, and the code from before the change didn't work."
+  ],
+  "result": "PASS",
+  "lists": [],
+  "output": "Alice, Bob and the agent were refused. Carol was shown the changed account, and the code from before the change didn't work.\n",
+  "raw": "test_only_the_admin_can_approve_the_baseline.raw.json"
+}

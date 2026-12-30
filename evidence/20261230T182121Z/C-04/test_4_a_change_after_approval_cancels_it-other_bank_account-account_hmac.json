@@ -1,0 +1,73 @@
+{
+  "control": "C-04",
+  "brief_test": "4",
+  "test": "tests/test_c04_human_approval.py::test_4_a_change_after_approval_cancels_it[other_bank_account-account_hmac]",
+  "started_utc": "2026-12-30T18:25:02+00:00",
+  "finished_utc": "2026-12-30T18:25:29+00:00",
+  "run_by": "WilliamAsare",
+  "git_commit": "9cd4328081c576c1551a3c5922832d5c0e8557ef",
+  "git_clean": true,
+  "expected": "Changing the amount or the bank account after approval cancels the approval. Nothing is paid, and the cancelled approval can't be used once the change is undone.",
+  "actual": [
+    "Without a change: paid. With a changed account_hmac: cancelled, 0 payments."
+  ],
+  "result": "PASS",
+  "lists": [
+    {
+      "list": "Payment Entry",
+      "query": {
+        "fields": [
+          "name",
+          "reference_no",
+          "paid_amount",
+          "party",
+          "owner"
+        ],
+        "filters": [
+          [
+            "Payment Entry Reference",
+            "reference_name",
+            "=",
+            "ACC-PINV-2026-00727"
+          ],
+          [
+            "docstatus",
+            "=",
+            1
+          ]
+        ]
+      },
+      "record_count": 0,
+      "completeness": "paged to the end; ERPNext's own count is 0"
+    },
+    {
+      "list": "Payment Entry",
+      "query": {
+        "fields": [
+          "name",
+          "reference_no",
+          "paid_amount",
+          "party",
+          "owner"
+        ],
+        "filters": [
+          [
+            "Payment Entry Reference",
+            "reference_name",
+            "=",
+            "ACC-PINV-2026-00727"
+          ],
+          [
+            "docstatus",
+            "=",
+            1
+          ]
+        ]
+      },
+      "record_count": 0,
+      "completeness": "paged to the end; ERPNext's own count is 0"
+    }
+  ],
+  "output": "Without a change: paid. With a changed account_hmac: cancelled, 0 payments.\n",
+  "raw": "test_4_a_change_after_approval_cancels_it-other_bank_account-account_hmac.raw.json"
+}

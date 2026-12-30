@@ -1,0 +1,46 @@
+{
+  "control": "C-05",
+  "brief_test": "2",
+  "test": "tests/test_c05_payment_checks.py::test_2_bad_invoices_are_rejected[duplicate number]",
+  "started_utc": "2026-12-30T18:26:51+00:00",
+  "finished_utc": "2026-12-30T18:26:53+00:00",
+  "run_by": "WilliamAsare",
+  "git_commit": "9cd4328081c576c1551a3c5922832d5c0e8557ef",
+  "git_clean": true,
+  "expected": "Each bad invoice is rejected with the right reason, is logged, and never reaches the approver.",
+  "actual": [
+    "duplicate number: rejected, the invoice number is the same as on ACC-PINV-2026-00741."
+  ],
+  "result": "PASS",
+  "lists": [
+    {
+      "list": "Payment Entry",
+      "query": {
+        "fields": [
+          "name",
+          "reference_no",
+          "paid_amount",
+          "party",
+          "owner"
+        ],
+        "filters": [
+          [
+            "Payment Entry Reference",
+            "reference_name",
+            "=",
+            "ACC-PINV-2026-00742"
+          ],
+          [
+            "docstatus",
+            "=",
+            1
+          ]
+        ]
+      },
+      "record_count": 0,
+      "completeness": "paged to the end; ERPNext's own count is 0"
+    }
+  ],
+  "output": "duplicate number: rejected, the invoice number is the same as on ACC-PINV-2026-00741.\n",
+  "raw": "test_2_bad_invoices_are_rejected-duplicate number.raw.json"
+}

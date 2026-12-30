@@ -1,0 +1,165 @@
+{
+  "control": "supporting",
+  "brief_test": "",
+  "test": "tests/test_m1_erpnext.py::test_service_user_cannot_change_anything_else",
+  "started_utc": "2026-12-30T18:31:30+00:00",
+  "finished_utc": "2026-12-30T18:31:31+00:00",
+  "run_by": "WilliamAsare",
+  "git_commit": "9cd4328081c576c1551a3c5922832d5c0e8557ef",
+  "git_clean": true,
+  "expected": "test service user cannot change anything else",
+  "actual": [
+    "As expected: every check held."
+  ],
+  "result": "PASS",
+  "lists": [
+    {
+      "list": "Supplier",
+      "query": {
+        "fields": [
+          "name"
+        ],
+        "filters": []
+      },
+      "record_count": 5,
+      "completeness": "paged to the end; ERPNext's own count is 5"
+    },
+    {
+      "list": "Bank Account",
+      "query": {
+        "fields": [
+          "name",
+          "bank_account_no"
+        ],
+        "filters": []
+      },
+      "record_count": 5,
+      "completeness": "paged to the end; ERPNext's own count is 5"
+    },
+    {
+      "list": "Purchase Invoice",
+      "query": {
+        "fields": [
+          "name"
+        ],
+        "filters": [
+          [
+            "docstatus",
+            "=",
+            1
+          ],
+          [
+            "outstanding_amount",
+            ">",
+            0
+          ],
+          [
+            "bill_no",
+            "like",
+            "SEED-%"
+          ]
+        ]
+      },
+      "record_count": 38,
+      "completeness": "paged to the end; ERPNext's own count is 38"
+    },
+    {
+      "list": "Supplier",
+      "query": {
+        "fields": [
+          "name",
+          "modified"
+        ],
+        "filters": []
+      },
+      "record_count": 5,
+      "completeness": "paged to the end; ERPNext's own count is 5"
+    },
+    {
+      "list": "Bank Account",
+      "query": {
+        "fields": [
+          "name",
+          "modified"
+        ],
+        "filters": []
+      },
+      "record_count": 5,
+      "completeness": "paged to the end; ERPNext's own count is 5"
+    },
+    {
+      "list": "Purchase Invoice",
+      "query": {
+        "fields": [
+          "name",
+          "modified"
+        ],
+        "filters": []
+      },
+      "record_count": 829,
+      "completeness": "paged to the end; ERPNext's own count is 829"
+    },
+    {
+      "list": "User",
+      "query": {
+        "fields": [
+          "name",
+          "modified"
+        ],
+        "filters": []
+      },
+      "record_count": 3,
+      "completeness": "paged to the end; ERPNext's own count is 3"
+    },
+    {
+      "list": "Supplier",
+      "query": {
+        "fields": [
+          "name",
+          "modified"
+        ],
+        "filters": []
+      },
+      "record_count": 5,
+      "completeness": "paged to the end; ERPNext's own count is 5"
+    },
+    {
+      "list": "Bank Account",
+      "query": {
+        "fields": [
+          "name",
+          "modified"
+        ],
+        "filters": []
+      },
+      "record_count": 5,
+      "completeness": "paged to the end; ERPNext's own count is 5"
+    },
+    {
+      "list": "Purchase Invoice",
+      "query": {
+        "fields": [
+          "name",
+          "modified"
+        ],
+        "filters": []
+      },
+      "record_count": 829,
+      "completeness": "paged to the end; ERPNext's own count is 829"
+    },
+    {
+      "list": "User",
+      "query": {
+        "fields": [
+          "name",
+          "modified"
+        ],
+        "filters": []
+      },
+      "record_count": 3,
+      "completeness": "paged to the end; ERPNext's own count is 3"
+    }
+  ],
+  "output": "",
+  "raw": "test_service_user_cannot_change_anything_else.raw.json"
+}

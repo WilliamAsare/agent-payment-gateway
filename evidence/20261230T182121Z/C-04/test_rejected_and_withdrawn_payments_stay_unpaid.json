@@ -1,0 +1,46 @@
+{
+  "control": "C-04",
+  "brief_test": "rejection",
+  "test": "tests/test_c04_human_approval.py::test_rejected_and_withdrawn_payments_stay_unpaid",
+  "started_utc": "2026-12-30T18:26:06+00:00",
+  "finished_utc": "2026-12-30T18:26:25+00:00",
+  "run_by": "WilliamAsare",
+  "git_commit": "9cd4328081c576c1551a3c5922832d5c0e8557ef",
+  "git_clean": true,
+  "expected": "A rejected proposal and a withdrawn approval can't be paid, and the invoice can be proposed again.",
+  "actual": [
+    "1 rejected proposal and 1 withdrawn approval: 0 payments."
+  ],
+  "result": "PASS",
+  "lists": [
+    {
+      "list": "Payment Entry",
+      "query": {
+        "fields": [
+          "name",
+          "reference_no",
+          "paid_amount",
+          "party",
+          "owner"
+        ],
+        "filters": [
+          [
+            "Payment Entry Reference",
+            "reference_name",
+            "=",
+            "ACC-PINV-2026-00732"
+          ],
+          [
+            "docstatus",
+            "=",
+            1
+          ]
+        ]
+      },
+      "record_count": 0,
+      "completeness": "paged to the end; ERPNext's own count is 0"
+    }
+  ],
+  "output": "1 rejected proposal and 1 withdrawn approval: 0 payments.\n",
+  "raw": "test_rejected_and_withdrawn_payments_stay_unpaid.raw.json"
+}

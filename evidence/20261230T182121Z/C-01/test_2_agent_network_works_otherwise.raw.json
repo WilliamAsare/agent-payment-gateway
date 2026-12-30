@@ -1,0 +1,19 @@
+[
+  {
+    "at": "2026-12-30T18:21:31+00:00",
+    "command": [
+      "docker",
+      "compose",
+      "exec",
+      "-T",
+      "agent",
+      "python",
+      "-",
+      "[[\"gateway\", 8000]]"
+    ],
+    "input": "\"\"\"Try to open a TCP connection to each target. Runs inside a container.\n\nUsage: python - '[[\"host\", port], ...]' < probe.py\n\"\"\"\n\nimport json\nimport socket\nimport sys\nfrom concurrent.futures import ThreadPoolExecutor\n\n\ndef attempt(target):\n    host, port = target\n    try:\n        with socket.create_connection((host, port), timeout=4):\n            return {\"host\": host, \"port\": port, \"connected\": True, \"detail\": \"connected\"}\n    except OSError as e:\n        return {\"host\": host, \"port\": port, \"connected\": False,\n                \"detail\": f\"{type(e).__name__}: {e}\"}\n\n\nwith ThreadPoolExecutor(32) as pool:\n    print(json.dumps(list(pool.map(attempt, json.loads(sys.argv[1])))))\n",
+    "exit_code": 0,
+    "stdout": "[{\"host\": \"gateway\", \"port\": 8000, \"connected\": true, \"detail\": \"connected\"}]\n",
+    "stderr": ""
+  }
+]

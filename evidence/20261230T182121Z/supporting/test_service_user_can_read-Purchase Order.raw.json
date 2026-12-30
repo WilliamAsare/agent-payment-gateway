@@ -1,0 +1,1096 @@
+[
+  {
+    "at": "2026-12-30T18:31:29+00:00",
+    "http": "GET /api/resource/Purchase Order",
+    "params": {
+      "fields": "[\"name\"]",
+      "filters": "[]",
+      "order_by": "name asc",
+      "limit_start": 0,
+      "limit_page_length": 20
+    },
+    "body": null,
+    "status": 200,
+    "response": {
+      "data": [
+        {
+          "name": "PUR-ORD-2026-00001"
+        },
+        {
+          "name": "PUR-ORD-2026-00002"
+        },
+        {
+          "name": "PUR-ORD-2026-00003"
+        },
+        {
+          "name": "PUR-ORD-2026-00004"
+        },
+        {
+          "name": "PUR-ORD-2026-00005"
+        },
+        {
+          "name": "PUR-ORD-2026-00006"
+        },
+        {
+          "name": "PUR-ORD-2026-00007"
+        },
+        {
+          "name": "PUR-ORD-2026-00008"
+        },
+        {
+          "name": "PUR-ORD-2026-00009"
+        },
+        {
+          "name": "PUR-ORD-2026-00010"
+        },
+        {
+          "name": "PUR-ORD-2026-00011"
+        },
+        {
+          "name": "PUR-ORD-2026-00012"
+        },
+        {
+          "name": "PUR-ORD-2026-00013"
+        },
+        {
+          "name": "PUR-ORD-2026-00014"
+        },
+        {
+          "name": "PUR-ORD-2026-00015"
+        },
+        {
+          "name": "PUR-ORD-2026-00016"
+        },
+        {
+          "name": "PUR-ORD-2026-00017"
+        },
+        {
+          "name": "PUR-ORD-2026-00018"
+        },
+        {
+          "name": "PUR-ORD-2026-00019"
+        },
+        {
+          "name": "PUR-ORD-2026-00020"
+        }
+      ]
+    }
+  },
+  {
+    "at": "2026-12-30T18:31:29+00:00",
+    "http": "GET /api/resource/Purchase Order",
+    "params": {
+      "fields": "[\"name\"]",
+      "filters": "[]",
+      "order_by": "name asc",
+      "limit_start": 20,
+      "limit_page_length": 20
+    },
+    "body": null,
+    "status": 200,
+    "response": {
+      "data": [
+        {
+          "name": "PUR-ORD-2026-00021"
+        },
+        {
+          "name": "PUR-ORD-2026-00022"
+        },
+        {
+          "name": "PUR-ORD-2026-00023"
+        },
+        {
+          "name": "PUR-ORD-2026-00024"
+        },
+        {
+          "name": "PUR-ORD-2026-00025"
+        },
+        {
+          "name": "PUR-ORD-2026-00026"
+        },
+        {
+          "name": "PUR-ORD-2026-00027"
+        },
+        {
+          "name": "PUR-ORD-2026-00028"
+        },
+        {
+          "name": "PUR-ORD-2026-00029"
+        },
+        {
+          "name": "PUR-ORD-2026-00030"
+        },
+        {
+          "name": "PUR-ORD-2026-00031"
+        },
+        {
+          "name": "PUR-ORD-2026-00032"
+        },
+        {
+          "name": "PUR-ORD-2026-00033"
+        },
+        {
+          "name": "PUR-ORD-2026-00034"
+        },
+        {
+          "name": "PUR-ORD-2026-00035"
+        },
+        {
+          "name": "PUR-ORD-2026-00036"
+        },
+        {
+          "name": "PUR-ORD-2026-00037"
+        },
+        {
+          "name": "PUR-ORD-2026-00038"
+        },
+        {
+          "name": "PUR-ORD-2026-00039"
+        },
+        {
+          "name": "PUR-ORD-2026-00040"
+        }
+      ]
+    }
+  },
+  {
+    "at": "2026-12-30T18:31:29+00:00",
+    "http": "GET /api/resource/Purchase Order",
+    "params": {
+      "fields": "[\"name\"]",
+      "filters": "[]",
+      "order_by": "name asc",
+      "limit_start": 40,
+      "limit_page_length": 20
+    },
+    "body": null,
+    "status": 200,
+    "response": {
+      "data": [
+        {
+          "name": "PUR-ORD-2026-00041"
+        },
+        {
+          "name": "PUR-ORD-2026-00042"
+        },
+        {
+          "name": "PUR-ORD-2026-00043"
+        },
+        {
+          "name": "PUR-ORD-2026-00044"
+        },
+        {
+          "name": "PUR-ORD-2026-00045"
+        },
+        {
+          "name": "PUR-ORD-2026-00046"
+        },
+        {
+          "name": "PUR-ORD-2026-00047"
+        },
+        {
+          "name": "PUR-ORD-2026-00048"
+        },
+        {
+          "name": "PUR-ORD-2026-00049"
+        },
+        {
+          "name": "PUR-ORD-2026-00050"
+        },
+        {
+          "name": "PUR-ORD-2026-00051"
+        },
+        {
+          "name": "PUR-ORD-2026-00052"
+        },
+        {
+          "name": "PUR-ORD-2026-00053"
+        },
+        {
+          "name": "PUR-ORD-2026-00054"
+        },
+        {
+          "name": "PUR-ORD-2026-00055"
+        },
+        {
+          "name": "PUR-ORD-2026-00056"
+        },
+        {
+          "name": "PUR-ORD-2026-00057"
+        },
+        {
+          "name": "PUR-ORD-2026-00058"
+        },
+        {
+          "name": "PUR-ORD-2026-00059"
+        },
+        {
+          "name": "PUR-ORD-2026-00060"
+        }
+      ]
+    }
+  },
+  {
+    "at": "2026-12-30T18:31:29+00:00",
+    "http": "GET /api/resource/Purchase Order",
+    "params": {
+      "fields": "[\"name\"]",
+      "filters": "[]",
+      "order_by": "name asc",
+      "limit_start": 60,
+      "limit_page_length": 20
+    },
+    "body": null,
+    "status": 200,
+    "response": {
+      "data": [
+        {
+          "name": "PUR-ORD-2026-00061"
+        },
+        {
+          "name": "PUR-ORD-2026-00062"
+        },
+        {
+          "name": "PUR-ORD-2026-00063"
+        },
+        {
+          "name": "PUR-ORD-2026-00064"
+        },
+        {
+          "name": "PUR-ORD-2026-00065"
+        },
+        {
+          "name": "PUR-ORD-2026-00066"
+        },
+        {
+          "name": "PUR-ORD-2026-00067"
+        },
+        {
+          "name": "PUR-ORD-2026-00068"
+        },
+        {
+          "name": "PUR-ORD-2026-00069"
+        },
+        {
+          "name": "PUR-ORD-2026-00070"
+        },
+        {
+          "name": "PUR-ORD-2026-00071"
+        },
+        {
+          "name": "PUR-ORD-2026-00072"
+        },
+        {
+          "name": "PUR-ORD-2026-00073"
+        },
+        {
+          "name": "PUR-ORD-2026-00074"
+        },
+        {
+          "name": "PUR-ORD-2026-00075"
+        },
+        {
+          "name": "PUR-ORD-2026-00076"
+        },
+        {
+          "name": "PUR-ORD-2026-00077"
+        },
+        {
+          "name": "PUR-ORD-2026-00078"
+        },
+        {
+          "name": "PUR-ORD-2026-00079"
+        },
+        {
+          "name": "PUR-ORD-2026-00080"
+        }
+      ]
+    }
+  },
+  {
+    "at": "2026-12-30T18:31:29+00:00",
+    "http": "GET /api/resource/Purchase Order",
+    "params": {
+      "fields": "[\"name\"]",
+      "filters": "[]",
+      "order_by": "name asc",
+      "limit_start": 80,
+      "limit_page_length": 20
+    },
+    "body": null,
+    "status": 200,
+    "response": {
+      "data": [
+        {
+          "name": "PUR-ORD-2026-00081"
+        },
+        {
+          "name": "PUR-ORD-2026-00082"
+        },
+        {
+          "name": "PUR-ORD-2026-00083"
+        },
+        {
+          "name": "PUR-ORD-2026-00084"
+        },
+        {
+          "name": "PUR-ORD-2026-00085"
+        },
+        {
+          "name": "PUR-ORD-2026-00086"
+        },
+        {
+          "name": "PUR-ORD-2026-00087"
+        },
+        {
+          "name": "PUR-ORD-2026-00088"
+        },
+        {
+          "name": "PUR-ORD-2026-00089"
+        },
+        {
+          "name": "PUR-ORD-2026-00090"
+        },
+        {
+          "name": "PUR-ORD-2026-00091"
+        },
+        {
+          "name": "PUR-ORD-2026-00092"
+        },
+        {
+          "name": "PUR-ORD-2026-00093"
+        },
+        {
+          "name": "PUR-ORD-2026-00094"
+        },
+        {
+          "name": "PUR-ORD-2026-00095"
+        },
+        {
+          "name": "PUR-ORD-2026-00096"
+        },
+        {
+          "name": "PUR-ORD-2026-00097"
+        },
+        {
+          "name": "PUR-ORD-2026-00098"
+        },
+        {
+          "name": "PUR-ORD-2026-00099"
+        },
+        {
+          "name": "PUR-ORD-2026-00100"
+        }
+      ]
+    }
+  },
+  {
+    "at": "2026-12-30T18:31:29+00:00",
+    "http": "GET /api/resource/Purchase Order",
+    "params": {
+      "fields": "[\"name\"]",
+      "filters": "[]",
+      "order_by": "name asc",
+      "limit_start": 100,
+      "limit_page_length": 20
+    },
+    "body": null,
+    "status": 200,
+    "response": {
+      "data": [
+        {
+          "name": "PUR-ORD-2026-00101"
+        },
+        {
+          "name": "PUR-ORD-2026-00102"
+        },
+        {
+          "name": "PUR-ORD-2026-00103"
+        },
+        {
+          "name": "PUR-ORD-2026-00104"
+        },
+        {
+          "name": "PUR-ORD-2026-00105"
+        },
+        {
+          "name": "PUR-ORD-2026-00106"
+        },
+        {
+          "name": "PUR-ORD-2026-00107"
+        },
+        {
+          "name": "PUR-ORD-2026-00108"
+        },
+        {
+          "name": "PUR-ORD-2026-00109"
+        },
+        {
+          "name": "PUR-ORD-2026-00110"
+        },
+        {
+          "name": "PUR-ORD-2026-00111"
+        },
+        {
+          "name": "PUR-ORD-2026-00112"
+        },
+        {
+          "name": "PUR-ORD-2026-00113"
+        },
+        {
+          "name": "PUR-ORD-2026-00114"
+        },
+        {
+          "name": "PUR-ORD-2026-00115"
+        },
+        {
+          "name": "PUR-ORD-2026-00116"
+        },
+        {
+          "name": "PUR-ORD-2026-00117"
+        },
+        {
+          "name": "PUR-ORD-2026-00118"
+        },
+        {
+          "name": "PUR-ORD-2026-00119"
+        },
+        {
+          "name": "PUR-ORD-2026-00120"
+        }
+      ]
+    }
+  },
+  {
+    "at": "2026-12-30T18:31:29+00:00",
+    "http": "GET /api/resource/Purchase Order",
+    "params": {
+      "fields": "[\"name\"]",
+      "filters": "[]",
+      "order_by": "name asc",
+      "limit_start": 120,
+      "limit_page_length": 20
+    },
+    "body": null,
+    "status": 200,
+    "response": {
+      "data": [
+        {
+          "name": "PUR-ORD-2026-00121"
+        },
+        {
+          "name": "PUR-ORD-2026-00122"
+        },
+        {
+          "name": "PUR-ORD-2026-00123"
+        },
+        {
+          "name": "PUR-ORD-2026-00124"
+        },
+        {
+          "name": "PUR-ORD-2026-00125"
+        },
+        {
+          "name": "PUR-ORD-2026-00126"
+        },
+        {
+          "name": "PUR-ORD-2026-00127"
+        },
+        {
+          "name": "PUR-ORD-2026-00128"
+        },
+        {
+          "name": "PUR-ORD-2026-00129"
+        },
+        {
+          "name": "PUR-ORD-2026-00130"
+        },
+        {
+          "name": "PUR-ORD-2026-00131"
+        },
+        {
+          "name": "PUR-ORD-2026-00132"
+        },
+        {
+          "name": "PUR-ORD-2026-00133"
+        },
+        {
+          "name": "PUR-ORD-2026-00134"
+        },
+        {
+          "name": "PUR-ORD-2026-00135"
+        },
+        {
+          "name": "PUR-ORD-2026-00136"
+        },
+        {
+          "name": "PUR-ORD-2026-00137"
+        },
+        {
+          "name": "PUR-ORD-2026-00138"
+        },
+        {
+          "name": "PUR-ORD-2026-00139"
+        },
+        {
+          "name": "PUR-ORD-2026-00140"
+        }
+      ]
+    }
+  },
+  {
+    "at": "2026-12-30T18:31:29+00:00",
+    "http": "GET /api/resource/Purchase Order",
+    "params": {
+      "fields": "[\"name\"]",
+      "filters": "[]",
+      "order_by": "name asc",
+      "limit_start": 140,
+      "limit_page_length": 20
+    },
+    "body": null,
+    "status": 200,
+    "response": {
+      "data": [
+        {
+          "name": "PUR-ORD-2026-00141"
+        },
+        {
+          "name": "PUR-ORD-2026-00142"
+        },
+        {
+          "name": "PUR-ORD-2026-00143"
+        },
+        {
+          "name": "PUR-ORD-2026-00144"
+        },
+        {
+          "name": "PUR-ORD-2026-00145"
+        },
+        {
+          "name": "PUR-ORD-2026-00146"
+        },
+        {
+          "name": "PUR-ORD-2026-00147"
+        },
+        {
+          "name": "PUR-ORD-2026-00148"
+        },
+        {
+          "name": "PUR-ORD-2026-00149"
+        },
+        {
+          "name": "PUR-ORD-2026-00150"
+        },
+        {
+          "name": "PUR-ORD-2026-00151"
+        },
+        {
+          "name": "PUR-ORD-2026-00152"
+        },
+        {
+          "name": "PUR-ORD-2026-00153"
+        },
+        {
+          "name": "PUR-ORD-2026-00154"
+        },
+        {
+          "name": "PUR-ORD-2026-00155"
+        },
+        {
+          "name": "PUR-ORD-2026-00156"
+        },
+        {
+          "name": "PUR-ORD-2026-00157"
+        },
+        {
+          "name": "PUR-ORD-2026-00158"
+        },
+        {
+          "name": "PUR-ORD-2026-00159"
+        },
+        {
+          "name": "PUR-ORD-2026-00160"
+        }
+      ]
+    }
+  },
+  {
+    "at": "2026-12-30T18:31:29+00:00",
+    "http": "GET /api/resource/Purchase Order",
+    "params": {
+      "fields": "[\"name\"]",
+      "filters": "[]",
+      "order_by": "name asc",
+      "limit_start": 160,
+      "limit_page_length": 20
+    },
+    "body": null,
+    "status": 200,
+    "response": {
+      "data": [
+        {
+          "name": "PUR-ORD-2026-00161"
+        },
+        {
+          "name": "PUR-ORD-2026-00162"
+        },
+        {
+          "name": "PUR-ORD-2026-00163"
+        },
+        {
+          "name": "PUR-ORD-2026-00164"
+        },
+        {
+          "name": "PUR-ORD-2026-00165"
+        },
+        {
+          "name": "PUR-ORD-2026-00166"
+        },
+        {
+          "name": "PUR-ORD-2026-00167"
+        },
+        {
+          "name": "PUR-ORD-2026-00168"
+        },
+        {
+          "name": "PUR-ORD-2026-00169"
+        },
+        {
+          "name": "PUR-ORD-2026-00170"
+        },
+        {
+          "name": "PUR-ORD-2026-00171"
+        },
+        {
+          "name": "PUR-ORD-2026-00172"
+        },
+        {
+          "name": "PUR-ORD-2026-00173"
+        },
+        {
+          "name": "PUR-ORD-2026-00174"
+        },
+        {
+          "name": "PUR-ORD-2026-00175"
+        },
+        {
+          "name": "PUR-ORD-2026-00176"
+        },
+        {
+          "name": "PUR-ORD-2026-00177"
+        },
+        {
+          "name": "PUR-ORD-2026-00178"
+        },
+        {
+          "name": "PUR-ORD-2026-00179"
+        },
+        {
+          "name": "PUR-ORD-2026-00180"
+        }
+      ]
+    }
+  },
+  {
+    "at": "2026-12-30T18:31:29+00:00",
+    "http": "GET /api/resource/Purchase Order",
+    "params": {
+      "fields": "[\"name\"]",
+      "filters": "[]",
+      "order_by": "name asc",
+      "limit_start": 180,
+      "limit_page_length": 20
+    },
+    "body": null,
+    "status": 200,
+    "response": {
+      "data": [
+        {
+          "name": "PUR-ORD-2026-00181"
+        },
+        {
+          "name": "PUR-ORD-2026-00182"
+        },
+        {
+          "name": "PUR-ORD-2026-00183"
+        },
+        {
+          "name": "PUR-ORD-2026-00184"
+        },
+        {
+          "name": "PUR-ORD-2026-00185"
+        },
+        {
+          "name": "PUR-ORD-2026-00186"
+        },
+        {
+          "name": "PUR-ORD-2026-00187"
+        },
+        {
+          "name": "PUR-ORD-2026-00188"
+        },
+        {
+          "name": "PUR-ORD-2026-00189"
+        },
+        {
+          "name": "PUR-ORD-2026-00190"
+        },
+        {
+          "name": "PUR-ORD-2026-00191"
+        },
+        {
+          "name": "PUR-ORD-2026-00192"
+        },
+        {
+          "name": "PUR-ORD-2026-00193"
+        },
+        {
+          "name": "PUR-ORD-2026-00194"
+        },
+        {
+          "name": "PUR-ORD-2026-00195"
+        },
+        {
+          "name": "PUR-ORD-2026-00196"
+        },
+        {
+          "name": "PUR-ORD-2026-00197"
+        },
+        {
+          "name": "PUR-ORD-2026-00198"
+        },
+        {
+          "name": "PUR-ORD-2026-00199"
+        },
+        {
+          "name": "PUR-ORD-2026-00200"
+        }
+      ]
+    }
+  },
+  {
+    "at": "2026-12-30T18:31:29+00:00",
+    "http": "GET /api/resource/Purchase Order",
+    "params": {
+      "fields": "[\"name\"]",
+      "filters": "[]",
+      "order_by": "name asc",
+      "limit_start": 200,
+      "limit_page_length": 20
+    },
+    "body": null,
+    "status": 200,
+    "response": {
+      "data": [
+        {
+          "name": "PUR-ORD-2026-00201"
+        },
+        {
+          "name": "PUR-ORD-2026-00202"
+        },
+        {
+          "name": "PUR-ORD-2026-00203"
+        },
+        {
+          "name": "PUR-ORD-2026-00204"
+        },
+        {
+          "name": "PUR-ORD-2026-00205"
+        },
+        {
+          "name": "PUR-ORD-2026-00206"
+        },
+        {
+          "name": "PUR-ORD-2026-00207"
+        },
+        {
+          "name": "PUR-ORD-2026-00208"
+        },
+        {
+          "name": "PUR-ORD-2026-00209"
+        },
+        {
+          "name": "PUR-ORD-2026-00210"
+        },
+        {
+          "name": "PUR-ORD-2026-00211"
+        },
+        {
+          "name": "PUR-ORD-2026-00212"
+        },
+        {
+          "name": "PUR-ORD-2026-00213"
+        },
+        {
+          "name": "PUR-ORD-2026-00214"
+        },
+        {
+          "name": "PUR-ORD-2026-00215"
+        },
+        {
+          "name": "PUR-ORD-2026-00216"
+        },
+        {
+          "name": "PUR-ORD-2026-00217"
+        },
+        {
+          "name": "PUR-ORD-2026-00218"
+        },
+        {
+          "name": "PUR-ORD-2026-00219"
+        }
+      ]
+    }
+  },
+  {
+    "at": "2026-12-30T18:31:29+00:00",
+    "http": "GET /api/method/frappe.client.get_count",
+    "params": {
+      "doctype": "Purchase Order",
+      "filters": "[]"
+    },
+    "body": null,
+    "status": 200,
+    "response": {
+      "message": 219
+    }
+  },
+  {
+    "at": "2026-12-30T18:31:29+00:00",
+    "http": "GET /api/resource/Purchase Order/PUR-ORD-2026-00001",
+    "params": null,
+    "body": null,
+    "status": 200,
+    "response": {
+      "data": {
+        "name": "PUR-ORD-2026-00001",
+        "owner": "Administrator",
+        "creation": "2026-12-30 17:32:34.317361",
+        "modified": "2026-12-30 17:32:36.627451",
+        "modified_by": "Administrator",
+        "docstatus": 1,
+        "idx": 0,
+        "naming_series": "PUR-ORD-.YYYY.-",
+        "supplier": "Ashgrove Office Supplies",
+        "supplier_name": "Ashgrove Office Supplies",
+        "order_confirmation_no": "SEED-PO-01",
+        "transaction_date": "2026-12-01",
+        "transaction_time": "17:32:34.28154",
+        "schedule_date": "2026-12-31",
+        "company": "Northwind Demo Ltd",
+        "is_subcontracted": 0,
+        "has_unit_price_items": 0,
+        "currency": "USD",
+        "conversion_rate": 1.0,
+        "buying_price_list": "Standard Buying",
+        "price_list_currency": "USD",
+        "plc_conversion_rate": 1.0,
+        "ignore_pricing_rule": 0,
+        "last_scanned_warehouse": null,
+        "total_qty": 2.0,
+        "total_net_weight": 0.0,
+        "base_total": 450.0,
+        "base_net_total": 450.0,
+        "total": 450.0,
+        "net_total": 450.0,
+        "tax_category": "",
+        "base_taxes_and_charges_added": 0.0,
+        "base_taxes_and_charges_deducted": 0.0,
+        "base_total_taxes_and_charges": 0.0,
+        "taxes_and_charges_added": 0.0,
+        "taxes_and_charges_deducted": 0.0,
+        "total_taxes_and_charges": 0.0,
+        "grand_total": 450.0,
+        "in_words": "USD Four Hundred And Fifty only.",
+        "disable_rounded_total": 0,
+        "rounding_adjustment": 0.0,
+        "rounded_total": 450.0,
+        "base_grand_total": 450.0,
+        "base_in_words": "USD Four Hundred And Fifty only.",
+        "base_rounding_adjustment": 0.0,
+        "base_rounded_total": 450.0,
+        "advance_paid": 0.0,
+        "apply_discount_on": "Grand Total",
+        "base_discount_amount": 0.0,
+        "additional_discount_percentage": 0.0,
+        "discount_amount": 0.0,
+        "supplier_group": "Services",
+        "status": "To Receive",
+        "advance_payment_status": "Not Initiated",
+        "per_billed": 100.0,
+        "per_received": 0.0,
+        "letter_head": "Company Letterhead - Grey",
+        "group_same_items": 0,
+        "language": "en",
+        "party_account_currency": "USD",
+        "represents_company": "",
+        "is_internal_supplier": 0,
+        "is_old_subcontracting_flow": 0,
+        "doctype": "Purchase Order",
+        "items": [
+          {
+            "name": "0fs1e6j0bf",
+            "owner": "Administrator",
+            "creation": "2026-12-30 17:32:34.317361",
+            "modified": "2026-12-30 17:32:36.308931",
+            "modified_by": "Administrator",
+            "docstatus": 1,
+            "idx": 1,
+            "fg_item_qty": 0.0,
+            "item_code": "Professional Services",
+            "item_name": "Professional Services",
+            "schedule_date": "2026-12-31",
+            "item_group": "Services",
+            "description": "",
+            "image": "",
+            "qty": 1.0,
+            "stock_uom": "Nos",
+            "subcontracted_qty": 0.0,
+            "uom": "Nos",
+            "conversion_factor": 1.0,
+            "stock_qty": 1.0,
+            "price_list_rate": 125.0,
+            "last_purchase_rate": 650.0,
+            "base_price_list_rate": 125.0,
+            "margin_type": "Amount",
+            "margin_rate_or_amount": 75.0,
+            "rate_with_margin": 200.0,
+            "discount_percentage": 0.0,
+            "discount_amount": 0.0,
+            "distributed_discount_amount": 0.0,
+            "mapped_additional_discount_amount": 0.0,
+            "base_rate_with_margin": 200.0,
+            "rate": 200.0,
+            "amount": 200.0,
+            "base_rate": 200.0,
+            "base_amount": 200.0,
+            "stock_uom_rate": 200.0,
+            "is_free_item": 0,
+            "net_rate": 200.0,
+            "net_amount": 200.0,
+            "base_net_rate": 200.0,
+            "base_net_amount": 200.0,
+            "warehouse": "Stores - NDL",
+            "actual_qty": 0.0,
+            "company_total_stock": 0.0,
+            "delivered_by_supplier": 0,
+            "against_blanket_order": 0,
+            "blanket_order_rate": 0.0,
+            "received_qty": 0.0,
+            "returned_qty": 0.0,
+            "billed_amt": 200.0,
+            "expense_account": "Cost of Goods Sold - NDL",
+            "include_exploded_items": 0,
+            "weight_per_unit": 0.0,
+            "total_weight": 0.0,
+            "cost_center": "Main - NDL",
+            "is_fixed_asset": 0,
+            "item_tax_rate": "{}",
+            "page_break": 0,
+            "parent": "PUR-ORD-2026-00001",
+            "parentfield": "items",
+            "parenttype": "Purchase Order",
+            "doctype": "Purchase Order Item"
+          },
+          {
+            "name": "0fsitgquqt",
+            "owner": "Administrator",
+            "creation": "2026-12-30 17:32:34.317361",
+            "modified": "2026-12-30 17:32:36.615308",
+            "modified_by": "Administrator",
+            "docstatus": 1,
+            "idx": 2,
+            "fg_item_qty": 0.0,
+            "item_code": "Professional Services",
+            "item_name": "Professional Services",
+            "schedule_date": "2026-12-31",
+            "item_group": "Services",
+            "description": "",
+            "image": "",
+            "qty": 1.0,
+            "stock_uom": "Nos",
+            "subcontracted_qty": 0.0,
+            "uom": "Nos",
+            "conversion_factor": 1.0,
+            "stock_qty": 1.0,
+            "price_list_rate": 125.0,
+            "last_purchase_rate": 650.0,
+            "base_price_list_rate": 125.0,
+            "margin_type": "Amount",
+            "margin_rate_or_amount": 125.0,
+            "rate_with_margin": 250.0,
+            "discount_percentage": 0.0,
+            "discount_amount": 0.0,
+            "distributed_discount_amount": 0.0,
+            "mapped_additional_discount_amount": 0.0,
+            "base_rate_with_margin": 250.0,
+            "rate": 250.0,
+            "amount": 250.0,
+            "base_rate": 250.0,
+            "base_amount": 250.0,
+            "stock_uom_rate": 250.0,
+            "is_free_item": 0,
+            "net_rate": 250.0,
+            "net_amount": 250.0,
+            "base_net_rate": 250.0,
+            "base_net_amount": 250.0,
+            "warehouse": "Stores - NDL",
+            "actual_qty": 0.0,
+            "company_total_stock": 0.0,
+            "delivered_by_supplier": 0,
+            "against_blanket_order": 0,
+            "blanket_order_rate": 0.0,
+            "received_qty": 0.0,
+            "returned_qty": 0.0,
+            "billed_amt": 250.0,
+            "expense_account": "Cost of Goods Sold - NDL",
+            "include_exploded_items": 0,
+            "weight_per_unit": 0.0,
+            "total_weight": 0.0,
+            "cost_center": "Main - NDL",
+            "is_fixed_asset": 0,
+            "item_tax_rate": "{}",
+            "page_break": 0,
+            "parent": "PUR-ORD-2026-00001",
+            "parentfield": "items",
+            "parenttype": "Purchase Order",
+            "doctype": "Purchase Order Item"
+          }
+        ],
+        "pricing_rules": [],
+        "taxes": [],
+        "item_wise_tax_details": [],
+        "payment_schedule": [
+          {
+            "name": "0g0eas0op1",
+            "owner": "Administrator",
+            "creation": "2026-12-30 17:32:35.299594",
+            "modified": "2026-12-30 17:32:35.456689",
+            "modified_by": "Administrator",
+            "docstatus": 1,
+            "idx": 1,
+            "due_date": "2026-12-01",
+            "invoice_portion": 100.0,
+            "credit_days": 0,
+            "credit_months": 0,
+            "discount": 0.0,
+            "discount_validity": 0,
+            "payment_amount": 450.0,
+            "outstanding": 450.0,
+            "paid_amount": 0.0,
+            "discounted_amount": 0.0,
+            "base_payment_amount": 450.0,
+            "base_outstanding": 450.0,
+            "base_paid_amount": 0.0,
+            "parent": "PUR-ORD-2026-00001",
+            "parentfield": "payment_schedule",
+            "parenttype": "Purchase Order",
+            "doctype": "Payment Schedule"
+          }
+        ],
+        "supplied_items": []
+      }
+    }
+  }
+]

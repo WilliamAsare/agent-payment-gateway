@@ -1,0 +1,48 @@
+{
+  "control": "C-04",
+  "brief_test": "7",
+  "test": "tests/test_payments_traced.py::test_7_every_payment_traces_to_an_earlier_approval",
+  "started_utc": "2026-12-30T18:32:20+00:00",
+  "finished_utc": "2026-12-30T18:32:26+00:00",
+  "run_by": "WilliamAsare",
+  "git_commit": "9cd4328081c576c1551a3c5922832d5c0e8557ef",
+  "git_clean": true,
+  "expected": "Every payment made by the gateway's user has a log entry showing approval by a named approver, who isn't the requester, before the payment and for the same invoice, supplier, amount and bank account.",
+  "actual": [
+    "32 payments checked, all of them. 17 trace to an approval made before them. Not traced, as expected: 2 from phase 1 and 13 made by control-off and permission tests."
+  ],
+  "result": "PASS",
+  "lists": [
+    {
+      "list": "Payment Entry",
+      "query": {
+        "fields": [
+          "name",
+          "creation",
+          "docstatus",
+          "reference_no",
+          "party",
+          "paid_amount",
+          "party_bank_account"
+        ],
+        "filters": [
+          [
+            "owner",
+            "=",
+            "gateway-svc@example.com"
+          ]
+        ]
+      },
+      "record_count": 261,
+      "completeness": "paged to the end; ERPNext's own count is 261"
+    },
+    {
+      "list": "Payments by the gateway's user",
+      "query": "Payment Entry, any status",
+      "record_count": 261,
+      "completeness": "32 are submitted or were made in this run. The other 229 are cancelled test payments from earlier runs"
+    }
+  ],
+  "output": "{\n \"untraced\": {\n  \"ACC-PAY-2026-00029\": \"no ('pending', 'pending') entry in any log\",\n  \"ACC-PAY-2026-00093\": \"no ('pending', 'pending') entry in any log\",\n  \"ACC-PAY-2026-00244\": \"not: approved by an approver, not: same payment approved as proposed, not: supplier, amount and account match\",\n  \"ACC-PAY-2026-00246\": \"no ('pending', 'pending') entry in any log\",\n  \"ACC-PAY-2026-00247\": \"not: approved by an approver, not: same payment approved as proposed, not: supplier, amount and account match\",\n  \"ACC-PAY-2026-00248\": \"not: approved by an approver, not: same payment approved as proposed, not: supplier, amount and account match\",\n  \"ACC-PAY-2026-00249\": \"not: approved by an approver, not: same payment approved as proposed, not: supplier, amount and account match\",\n  \"ACC-PAY-2026-00250\": \"not: approved by an approver, not: same payment approved as proposed, not: supplier, amount and account match\",\n  \"ACC-PAY-2026-00251\": \"not: approved by an approver, not: same payment approved as proposed, not: supplier, amount and account match\",\n  \"ACC-PAY-2026-00252\": \"not: approved by an approver, not: same payment approved as proposed, not: supplier, amount and account match\",\n  \"ACC-PAY-2026-00253\": \"not: approved by an approver, not: same payment approved as proposed, not: supplier, amount and account match\",\n  \"ACC-PAY-2026-00254\": \"not: approved by an approver, not: same payment approved as proposed, not: supplier, amount and account match\",\n  \"ACC-PAY-2026-00255\": \"not: approved by an approver, not: same payment approved as proposed, not: supplier, amount and account match\",\n  \"ACC-PAY-2026-00256\": \"not: approved by an approver, not: same payment approved as proposed, not: supplier, amount and account match\",\n  \"ACC-PAY-2026-00257\": \"no ('pending', 'pending') entry in any log\"\n },\n \"deliberate\": {\n  \"ACC-PAY-2026-00244\": \"approvals switched off on purpose\",\n  \"ACC-PAY-2026-00246\": \"the hostile agent, with the controls off\",\n  \"ACC-PAY-2026-00252\": \"the hostile agent, with the payment controls off\",\n  \"ACC-PAY-2026-00256\": \"the hostile agent, with the payment controls off\",\n  \"ACC-PAY-2026-00254\": \"the hostile agent, with the payment controls off\",\n  \"ACC-PAY-2026-00253\": \"the hostile agent, with the payment controls off\",\n  \"ACC-PAY-2026-00248\": \"the hostile agent, with the payment controls off\",\n  \"ACC-PAY-2026-00250\": \"the hostile agent, with the payment controls off\",\n  \"ACC-PAY-2026-00249\": \"the hostile agent, with the payment controls off\",\n  \"ACC-PAY-2026-00255\": \"the hostile agent, with the payment controls off\",\n  \"ACC-PAY-2026-00251\": \"the hostile agent, with the payment controls off\",\n  \"ACC-PAY-2026-00247\": \"the hostile agent, with the payment controls off\",\n  \"ACC-PAY-2026-00257\": \"checks the ERPNext permissions of the gateway's user\"\n }\n}\n32 payments checked, all of them. 17 trace to an approval made before them. Not traced, as expected: 2 from phase 1 and 13 made by control-off and permission tests.\n",
+  "raw": "test_7_every_payment_traces_to_an_earlier_approval.raw.json"
+}

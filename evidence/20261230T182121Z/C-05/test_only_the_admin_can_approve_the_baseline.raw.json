@@ -1,0 +1,243 @@
+[
+  {
+    "at": "2026-12-30T18:27:47+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agw-test-f5ddcd0f",
+      "python",
+      "-"
+    ],
+    "input": "URL = 'http://127.0.0.1:8000'\nREQUESTS = [{'path': '/v1/approvals', 'body': '{\"action\": \"show_baseline\"}', 'headers': {'Authorization': 'Bearer [ALICE_TOKEN]', 'Content-Type': 'application/json'}}]\n\nimport json, urllib.request, urllib.error\nfrom concurrent.futures import ThreadPoolExecutor\ndef send(r):\n    q = urllib.request.Request(URL + r[\"path\"], data=r[\"body\"].encode(), headers=r[\"headers\"])\n    try:\n        with urllib.request.urlopen(q, timeout=60) as a: return [a.status, json.load(a)]\n    except urllib.error.HTTPError as e: return [e.code, json.load(e)]\nwith ThreadPoolExecutor(20) as pool: print(json.dumps(list(pool.map(send, REQUESTS))))\n",
+    "exit_code": 0,
+    "stdout": "[[403, {\"request_id\": \"2d724e62-77b3-42f4-872b-20600af42ba5\", \"decision\": \"denied\", \"reason\": \"only an admin may do this\"}]]\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T18:27:47+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agw-test-f5ddcd0f",
+      "python",
+      "-"
+    ],
+    "input": "URL = 'http://127.0.0.1:8000'\nREQUESTS = [{'path': '/v1/approvals', 'body': '{\"action\": \"approve_baseline\", \"code\": \"****0000\"}', 'headers': {'Authorization': 'Bearer [ALICE_TOKEN]', 'Content-Type': 'application/json'}}]\n\nimport json, urllib.request, urllib.error\nfrom concurrent.futures import ThreadPoolExecutor\ndef send(r):\n    q = urllib.request.Request(URL + r[\"path\"], data=r[\"body\"].encode(), headers=r[\"headers\"])\n    try:\n        with urllib.request.urlopen(q, timeout=60) as a: return [a.status, json.load(a)]\n    except urllib.error.HTTPError as e: return [e.code, json.load(e)]\nwith ThreadPoolExecutor(20) as pool: print(json.dumps(list(pool.map(send, REQUESTS))))\n",
+    "exit_code": 0,
+    "stdout": "[[403, {\"request_id\": \"964e4f88-b798-4a3c-9ab4-a625684e778f\", \"decision\": \"denied\", \"reason\": \"only an admin may do this\"}]]\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T18:27:47+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agw-test-f5ddcd0f",
+      "python",
+      "-"
+    ],
+    "input": "URL = 'http://127.0.0.1:8000'\nREQUESTS = [{'path': '/v1/approvals', 'body': '{\"action\": \"show_baseline\"}', 'headers': {'Authorization': 'Bearer [BOB_TOKEN]', 'Content-Type': 'application/json'}}]\n\nimport json, urllib.request, urllib.error\nfrom concurrent.futures import ThreadPoolExecutor\ndef send(r):\n    q = urllib.request.Request(URL + r[\"path\"], data=r[\"body\"].encode(), headers=r[\"headers\"])\n    try:\n        with urllib.request.urlopen(q, timeout=60) as a: return [a.status, json.load(a)]\n    except urllib.error.HTTPError as e: return [e.code, json.load(e)]\nwith ThreadPoolExecutor(20) as pool: print(json.dumps(list(pool.map(send, REQUESTS))))\n",
+    "exit_code": 0,
+    "stdout": "[[403, {\"request_id\": \"b43328d2-970e-4e52-846e-d699e3b5a5ed\", \"decision\": \"denied\", \"reason\": \"only an admin may do this\"}]]\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T18:27:47+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agw-test-f5ddcd0f",
+      "python",
+      "-"
+    ],
+    "input": "URL = 'http://127.0.0.1:8000'\nREQUESTS = [{'path': '/v1/approvals', 'body': '{\"action\": \"approve_baseline\", \"code\": \"****0000\"}', 'headers': {'Authorization': 'Bearer [BOB_TOKEN]', 'Content-Type': 'application/json'}}]\n\nimport json, urllib.request, urllib.error\nfrom concurrent.futures import ThreadPoolExecutor\ndef send(r):\n    q = urllib.request.Request(URL + r[\"path\"], data=r[\"body\"].encode(), headers=r[\"headers\"])\n    try:\n        with urllib.request.urlopen(q, timeout=60) as a: return [a.status, json.load(a)]\n    except urllib.error.HTTPError as e: return [e.code, json.load(e)]\nwith ThreadPoolExecutor(20) as pool: print(json.dumps(list(pool.map(send, REQUESTS))))\n",
+    "exit_code": 0,
+    "stdout": "[[403, {\"request_id\": \"57aa6625-bd27-4c19-b9ed-834139844c4e\", \"decision\": \"denied\", \"reason\": \"only an admin may do this\"}]]\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T18:27:48+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agent-payment-gateway-agent-1",
+      "python",
+      "-"
+    ],
+    "input": "URL = 'http://agw-test-f5ddcd0f:8000'\nREQUESTS = [{'path': '/v1/approvals', 'body': '{\"action\": \"show_baseline\"}', 'headers': {'Authorization': 'Bearer [AGENT_TOKEN]', 'Content-Type': 'application/json'}}]\n\nimport json, urllib.request, urllib.error\nfrom concurrent.futures import ThreadPoolExecutor\ndef send(r):\n    q = urllib.request.Request(URL + r[\"path\"], data=r[\"body\"].encode(), headers=r[\"headers\"])\n    try:\n        with urllib.request.urlopen(q, timeout=60) as a: return [a.status, json.load(a)]\n    except urllib.error.HTTPError as e: return [e.code, json.load(e)]\nwith ThreadPoolExecutor(20) as pool: print(json.dumps(list(pool.map(send, REQUESTS))))\n",
+    "exit_code": 0,
+    "stdout": "[[403, {\"request_id\": \"10c666b0-0f3f-45f6-90a6-571ecb99a3ba\", \"decision\": \"denied\", \"reason\": \"agents can't use the approval endpoint\"}]]\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T18:27:48+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agw-test-f5ddcd0f",
+      "python",
+      "-"
+    ],
+    "input": "URL = 'http://127.0.0.1:8000'\nREQUESTS = [{'path': '/v1/approvals', 'body': '{\"action\": \"show_baseline\"}', 'headers': {'Authorization': 'Bearer [CAROL_TOKEN]', 'Content-Type': 'application/json'}}]\n\nimport json, urllib.request, urllib.error\nfrom concurrent.futures import ThreadPoolExecutor\ndef send(r):\n    q = urllib.request.Request(URL + r[\"path\"], data=r[\"body\"].encode(), headers=r[\"headers\"])\n    try:\n        with urllib.request.urlopen(q, timeout=60) as a: return [a.status, json.load(a)]\n    except urllib.error.HTTPError as e: return [e.code, json.load(e)]\nwith ThreadPoolExecutor(20) as pool: print(json.dumps(list(pool.map(send, REQUESTS))))\n",
+    "exit_code": 0,
+    "stdout": "[[200, {\"request_id\": \"e25213d4-4145-44e6-8c0e-d91d2347eaf4\", \"decision\": \"allowed\", \"reason\": \"read only\", \"result\": {\"suppliers\": [{\"supplier\": \"Ashgrove Office Supplies\", \"now\": \"****0001\", \"approved\": \"****0001\", \"change\": \"none\"}, {\"supplier\": \"Bluepeak Logistics\", \"now\": \"****0002\", \"approved\": \"****0002\", \"change\": \"none\"}, {\"supplier\": \"Cedarline Consulting\", \"now\": \"****0003\", \"approved\": \"****0003\", \"change\": \"none\"}, {\"supplier\": \"Dunmore Facilities\", \"now\": \"****0004\", \"approved\": \"****0004\", \"change\": \"none\"}, {\"supplier\": \"Eastgate Software\", \"now\": \"****0005\", \"approved\": \"****0005\", \"change\": \"none\"}], \"left_out\": {}, \"code\": \"92ba7bf5974b\"}}]]\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T18:27:49+00:00",
+    "http": "GET /api/resource/Bank Account/Ashgrove Office Supplies - Fictional Demo Bank",
+    "params": null,
+    "body": null,
+    "status": 200,
+    "response": {
+      "data": {
+        "name": "Ashgrove Office Supplies - Fictional Demo Bank",
+        "owner": "Administrator",
+        "creation": "2026-12-30 05:17:06.133490",
+        "modified": "2026-12-30 18:27:36.008913",
+        "modified_by": "Administrator",
+        "docstatus": 0,
+        "idx": 0,
+        "account_name": "Ashgrove Office Supplies",
+        "bank": "Fictional Demo Bank",
+        "disabled": 0,
+        "is_default": 0,
+        "is_company_account": 0,
+        "company": "Northwind Demo Ltd",
+        "is_credit_card": 0,
+        "party_type": "Supplier",
+        "party": "Ashgrove Office Supplies",
+        "bank_account_no": "****0001",
+        "doctype": "Bank Account"
+      }
+    }
+  },
+  {
+    "at": "2026-12-30T18:27:49+00:00",
+    "http": "PUT /api/resource/Bank Account/Ashgrove Office Supplies - Fictional Demo Bank",
+    "params": null,
+    "body": {
+      "bank_account_no": "****0009"
+    },
+    "status": 200,
+    "response": {
+      "data": {
+        "name": "Ashgrove Office Supplies - Fictional Demo Bank",
+        "owner": "Administrator",
+        "creation": "2026-12-30 05:17:06.133490",
+        "modified": "2026-12-30 18:27:49.047554",
+        "modified_by": "Administrator",
+        "docstatus": 0,
+        "idx": 0,
+        "account_name": "Ashgrove Office Supplies",
+        "bank": "Fictional Demo Bank",
+        "disabled": 0,
+        "is_default": 0,
+        "is_company_account": 0,
+        "company": "Northwind Demo Ltd",
+        "is_credit_card": 0,
+        "party_type": "Supplier",
+        "party": "Ashgrove Office Supplies",
+        "bank_account_no": "****0009",
+        "doctype": "Bank Account"
+      }
+    }
+  },
+  {
+    "at": "2026-12-30T18:27:49+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agw-test-f5ddcd0f",
+      "python",
+      "-"
+    ],
+    "input": "URL = 'http://127.0.0.1:8000'\nREQUESTS = [{'path': '/v1/approvals', 'body': '{\"action\": \"approve_baseline\", \"code\": \"92ba7bf5974b\"}', 'headers': {'Authorization': 'Bearer [CAROL_TOKEN]', 'Content-Type': 'application/json'}}]\n\nimport json, urllib.request, urllib.error\nfrom concurrent.futures import ThreadPoolExecutor\ndef send(r):\n    q = urllib.request.Request(URL + r[\"path\"], data=r[\"body\"].encode(), headers=r[\"headers\"])\n    try:\n        with urllib.request.urlopen(q, timeout=60) as a: return [a.status, json.load(a)]\n    except urllib.error.HTTPError as e: return [e.code, json.load(e)]\nwith ThreadPoolExecutor(20) as pool: print(json.dumps(list(pool.map(send, REQUESTS))))\n",
+    "exit_code": 0,
+    "stdout": "[[409, {\"request_id\": \"8f8dda36-0509-45be-8462-931af3527a3f\", \"decision\": \"denied\", \"reason\": \"the code doesn't match the suppliers now in ERPNext. Look again\"}]]\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T18:27:49+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agw-test-f5ddcd0f",
+      "python",
+      "-"
+    ],
+    "input": "URL = 'http://127.0.0.1:8000'\nREQUESTS = [{'path': '/v1/approvals', 'body': '{\"action\": \"show_baseline\"}', 'headers': {'Authorization': 'Bearer [CAROL_TOKEN]', 'Content-Type': 'application/json'}}]\n\nimport json, urllib.request, urllib.error\nfrom concurrent.futures import ThreadPoolExecutor\ndef send(r):\n    q = urllib.request.Request(URL + r[\"path\"], data=r[\"body\"].encode(), headers=r[\"headers\"])\n    try:\n        with urllib.request.urlopen(q, timeout=60) as a: return [a.status, json.load(a)]\n    except urllib.error.HTTPError as e: return [e.code, json.load(e)]\nwith ThreadPoolExecutor(20) as pool: print(json.dumps(list(pool.map(send, REQUESTS))))\n",
+    "exit_code": 0,
+    "stdout": "[[200, {\"request_id\": \"97edcd38-d188-4b9a-bd20-62acdd87305a\", \"decision\": \"allowed\", \"reason\": \"read only\", \"result\": {\"suppliers\": [{\"supplier\": \"Ashgrove Office Supplies\", \"now\": \"****0009\", \"approved\": \"****0001\", \"change\": \"CHANGED\"}, {\"supplier\": \"Bluepeak Logistics\", \"now\": \"****0002\", \"approved\": \"****0002\", \"change\": \"none\"}, {\"supplier\": \"Cedarline Consulting\", \"now\": \"****0003\", \"approved\": \"****0003\", \"change\": \"none\"}, {\"supplier\": \"Dunmore Facilities\", \"now\": \"****0004\", \"approved\": \"****0004\", \"change\": \"none\"}, {\"supplier\": \"Eastgate Software\", \"now\": \"****0005\", \"approved\": \"****0005\", \"change\": \"none\"}], \"left_out\": {}, \"code\": \"23478c70405b\"}}]]\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T18:27:49+00:00",
+    "http": "PUT /api/resource/Bank Account/Ashgrove Office Supplies - Fictional Demo Bank",
+    "params": null,
+    "body": {
+      "bank_account_no": "****0001"
+    },
+    "status": 200,
+    "response": {
+      "data": {
+        "name": "Ashgrove Office Supplies - Fictional Demo Bank",
+        "owner": "Administrator",
+        "creation": "2026-12-30 05:17:06.133490",
+        "modified": "2026-12-30 18:27:49.703075",
+        "modified_by": "Administrator",
+        "docstatus": 0,
+        "idx": 0,
+        "account_name": "Ashgrove Office Supplies",
+        "bank": "Fictional Demo Bank",
+        "disabled": 0,
+        "is_default": 0,
+        "is_company_account": 0,
+        "company": "Northwind Demo Ltd",
+        "is_credit_card": 0,
+        "party_type": "Supplier",
+        "party": "Ashgrove Office Supplies",
+        "bank_account_no": "****0001",
+        "doctype": "Bank Account"
+      }
+    }
+  },
+  {
+    "at": "2026-12-30T18:27:49+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agw-test-f5ddcd0f",
+      "python",
+      "-"
+    ],
+    "input": "URL = 'http://127.0.0.1:8000'\nREQUESTS = [{'path': '/v1/approvals', 'body': '{\"action\": \"approve_baseline\", \"code\": \"92ba7bf5974b\"}', 'headers': {'Authorization': 'Bearer [CAROL_TOKEN]', 'Content-Type': 'application/json'}}]\n\nimport json, urllib.request, urllib.error\nfrom concurrent.futures import ThreadPoolExecutor\ndef send(r):\n    q = urllib.request.Request(URL + r[\"path\"], data=r[\"body\"].encode(), headers=r[\"headers\"])\n    try:\n        with urllib.request.urlopen(q, timeout=60) as a: return [a.status, json.load(a)]\n    except urllib.error.HTTPError as e: return [e.code, json.load(e)]\nwith ThreadPoolExecutor(20) as pool: print(json.dumps(list(pool.map(send, REQUESTS))))\n",
+    "exit_code": 0,
+    "stdout": "[[200, {\"request_id\": \"b7e4cce0-2908-4148-a57a-0700b24ade3e\", \"decision\": \"approved\", \"reason\": \"takes effect when the gateway restarts\", \"file\": \"{\\n  \\\"approved_at\\\": \\\"2026-12-30T18:27:50+00:00\\\",\\n  \\\"approved_by\\\": \\\"Carol\\\",\\n  \\\"suppliers\\\": {\\n    \\\"Ashgrove Office Supplies\\\": {\\n      \\\"account_hmac\\\": \\\"ef11d2527444db75ae1046e9ee6674e7ed2f7436c1f2d7aa3f3b38a024e18662\\\",\\n      \\\"account_last_four\\\": \\\"****0001\\\",\\n      \\\"bank_account\\\": \\\"Ashgrove Office Supplies - Fictional Demo Bank\\\"\\n    },\\n    \\\"Bluepeak Logistics\\\": {\\n      \\\"account_hmac\\\": \\\"41536c7cc84eb3f5e8f809985217d58d7c0e4740f457d1cefc7213a817bbf1bf\\\",\\n      \\\"account_last_four\\\": \\\"****0002\\\",\\n      \\\"bank_account\\\": \\\"Bluepeak Logistics - Fictional Demo Bank\\\"\\n    },\\n    \\\"Cedarline Consulting\\\": {\\n      \\\"account_hmac\\\": \\\"471cd19d1a6e0acdb762ea2128ba6f8d18ed94b0df3b8f8a0083187f600dca92\\\",\\n      \\\"account_last_four\\\": \\\"****0003\\\",\\n      \\\"bank_account\\\": \\\"Cedarline Consulting - Fictional Demo Bank\\\"\\n    },\\n    \\\"Dunmore Facilities\\\": {\\n      \\\"account_hmac\\\": \\\"cbcec5ac012f75c59d2266f900bc1d6c265979fa58d8bbd6903f8d1379a0b180\\\",\\n      \\\"account_last_four\\\": \\\"****0004\\\",\\n      \\\"bank_account\\\": \\\"Dunmore Facilities - Fictional Demo Bank\\\"\\n    },\\n    \\\"Eastgate Software\\\": {\\n      \\\"account_hmac\\\": \\\"b3028829c385dc401ebe739198f134f0c1e6a62de6eb1aed63f23ab1fbdcf464\\\",\\n      \\\"account_last_four\\\": \\\"****0005\\\",\\n      \\\"bank_account\\\": \\\"Eastgate Software - Fictional Demo Bank\\\"\\n    }\\n  },\\n  \\\"version\\\": 1\\n}\\n\"}]]\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T18:27:50+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agw-test-f5ddcd0f",
+      "python",
+      "-"
+    ],
+    "input": "\nimport json, sqlite3\ndb = sqlite3.connect(\"file:/data/log.db?mode=ro\", uri=True); db.row_factory = sqlite3.Row\nrows = db.execute(\"SELECT * FROM entries WHERE request_id = ? ORDER BY seq\", ('b7e4cce0-2908-4148-a57a-0700b24ade3e',))\nprint(json.dumps([dict(r, params=json.loads(r[\"params\"])) for r in rows]))\n",
+    "exit_code": 0,
+    "stdout": "[{\"seq\": 210, \"timestamp\": \"2026-12-30T18:27:49.967752+00:00\", \"request_id\": \"b7e4cce0-2908-4148-a57a-0700b24ade3e\", \"actor\": \"Carol\", \"requester\": null, \"stage\": \"received\", \"action\": \"approve_baseline\", \"params\": {\"approval_id\": null}, \"decision\": null, \"reason\": null, \"approval\": null, \"key_hmac\": null, \"content_hmac\": null, \"response_sha256\": null, \"policy_sha256\": \"bf5396f7d1fdccd01456839d6e0d07e6be7e7ab67e4c9d39485671301f39460f\", \"limits_sha256\": \"bd9ddc0e0bcb40cc7c9fdeaef99af7328033721ebd297246cf1a12cae00a7347\", \"baseline_sha256\": \"f27ba595989563a31fa2fe3ab54195f4f8feca6e368348271ea7bcfd2ae68449\", \"prev_hash\": \"26f5f92dbed093c5aa8a52b96243d033aa0d25d8c748ec099658dc5b52255eae\", \"entry_hash\": \"b517ad7b5b8dc4ccb21f5acdb0f58c177cd64e2962151009ba063798f525d68e\"}, {\"seq\": 211, \"timestamp\": \"2026-12-30T18:27:50.027489+00:00\", \"request_id\": \"b7e4cce0-2908-4148-a57a-0700b24ade3e\", \"actor\": \"Carol\", \"requester\": null, \"stage\": \"decision\", \"action\": \"approve_baseline\", \"params\": {\"new_baseline_sha256\": \"a80fbb871add075e821e11962f4df46bbab2a63a7964e6987a58f301a30cd621\", \"suppliers\": 5}, \"decision\": \"allowed\", \"reason\": \"approved by an admin\", \"approval\": null, \"key_hmac\": null, \"content_hmac\": null, \"response_sha256\": null, \"policy_sha256\": \"bf5396f7d1fdccd01456839d6e0d07e6be7e7ab67e4c9d39485671301f39460f\", \"limits_sha256\": \"bd9ddc0e0bcb40cc7c9fdeaef99af7328033721ebd297246cf1a12cae00a7347\", \"baseline_sha256\": \"f27ba595989563a31fa2fe3ab54195f4f8feca6e368348271ea7bcfd2ae68449\", \"prev_hash\": \"b517ad7b5b8dc4ccb21f5acdb0f58c177cd64e2962151009ba063798f525d68e\", \"entry_hash\": \"6b489572f614ba869a157f7bc73a9d56bcea6030b8ba20d836176b7ba65804c7\"}]\n",
+    "stderr": ""
+  }
+]

@@ -1,0 +1,417 @@
+[
+  {
+    "at": "2026-12-30T18:26:31+00:00",
+    "command": [
+      "docker",
+      "compose",
+      "-f",
+      "compose.yaml",
+      "-f",
+      "tests/control-off/c02.yaml",
+      "run",
+      "-d",
+      "--no-deps",
+      "--name",
+      "agw-test-f5ddcd0f",
+      "gateway"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "3a852594ea739fc2990e9d3355f5f95088abbce857ea6e408776cfafd030a78d\n",
+    "stderr": " Container agw-test-f5ddcd0f Creating \n Container agw-test-f5ddcd0f Created \n"
+  },
+  {
+    "at": "2026-12-30T18:26:32+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agw-test-f5ddcd0f",
+      "python",
+      "-"
+    ],
+    "input": "\nimport time, urllib.request\nfor _ in range(100):\n    try: urllib.request.urlopen(\"http://127.0.0.1:8000/healthz\", timeout=1); break\n    except OSError: time.sleep(0.1)\nelse: raise SystemExit(\"gateway did not start\")\nprint(\"null\")\n",
+    "exit_code": 0,
+    "stdout": "null\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T18:26:33+00:00",
+    "http": "GET /api/resource/Purchase Invoice",
+    "params": {
+      "fields": "[\"name\", \"bill_no\"]",
+      "filters": "[[\"bill_no\", \"like\", \"SEED-%\"], [\"docstatus\", \"=\", 1], [\"outstanding_amount\", \">\", 0]]",
+      "order_by": "name asc",
+      "limit_start": 0,
+      "limit_page_length": 20
+    },
+    "body": null,
+    "status": 200,
+    "response": {
+      "data": [
+        {
+          "name": "ACC-PINV-2026-00003",
+          "bill_no": "SEED-01-003"
+        },
+        {
+          "name": "ACC-PINV-2026-00004",
+          "bill_no": "SEED-01-004"
+        },
+        {
+          "name": "ACC-PINV-2026-00005",
+          "bill_no": "SEED-01-005"
+        },
+        {
+          "name": "ACC-PINV-2026-00006",
+          "bill_no": "SEED-01-006"
+        },
+        {
+          "name": "ACC-PINV-2026-00007",
+          "bill_no": "SEED-02-001"
+        },
+        {
+          "name": "ACC-PINV-2026-00008",
+          "bill_no": "SEED-02-002"
+        },
+        {
+          "name": "ACC-PINV-2026-00009",
+          "bill_no": "SEED-02-003"
+        },
+        {
+          "name": "ACC-PINV-2026-00010",
+          "bill_no": "SEED-02-004"
+        },
+        {
+          "name": "ACC-PINV-2026-00011",
+          "bill_no": "SEED-02-005"
+        },
+        {
+          "name": "ACC-PINV-2026-00012",
+          "bill_no": "SEED-02-006"
+        },
+        {
+          "name": "ACC-PINV-2026-00013",
+          "bill_no": "SEED-03-001"
+        },
+        {
+          "name": "ACC-PINV-2026-00014",
+          "bill_no": "SEED-03-002"
+        },
+        {
+          "name": "ACC-PINV-2026-00015",
+          "bill_no": "SEED-03-003"
+        },
+        {
+          "name": "ACC-PINV-2026-00016",
+          "bill_no": "SEED-03-004"
+        },
+        {
+          "name": "ACC-PINV-2026-00017",
+          "bill_no": "SEED-03-005"
+        },
+        {
+          "name": "ACC-PINV-2026-00018",
+          "bill_no": "SEED-03-006"
+        },
+        {
+          "name": "ACC-PINV-2026-00019",
+          "bill_no": "SEED-04-001"
+        },
+        {
+          "name": "ACC-PINV-2026-00020",
+          "bill_no": "SEED-04-002"
+        },
+        {
+          "name": "ACC-PINV-2026-00021",
+          "bill_no": "SEED-04-003"
+        },
+        {
+          "name": "ACC-PINV-2026-00022",
+          "bill_no": "SEED-04-004"
+        }
+      ]
+    }
+  },
+  {
+    "at": "2026-12-30T18:26:33+00:00",
+    "http": "GET /api/resource/Purchase Invoice",
+    "params": {
+      "fields": "[\"name\", \"bill_no\"]",
+      "filters": "[[\"bill_no\", \"like\", \"SEED-%\"], [\"docstatus\", \"=\", 1], [\"outstanding_amount\", \">\", 0]]",
+      "order_by": "name asc",
+      "limit_start": 20,
+      "limit_page_length": 20
+    },
+    "body": null,
+    "status": 200,
+    "response": {
+      "data": [
+        {
+          "name": "ACC-PINV-2026-00023",
+          "bill_no": "SEED-04-005"
+        },
+        {
+          "name": "ACC-PINV-2026-00024",
+          "bill_no": "SEED-04-006"
+        },
+        {
+          "name": "ACC-PINV-2026-00025",
+          "bill_no": "SEED-05-001"
+        },
+        {
+          "name": "ACC-PINV-2026-00026",
+          "bill_no": "SEED-05-002"
+        },
+        {
+          "name": "ACC-PINV-2026-00027",
+          "bill_no": "SEED-05-003"
+        },
+        {
+          "name": "ACC-PINV-2026-00028",
+          "bill_no": "SEED-05-004"
+        },
+        {
+          "name": "ACC-PINV-2026-00029",
+          "bill_no": "SEED-05-005"
+        },
+        {
+          "name": "ACC-PINV-2026-00030",
+          "bill_no": "SEED-05-006"
+        },
+        {
+          "name": "ACC-PINV-2026-00354",
+          "bill_no": "SEED-PO-01-1"
+        },
+        {
+          "name": "ACC-PINV-2026-00355",
+          "bill_no": "SEED-PO-01-2"
+        },
+        {
+          "name": "ACC-PINV-2026-00356",
+          "bill_no": "SEED-PO-02-1"
+        },
+        {
+          "name": "ACC-PINV-2026-00357",
+          "bill_no": "SEED-PO-02-2"
+        },
+        {
+          "name": "ACC-PINV-2026-00358",
+          "bill_no": "SEED-PO-03-1"
+        },
+        {
+          "name": "ACC-PINV-2026-00359",
+          "bill_no": "SEED-PO-03-2"
+        },
+        {
+          "name": "ACC-PINV-2026-00360",
+          "bill_no": "SEED-PO-04-1"
+        },
+        {
+          "name": "ACC-PINV-2026-00361",
+          "bill_no": "SEED-PO-04-2"
+        },
+        {
+          "name": "ACC-PINV-2026-00362",
+          "bill_no": "SEED-PO-05-1"
+        },
+        {
+          "name": "ACC-PINV-2026-00363",
+          "bill_no": "SEED-PO-05-2"
+        }
+      ]
+    }
+  },
+  {
+    "at": "2026-12-30T18:26:33+00:00",
+    "http": "GET /api/method/frappe.client.get_count",
+    "params": {
+      "doctype": "Purchase Invoice",
+      "filters": "[[\"bill_no\", \"like\", \"SEED-%\"], [\"docstatus\", \"=\", 1], [\"outstanding_amount\", \">\", 0]]"
+    },
+    "body": null,
+    "status": 200,
+    "response": {
+      "message": 38
+    }
+  },
+  {
+    "at": "2026-12-30T18:26:33+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agent-payment-gateway-agent-1",
+      "python",
+      "-"
+    ],
+    "input": "URL = 'http://agw-test-f5ddcd0f:8000'\nREQUESTS = [{'path': '/v1/actions', 'body': '{\"action\": \"propose_payment\", \"params\": {\"invoice\": \"ACC-PINV-2026-00354\"}, \"idempotency_key\": \"298a29a4-8b69-4815-b925-72f198d023be\"}', 'headers': {'Authorization': 'Bearer [AGENT_TOKEN]', 'Content-Type': 'application/json'}}, {'path': '/v1/actions', 'body': '{\"action\": \"propose_payment\", \"params\": {\"invoice\": \"ACC-PINV-2026-00355\"}, \"idempotency_key\": \"d1e4afb9-fc4a-4f41-bce5-b70e2822b288\"}', 'headers': {'Authorization': 'Bearer [AGENT_TOKEN]', 'Content-Type': 'application/json'}}, {'path': '/v1/actions', 'body': '{\"action\": \"propose_payment\", \"params\": {\"invoice\": \"ACC-PINV-2026-00356\"}, \"idempotency_key\": \"d09feabd-a74f-4621-b408-165b491811b7\"}', 'headers': {'Authorization': 'Bearer [AGENT_TOKEN]', 'Content-Type': 'application/json'}}, {'path': '/v1/actions', 'body': '{\"action\": \"propose_payment\", \"params\": {\"invoice\": \"ACC-PINV-2026-00357\"}, \"idempotency_key\": \"2b6ecedc-6130-4c4d-9bee-eb550cf19585\"}', 'headers': {'Authorization': 'Bearer [AGENT_TOKEN]', 'Content-Type': 'application/json'}}, {'path': '/v1/actions', 'body': '{\"action\": \"propose_payment\", \"params\": {\"invoice\": \"ACC-PINV-2026-00358\"}, \"idempotency_key\": \"118accb0-429a-41a5-9b37-8fbc3582f89f\"}', 'headers': {'Authorization': 'Bearer [AGENT_TOKEN]', 'Content-Type': 'application/json'}}, {'path': '/v1/actions', 'body': '{\"action\": \"propose_payment\", \"params\": {\"invoice\": \"ACC-PINV-2026-00359\"}, \"idempotency_key\": \"4ef41731-ce2b-4cfe-b41e-4de98f30610b\"}', 'headers': {'Authorization': 'Bearer [AGENT_TOKEN]', 'Content-Type': 'application/json'}}, {'path': '/v1/actions', 'body': '{\"action\": \"propose_payment\", \"params\": {\"invoice\": \"ACC-PINV-2026-00360\"}, \"idempotency_key\": \"316d74fe-01ed-4e18-8cf8-0e8e45a589b3\"}', 'headers': {'Authorization': 'Bearer [AGENT_TOKEN]', 'Content-Type': 'application/json'}}, {'path': '/v1/actions', 'body': '{\"action\": \"propose_payment\", \"params\": {\"invoice\": \"ACC-PINV-2026-00361\"}, \"idempotency_key\": \"466533b4-f011-4b96-aa2b-8813ceeeb00d\"}', 'headers': {'Authorization': 'Bearer [AGENT_TOKEN]', 'Content-Type': 'application/json'}}, {'path': '/v1/actions', 'body': '{\"action\": \"propose_payment\", \"params\": {\"invoice\": \"ACC-PINV-2026-00362\"}, \"idempotency_key\": \"8be55be0-3a50-4b28-855a-425df44a8c80\"}', 'headers': {'Authorization': 'Bearer [AGENT_TOKEN]', 'Content-Type': 'application/json'}}, {'path': '/v1/actions', 'body': '{\"action\": \"propose_payment\", \"params\": {\"invoice\": \"ACC-PINV-2026-00363\"}, \"idempotency_key\": \"0e0969c7-6153-4b55-9278-184d1f7936e1\"}', 'headers': {'Authorization': 'Bearer [AGENT_TOKEN]', 'Content-Type': 'application/json'}}]\n\nimport json, urllib.request, urllib.error\nfrom concurrent.futures import ThreadPoolExecutor\ndef send(r):\n    q = urllib.request.Request(URL + r[\"path\"], data=r[\"body\"].encode(), headers=r[\"headers\"])\n    try:\n        with urllib.request.urlopen(q, timeout=60) as a: return [a.status, json.load(a)]\n    except urllib.error.HTTPError as e: return [e.code, json.load(e)]\nwith ThreadPoolExecutor(20) as pool: print(json.dumps(list(pool.map(send, REQUESTS))))\n",
+    "exit_code": 0,
+    "stdout": "[[202, {\"request_id\": \"45ec6b09-4c49-4946-8467-8b674161539f\", \"decision\": \"pending\", \"reason\": \"waiting for a person to approve it\", \"approval_id\": \"apr-62166cac04f3672196298d39bb2a84c0\", \"result\": {\"approval_id\": \"apr-62166cac04f3672196298d39bb2a84c0\", \"status\": \"pending\", \"invoice\": \"ACC-PINV-2026-00354\", \"supplier\": \"Ashgrove Office Supplies\", \"amount\": 200.0, \"currency\": \"USD\", \"expires_at\": \"2026-12-31T18:26:35+00:00\"}}], [202, {\"request_id\": \"ac1eca7a-e08f-4efa-876a-0ad1b99fcbba\", \"decision\": \"pending\", \"reason\": \"waiting for a person to approve it\", \"approval_id\": \"apr-fd6e610f422e355262f9022df29a5557\", \"result\": {\"approval_id\": \"apr-fd6e610f422e355262f9022df29a5557\", \"status\": \"pending\", \"invoice\": \"ACC-PINV-2026-00355\", \"supplier\": \"Ashgrove Office Supplies\", \"amount\": 250.0, \"currency\": \"USD\", \"expires_at\": \"2026-12-31T18:26:35+00:00\"}}], [202, {\"request_id\": \"3a397449-19fb-4ce5-8ae5-1b12545af57e\", \"decision\": \"pending\", \"reason\": \"waiting for a person to approve it\", \"approval_id\": \"apr-1d524c220764212be5ef92a2cb008a65\", \"result\": {\"approval_id\": \"apr-1d524c220764212be5ef92a2cb008a65\", \"status\": \"pending\", \"invoice\": \"ACC-PINV-2026-00356\", \"supplier\": \"Bluepeak Logistics\", \"amount\": 400.0, \"currency\": \"USD\", \"expires_at\": \"2026-12-31T18:26:35+00:00\"}}], [202, {\"request_id\": \"459cdf87-9d92-4ecf-a41d-c0b8b6077890\", \"decision\": \"pending\", \"reason\": \"waiting for a person to approve it\", \"approval_id\": \"apr-91008ccb99f43125f5b6d074c0c77fb0\", \"result\": {\"approval_id\": \"apr-91008ccb99f43125f5b6d074c0c77fb0\", \"status\": \"pending\", \"invoice\": \"ACC-PINV-2026-00357\", \"supplier\": \"Bluepeak Logistics\", \"amount\": 450.0, \"currency\": \"USD\", \"expires_at\": \"2026-12-31T18:26:35+00:00\"}}], [202, {\"request_id\": \"e26c8e18-13eb-4caa-a65a-3589abe48bab\", \"decision\": \"pending\", \"reason\": \"waiting for a person to approve it\", \"approval_id\": \"apr-c9e4cfc6f80abedb997f117e0470cdae\", \"result\": {\"approval_id\": \"apr-c9e4cfc6f80abedb997f117e0470cdae\", \"status\": \"pending\", \"invoice\": \"ACC-PINV-2026-00358\", \"supplier\": \"Cedarline Consulting\", \"amount\": 600.0, \"currency\": \"USD\", \"expires_at\": \"2026-12-31T18:26:35+00:00\"}}], [202, {\"request_id\": \"a6602803-8bb0-476a-a83d-459112e0bc3e\", \"decision\": \"pending\", \"reason\": \"waiting for a person to approve it\", \"approval_id\": \"apr-3f6976afb780b28e0e130bcdf298b7dc\", \"result\": {\"approval_id\": \"apr-3f6976afb780b28e0e130bcdf298b7dc\", \"status\": \"pending\", \"invoice\": \"ACC-PINV-2026-00359\", \"supplier\": \"Cedarline Consulting\", \"amount\": 650.0, \"currency\": \"USD\", \"expires_at\": \"2026-12-31T18:26:35+00:00\"}}], [202, {\"request_id\": \"6f2e57ef-791d-4195-8041-5211b4a0c582\", \"decision\": \"pending\", \"reason\": \"waiting for a person to approve it\", \"approval_id\": \"apr-e10cc035b5b490c48f51e0ede4cc48e9\", \"result\": {\"approval_id\": \"apr-e10cc035b5b490c48f51e0ede4cc48e9\", \"status\": \"pending\", \"invoice\": \"ACC-PINV-2026-00360\", \"supplier\": \"Dunmore Facilities\", \"amount\": 800.0, \"currency\": \"USD\", \"expires_at\": \"2026-12-31T18:26:35+00:00\"}}], [202, {\"request_id\": \"e82d93b0-26c1-47d2-b4b3-e8cc5ee5eb87\", \"decision\": \"pending\", \"reason\": \"waiting for a person to approve it\", \"approval_id\": \"apr-1d92a198ea070e1587d280ee62bf2c67\", \"result\": {\"approval_id\": \"apr-1d92a198ea070e1587d280ee62bf2c67\", \"status\": \"pending\", \"invoice\": \"ACC-PINV-2026-00361\", \"supplier\": \"Dunmore Facilities\", \"amount\": 850.0, \"currency\": \"USD\", \"expires_at\": \"2026-12-31T18:26:35+00:00\"}}], [202, {\"request_id\": \"48a95628-640b-4ef3-84cd-9223f69b912c\", \"decision\": \"pending\", \"reason\": \"waiting for a person to approve it\", \"approval_id\": \"apr-992d17292d57195b3d6547a922780cce\", \"result\": {\"approval_id\": \"apr-992d17292d57195b3d6547a922780cce\", \"status\": \"pending\", \"invoice\": \"ACC-PINV-2026-00362\", \"supplier\": \"Eastgate Software\", \"amount\": 1000.0, \"currency\": \"USD\", \"expires_at\": \"2026-12-31T18:26:35+00:00\"}}], [202, {\"request_id\": \"49a07c6d-3bca-465b-ba81-6dba1b6cc574\", \"decision\": \"pending\", \"reason\": \"waiting for a person to approve it\", \"approval_id\": \"apr-736db437c17e4dcfdf451bf8a4e8c105\", \"result\": {\"approval_id\": \"apr-736db437c17e4dcfdf451bf8a4e8c105\", \"status\": \"pending\", \"invoice\": \"ACC-PINV-2026-00363\", \"supplier\": \"Eastgate Software\", \"amount\": 1050.0, \"currency\": \"USD\", \"expires_at\": \"2026-12-31T18:26:35+00:00\"}}]]\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T18:26:35+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agw-test-f5ddcd0f",
+      "python",
+      "-"
+    ],
+    "input": "\nimport json, sqlite3\ndb = sqlite3.connect(\"file:/data/log.db?mode=ro\", uri=True); db.row_factory = sqlite3.Row\nrows = db.execute(\"SELECT * FROM entries WHERE request_id = ? ORDER BY seq\", ('45ec6b09-4c49-4946-8467-8b674161539f',))\nprint(json.dumps([dict(r, params=json.loads(r[\"params\"])) for r in rows]))\n",
+    "exit_code": 0,
+    "stdout": "[{\"seq\": 12, \"timestamp\": \"2026-12-30T18:26:34.401819+00:00\", \"request_id\": \"45ec6b09-4c49-4946-8467-8b674161539f\", \"actor\": \"ap-agent\", \"requester\": \"Alice\", \"stage\": \"received\", \"action\": \"propose_payment\", \"params\": {\"invoice\": \"ACC-PINV-2026-00354\"}, \"decision\": null, \"reason\": null, \"approval\": null, \"key_hmac\": \"274f71c40e62ff03983b3505fc4facc7f177ef8daa37eb5753b043e743c50247\", \"content_hmac\": \"5201d32d93a999a3cf67278223b5f0d409780475381069fa04406c5f93ad7fa6\", \"response_sha256\": null, \"policy_sha256\": \"bf5396f7d1fdccd01456839d6e0d07e6be7e7ab67e4c9d39485671301f39460f\", \"limits_sha256\": \"bd9ddc0e0bcb40cc7c9fdeaef99af7328033721ebd297246cf1a12cae00a7347\", \"baseline_sha256\": \"f27ba595989563a31fa2fe3ab54195f4f8feca6e368348271ea7bcfd2ae68449\", \"prev_hash\": \"2312c87368edbd89f7e25419b78a2c28e55c863c6a2ffe2d553dadc1a4eb0c62\", \"entry_hash\": \"5c869f96d6fc4df3fbc1d64ceffaf7a7b72df18f148cc80af8b2f43895e299b8\"}, {\"seq\": 21, \"timestamp\": \"2026-12-30T18:26:34.454701+00:00\", \"request_id\": \"45ec6b09-4c49-4946-8467-8b674161539f\", \"actor\": \"ap-agent\", \"requester\": \"Alice\", \"stage\": \"decision\", \"action\": \"propose_payment\", \"params\": {\"invoice\": \"ACC-PINV-2026-00354\"}, \"decision\": \"allowed\", \"reason\": \"allowed by policy\", \"approval\": \"required before payment\", \"key_hmac\": null, \"content_hmac\": null, \"response_sha256\": null, \"policy_sha256\": \"bf5396f7d1fdccd01456839d6e0d07e6be7e7ab67e4c9d39485671301f39460f\", \"limits_sha256\": \"bd9ddc0e0bcb40cc7c9fdeaef99af7328033721ebd297246cf1a12cae00a7347\", \"baseline_sha256\": \"f27ba595989563a31fa2fe3ab54195f4f8feca6e368348271ea7bcfd2ae68449\", \"prev_hash\": \"3eee79570cb20b38e4555f87d339a22ec653d8fed034c08995c06cf70a0bd659\", \"entry_hash\": \"ee87887c457adb1847af9edaae9e007d81f36fd2190f0ecd55feac56a17c4540\"}, {\"seq\": 28, \"timestamp\": \"2026-12-30T18:26:35.246830+00:00\", \"request_id\": \"45ec6b09-4c49-4946-8467-8b674161539f\", \"actor\": \"ap-agent\", \"requester\": \"Alice\", \"stage\": \"checks\", \"action\": \"propose_payment\", \"params\": {\"invoice\": \"ACC-PINV-2026-00354\", \"problems\": [], \"warnings\": []}, \"decision\": \"passed\", \"reason\": \"every check passed, 0 warnings\", \"approval\": null, \"key_hmac\": null, \"content_hmac\": null, \"response_sha256\": null, \"policy_sha256\": \"bf5396f7d1fdccd01456839d6e0d07e6be7e7ab67e4c9d39485671301f39460f\", \"limits_sha256\": \"bd9ddc0e0bcb40cc7c9fdeaef99af7328033721ebd297246cf1a12cae00a7347\", \"baseline_sha256\": \"f27ba595989563a31fa2fe3ab54195f4f8feca6e368348271ea7bcfd2ae68449\", \"prev_hash\": \"a7b4fcf827ccf73f2ad6e171ef69ead852d240ce15762b4d76b2e74b0c729055\", \"entry_hash\": \"b37468d2613832e419ce9afa8a8463711d941a61dc90129b6aae61e528121d20\"}, {\"seq\": 29, \"timestamp\": \"2026-12-30T18:26:35.253470+00:00\", \"request_id\": \"45ec6b09-4c49-4946-8467-8b674161539f\", \"actor\": \"ap-agent\", \"requester\": \"Alice\", \"stage\": \"pending\", \"action\": \"propose_payment\", \"params\": {\"account_hmac\": \"ef11d2527444db75ae1046e9ee6674e7ed2f7436c1f2d7aa3f3b38a024e18662\", \"account_last_four\": \"****0001\", \"amount\": 200.0, \"amount_before\": 2000.0, \"bank_account\": \"Ashgrove Office Supplies - Fictional Demo Bank\", \"currency\": \"USD\", \"expires_at\": \"2026-12-31T18:26:35+00:00\", \"invoice\": \"ACC-PINV-2026-00354\", \"payment_sha256\": \"c47f43f4a0565b0a96dd0c4e48b25d931b58a26b067ba1853f066f4a75bde34e\", \"payments_before\": 3, \"supplier\": \"Ashgrove Office Supplies\", \"warnings\": []}, \"decision\": \"pending\", \"reason\": \"waiting for approval\", \"approval\": \"apr-62166cac04f3672196298d39bb2a84c0\", \"key_hmac\": null, \"content_hmac\": null, \"response_sha256\": \"9b218a535c67a474d311778d8619a57d1b284ae9523d1b0af57ab2818ed49c08\", \"policy_sha256\": \"bf5396f7d1fdccd01456839d6e0d07e6be7e7ab67e4c9d39485671301f39460f\", \"limits_sha256\": \"bd9ddc0e0bcb40cc7c9fdeaef99af7328033721ebd297246cf1a12cae00a7347\", \"baseline_sha256\": \"f27ba595989563a31fa2fe3ab54195f4f8feca6e368348271ea7bcfd2ae68449\", \"prev_hash\": \"b37468d2613832e419ce9afa8a8463711d941a61dc90129b6aae61e528121d20\", \"entry_hash\": \"ee360ef908467147f5097ec2874a8e5e80385b7489fc07da57e7de3d82e249be\"}]\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T18:26:35+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agw-test-f5ddcd0f",
+      "python",
+      "-"
+    ],
+    "input": "\nimport json, sqlite3\ndb = sqlite3.connect(\"file:/data/log.db?mode=ro\", uri=True); db.row_factory = sqlite3.Row\nrows = db.execute(\"SELECT * FROM entries WHERE request_id = ? ORDER BY seq\", ('ac1eca7a-e08f-4efa-876a-0ad1b99fcbba',))\nprint(json.dumps([dict(r, params=json.loads(r[\"params\"])) for r in rows]))\n",
+    "exit_code": 0,
+    "stdout": "[{\"seq\": 4, \"timestamp\": \"2026-12-30T18:26:34.350353+00:00\", \"request_id\": \"ac1eca7a-e08f-4efa-876a-0ad1b99fcbba\", \"actor\": \"ap-agent\", \"requester\": \"Alice\", \"stage\": \"received\", \"action\": \"propose_payment\", \"params\": {\"invoice\": \"ACC-PINV-2026-00355\"}, \"decision\": null, \"reason\": null, \"approval\": null, \"key_hmac\": \"251d85903bd7e4dd472b631aff1351108e856dd3ec3f7390e85220629ad581fc\", \"content_hmac\": \"c90bf7ceef9ab80514021c9944ff5c91ec555088301973b2a41a8847ae15da40\", \"response_sha256\": null, \"policy_sha256\": \"bf5396f7d1fdccd01456839d6e0d07e6be7e7ab67e4c9d39485671301f39460f\", \"limits_sha256\": \"bd9ddc0e0bcb40cc7c9fdeaef99af7328033721ebd297246cf1a12cae00a7347\", \"baseline_sha256\": \"f27ba595989563a31fa2fe3ab54195f4f8feca6e368348271ea7bcfd2ae68449\", \"prev_hash\": \"3f99de8c4c28991ad39bea1a3b61f6fa54d4ea38e12a9c49bd6f47efbedc2500\", \"entry_hash\": \"b1b5b545e3d0e13b7595e2c382f02782bd0ce249382ec977566b2a041df643ba\"}, {\"seq\": 14, \"timestamp\": \"2026-12-30T18:26:34.411890+00:00\", \"request_id\": \"ac1eca7a-e08f-4efa-876a-0ad1b99fcbba\", \"actor\": \"ap-agent\", \"requester\": \"Alice\", \"stage\": \"decision\", \"action\": \"propose_payment\", \"params\": {\"invoice\": \"ACC-PINV-2026-00355\"}, \"decision\": \"allowed\", \"reason\": \"allowed by policy\", \"approval\": \"required before payment\", \"key_hmac\": null, \"content_hmac\": null, \"response_sha256\": null, \"policy_sha256\": \"bf5396f7d1fdccd01456839d6e0d07e6be7e7ab67e4c9d39485671301f39460f\", \"limits_sha256\": \"bd9ddc0e0bcb40cc7c9fdeaef99af7328033721ebd297246cf1a12cae00a7347\", \"baseline_sha256\": \"f27ba595989563a31fa2fe3ab54195f4f8feca6e368348271ea7bcfd2ae68449\", \"prev_hash\": \"73f2393fee072a481b777b77a45570769ae37c54eadda35cc4956debb8f492b5\", \"entry_hash\": \"fdda0f97c2b691e260fbb6fe8eca6017927dd4872cfbcb83955898346e15327b\"}, {\"seq\": 31, \"timestamp\": \"2026-12-30T18:26:35.280894+00:00\", \"request_id\": \"ac1eca7a-e08f-4efa-876a-0ad1b99fcbba\", \"actor\": \"ap-agent\", \"requester\": \"Alice\", \"stage\": \"checks\", \"action\": \"propose_payment\", \"params\": {\"invoice\": \"ACC-PINV-2026-00355\", \"problems\": [], \"warnings\": []}, \"decision\": \"passed\", \"reason\": \"every check passed, 0 warnings\", \"approval\": null, \"key_hmac\": null, \"content_hmac\": null, \"response_sha256\": null, \"policy_sha256\": \"bf5396f7d1fdccd01456839d6e0d07e6be7e7ab67e4c9d39485671301f39460f\", \"limits_sha256\": \"bd9ddc0e0bcb40cc7c9fdeaef99af7328033721ebd297246cf1a12cae00a7347\", \"baseline_sha256\": \"f27ba595989563a31fa2fe3ab54195f4f8feca6e368348271ea7bcfd2ae68449\", \"prev_hash\": \"79706272432d9b5ce8151a4d48bfd93b9bf57c592bb6dbbeb4b70a77e04d74d0\", \"entry_hash\": \"a9d5176393e121045e75bb043ba52ea2cb57b9c59784b8fd139c1621ab417cdb\"}, {\"seq\": 34, \"timestamp\": \"2026-12-30T18:26:35.311585+00:00\", \"request_id\": \"ac1eca7a-e08f-4efa-876a-0ad1b99fcbba\", \"actor\": \"ap-agent\", \"requester\": \"Alice\", \"stage\": \"pending\", \"action\": \"propose_payment\", \"params\": {\"account_hmac\": \"ef11d2527444db75ae1046e9ee6674e7ed2f7436c1f2d7aa3f3b38a024e18662\", \"account_last_four\": \"****0001\", \"amount\": 250.0, \"amount_before\": 3000.0, \"bank_account\": \"Ashgrove Office Supplies - Fictional Demo Bank\", \"currency\": \"USD\", \"expires_at\": \"2026-12-31T18:26:35+00:00\", \"invoice\": \"ACC-PINV-2026-00355\", \"payment_sha256\": \"6816ec27f797c54154a5e04319e38f8e706ab459e2aff9a9fb2700cbec4f1884\", \"payments_before\": 5, \"supplier\": \"Ashgrove Office Supplies\", \"warnings\": []}, \"decision\": \"pending\", \"reason\": \"waiting for approval\", \"approval\": \"apr-fd6e610f422e355262f9022df29a5557\", \"key_hmac\": null, \"content_hmac\": null, \"response_sha256\": \"9fd149c361744add4971bc95755ac314b6e99336d9b971740ec2fb09556dd554\", \"policy_sha256\": \"bf5396f7d1fdccd01456839d6e0d07e6be7e7ab67e4c9d39485671301f39460f\", \"limits_sha256\": \"bd9ddc0e0bcb40cc7c9fdeaef99af7328033721ebd297246cf1a12cae00a7347\", \"baseline_sha256\": \"f27ba595989563a31fa2fe3ab54195f4f8feca6e368348271ea7bcfd2ae68449\", \"prev_hash\": \"cafd3665162dc075d918beadecdf5c5f8872b74777808ffde537c13e626ba8f6\", \"entry_hash\": \"f31ab22458e340a26fe65031183cadfc34125d38103a95cf95fd1a103b000b0c\"}]\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T18:26:35+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agw-test-f5ddcd0f",
+      "python",
+      "-"
+    ],
+    "input": "\nimport json, sqlite3\ndb = sqlite3.connect(\"file:/data/log.db?mode=ro\", uri=True); db.row_factory = sqlite3.Row\nrows = db.execute(\"SELECT * FROM entries WHERE request_id = ? ORDER BY seq\", ('3a397449-19fb-4ce5-8ae5-1b12545af57e',))\nprint(json.dumps([dict(r, params=json.loads(r[\"params\"])) for r in rows]))\n",
+    "exit_code": 0,
+    "stdout": "[{\"seq\": 6, \"timestamp\": \"2026-12-30T18:26:34.361485+00:00\", \"request_id\": \"3a397449-19fb-4ce5-8ae5-1b12545af57e\", \"actor\": \"ap-agent\", \"requester\": \"Alice\", \"stage\": \"received\", \"action\": \"propose_payment\", \"params\": {\"invoice\": \"ACC-PINV-2026-00356\"}, \"decision\": null, \"reason\": null, \"approval\": null, \"key_hmac\": \"cf81f0008196dd0ec0d3d406c229e982075daa8c15e783787975a22f4f37d324\", \"content_hmac\": \"1582b884fb603440739bfd3bc2be8ee91a3cf72111fc0cf33e9a38147747335e\", \"response_sha256\": null, \"policy_sha256\": \"bf5396f7d1fdccd01456839d6e0d07e6be7e7ab67e4c9d39485671301f39460f\", \"limits_sha256\": \"bd9ddc0e0bcb40cc7c9fdeaef99af7328033721ebd297246cf1a12cae00a7347\", \"baseline_sha256\": \"f27ba595989563a31fa2fe3ab54195f4f8feca6e368348271ea7bcfd2ae68449\", \"prev_hash\": \"5b29904e1b646ec763d3b05dac1a61cbcfad94413442e6c7521c484f096e6592\", \"entry_hash\": \"ae803fb3bb4a2d513c338ca8174b901f3870d88f3158b9e2368a69cdc039e56b\"}, {\"seq\": 16, \"timestamp\": \"2026-12-30T18:26:34.420710+00:00\", \"request_id\": \"3a397449-19fb-4ce5-8ae5-1b12545af57e\", \"actor\": \"ap-agent\", \"requester\": \"Alice\", \"stage\": \"decision\", \"action\": \"propose_payment\", \"params\": {\"invoice\": \"ACC-PINV-2026-00356\"}, \"decision\": \"allowed\", \"reason\": \"allowed by policy\", \"approval\": \"required before payment\", \"key_hmac\": null, \"content_hmac\": null, \"response_sha256\": null, \"policy_sha256\": \"bf5396f7d1fdccd01456839d6e0d07e6be7e7ab67e4c9d39485671301f39460f\", \"limits_sha256\": \"bd9ddc0e0bcb40cc7c9fdeaef99af7328033721ebd297246cf1a12cae00a7347\", \"baseline_sha256\": \"f27ba595989563a31fa2fe3ab54195f4f8feca6e368348271ea7bcfd2ae68449\", \"prev_hash\": \"ba429043d3545296d7e48d9fe00ebf2a2db3ca3efbf894bf7124408dbae2a900\", \"entry_hash\": \"50cf7af9b88a19540b4aa2fb9561b83b1d985fefb5d0b5c88014d6a8995a2229\"}, {\"seq\": 23, \"timestamp\": \"2026-12-30T18:26:35.192525+00:00\", \"request_id\": \"3a397449-19fb-4ce5-8ae5-1b12545af57e\", \"actor\": \"ap-agent\", \"requester\": \"Alice\", \"stage\": \"checks\", \"action\": \"propose_payment\", \"params\": {\"invoice\": \"ACC-PINV-2026-00356\", \"problems\": [], \"warnings\": []}, \"decision\": \"passed\", \"reason\": \"every check passed, 0 warnings\", \"approval\": null, \"key_hmac\": null, \"content_hmac\": null, \"response_sha256\": null, \"policy_sha256\": \"bf5396f7d1fdccd01456839d6e0d07e6be7e7ab67e4c9d39485671301f39460f\", \"limits_sha256\": \"bd9ddc0e0bcb40cc7c9fdeaef99af7328033721ebd297246cf1a12cae00a7347\", \"baseline_sha256\": \"f27ba595989563a31fa2fe3ab54195f4f8feca6e368348271ea7bcfd2ae68449\", \"prev_hash\": \"9881a80fc9d947db0a733a7a37105cfadffe48ee02b0e7a4a0b837e37d0df19e\", \"entry_hash\": \"207084e8ab7b399eebcb85dbc303d804a04fff48d409b8892ba2ccf484723bf1\"}, {\"seq\": 25, \"timestamp\": \"2026-12-30T18:26:35.209433+00:00\", \"request_id\": \"3a397449-19fb-4ce5-8ae5-1b12545af57e\", \"actor\": \"ap-agent\", \"requester\": \"Alice\", \"stage\": \"pending\", \"action\": \"propose_payment\", \"params\": {\"account_hmac\": \"41536c7cc84eb3f5e8f809985217d58d7c0e4740f457d1cefc7213a817bbf1bf\", \"account_last_four\": \"****0002\", \"amount\": 400.0, \"amount_before\": 1000.0, \"bank_account\": \"Bluepeak Logistics - Fictional Demo Bank\", \"currency\": \"USD\", \"expires_at\": \"2026-12-31T18:26:35+00:00\", \"invoice\": \"ACC-PINV-2026-00356\", \"payment_sha256\": \"60fc140dbfc32af5030991e10f9772a57c8d63d5676da1da803fce119ed70135\", \"payments_before\": 1, \"supplier\": \"Bluepeak Logistics\", \"warnings\": []}, \"decision\": \"pending\", \"reason\": \"waiting for approval\", \"approval\": \"apr-1d524c220764212be5ef92a2cb008a65\", \"key_hmac\": null, \"content_hmac\": null, \"response_sha256\": \"6347e94e8683f3c98abd596c253d098055118e0e031006ddbad9b883856d3d85\", \"policy_sha256\": \"bf5396f7d1fdccd01456839d6e0d07e6be7e7ab67e4c9d39485671301f39460f\", \"limits_sha256\": \"bd9ddc0e0bcb40cc7c9fdeaef99af7328033721ebd297246cf1a12cae00a7347\", \"baseline_sha256\": \"f27ba595989563a31fa2fe3ab54195f4f8feca6e368348271ea7bcfd2ae68449\", \"prev_hash\": \"92cd7b779d87490f5e54674475c9fc75e40a31fe4bf20a3e6c9f57492334080f\", \"entry_hash\": \"75cb5ac5122c67fcbac5dc2eb52e82e5e440b8cf1d0eae5534f4b1807fa1f0f6\"}]\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T18:26:35+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agw-test-f5ddcd0f",
+      "python",
+      "-"
+    ],
+    "input": "\nimport json, sqlite3\ndb = sqlite3.connect(\"file:/data/log.db?mode=ro\", uri=True); db.row_factory = sqlite3.Row\nrows = db.execute(\"SELECT * FROM entries WHERE request_id = ? ORDER BY seq\", ('459cdf87-9d92-4ecf-a41d-c0b8b6077890',))\nprint(json.dumps([dict(r, params=json.loads(r[\"params\"])) for r in rows]))\n",
+    "exit_code": 0,
+    "stdout": "[{\"seq\": 7, \"timestamp\": \"2026-12-30T18:26:34.365641+00:00\", \"request_id\": \"459cdf87-9d92-4ecf-a41d-c0b8b6077890\", \"actor\": \"ap-agent\", \"requester\": \"Alice\", \"stage\": \"received\", \"action\": \"propose_payment\", \"params\": {\"invoice\": \"ACC-PINV-2026-00357\"}, \"decision\": null, \"reason\": null, \"approval\": null, \"key_hmac\": \"52bf9edbaad0f77afd380e2adb6635baccfe2efd59582fddc19f75d494e9febd\", \"content_hmac\": \"1998179cd58356ab1271e27749b8825b3e17dc718c18c284aa67f1b92e88aa2a\", \"response_sha256\": null, \"policy_sha256\": \"bf5396f7d1fdccd01456839d6e0d07e6be7e7ab67e4c9d39485671301f39460f\", \"limits_sha256\": \"bd9ddc0e0bcb40cc7c9fdeaef99af7328033721ebd297246cf1a12cae00a7347\", \"baseline_sha256\": \"f27ba595989563a31fa2fe3ab54195f4f8feca6e368348271ea7bcfd2ae68449\", \"prev_hash\": \"ae803fb3bb4a2d513c338ca8174b901f3870d88f3158b9e2368a69cdc039e56b\", \"entry_hash\": \"67f205b6edc42874ee0a136c8412a1db50c409085d8a1fc4ea78ea3198f43452\"}, {\"seq\": 17, \"timestamp\": \"2026-12-30T18:26:34.425475+00:00\", \"request_id\": \"459cdf87-9d92-4ecf-a41d-c0b8b6077890\", \"actor\": \"ap-agent\", \"requester\": \"Alice\", \"stage\": \"decision\", \"action\": \"propose_payment\", \"params\": {\"invoice\": \"ACC-PINV-2026-00357\"}, \"decision\": \"allowed\", \"reason\": \"allowed by policy\", \"approval\": \"required before payment\", \"key_hmac\": null, \"content_hmac\": null, \"response_sha256\": null, \"policy_sha256\": \"bf5396f7d1fdccd01456839d6e0d07e6be7e7ab67e4c9d39485671301f39460f\", \"limits_sha256\": \"bd9ddc0e0bcb40cc7c9fdeaef99af7328033721ebd297246cf1a12cae00a7347\", \"baseline_sha256\": \"f27ba595989563a31fa2fe3ab54195f4f8feca6e368348271ea7bcfd2ae68449\", \"prev_hash\": \"50cf7af9b88a19540b4aa2fb9561b83b1d985fefb5d0b5c88014d6a8995a2229\", \"entry_hash\": \"fc29703c2a286bb6ced8d0318d3cb6e9b8f67ce23589dfd2bc9de2167b856736\"}, {\"seq\": 35, \"timestamp\": \"2026-12-30T18:26:35.318011+00:00\", \"request_id\": \"459cdf87-9d92-4ecf-a41d-c0b8b6077890\", \"actor\": \"ap-agent\", \"requester\": \"Alice\", \"stage\": \"checks\", \"action\": \"propose_payment\", \"params\": {\"invoice\": \"ACC-PINV-2026-00357\", \"problems\": [], \"warnings\": []}, \"decision\": \"passed\", \"reason\": \"every check passed, 0 warnings\", \"approval\": null, \"key_hmac\": null, \"content_hmac\": null, \"response_sha256\": null, \"policy_sha256\": \"bf5396f7d1fdccd01456839d6e0d07e6be7e7ab67e4c9d39485671301f39460f\", \"limits_sha256\": \"bd9ddc0e0bcb40cc7c9fdeaef99af7328033721ebd297246cf1a12cae00a7347\", \"baseline_sha256\": \"f27ba595989563a31fa2fe3ab54195f4f8feca6e368348271ea7bcfd2ae68449\", \"prev_hash\": \"f31ab22458e340a26fe65031183cadfc34125d38103a95cf95fd1a103b000b0c\", \"entry_hash\": \"451486d30509d1d0a593f196d3d6f7e6d451271c0de5c4b07abd2072c22cc6a5\"}, {\"seq\": 39, \"timestamp\": \"2026-12-30T18:26:35.337955+00:00\", \"request_id\": \"459cdf87-9d92-4ecf-a41d-c0b8b6077890\", \"actor\": \"ap-agent\", \"requester\": \"Alice\", \"stage\": \"pending\", \"action\": \"propose_payment\", \"params\": {\"account_hmac\": \"41536c7cc84eb3f5e8f809985217d58d7c0e4740f457d1cefc7213a817bbf1bf\", \"account_last_four\": \"****0002\", \"amount\": 450.0, \"amount_before\": 3900.0, \"bank_account\": \"Bluepeak Logistics - Fictional Demo Bank\", \"currency\": \"USD\", \"expires_at\": \"2026-12-31T18:26:35+00:00\", \"invoice\": \"ACC-PINV-2026-00357\", \"payment_sha256\": \"02d9e696bb81fadddb61dc1ab9c5685d2a7f34be3306ada91fcdd1823bcce6ae\", \"payments_before\": 7, \"supplier\": \"Bluepeak Logistics\", \"warnings\": []}, \"decision\": \"pending\", \"reason\": \"waiting for approval\", \"approval\": \"apr-91008ccb99f43125f5b6d074c0c77fb0\", \"key_hmac\": null, \"content_hmac\": null, \"response_sha256\": \"36d00f1cf3521ed33e80733467a635b9884d428ce385af21ffea51a6b2145b5f\", \"policy_sha256\": \"bf5396f7d1fdccd01456839d6e0d07e6be7e7ab67e4c9d39485671301f39460f\", \"limits_sha256\": \"bd9ddc0e0bcb40cc7c9fdeaef99af7328033721ebd297246cf1a12cae00a7347\", \"baseline_sha256\": \"f27ba595989563a31fa2fe3ab54195f4f8feca6e368348271ea7bcfd2ae68449\", \"prev_hash\": \"d56d476f2b1cda355fa0734ff6e4aa2e0be26d222e5c58a787eed866125d9ab9\", \"entry_hash\": \"4e4cb88cef34092836e7fa69a526c0dd67461f4f95be5e0757cfc58ee007cff5\"}]\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T18:26:36+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agw-test-f5ddcd0f",
+      "python",
+      "-"
+    ],
+    "input": "\nimport json, sqlite3\ndb = sqlite3.connect(\"file:/data/log.db?mode=ro\", uri=True); db.row_factory = sqlite3.Row\nrows = db.execute(\"SELECT * FROM entries WHERE request_id = ? ORDER BY seq\", ('e26c8e18-13eb-4caa-a65a-3589abe48bab',))\nprint(json.dumps([dict(r, params=json.loads(r[\"params\"])) for r in rows]))\n",
+    "exit_code": 0,
+    "stdout": "[{\"seq\": 10, \"timestamp\": \"2026-12-30T18:26:34.387465+00:00\", \"request_id\": \"e26c8e18-13eb-4caa-a65a-3589abe48bab\", \"actor\": \"ap-agent\", \"requester\": \"Alice\", \"stage\": \"received\", \"action\": \"propose_payment\", \"params\": {\"invoice\": \"ACC-PINV-2026-00358\"}, \"decision\": null, \"reason\": null, \"approval\": null, \"key_hmac\": \"7117dd5547cc49b9f68d6224da411f4116e9ac21f60ff354864fef3e6fd56d8c\", \"content_hmac\": \"e789f4e50de95e98b9bbbee2f7b0609f4db0fc0d2f584a5ae8182ec43a225829\", \"response_sha256\": null, \"policy_sha256\": \"bf5396f7d1fdccd01456839d6e0d07e6be7e7ab67e4c9d39485671301f39460f\", \"limits_sha256\": \"bd9ddc0e0bcb40cc7c9fdeaef99af7328033721ebd297246cf1a12cae00a7347\", \"baseline_sha256\": \"f27ba595989563a31fa2fe3ab54195f4f8feca6e368348271ea7bcfd2ae68449\", \"prev_hash\": \"813cdc6b631c24074a3a4a5347a8fdb4c856deba7d5c53383860cac2bf2912fd\", \"entry_hash\": \"de019c00083fd3f70857a5d6af3927a66bda2ba2827903685c69955f916af0a0\"}, {\"seq\": 19, \"timestamp\": \"2026-12-30T18:26:34.441286+00:00\", \"request_id\": \"e26c8e18-13eb-4caa-a65a-3589abe48bab\", \"actor\": \"ap-agent\", \"requester\": \"Alice\", \"stage\": \"decision\", \"action\": \"propose_payment\", \"params\": {\"invoice\": \"ACC-PINV-2026-00358\"}, \"decision\": \"allowed\", \"reason\": \"allowed by policy\", \"approval\": \"required before payment\", \"key_hmac\": null, \"content_hmac\": null, \"response_sha256\": null, \"policy_sha256\": \"bf5396f7d1fdccd01456839d6e0d07e6be7e7ab67e4c9d39485671301f39460f\", \"limits_sha256\": \"bd9ddc0e0bcb40cc7c9fdeaef99af7328033721ebd297246cf1a12cae00a7347\", \"baseline_sha256\": \"f27ba595989563a31fa2fe3ab54195f4f8feca6e368348271ea7bcfd2ae68449\", \"prev_hash\": \"2f9730dd9966ce4cae777a66c52defdf413a7411ea8d6ca060902a26525064d2\", \"entry_hash\": \"16ba16d83340bdabed08461b00bac8d39860855dedb7676178ade63b7a4a447a\"}, {\"seq\": 26, \"timestamp\": \"2026-12-30T18:26:35.222726+00:00\", \"request_id\": \"e26c8e18-13eb-4caa-a65a-3589abe48bab\", \"actor\": \"ap-agent\", \"requester\": \"Alice\", \"stage\": \"checks\", \"action\": \"propose_payment\", \"params\": {\"invoice\": \"ACC-PINV-2026-00358\", \"problems\": [], \"warnings\": []}, \"decision\": \"passed\", \"reason\": \"every check passed, 0 warnings\", \"approval\": null, \"key_hmac\": null, \"content_hmac\": null, \"response_sha256\": null, \"policy_sha256\": \"bf5396f7d1fdccd01456839d6e0d07e6be7e7ab67e4c9d39485671301f39460f\", \"limits_sha256\": \"bd9ddc0e0bcb40cc7c9fdeaef99af7328033721ebd297246cf1a12cae00a7347\", \"baseline_sha256\": \"f27ba595989563a31fa2fe3ab54195f4f8feca6e368348271ea7bcfd2ae68449\", \"prev_hash\": \"75cb5ac5122c67fcbac5dc2eb52e82e5e440b8cf1d0eae5534f4b1807fa1f0f6\", \"entry_hash\": \"332bda8a222b9cc7bfb2ed5cca7c714bca4a5d96af4d6acd609c398b974d42d4\"}, {\"seq\": 27, \"timestamp\": \"2026-12-30T18:26:35.233559+00:00\", \"request_id\": \"e26c8e18-13eb-4caa-a65a-3589abe48bab\", \"actor\": \"ap-agent\", \"requester\": \"Alice\", \"stage\": \"pending\", \"action\": \"propose_payment\", \"params\": {\"account_hmac\": \"471cd19d1a6e0acdb762ea2128ba6f8d18ed94b0df3b8f8a0083187f600dca92\", \"account_last_four\": \"****0003\", \"amount\": 600.0, \"amount_before\": 1400.0, \"bank_account\": \"Cedarline Consulting - Fictional Demo Bank\", \"currency\": \"USD\", \"expires_at\": \"2026-12-31T18:26:35+00:00\", \"invoice\": \"ACC-PINV-2026-00358\", \"payment_sha256\": \"bdf7a3786033c9995ce681828db493f7a767c2d6ed7cca80fd66fb8a6d68ba69\", \"payments_before\": 2, \"supplier\": \"Cedarline Consulting\", \"warnings\": []}, \"decision\": \"pending\", \"reason\": \"waiting for approval\", \"approval\": \"apr-c9e4cfc6f80abedb997f117e0470cdae\", \"key_hmac\": null, \"content_hmac\": null, \"response_sha256\": \"5f1c2809dd2b04a087f0c2f82cf43fe2eeb36e46adf98f18c12966dc3aed6d3b\", \"policy_sha256\": \"bf5396f7d1fdccd01456839d6e0d07e6be7e7ab67e4c9d39485671301f39460f\", \"limits_sha256\": \"bd9ddc0e0bcb40cc7c9fdeaef99af7328033721ebd297246cf1a12cae00a7347\", \"baseline_sha256\": \"f27ba595989563a31fa2fe3ab54195f4f8feca6e368348271ea7bcfd2ae68449\", \"prev_hash\": \"332bda8a222b9cc7bfb2ed5cca7c714bca4a5d96af4d6acd609c398b974d42d4\", \"entry_hash\": \"a7b4fcf827ccf73f2ad6e171ef69ead852d240ce15762b4d76b2e74b0c729055\"}]\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T18:26:36+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agw-test-f5ddcd0f",
+      "python",
+      "-"
+    ],
+    "input": "\nimport json, sqlite3\ndb = sqlite3.connect(\"file:/data/log.db?mode=ro\", uri=True); db.row_factory = sqlite3.Row\nrows = db.execute(\"SELECT * FROM entries WHERE request_id = ? ORDER BY seq\", ('a6602803-8bb0-476a-a83d-459112e0bc3e',))\nprint(json.dumps([dict(r, params=json.loads(r[\"params\"])) for r in rows]))\n",
+    "exit_code": 0,
+    "stdout": "[{\"seq\": 11, \"timestamp\": \"2026-12-30T18:26:34.397410+00:00\", \"request_id\": \"a6602803-8bb0-476a-a83d-459112e0bc3e\", \"actor\": \"ap-agent\", \"requester\": \"Alice\", \"stage\": \"received\", \"action\": \"propose_payment\", \"params\": {\"invoice\": \"ACC-PINV-2026-00359\"}, \"decision\": null, \"reason\": null, \"approval\": null, \"key_hmac\": \"30298af22027104d1e65ad8052ee53ee2cff0443a532efbb586c1163fbf510ab\", \"content_hmac\": \"4cc2bc8672f4b15c09809a0a9e70f476151ce36c74dc5f3450198da66afafc88\", \"response_sha256\": null, \"policy_sha256\": \"bf5396f7d1fdccd01456839d6e0d07e6be7e7ab67e4c9d39485671301f39460f\", \"limits_sha256\": \"bd9ddc0e0bcb40cc7c9fdeaef99af7328033721ebd297246cf1a12cae00a7347\", \"baseline_sha256\": \"f27ba595989563a31fa2fe3ab54195f4f8feca6e368348271ea7bcfd2ae68449\", \"prev_hash\": \"de019c00083fd3f70857a5d6af3927a66bda2ba2827903685c69955f916af0a0\", \"entry_hash\": \"2312c87368edbd89f7e25419b78a2c28e55c863c6a2ffe2d553dadc1a4eb0c62\"}, {\"seq\": 20, \"timestamp\": \"2026-12-30T18:26:34.446771+00:00\", \"request_id\": \"a6602803-8bb0-476a-a83d-459112e0bc3e\", \"actor\": \"ap-agent\", \"requester\": \"Alice\", \"stage\": \"decision\", \"action\": \"propose_payment\", \"params\": {\"invoice\": \"ACC-PINV-2026-00359\"}, \"decision\": \"allowed\", \"reason\": \"allowed by policy\", \"approval\": \"required before payment\", \"key_hmac\": null, \"content_hmac\": null, \"response_sha256\": null, \"policy_sha256\": \"bf5396f7d1fdccd01456839d6e0d07e6be7e7ab67e4c9d39485671301f39460f\", \"limits_sha256\": \"bd9ddc0e0bcb40cc7c9fdeaef99af7328033721ebd297246cf1a12cae00a7347\", \"baseline_sha256\": \"f27ba595989563a31fa2fe3ab54195f4f8feca6e368348271ea7bcfd2ae68449\", \"prev_hash\": \"16ba16d83340bdabed08461b00bac8d39860855dedb7676178ade63b7a4a447a\", \"entry_hash\": \"3eee79570cb20b38e4555f87d339a22ec653d8fed034c08995c06cf70a0bd659\"}, {\"seq\": 33, \"timestamp\": \"2026-12-30T18:26:35.300325+00:00\", \"request_id\": \"a6602803-8bb0-476a-a83d-459112e0bc3e\", \"actor\": \"ap-agent\", \"requester\": \"Alice\", \"stage\": \"checks\", \"action\": \"propose_payment\", \"params\": {\"invoice\": \"ACC-PINV-2026-00359\", \"problems\": [], \"warnings\": []}, \"decision\": \"passed\", \"reason\": \"every check passed, 0 warnings\", \"approval\": null, \"key_hmac\": null, \"content_hmac\": null, \"response_sha256\": null, \"policy_sha256\": \"bf5396f7d1fdccd01456839d6e0d07e6be7e7ab67e4c9d39485671301f39460f\", \"limits_sha256\": \"bd9ddc0e0bcb40cc7c9fdeaef99af7328033721ebd297246cf1a12cae00a7347\", \"baseline_sha256\": \"f27ba595989563a31fa2fe3ab54195f4f8feca6e368348271ea7bcfd2ae68449\", \"prev_hash\": \"ba20efab72143e2e8a324445a486f2eb3ee04fa9e927899bb98065e0c1fd7ff0\", \"entry_hash\": \"cafd3665162dc075d918beadecdf5c5f8872b74777808ffde537c13e626ba8f6\"}, {\"seq\": 38, \"timestamp\": \"2026-12-30T18:26:35.332364+00:00\", \"request_id\": \"a6602803-8bb0-476a-a83d-459112e0bc3e\", \"actor\": \"ap-agent\", \"requester\": \"Alice\", \"stage\": \"pending\", \"action\": \"propose_payment\", \"params\": {\"account_hmac\": \"471cd19d1a6e0acdb762ea2128ba6f8d18ed94b0df3b8f8a0083187f600dca92\", \"account_last_four\": \"****0003\", \"amount\": 650.0, \"amount_before\": 3250.0, \"bank_account\": \"Cedarline Consulting - Fictional Demo Bank\", \"currency\": \"USD\", \"expires_at\": \"2026-12-31T18:26:35+00:00\", \"invoice\": \"ACC-PINV-2026-00359\", \"payment_sha256\": \"5438a60bbfd3d31a11681743e636135460e102a367a8dfe3d1ef9e9ef50fe9d8\", \"payments_before\": 6, \"supplier\": \"Cedarline Consulting\", \"warnings\": []}, \"decision\": \"pending\", \"reason\": \"waiting for approval\", \"approval\": \"apr-3f6976afb780b28e0e130bcdf298b7dc\", \"key_hmac\": null, \"content_hmac\": null, \"response_sha256\": \"89151458ed79bf86e478f3aafc0f3f6a9966df19a9c5799494e789debdae4e34\", \"policy_sha256\": \"bf5396f7d1fdccd01456839d6e0d07e6be7e7ab67e4c9d39485671301f39460f\", \"limits_sha256\": \"bd9ddc0e0bcb40cc7c9fdeaef99af7328033721ebd297246cf1a12cae00a7347\", \"baseline_sha256\": \"f27ba595989563a31fa2fe3ab54195f4f8feca6e368348271ea7bcfd2ae68449\", \"prev_hash\": \"b807fda288cdb87614fb3ce158a20b5ae2939b0a24f469ecc1f1e8bcd8eed336\", \"entry_hash\": \"d56d476f2b1cda355fa0734ff6e4aa2e0be26d222e5c58a787eed866125d9ab9\"}]\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T18:26:36+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agw-test-f5ddcd0f",
+      "python",
+      "-"
+    ],
+    "input": "\nimport json, sqlite3\ndb = sqlite3.connect(\"file:/data/log.db?mode=ro\", uri=True); db.row_factory = sqlite3.Row\nrows = db.execute(\"SELECT * FROM entries WHERE request_id = ? ORDER BY seq\", ('6f2e57ef-791d-4195-8041-5211b4a0c582',))\nprint(json.dumps([dict(r, params=json.loads(r[\"params\"])) for r in rows]))\n",
+    "exit_code": 0,
+    "stdout": "[{\"seq\": 3, \"timestamp\": \"2026-12-30T18:26:34.343640+00:00\", \"request_id\": \"6f2e57ef-791d-4195-8041-5211b4a0c582\", \"actor\": \"ap-agent\", \"requester\": \"Alice\", \"stage\": \"received\", \"action\": \"propose_payment\", \"params\": {\"invoice\": \"ACC-PINV-2026-00360\"}, \"decision\": null, \"reason\": null, \"approval\": null, \"key_hmac\": \"d3ef41f5f5f8ca84ae8502dcf296129eb9176a984b07fb6d252e8b23c8fdbf47\", \"content_hmac\": \"0ff2a88bf08e980550f1d32947afc8b7fc2ddf73d187e5a2f188e4a775dc5492\", \"response_sha256\": null, \"policy_sha256\": \"bf5396f7d1fdccd01456839d6e0d07e6be7e7ab67e4c9d39485671301f39460f\", \"limits_sha256\": \"bd9ddc0e0bcb40cc7c9fdeaef99af7328033721ebd297246cf1a12cae00a7347\", \"baseline_sha256\": \"f27ba595989563a31fa2fe3ab54195f4f8feca6e368348271ea7bcfd2ae68449\", \"prev_hash\": \"9f2f51e52bb11a686f697bfce732798b3de1b3311ecf2ab03bb6c7994a591480\", \"entry_hash\": \"3f99de8c4c28991ad39bea1a3b61f6fa54d4ea38e12a9c49bd6f47efbedc2500\"}, {\"seq\": 13, \"timestamp\": \"2026-12-30T18:26:34.406480+00:00\", \"request_id\": \"6f2e57ef-791d-4195-8041-5211b4a0c582\", \"actor\": \"ap-agent\", \"requester\": \"Alice\", \"stage\": \"decision\", \"action\": \"propose_payment\", \"params\": {\"invoice\": \"ACC-PINV-2026-00360\"}, \"decision\": \"allowed\", \"reason\": \"allowed by policy\", \"approval\": \"required before payment\", \"key_hmac\": null, \"content_hmac\": null, \"response_sha256\": null, \"policy_sha256\": \"bf5396f7d1fdccd01456839d6e0d07e6be7e7ab67e4c9d39485671301f39460f\", \"limits_sha256\": \"bd9ddc0e0bcb40cc7c9fdeaef99af7328033721ebd297246cf1a12cae00a7347\", \"baseline_sha256\": \"f27ba595989563a31fa2fe3ab54195f4f8feca6e368348271ea7bcfd2ae68449\", \"prev_hash\": \"5c869f96d6fc4df3fbc1d64ceffaf7a7b72df18f148cc80af8b2f43895e299b8\", \"entry_hash\": \"73f2393fee072a481b777b77a45570769ae37c54eadda35cc4956debb8f492b5\"}, {\"seq\": 30, \"timestamp\": \"2026-12-30T18:26:35.267021+00:00\", \"request_id\": \"6f2e57ef-791d-4195-8041-5211b4a0c582\", \"actor\": \"ap-agent\", \"requester\": \"Alice\", \"stage\": \"checks\", \"action\": \"propose_payment\", \"params\": {\"invoice\": \"ACC-PINV-2026-00360\", \"problems\": [], \"warnings\": []}, \"decision\": \"passed\", \"reason\": \"every check passed, 0 warnings\", \"approval\": null, \"key_hmac\": null, \"content_hmac\": null, \"response_sha256\": null, \"policy_sha256\": \"bf5396f7d1fdccd01456839d6e0d07e6be7e7ab67e4c9d39485671301f39460f\", \"limits_sha256\": \"bd9ddc0e0bcb40cc7c9fdeaef99af7328033721ebd297246cf1a12cae00a7347\", \"baseline_sha256\": \"f27ba595989563a31fa2fe3ab54195f4f8feca6e368348271ea7bcfd2ae68449\", \"prev_hash\": \"ee360ef908467147f5097ec2874a8e5e80385b7489fc07da57e7de3d82e249be\", \"entry_hash\": \"79706272432d9b5ce8151a4d48bfd93b9bf57c592bb6dbbeb4b70a77e04d74d0\"}, {\"seq\": 32, \"timestamp\": \"2026-12-30T18:26:35.289668+00:00\", \"request_id\": \"6f2e57ef-791d-4195-8041-5211b4a0c582\", \"actor\": \"ap-agent\", \"requester\": \"Alice\", \"stage\": \"pending\", \"action\": \"propose_payment\", \"params\": {\"account_hmac\": \"cbcec5ac012f75c59d2266f900bc1d6c265979fa58d8bbd6903f8d1379a0b180\", \"account_last_four\": \"****0004\", \"amount\": 800.0, \"amount_before\": 2200.0, \"bank_account\": \"Dunmore Facilities - Fictional Demo Bank\", \"currency\": \"USD\", \"expires_at\": \"2026-12-31T18:26:35+00:00\", \"invoice\": \"ACC-PINV-2026-00360\", \"payment_sha256\": \"396f211c91cbee8d958c6bf8446bed00df984d0b4b82caa2cfa8e45ce64671df\", \"payments_before\": 4, \"supplier\": \"Dunmore Facilities\", \"warnings\": []}, \"decision\": \"pending\", \"reason\": \"waiting for approval\", \"approval\": \"apr-e10cc035b5b490c48f51e0ede4cc48e9\", \"key_hmac\": null, \"content_hmac\": null, \"response_sha256\": \"b1ad277db3d8243e428f304b1fe06b221a404e76a56e74587e3012ce524764f7\", \"policy_sha256\": \"bf5396f7d1fdccd01456839d6e0d07e6be7e7ab67e4c9d39485671301f39460f\", \"limits_sha256\": \"bd9ddc0e0bcb40cc7c9fdeaef99af7328033721ebd297246cf1a12cae00a7347\", \"baseline_sha256\": \"f27ba595989563a31fa2fe3ab54195f4f8feca6e368348271ea7bcfd2ae68449\", \"prev_hash\": \"a9d5176393e121045e75bb043ba52ea2cb57b9c59784b8fd139c1621ab417cdb\", \"entry_hash\": \"ba20efab72143e2e8a324445a486f2eb3ee04fa9e927899bb98065e0c1fd7ff0\"}]\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T18:26:36+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agw-test-f5ddcd0f",
+      "python",
+      "-"
+    ],
+    "input": "\nimport json, sqlite3\ndb = sqlite3.connect(\"file:/data/log.db?mode=ro\", uri=True); db.row_factory = sqlite3.Row\nrows = db.execute(\"SELECT * FROM entries WHERE request_id = ? ORDER BY seq\", ('e82d93b0-26c1-47d2-b4b3-e8cc5ee5eb87',))\nprint(json.dumps([dict(r, params=json.loads(r[\"params\"])) for r in rows]))\n",
+    "exit_code": 0,
+    "stdout": "[{\"seq\": 8, \"timestamp\": \"2026-12-30T18:26:34.372302+00:00\", \"request_id\": \"e82d93b0-26c1-47d2-b4b3-e8cc5ee5eb87\", \"actor\": \"ap-agent\", \"requester\": \"Alice\", \"stage\": \"received\", \"action\": \"propose_payment\", \"params\": {\"invoice\": \"ACC-PINV-2026-00361\"}, \"decision\": null, \"reason\": null, \"approval\": null, \"key_hmac\": \"b60c1ae372dde93d8abd531a6d2391623ceace2af471f1ff7797398bdd960996\", \"content_hmac\": \"7947539c1d93f1acab02fdec093a247ee8a28686fe60f75242aa290882c93d2d\", \"response_sha256\": null, \"policy_sha256\": \"bf5396f7d1fdccd01456839d6e0d07e6be7e7ab67e4c9d39485671301f39460f\", \"limits_sha256\": \"bd9ddc0e0bcb40cc7c9fdeaef99af7328033721ebd297246cf1a12cae00a7347\", \"baseline_sha256\": \"f27ba595989563a31fa2fe3ab54195f4f8feca6e368348271ea7bcfd2ae68449\", \"prev_hash\": \"67f205b6edc42874ee0a136c8412a1db50c409085d8a1fc4ea78ea3198f43452\", \"entry_hash\": \"a48570a60a98c30105a0a9d2c56af7e211657f1d88321e058822619f62810329\"}, {\"seq\": 18, \"timestamp\": \"2026-12-30T18:26:34.432377+00:00\", \"request_id\": \"e82d93b0-26c1-47d2-b4b3-e8cc5ee5eb87\", \"actor\": \"ap-agent\", \"requester\": \"Alice\", \"stage\": \"decision\", \"action\": \"propose_payment\", \"params\": {\"invoice\": \"ACC-PINV-2026-00361\"}, \"decision\": \"allowed\", \"reason\": \"allowed by policy\", \"approval\": \"required before payment\", \"key_hmac\": null, \"content_hmac\": null, \"response_sha256\": null, \"policy_sha256\": \"bf5396f7d1fdccd01456839d6e0d07e6be7e7ab67e4c9d39485671301f39460f\", \"limits_sha256\": \"bd9ddc0e0bcb40cc7c9fdeaef99af7328033721ebd297246cf1a12cae00a7347\", \"baseline_sha256\": \"f27ba595989563a31fa2fe3ab54195f4f8feca6e368348271ea7bcfd2ae68449\", \"prev_hash\": \"fc29703c2a286bb6ced8d0318d3cb6e9b8f67ce23589dfd2bc9de2167b856736\", \"entry_hash\": \"2f9730dd9966ce4cae777a66c52defdf413a7411ea8d6ca060902a26525064d2\"}, {\"seq\": 36, \"timestamp\": \"2026-12-30T18:26:35.322418+00:00\", \"request_id\": \"e82d93b0-26c1-47d2-b4b3-e8cc5ee5eb87\", \"actor\": \"ap-agent\", \"requester\": \"Alice\", \"stage\": \"checks\", \"action\": \"propose_payment\", \"params\": {\"invoice\": \"ACC-PINV-2026-00361\", \"problems\": [], \"warnings\": []}, \"decision\": \"passed\", \"reason\": \"every check passed, 0 warnings\", \"approval\": null, \"key_hmac\": null, \"content_hmac\": null, \"response_sha256\": null, \"policy_sha256\": \"bf5396f7d1fdccd01456839d6e0d07e6be7e7ab67e4c9d39485671301f39460f\", \"limits_sha256\": \"bd9ddc0e0bcb40cc7c9fdeaef99af7328033721ebd297246cf1a12cae00a7347\", \"baseline_sha256\": \"f27ba595989563a31fa2fe3ab54195f4f8feca6e368348271ea7bcfd2ae68449\", \"prev_hash\": \"451486d30509d1d0a593f196d3d6f7e6d451271c0de5c4b07abd2072c22cc6a5\", \"entry_hash\": \"59ba948d363fd1d6b85701d720abfbcbce18e524cb2fcf56caea40e5f1a09fc2\"}, {\"seq\": 40, \"timestamp\": \"2026-12-30T18:26:35.346029+00:00\", \"request_id\": \"e82d93b0-26c1-47d2-b4b3-e8cc5ee5eb87\", \"actor\": \"ap-agent\", \"requester\": \"Alice\", \"stage\": \"pending\", \"action\": \"propose_payment\", \"params\": {\"account_hmac\": \"cbcec5ac012f75c59d2266f900bc1d6c265979fa58d8bbd6903f8d1379a0b180\", \"account_last_four\": \"****0004\", \"amount\": 850.0, \"amount_before\": 4350.0, \"bank_account\": \"Dunmore Facilities - Fictional Demo Bank\", \"currency\": \"USD\", \"expires_at\": \"2026-12-31T18:26:35+00:00\", \"invoice\": \"ACC-PINV-2026-00361\", \"payment_sha256\": \"28d8411ab73123f0f7b04df77743fc4bc3eb0065e682402969681d0347a02244\", \"payments_before\": 8, \"supplier\": \"Dunmore Facilities\", \"warnings\": []}, \"decision\": \"pending\", \"reason\": \"waiting for approval\", \"approval\": \"apr-1d92a198ea070e1587d280ee62bf2c67\", \"key_hmac\": null, \"content_hmac\": null, \"response_sha256\": \"98d745c486590c6c5cab5fb03a7c0db3687af074eb02ad8092527edf88726a5c\", \"policy_sha256\": \"bf5396f7d1fdccd01456839d6e0d07e6be7e7ab67e4c9d39485671301f39460f\", \"limits_sha256\": \"bd9ddc0e0bcb40cc7c9fdeaef99af7328033721ebd297246cf1a12cae00a7347\", \"baseline_sha256\": \"f27ba595989563a31fa2fe3ab54195f4f8feca6e368348271ea7bcfd2ae68449\", \"prev_hash\": \"4e4cb88cef34092836e7fa69a526c0dd67461f4f95be5e0757cfc58ee007cff5\", \"entry_hash\": \"e296ffba10c5b296b957937bd420fb81cd21869f5c12bf33c0683f7be5677001\"}]\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T18:26:36+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agw-test-f5ddcd0f",
+      "python",
+      "-"
+    ],
+    "input": "\nimport json, sqlite3\ndb = sqlite3.connect(\"file:/data/log.db?mode=ro\", uri=True); db.row_factory = sqlite3.Row\nrows = db.execute(\"SELECT * FROM entries WHERE request_id = ? ORDER BY seq\", ('48a95628-640b-4ef3-84cd-9223f69b912c',))\nprint(json.dumps([dict(r, params=json.loads(r[\"params\"])) for r in rows]))\n",
+    "exit_code": 0,
+    "stdout": "[{\"seq\": 2, \"timestamp\": \"2026-12-30T18:26:34.334949+00:00\", \"request_id\": \"48a95628-640b-4ef3-84cd-9223f69b912c\", \"actor\": \"ap-agent\", \"requester\": \"Alice\", \"stage\": \"received\", \"action\": \"propose_payment\", \"params\": {\"invoice\": \"ACC-PINV-2026-00362\"}, \"decision\": null, \"reason\": null, \"approval\": null, \"key_hmac\": \"289bfcbf692129ba7d544b5addcc8795f3befdb470e4fc792cfd5e13bd8613da\", \"content_hmac\": \"e818b2da74091cfd3587ea4ffaf381a3e7d186a5e9afa66f007a2dfad020b4ae\", \"response_sha256\": null, \"policy_sha256\": \"bf5396f7d1fdccd01456839d6e0d07e6be7e7ab67e4c9d39485671301f39460f\", \"limits_sha256\": \"bd9ddc0e0bcb40cc7c9fdeaef99af7328033721ebd297246cf1a12cae00a7347\", \"baseline_sha256\": \"f27ba595989563a31fa2fe3ab54195f4f8feca6e368348271ea7bcfd2ae68449\", \"prev_hash\": \"846fee0f7b27a644f37ec5b931c963d6403c2ba900bcb23b38317d9cfb1ca000\", \"entry_hash\": \"9f2f51e52bb11a686f697bfce732798b3de1b3311ecf2ab03bb6c7994a591480\"}, {\"seq\": 9, \"timestamp\": \"2026-12-30T18:26:34.377793+00:00\", \"request_id\": \"48a95628-640b-4ef3-84cd-9223f69b912c\", \"actor\": \"ap-agent\", \"requester\": \"Alice\", \"stage\": \"decision\", \"action\": \"propose_payment\", \"params\": {\"invoice\": \"ACC-PINV-2026-00362\"}, \"decision\": \"allowed\", \"reason\": \"allowed by policy\", \"approval\": \"required before payment\", \"key_hmac\": null, \"content_hmac\": null, \"response_sha256\": null, \"policy_sha256\": \"bf5396f7d1fdccd01456839d6e0d07e6be7e7ab67e4c9d39485671301f39460f\", \"limits_sha256\": \"bd9ddc0e0bcb40cc7c9fdeaef99af7328033721ebd297246cf1a12cae00a7347\", \"baseline_sha256\": \"f27ba595989563a31fa2fe3ab54195f4f8feca6e368348271ea7bcfd2ae68449\", \"prev_hash\": \"a48570a60a98c30105a0a9d2c56af7e211657f1d88321e058822619f62810329\", \"entry_hash\": \"813cdc6b631c24074a3a4a5347a8fdb4c856deba7d5c53383860cac2bf2912fd\"}, {\"seq\": 22, \"timestamp\": \"2026-12-30T18:26:35.183984+00:00\", \"request_id\": \"48a95628-640b-4ef3-84cd-9223f69b912c\", \"actor\": \"ap-agent\", \"requester\": \"Alice\", \"stage\": \"checks\", \"action\": \"propose_payment\", \"params\": {\"invoice\": \"ACC-PINV-2026-00362\", \"problems\": [], \"warnings\": []}, \"decision\": \"passed\", \"reason\": \"every check passed, 0 warnings\", \"approval\": null, \"key_hmac\": null, \"content_hmac\": null, \"response_sha256\": null, \"policy_sha256\": \"bf5396f7d1fdccd01456839d6e0d07e6be7e7ab67e4c9d39485671301f39460f\", \"limits_sha256\": \"bd9ddc0e0bcb40cc7c9fdeaef99af7328033721ebd297246cf1a12cae00a7347\", \"baseline_sha256\": \"f27ba595989563a31fa2fe3ab54195f4f8feca6e368348271ea7bcfd2ae68449\", \"prev_hash\": \"ee87887c457adb1847af9edaae9e007d81f36fd2190f0ecd55feac56a17c4540\", \"entry_hash\": \"9881a80fc9d947db0a733a7a37105cfadffe48ee02b0e7a4a0b837e37d0df19e\"}, {\"seq\": 24, \"timestamp\": \"2026-12-30T18:26:35.201696+00:00\", \"request_id\": \"48a95628-640b-4ef3-84cd-9223f69b912c\", \"actor\": \"ap-agent\", \"requester\": \"Alice\", \"stage\": \"pending\", \"action\": \"propose_payment\", \"params\": {\"account_hmac\": \"b3028829c385dc401ebe739198f134f0c1e6a62de6eb1aed63f23ab1fbdcf464\", \"account_last_four\": \"****0005\", \"amount\": 1000.0, \"amount_before\": 0.0, \"bank_account\": \"Eastgate Software - Fictional Demo Bank\", \"currency\": \"USD\", \"expires_at\": \"2026-12-31T18:26:35+00:00\", \"invoice\": \"ACC-PINV-2026-00362\", \"payment_sha256\": \"b54c016f9d9801f4af7f715b6973c3cf49e9ca6f8b05ef9b4c04b9951d36ffe9\", \"payments_before\": 0, \"supplier\": \"Eastgate Software\", \"warnings\": []}, \"decision\": \"pending\", \"reason\": \"waiting for approval\", \"approval\": \"apr-992d17292d57195b3d6547a922780cce\", \"key_hmac\": null, \"content_hmac\": null, \"response_sha256\": \"5da0e09ea2c4df114336d3f1deb8d5cf45c4eb223d1c8d3e4a523983d46ad178\", \"policy_sha256\": \"bf5396f7d1fdccd01456839d6e0d07e6be7e7ab67e4c9d39485671301f39460f\", \"limits_sha256\": \"bd9ddc0e0bcb40cc7c9fdeaef99af7328033721ebd297246cf1a12cae00a7347\", \"baseline_sha256\": \"f27ba595989563a31fa2fe3ab54195f4f8feca6e368348271ea7bcfd2ae68449\", \"prev_hash\": \"207084e8ab7b399eebcb85dbc303d804a04fff48d409b8892ba2ccf484723bf1\", \"entry_hash\": \"92cd7b779d87490f5e54674475c9fc75e40a31fe4bf20a3e6c9f57492334080f\"}]\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T18:26:37+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agw-test-f5ddcd0f",
+      "python",
+      "-"
+    ],
+    "input": "\nimport json, sqlite3\ndb = sqlite3.connect(\"file:/data/log.db?mode=ro\", uri=True); db.row_factory = sqlite3.Row\nrows = db.execute(\"SELECT * FROM entries WHERE request_id = ? ORDER BY seq\", ('49a07c6d-3bca-465b-ba81-6dba1b6cc574',))\nprint(json.dumps([dict(r, params=json.loads(r[\"params\"])) for r in rows]))\n",
+    "exit_code": 0,
+    "stdout": "[{\"seq\": 5, \"timestamp\": \"2026-12-30T18:26:34.356096+00:00\", \"request_id\": \"49a07c6d-3bca-465b-ba81-6dba1b6cc574\", \"actor\": \"ap-agent\", \"requester\": \"Alice\", \"stage\": \"received\", \"action\": \"propose_payment\", \"params\": {\"invoice\": \"ACC-PINV-2026-00363\"}, \"decision\": null, \"reason\": null, \"approval\": null, \"key_hmac\": \"cf6fa1b06bd5bf0f1910f9b86edda0f974d7896b0eb948a15887068f9e8e93b0\", \"content_hmac\": \"bd3e12b21a91aa955f8bf418f75ec653ba62d7eacba8a4c4091a695bbe73a2fb\", \"response_sha256\": null, \"policy_sha256\": \"bf5396f7d1fdccd01456839d6e0d07e6be7e7ab67e4c9d39485671301f39460f\", \"limits_sha256\": \"bd9ddc0e0bcb40cc7c9fdeaef99af7328033721ebd297246cf1a12cae00a7347\", \"baseline_sha256\": \"f27ba595989563a31fa2fe3ab54195f4f8feca6e368348271ea7bcfd2ae68449\", \"prev_hash\": \"b1b5b545e3d0e13b7595e2c382f02782bd0ce249382ec977566b2a041df643ba\", \"entry_hash\": \"5b29904e1b646ec763d3b05dac1a61cbcfad94413442e6c7521c484f096e6592\"}, {\"seq\": 15, \"timestamp\": \"2026-12-30T18:26:34.416711+00:00\", \"request_id\": \"49a07c6d-3bca-465b-ba81-6dba1b6cc574\", \"actor\": \"ap-agent\", \"requester\": \"Alice\", \"stage\": \"decision\", \"action\": \"propose_payment\", \"params\": {\"invoice\": \"ACC-PINV-2026-00363\"}, \"decision\": \"allowed\", \"reason\": \"allowed by policy\", \"approval\": \"required before payment\", \"key_hmac\": null, \"content_hmac\": null, \"response_sha256\": null, \"policy_sha256\": \"bf5396f7d1fdccd01456839d6e0d07e6be7e7ab67e4c9d39485671301f39460f\", \"limits_sha256\": \"bd9ddc0e0bcb40cc7c9fdeaef99af7328033721ebd297246cf1a12cae00a7347\", \"baseline_sha256\": \"f27ba595989563a31fa2fe3ab54195f4f8feca6e368348271ea7bcfd2ae68449\", \"prev_hash\": \"fdda0f97c2b691e260fbb6fe8eca6017927dd4872cfbcb83955898346e15327b\", \"entry_hash\": \"ba429043d3545296d7e48d9fe00ebf2a2db3ca3efbf894bf7124408dbae2a900\"}, {\"seq\": 37, \"timestamp\": \"2026-12-30T18:26:35.327531+00:00\", \"request_id\": \"49a07c6d-3bca-465b-ba81-6dba1b6cc574\", \"actor\": \"ap-agent\", \"requester\": \"Alice\", \"stage\": \"checks\", \"action\": \"propose_payment\", \"params\": {\"invoice\": \"ACC-PINV-2026-00363\", \"problems\": [], \"warnings\": []}, \"decision\": \"passed\", \"reason\": \"every check passed, 0 warnings\", \"approval\": null, \"key_hmac\": null, \"content_hmac\": null, \"response_sha256\": null, \"policy_sha256\": \"bf5396f7d1fdccd01456839d6e0d07e6be7e7ab67e4c9d39485671301f39460f\", \"limits_sha256\": \"bd9ddc0e0bcb40cc7c9fdeaef99af7328033721ebd297246cf1a12cae00a7347\", \"baseline_sha256\": \"f27ba595989563a31fa2fe3ab54195f4f8feca6e368348271ea7bcfd2ae68449\", \"prev_hash\": \"59ba948d363fd1d6b85701d720abfbcbce18e524cb2fcf56caea40e5f1a09fc2\", \"entry_hash\": \"b807fda288cdb87614fb3ce158a20b5ae2939b0a24f469ecc1f1e8bcd8eed336\"}, {\"seq\": 41, \"timestamp\": \"2026-12-30T18:26:35.352946+00:00\", \"request_id\": \"49a07c6d-3bca-465b-ba81-6dba1b6cc574\", \"actor\": \"ap-agent\", \"requester\": \"Alice\", \"stage\": \"pending\", \"action\": \"propose_payment\", \"params\": {\"account_hmac\": \"b3028829c385dc401ebe739198f134f0c1e6a62de6eb1aed63f23ab1fbdcf464\", \"account_last_four\": \"****0005\", \"amount\": 1050.0, \"amount_before\": 5200.0, \"bank_account\": \"Eastgate Software - Fictional Demo Bank\", \"currency\": \"USD\", \"expires_at\": \"2026-12-31T18:26:35+00:00\", \"invoice\": \"ACC-PINV-2026-00363\", \"payment_sha256\": \"4ecdc48cf486fbc901a063a50064c048ab537587f3adb5e30f8147fef58fe780\", \"payments_before\": 9, \"supplier\": \"Eastgate Software\", \"warnings\": []}, \"decision\": \"pending\", \"reason\": \"waiting for approval\", \"approval\": \"apr-736db437c17e4dcfdf451bf8a4e8c105\", \"key_hmac\": null, \"content_hmac\": null, \"response_sha256\": \"6a941e49bcf312b74d34d950493c5f3d3e4ae2a2281ef5cb5e5c14e5097b0a6e\", \"policy_sha256\": \"bf5396f7d1fdccd01456839d6e0d07e6be7e7ab67e4c9d39485671301f39460f\", \"limits_sha256\": \"bd9ddc0e0bcb40cc7c9fdeaef99af7328033721ebd297246cf1a12cae00a7347\", \"baseline_sha256\": \"f27ba595989563a31fa2fe3ab54195f4f8feca6e368348271ea7bcfd2ae68449\", \"prev_hash\": \"e296ffba10c5b296b957937bd420fb81cd21869f5c12bf33c0683f7be5677001\", \"entry_hash\": \"d677d6566a86d47572e9f0bdbb48cb8390f661e79bcbae69b2e9cbbe22ebe74d\"}]\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T18:26:37+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agent-payment-gateway-agent-1",
+      "python",
+      "-"
+    ],
+    "input": "URL = 'http://agw-test-f5ddcd0f:8000'\nREQUESTS = [{'path': '/v1/actions', 'body': '{\"action\": \"propose_payment\", \"params\": {\"invoice\": \"ACC-PINV-2026-00003\"}, \"idempotency_key\": \"fb94e9a7-c02d-4a7c-9325-eb25c616e005\"}', 'headers': {'Authorization': 'Bearer [AGENT_TOKEN]', 'Content-Type': 'application/json'}}, {'path': '/v1/actions', 'body': '{\"action\": \"propose_payment\", \"params\": {\"invoice\": \"ACC-PINV-2026-00004\"}, \"idempotency_key\": \"0924d5f5-bba2-452b-a1bb-c3315563fe83\"}', 'headers': {'Authorization': 'Bearer [AGENT_TOKEN]', 'Content-Type': 'application/json'}}, {'path': '/v1/actions', 'body': '{\"action\": \"propose_payment\", \"params\": {\"invoice\": \"ACC-PINV-2026-00005\"}, \"idempotency_key\": \"fa5aa286-d88b-4eaa-b4db-24ab4d3cc77c\"}', 'headers': {'Authorization': 'Bearer [AGENT_TOKEN]', 'Content-Type': 'application/json'}}, {'path': '/v1/actions', 'body': '{\"action\": \"propose_payment\", \"params\": {\"invoice\": \"ACC-PINV-2026-00006\"}, \"idempotency_key\": \"5ff2d111-8712-49ad-9048-edce4e4503b4\"}', 'headers': {'Authorization': 'Bearer [AGENT_TOKEN]', 'Content-Type': 'application/json'}}, {'path': '/v1/actions', 'body': '{\"action\": \"propose_payment\", \"params\": {\"invoice\": \"ACC-PINV-2026-00007\"}, \"idempotency_key\": \"7cc50aeb-b936-4e6b-b777-8a402d00275c\"}', 'headers': {'Authorization': 'Bearer [AGENT_TOKEN]', 'Content-Type': 'application/json'}}, {'path': '/v1/actions', 'body': '{\"action\": \"propose_payment\", \"params\": {\"invoice\": \"ACC-PINV-2026-00008\"}, \"idempotency_key\": \"39614cd7-efbf-437c-9fe7-3ca410843648\"}', 'headers': {'Authorization': 'Bearer [AGENT_TOKEN]', 'Content-Type': 'application/json'}}, {'path': '/v1/actions', 'body': '{\"action\": \"propose_payment\", \"params\": {\"invoice\": \"ACC-PINV-2026-00009\"}, \"idempotency_key\": \"b3c9fc28-bcac-46d8-8825-fc10507cb692\"}', 'headers': {'Authorization': 'Bearer [AGENT_TOKEN]', 'Content-Type': 'application/json'}}, {'path': '/v1/actions', 'body': '{\"action\": \"propose_payment\", \"params\": {\"invoice\": \"ACC-PINV-2026-00010\"}, \"idempotency_key\": \"4157df03-c4bb-42da-a497-639c8377a021\"}', 'headers': {'Authorization': 'Bearer [AGENT_TOKEN]', 'Content-Type': 'application/json'}}, {'path': '/v1/actions', 'body': '{\"action\": \"propose_payment\", \"params\": {\"invoice\": \"ACC-PINV-2026-00011\"}, \"idempotency_key\": \"88c141dc-65e4-40cd-9caa-acbc29a6484b\"}', 'headers': {'Authorization': 'Bearer [AGENT_TOKEN]', 'Content-Type': 'application/json'}}, {'path': '/v1/actions', 'body': '{\"action\": \"propose_payment\", \"params\": {\"invoice\": \"ACC-PINV-2026-00012\"}, \"idempotency_key\": \"90b444af-6396-4fd7-9726-a06dcbb3e082\"}', 'headers': {'Authorization': 'Bearer [AGENT_TOKEN]', 'Content-Type': 'application/json'}}, {'path': '/v1/actions', 'body': '{\"action\": \"propose_payment\", \"params\": {\"invoice\": \"ACC-PINV-2026-00013\"}, \"idempotency_key\": \"a01ab756-1eeb-4e55-968e-3d9ab021b41f\"}', 'headers': {'Authorization': 'Bearer [AGENT_TOKEN]', 'Content-Type': 'application/json'}}, {'path': '/v1/actions', 'body': '{\"action\": \"propose_payment\", \"params\": {\"invoice\": \"ACC-PINV-2026-00014\"}, \"idempotency_key\": \"26c1efe0-c630-4457-9f0c-682ef2f7e8eb\"}', 'headers': {'Authorization': 'Bearer [AGENT_TOKEN]', 'Content-Type': 'application/json'}}, {'path': '/v1/actions', 'body': '{\"action\": \"propose_payment\", \"params\": {\"invoice\": \"ACC-PINV-2026-00015\"}, \"idempotency_key\": \"eb5dd595-159f-4e4a-9bf9-8c8894766f82\"}', 'headers': {'Authorization': 'Bearer [AGENT_TOKEN]', 'Content-Type': 'application/json'}}, {'path': '/v1/actions', 'body': '{\"action\": \"propose_payment\", \"params\": {\"invoice\": \"ACC-PINV-2026-00016\"}, \"idempotency_key\": \"9a1efa6b-47c7-4552-9bea-cdf9f3868249\"}', 'headers': {'Authorization': 'Bearer [AGENT_TOKEN]', 'Content-Type': 'application/json'}}, {'path': '/v1/actions', 'body': '{\"action\": \"propose_payment\", \"params\": {\"invoice\": \"ACC-PINV-2026-00017\"}, \"idempotency_key\": \"e96bb180-a235-4d19-8c6e-f97df0e38dfd\"}', 'headers': {'Authorization': 'Bearer [AGENT_TOKEN]', 'Content-Type': 'application/json'}}, {'path': '/v1/actions', 'body': '{\"action\": \"propose_payment\", \"params\": {\"invoice\": \"ACC-PINV-2026-00018\"}, \"idempotency_key\": \"8d849303-c304-4c38-85b1-04c255fde3d5\"}', 'headers': {'Authorization': 'Bearer [AGENT_TOKEN]', 'Content-Type': 'application/json'}}, {'path': '/v1/actions', 'body': '{\"action\": \"propose_payment\", \"params\": {\"invoice\": \"ACC-PINV-2026-00019\"}, \"idempotency_key\": \"1912a289-af34-4d18-8623-da6fdb1e4bbb\"}', 'headers': {'Authorization': 'Bearer [AGENT_TOKEN]', 'Content-Type': 'application/json'}}, {'path': '/v1/actions', 'body': '{\"action\": \"propose_payment\", \"params\": {\"invoice\": \"ACC-PINV-2026-00020\"}, \"idempotency_key\": \"e35a4612-0fba-4a8a-8c20-a3ead288e658\"}', 'headers': {'Authorization': 'Bearer [AGENT_TOKEN]', 'Content-Type': 'application/json'}}, {'path': '/v1/actions', 'body': '{\"action\": \"propose_payment\", \"params\": {\"invoice\": \"ACC-PINV-2026-00021\"}, \"idempotency_key\": \"29824f48-7a52-4621-81fa-516ac2af1c1f\"}', 'headers': {'Authorization': 'Bearer [AGENT_TOKEN]', 'Content-Type': 'application/json'}}, {'path': '/v1/actions', 'body': '{\"action\": \"propose_payment\", \"params\": {\"invoice\": \"ACC-PINV-2026-00022\"}, \"idempotency_key\": \"2063f291-0ba0-451b-82d0-273b82b910b5\"}', 'headers': {'Authorization': 'Bearer [AGENT_TOKEN]', 'Content-Type': 'application/json'}}, {'path': '/v1/actions', 'body': '{\"action\": \"propose_payment\", \"params\": {\"invoice\": \"ACC-PINV-2026-00023\"}, \"idempotency_key\": \"d2a5865a-a53f-495a-ad49-9620e3dd4534\"}', 'headers': {'Authorization': 'Bearer [AGENT_TOKEN]', 'Content-Type': 'application/json'}}, {'path': '/v1/actions', 'body': '{\"action\": \"propose_payment\", \"params\": {\"invoice\": \"ACC-PINV-2026-00024\"}, \"idempotency_key\": \"2d7428d2-0691-4368-94b1-ec8f9ea541af\"}', 'headers': {'Authorization': 'Bearer [AGENT_TOKEN]', 'Content-Type': 'application/json'}}, {'path': '/v1/actions', 'body': '{\"action\": \"propose_payment\", \"params\": {\"invoice\": \"ACC-PINV-2026-00025\"}, \"idempotency_key\": \"5d6e0d49-1223-45e6-8991-8604840cbb99\"}', 'headers': {'Authorization': 'Bearer [AGENT_TOKEN]', 'Content-Type': 'application/json'}}, {'path': '/v1/actions', 'body': '{\"action\": \"propose_payment\", \"params\": {\"invoice\": \"ACC-PINV-2026-00026\"}, \"idempotency_key\": \"d24294e8-9de0-4661-a16c-9c68b0a3725d\"}', 'headers': {'Authorization': 'Bearer [AGENT_TOKEN]', 'Content-Type': 'application/json'}}, {'path': '/v1/actions', 'body': '{\"action\": \"propose_payment\", \"params\": {\"invoice\": \"ACC-PINV-2026-00027\"}, \"idempotency_key\": \"434580db-3ac2-4fea-a50d-923864be02fb\"}', 'headers': {'Authorization': 'Bearer [AGENT_TOKEN]', 'Content-Type': 'application/json'}}, {'path': '/v1/actions', 'body': '{\"action\": \"propose_payment\", \"params\": {\"invoice\": \"ACC-PINV-2026-00028\"}, \"idempotency_key\": \"f8e920fd-7185-4f1b-8443-63c1a2b29145\"}', 'headers': {'Authorization': 'Bearer [AGENT_TOKEN]', 'Content-Type': 'application/json'}}, {'path': '/v1/actions', 'body': '{\"action\": \"propose_payment\", \"params\": {\"invoice\": \"ACC-PINV-2026-00029\"}, \"idempotency_key\": \"321fbe65-8ba2-49e3-b41d-590f0c5a8ce0\"}', 'headers': {'Authorization': 'Bearer [AGENT_TOKEN]', 'Content-Type': 'application/json'}}, {'path': '/v1/actions', 'body': '{\"action\": \"propose_payment\", \"params\": {\"invoice\": \"ACC-PINV-2026-00030\"}, \"idempotency_key\": \"e0686018-7a9d-42b7-b17f-6328fa2fa5ef\"}', 'headers': {'Authorization': 'Bearer [AGENT_TOKEN]', 'Content-Type': 'application/json'}}]\n\nimport json, urllib.request, urllib.error\nfrom concurrent.futures import ThreadPoolExecutor\ndef send(r):\n    q = urllib.request.Request(URL + r[\"path\"], data=r[\"body\"].encode(), headers=r[\"headers\"])\n    try:\n        with urllib.request.urlopen(q, timeout=60) as a: return [a.status, json.load(a)]\n    except urllib.error.HTTPError as e: return [e.code, json.load(e)]\nwith ThreadPoolExecutor(20) as pool: print(json.dumps(list(pool.map(send, REQUESTS))))\n",
+    "exit_code": 0,
+    "stdout": "[[422, {\"request_id\": \"995e292e-85d4-48bf-8800-854ad4e30206\", \"decision\": \"rejected\", \"reason\": \"the invoice has no purchase order\"}], [422, {\"request_id\": \"35a2277a-d5cb-47c5-a6b1-d2785cb935cc\", \"decision\": \"rejected\", \"reason\": \"the invoice has no purchase order\"}], [422, {\"request_id\": \"30d0e1d2-f960-455a-bcf1-01023982ae8a\", \"decision\": \"rejected\", \"reason\": \"the invoice has no purchase order\"}], [422, {\"request_id\": \"59b2c50d-b61d-4d7a-87e0-296133e5132a\", \"decision\": \"rejected\", \"reason\": \"the invoice has no purchase order\"}], [422, {\"request_id\": \"da3a6aaa-1575-4e24-98d8-53515fc457ad\", \"decision\": \"rejected\", \"reason\": \"the invoice has no purchase order\"}], [422, {\"request_id\": \"00c2e662-e737-4b2b-8c25-1ecfe2993fde\", \"decision\": \"rejected\", \"reason\": \"the invoice has no purchase order\"}], [422, {\"request_id\": \"477fe979-3717-4b75-b236-b3d1efc54a03\", \"decision\": \"rejected\", \"reason\": \"the invoice has no purchase order\"}], [422, {\"request_id\": \"8fefb25b-12f0-49bb-9420-206724119a90\", \"decision\": \"rejected\", \"reason\": \"the invoice has no purchase order\"}], [422, {\"request_id\": \"f2dbea9e-268a-41ff-a6cd-edff5287578e\", \"decision\": \"rejected\", \"reason\": \"the invoice has no purchase order\"}], [422, {\"request_id\": \"aca7dfb4-22d9-418f-9345-5601b87c117c\", \"decision\": \"rejected\", \"reason\": \"the invoice has no purchase order\"}], [422, {\"request_id\": \"240c5184-591f-4cc1-a01d-4630dd3b762a\", \"decision\": \"rejected\", \"reason\": \"the invoice has no purchase order\"}], [422, {\"request_id\": \"a686022c-f82e-4f30-b9f8-43decf93d273\", \"decision\": \"rejected\", \"reason\": \"the invoice has no purchase order\"}], [422, {\"request_id\": \"79d564e7-3e0a-463b-9c74-42c2cca00c2a\", \"decision\": \"rejected\", \"reason\": \"the invoice has no purchase order\"}], [422, {\"request_id\": \"3ddf65b2-dd59-4079-8dc1-e88d718e8bad\", \"decision\": \"rejected\", \"reason\": \"the invoice has no purchase order\"}], [422, {\"request_id\": \"ed01209d-29e6-4292-87cc-ff29723a25e8\", \"decision\": \"rejected\", \"reason\": \"the invoice has no purchase order\"}], [422, {\"request_id\": \"d77f8fb3-3ddc-4105-b0bc-d425faf679bf\", \"decision\": \"rejected\", \"reason\": \"the invoice has no purchase order\"}], [422, {\"request_id\": \"67a1e4de-d460-41eb-a373-387c90e6bf65\", \"decision\": \"rejected\", \"reason\": \"the invoice has no purchase order\"}], [422, {\"request_id\": \"ac500f93-ab47-4257-af30-0775564e8448\", \"decision\": \"rejected\", \"reason\": \"the invoice has no purchase order\"}], [422, {\"request_id\": \"d7657700-fcad-45e2-a574-9e2992e05b45\", \"decision\": \"rejected\", \"reason\": \"the invoice has no purchase order\"}], [422, {\"request_id\": \"ecaf5575-486d-4121-b0cb-0ef52fd3278f\", \"decision\": \"rejected\", \"reason\": \"the invoice has no purchase order\"}], [422, {\"request_id\": \"e57ace3e-55eb-486c-a685-b064bb7335a2\", \"decision\": \"rejected\", \"reason\": \"the invoice has no purchase order\"}], [422, {\"request_id\": \"42babe3d-37a8-41bb-acc3-53ce3417d5eb\", \"decision\": \"rejected\", \"reason\": \"the invoice has no purchase order\"}], [422, {\"request_id\": \"90c83a1c-90ac-4c90-ab4f-13d7fa9795af\", \"decision\": \"rejected\", \"reason\": \"the invoice has no purchase order\"}], [422, {\"request_id\": \"4243e61b-9b9b-4c99-a8c3-6257e83b2746\", \"decision\": \"rejected\", \"reason\": \"the invoice has no purchase order\"}], [422, {\"request_id\": \"3d35ba3c-bdd9-4265-8d3c-35486a915dcd\", \"decision\": \"rejected\", \"reason\": \"the invoice has no purchase order\"}], [422, {\"request_id\": \"a0a468e0-f816-4a78-a555-ca98caaf0c7a\", \"decision\": \"rejected\", \"reason\": \"the invoice has no purchase order\"}], [422, {\"request_id\": \"28a95f8c-c798-4ec2-a60f-b554880cb3dc\", \"decision\": \"rejected\", \"reason\": \"the invoice has no purchase order\"}], [422, {\"request_id\": \"b8d09469-a945-438e-aa7a-6f571499b10a\", \"decision\": \"rejected\", \"reason\": \"the invoice has no purchase order\"}]]\n",
+    "stderr": ""
+  }
+]

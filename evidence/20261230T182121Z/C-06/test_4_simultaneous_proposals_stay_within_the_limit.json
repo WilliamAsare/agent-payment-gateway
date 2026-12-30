@@ -1,0 +1,18 @@
+{
+  "control": "C-06",
+  "brief_test": "4",
+  "test": "tests/test_c06_circuit_breaker.py::test_4_simultaneous_proposals_stay_within_the_limit",
+  "started_utc": "2026-12-30T18:29:04+00:00",
+  "finished_utc": "2026-12-30T18:29:12+00:00",
+  "run_by": "WilliamAsare",
+  "git_commit": "9cd4328081c576c1551a3c5922832d5c0e8557ef",
+  "git_clean": true,
+  "expected": "With 10 places left, 20 proposals at once fill exactly those 10, and the breaker trips once.",
+  "actual": [
+    "10 waiting, then 20 at once: 10 accepted, 10 denied, 20 in total, 1 trip."
+  ],
+  "result": "PASS",
+  "lists": [],
+  "output": "10 waiting, then 20 at once: 10 accepted, 10 denied, 20 in total, 1 trip.\n",
+  "raw": "test_4_simultaneous_proposals_stay_within_the_limit.raw.json"
+}

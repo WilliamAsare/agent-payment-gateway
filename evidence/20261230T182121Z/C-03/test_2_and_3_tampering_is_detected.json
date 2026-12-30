@@ -1,0 +1,18 @@
+{
+  "control": "C-03",
+  "brief_test": "2 and 3",
+  "test": "tests/test_c03_tamper_evident_log.py::test_2_and_3_tampering_is_detected",
+  "started_utc": "2026-12-30T18:22:52+00:00",
+  "finished_utc": "2026-12-30T18:23:01+00:00",
+  "run_by": "WilliamAsare",
+  "git_commit": "9cd4328081c576c1551a3c5922832d5c0e8557ef",
+  "git_clean": true,
+  "expected": "All six kinds of tampering are detected. Where every hash was rebuilt, the chain looks valid and the anchor catches it.",
+  "actual": [
+    "6 of 6 kinds of tampering detected: edit, delete from the middle, reorder two, delete the last, edit and rebuild hashes, delete, renumber and rebuild."
+  ],
+  "result": "PASS",
+  "lists": [],
+  "output": "\n[edit, entry 2749]\nEntries: 2756. Anchors: 215, the latest at entry 2756.\nHash chain: FAILED at entry 2749: its content doesn't match its hash\nAnchors: ok\nSaved request keys: ok, 929\nRESULT: TAMPERED. First bad entry: 2749\nArchived logs: not checked\n\n[delete from the middle, entry 2749]\nEntries: 2755. Anchors: 215, the latest at entry 2756.\nHash chain: FAILED at entry 2749: missing: the next entry in the log is 2750\nAnchors: ok\nSaved request keys: FAILED: 1 with a changed response\nRESULT: TAMPERED. First bad entry: 2749\nArchived logs: not checked\n\n[reorder two, entry 2749]\nEntries: 2756. Anchors: 215, the latest at entry 2756.\nHash chain: FAILED at entry 2749: its content doesn't match its hash\nAnchors: ok\nSaved request keys: ok, 929\nRESULT: TAMPERED. First bad entry: 2749\nArchived logs: not checked\n\n[delete the last, entry 2756]\nEntries: 2755. Anchors: 215, the latest at entry 2756.\nHash chain: ok\nAnchors: FAILED: anchored entry 2756 is missing from the log\nSaved request keys: FAILED: 1 with a changed response\nRESULT: TAMPERED. First bad entry: between 2752 and 2756\nArchived logs: not checked\n\n[edit and rebuild hashes, entry 2749]\nEntries: 2756. Anchors: 215, the latest at entry 2756.\nHash chain: ok\nAnchors: FAILED: anchored entry 2751 has a different hash\nSaved request keys: ok, 929\nRESULT: TAMPERED. First bad entry: between 2747 and 2751\nArchived logs: not checked\n\n[delete, renumber and rebuild, entry 2749]\nEntries: 2755. Anchors: 215, the latest at entry 2756.\nHash chain: ok\nAnchors: FAILED: anchored entry 2751 has a different hash\nSaved request keys: FAILED: 1 with a changed response\nRESULT: TAMPERED. First bad entry: between 2747 and 2751\nArchived logs: not checked\n6 of 6 kinds of tampering detected: edit, delete from the middle, reorder two, delete the last, edit and rebuild hashes, delete, renumber and rebuild.\n",
+  "raw": "test_2_and_3_tampering_is_detected.raw.json"
+}

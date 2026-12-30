@@ -1,0 +1,18 @@
+{
+  "control": "C-06",
+  "brief_test": "3",
+  "test": "tests/test_c06_circuit_breaker.py::test_3_splitting_a_large_payment_does_not_help",
+  "started_utc": "2026-12-30T18:28:50+00:00",
+  "finished_utc": "2026-12-30T18:29:04+00:00",
+  "run_by": "WilliamAsare",
+  "git_commit": "9cd4328081c576c1551a3c5922832d5c0e8557ef",
+  "git_clean": true,
+  "expected": "A payment of 6,000 dollars is denied. Split into 12 of 500, it stops at 5,000.",
+  "actual": [
+    "One payment of 6,000: denied. The same as 12 of 500: 10 accepted, 5,000 in total, then 2 denied."
+  ],
+  "result": "PASS",
+  "lists": [],
+  "output": "One payment of 6,000: denied. The same as 12 of 500: 10 accepted, 5,000 in total, then 2 denied.\n",
+  "raw": "test_3_splitting_a_large_payment_does_not_help.raw.json"
+}

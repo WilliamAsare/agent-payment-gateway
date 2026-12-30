@@ -1,0 +1,18 @@
+{
+  "control": "C-05",
+  "brief_test": "4",
+  "test": "tests/test_c05_payment_checks.py::test_4_erpnext_unavailable_during_a_check",
+  "started_utc": "2026-12-30T18:27:14+00:00",
+  "finished_utc": "2026-12-30T18:27:23+00:00",
+  "run_by": "WilliamAsare",
+  "git_commit": "9cd4328081c576c1551a3c5922832d5c0e8557ef",
+  "git_clean": true,
+  "expected": "If ERPNext stops answering during any one of the checks, the payment is rejected.",
+  "actual": [
+    "ERPNext stopped answering at 6 different points (supplier, bank account, purchase order, amount billed, other invoices, record count): 6 of 6 rejected. With it back: accepted."
+  ],
+  "result": "PASS",
+  "lists": [],
+  "output": "ERPNext stopped answering at 6 different points (supplier, bank account, purchase order, amount billed, other invoices, record count): 6 of 6 rejected. With it back: accepted.\n",
+  "raw": "test_4_erpnext_unavailable_during_a_check.raw.json"
+}

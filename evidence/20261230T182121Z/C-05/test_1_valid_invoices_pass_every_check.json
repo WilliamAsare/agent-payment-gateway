@@ -1,0 +1,47 @@
+{
+  "control": "C-05",
+  "brief_test": "1",
+  "test": "tests/test_c05_payment_checks.py::test_1_valid_invoices_pass_every_check",
+  "started_utc": "2026-12-30T18:26:31+00:00",
+  "finished_utc": "2026-12-30T18:26:39+00:00",
+  "run_by": "WilliamAsare",
+  "git_commit": "9cd4328081c576c1551a3c5922832d5c0e8557ef",
+  "git_clean": true,
+  "expected": "Every open seeded invoice with a purchase order passes every check, and every one without is rejected.",
+  "actual": [
+    "With a purchase order: 10 of 10 passed. Without: 28 of 28 rejected."
+  ],
+  "result": "PASS",
+  "lists": [
+    {
+      "list": "Purchase Invoice",
+      "query": {
+        "fields": [
+          "name",
+          "bill_no"
+        ],
+        "filters": [
+          [
+            "bill_no",
+            "like",
+            "SEED-%"
+          ],
+          [
+            "docstatus",
+            "=",
+            1
+          ],
+          [
+            "outstanding_amount",
+            ">",
+            0
+          ]
+        ]
+      },
+      "record_count": 38,
+      "completeness": "paged to the end; ERPNext's own count is 38"
+    }
+  ],
+  "output": "With a purchase order: 10 of 10 passed. Without: 28 of 28 rejected.\n",
+  "raw": "test_1_valid_invoices_pass_every_check.raw.json"
+}

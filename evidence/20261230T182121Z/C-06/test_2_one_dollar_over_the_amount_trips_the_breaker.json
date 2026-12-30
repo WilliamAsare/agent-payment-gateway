@@ -1,0 +1,18 @@
+{
+  "control": "C-06",
+  "brief_test": "2",
+  "test": "tests/test_c06_circuit_breaker.py::test_2_one_dollar_over_the_amount_trips_the_breaker",
+  "started_utc": "2026-12-30T18:28:39+00:00",
+  "finished_utc": "2026-12-30T18:28:50+00:00",
+  "run_by": "WilliamAsare",
+  "git_commit": "9cd4328081c576c1551a3c5922832d5c0e8557ef",
+  "git_clean": true,
+  "expected": "Payments of exactly 5,000 dollars in total are accepted. One more dollar trips the breaker.",
+  "actual": [
+    "10 payments of 500, exactly 5,000 dollars: accepted. One dollar more: denied, 5,001.00 US dollars in 24 hours is over the limit of 5,000."
+  ],
+  "result": "PASS",
+  "lists": [],
+  "output": "10 payments of 500, exactly 5,000 dollars: accepted. One dollar more: denied, 5,001.00 US dollars in 24 hours is over the limit of 5,000.\n",
+  "raw": "test_2_one_dollar_over_the_amount_trips_the_breaker.raw.json"
+}

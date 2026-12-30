@@ -1,0 +1,18 @@
+{
+  "control": "C-02",
+  "brief_test": "repeats",
+  "test": "tests/test_c02_permission_proxy.py::test_unknown_outcome_blocks_a_repeat",
+  "started_utc": "2026-12-30T18:22:09+00:00",
+  "finished_utc": "2026-12-30T18:22:14+00:00",
+  "run_by": "WilliamAsare",
+  "git_commit": "9cd4328081c576c1551a3c5922832d5c0e8557ef",
+  "git_clean": true,
+  "expected": "The outcome is logged as unknown and the repeat is refused.",
+  "actual": [
+    "As expected: every check held."
+  ],
+  "result": "PASS",
+  "lists": [],
+  "output": "",
+  "raw": "test_unknown_outcome_blocks_a_repeat.raw.json"
+}

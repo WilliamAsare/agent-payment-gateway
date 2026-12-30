@@ -1,0 +1,18 @@
+{
+  "control": "C-05",
+  "brief_test": "baseline",
+  "test": "tests/test_c05_payment_checks.py::test_gateway_does_not_start_with_a_damaged_baseline",
+  "started_utc": "2026-12-30T18:27:51+00:00",
+  "finished_utc": "2026-12-30T18:28:06+00:00",
+  "run_by": "WilliamAsare",
+  "git_commit": "9cd4328081c576c1551a3c5922832d5c0e8557ef",
+  "git_clean": true,
+  "expected": "The gateway refuses every damaged baseline file.",
+  "actual": [
+    "5 of 5 damaged files stop the gateway: empty, not JSON, extra field, other version, account that isn't a hash."
+  ],
+  "result": "PASS",
+  "lists": [],
+  "output": "5 of 5 damaged files stop the gateway: empty, not JSON, extra field, other version, account that isn't a hash.\n",
+  "raw": "test_gateway_does_not_start_with_a_damaged_baseline.raw.json"
+}

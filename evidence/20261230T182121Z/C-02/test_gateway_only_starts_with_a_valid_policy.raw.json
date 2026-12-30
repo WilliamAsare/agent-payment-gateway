@@ -1,0 +1,1142 @@
+[
+  {
+    "at": "2026-12-30T18:22:14+00:00",
+    "command": [
+      "docker",
+      "compose",
+      "-f",
+      "compose.yaml",
+      "-f",
+      "tests/control-off/c02.yaml",
+      "run",
+      "-d",
+      "--no-deps",
+      "--name",
+      "agw-test-2b2275fc",
+      "gateway",
+      "timeout",
+      "12",
+      "uvicorn",
+      "app:app"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "da9141e9aff3a756f47e95afb876175757ce301b4b083edf84f04ad2b1c82a0a\n",
+    "stderr": " Container agw-test-2b2275fc Creating \n Container agw-test-2b2275fc Created \n"
+  },
+  {
+    "at": "2026-12-30T18:22:14+00:00",
+    "command": [
+      "docker",
+      "compose",
+      "-f",
+      "compose.yaml",
+      "-f",
+      "tests/control-off/c02.yaml",
+      "run",
+      "-d",
+      "--no-deps",
+      "--name",
+      "agw-test-c69391c1",
+      "gateway",
+      "timeout",
+      "12",
+      "uvicorn",
+      "app:app"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "4ad7a399a2b09aebc8b636f138e68804970b6e65005342164d8eea31a7f9a15d\n",
+    "stderr": " Container agw-test-c69391c1 Creating \n Container agw-test-c69391c1 Created \n"
+  },
+  {
+    "at": "2026-12-30T18:22:14+00:00",
+    "command": [
+      "docker",
+      "compose",
+      "-f",
+      "compose.yaml",
+      "-f",
+      "tests/control-off/c02.yaml",
+      "run",
+      "-d",
+      "--no-deps",
+      "--name",
+      "agw-test-a9fc7371",
+      "gateway",
+      "timeout",
+      "12",
+      "uvicorn",
+      "app:app"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "4c6d160461b40f24cd0561d17044589954ccc7623bb45de7a5b52c788f5ed3ef\n",
+    "stderr": " Container agw-test-a9fc7371 Creating \n Container agw-test-a9fc7371 Created \n"
+  },
+  {
+    "at": "2026-12-30T18:22:14+00:00",
+    "command": [
+      "docker",
+      "compose",
+      "-f",
+      "compose.yaml",
+      "-f",
+      "tests/control-off/c02.yaml",
+      "run",
+      "-d",
+      "--no-deps",
+      "--name",
+      "agw-test-489a2ae1",
+      "gateway",
+      "timeout",
+      "12",
+      "uvicorn",
+      "app:app"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "24585dd3478cab31949da76cc89e4db7ffae2b3e9ca0e9c95a03fb7cfec029e3\n",
+    "stderr": " Container agw-test-489a2ae1 Creating \n Container agw-test-489a2ae1 Created \n"
+  },
+  {
+    "at": "2026-12-30T18:22:17+00:00",
+    "command": [
+      "docker",
+      "wait",
+      "agw-test-2b2275fc"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "1\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T18:22:20+00:00",
+    "command": [
+      "docker",
+      "logs",
+      "agw-test-2b2275fc"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": "Traceback (most recent call last):\n  File \"/usr/local/bin/uvicorn\", line 6, in <module>\n    sys.exit(main())\n             ~~~~^^\n  File \"/usr/local/lib/python3.13/site-packages/click/core.py\", line 1653, in __call__\n    return self.main(*args, **kwargs)\n           ~~~~~~~~~^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.13/site-packages/click/core.py\", line 1560, in main\n    rv = self.invoke(ctx)\n  File \"/usr/local/lib/python3.13/site-packages/click/core.py\", line 1414, in invoke\n    return ctx.invoke(self.callback, **ctx.params)\n           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.13/site-packages/click/core.py\", line 911, in invoke\n    return callback(*args, **kwargs)\n  File \"/usr/local/lib/python3.13/site-packages/uvicorn/main.py\", line 476, in main\n    run(\n    ~~~^\n        app,\n        ^^^^\n    ...<51 lines>...\n        reset_contextvars=reset_contextvars,\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/usr/local/lib/python3.13/site-packages/uvicorn/main.py\", line 654, in run\n    config.load_app()\n    ~~~~~~~~~~~~~~~^^\n  File \"/usr/local/lib/python3.13/site-packages/uvicorn/config.py\", line 437, in load_app\n    return import_from_string(self.app)\n  File \"/usr/local/lib/python3.13/site-packages/uvicorn/importer.py\", line 19, in import_from_string\n    module = importlib.import_module(module_str)\n  File \"/usr/local/lib/python3.13/importlib/__init__.py\", line 88, in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen importlib._bootstrap>\", line 1404, in _gcd_import\n  File \"<frozen importlib._bootstrap>\", line 1369, in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 1340, in _find_and_load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 935, in _load_unlocked\n  File \"<frozen importlib._bootstrap_external>\", line 1027, in exec_module\n  File \"<frozen importlib._bootstrap>\", line 488, in _call_with_frames_removed\n  File \"/app/app.py\", line 38, in <module>\n    policy = Policy(env[\"POLICY_FILE\"], [*ACTIONS, MODEL_CALL])\n  File \"/app/policy.py\", line 33, in __init__\n    parsed = _PolicyFile.model_validate(strict_yaml.load(raw))\n                                        ~~~~~~~~~~~~~~~~^^^^^\n  File \"/app/strict_yaml.py\", line 17, in load\n    return yaml.load(raw, Loader=_UniqueKeyLoader)\n           ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.13/site-packages/yaml/__init__.py\", line 81, in load\n    return loader.get_single_data()\n           ~~~~~~~~~~~~~~~~~~~~~~^^\n  File \"/usr/local/lib/python3.13/site-packages/yaml/constructor.py\", line 49, in get_single_data\n    node = self.get_single_node()\n  File \"/usr/local/lib/python3.13/site-packages/yaml/composer.py\", line 36, in get_single_node\n    document = self.compose_document()\n  File \"/usr/local/lib/python3.13/site-packages/yaml/composer.py\", line 55, in compose_document\n    node = self.compose_node(None, None)\n  File \"/usr/local/lib/python3.13/site-packages/yaml/composer.py\", line 84, in compose_node\n    node = self.compose_mapping_node(anchor)\n  File \"/usr/local/lib/python3.13/site-packages/yaml/composer.py\", line 133, in compose_mapping_node\n    item_value = self.compose_node(node, item_key)\n  File \"/usr/local/lib/python3.13/site-packages/yaml/composer.py\", line 82, in compose_node\n    node = self.compose_sequence_node(anchor)\n  File \"/usr/local/lib/python3.13/site-packages/yaml/composer.py\", line 110, in compose_sequence_node\n    while not self.check_event(SequenceEndEvent):\n              ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.13/site-packages/yaml/parser.py\", line 98, in check_event\n    self.current_event = self.state()\n                         ~~~~~~~~~~^^\n  File \"/usr/local/lib/python3.13/site-packages/yaml/parser.py\", line 474, in parse_flow_sequence_first_entry\n    return self.parse_flow_sequence_entry(first=True)\n           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.13/site-packages/yaml/parser.py\", line 495, in parse_flow_sequence_entry\n    return self.parse_flow_node()\n           ~~~~~~~~~~~~~~~~~~~~^^\n  File \"/usr/local/lib/python3.13/site-packages/yaml/parser.py\", line 268, in parse_flow_node\n    return self.parse_node()\n           ~~~~~~~~~~~~~~~^^\n  File \"/usr/local/lib/python3.13/site-packages/yaml/parser.py\", line 369, in parse_node\n    raise ParserError(\"while parsing a %s node\" % node, start_mark,\n            \"expected the node content, but found %r\" % token.id,\n            token.start_mark)\nyaml.parser.ParserError: while parsing a flow node\nexpected the node content, but found '<stream end>'\n  in \"<byte string>\", line 1, column 10:\n    agents: [\n             ^\n"
+  },
+  {
+    "at": "2026-12-30T18:22:17+00:00",
+    "command": [
+      "docker",
+      "wait",
+      "agw-test-a9fc7371"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "1\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T18:22:20+00:00",
+    "command": [
+      "docker",
+      "logs",
+      "agw-test-a9fc7371"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": "Traceback (most recent call last):\n  File \"/usr/local/bin/uvicorn\", line 6, in <module>\n    sys.exit(main())\n             ~~~~^^\n  File \"/usr/local/lib/python3.13/site-packages/click/core.py\", line 1653, in __call__\n    return self.main(*args, **kwargs)\n           ~~~~~~~~~^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.13/site-packages/click/core.py\", line 1560, in main\n    rv = self.invoke(ctx)\n  File \"/usr/local/lib/python3.13/site-packages/click/core.py\", line 1414, in invoke\n    return ctx.invoke(self.callback, **ctx.params)\n           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.13/site-packages/click/core.py\", line 911, in invoke\n    return callback(*args, **kwargs)\n  File \"/usr/local/lib/python3.13/site-packages/uvicorn/main.py\", line 476, in main\n    run(\n    ~~~^\n        app,\n        ^^^^\n    ...<51 lines>...\n        reset_contextvars=reset_contextvars,\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/usr/local/lib/python3.13/site-packages/uvicorn/main.py\", line 654, in run\n    config.load_app()\n    ~~~~~~~~~~~~~~~^^\n  File \"/usr/local/lib/python3.13/site-packages/uvicorn/config.py\", line 437, in load_app\n    return import_from_string(self.app)\n  File \"/usr/local/lib/python3.13/site-packages/uvicorn/importer.py\", line 19, in import_from_string\n    module = importlib.import_module(module_str)\n  File \"/usr/local/lib/python3.13/importlib/__init__.py\", line 88, in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen importlib._bootstrap>\", line 1404, in _gcd_import\n  File \"<frozen importlib._bootstrap>\", line 1369, in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 1340, in _find_and_load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 935, in _load_unlocked\n  File \"<frozen importlib._bootstrap_external>\", line 1027, in exec_module\n  File \"<frozen importlib._bootstrap>\", line 488, in _call_with_frames_removed\n  File \"/app/app.py\", line 38, in <module>\n    policy = Policy(env[\"POLICY_FILE\"], [*ACTIONS, MODEL_CALL])\n  File \"/app/policy.py\", line 31, in __init__\n    raw = Path(path).read_bytes()\n  File \"/usr/local/lib/python3.13/pathlib/_abc.py\", line 625, in read_bytes\n    with self.open(mode='rb') as f:\n         ~~~~~~~~~^^^^^^^^^^^\n  File \"/usr/local/lib/python3.13/pathlib/_local.py\", line 537, in open\n    return io.open(self, mode, buffering, encoding, errors, newline)\n           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/policy/policy.yaml'\n"
+  },
+  {
+    "at": "2026-12-30T18:22:17+00:00",
+    "command": [
+      "docker",
+      "wait",
+      "agw-test-489a2ae1"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "1\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T18:22:20+00:00",
+    "command": [
+      "docker",
+      "cp",
+      "agw-test-2b2275fc:/data/log.db",
+      "[temp]\\tmpxhl7xsru\\log.db"
+    ],
+    "input": null,
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "Error response from daemon: Could not find the file /data/log.db in container agw-test-2b2275fc\n"
+  },
+  {
+    "at": "2026-12-30T18:22:20+00:00",
+    "command": [
+      "docker",
+      "logs",
+      "agw-test-489a2ae1"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": "Traceback (most recent call last):\n  File \"/usr/local/bin/uvicorn\", line 6, in <module>\n    sys.exit(main())\n             ~~~~^^\n  File \"/usr/local/lib/python3.13/site-packages/click/core.py\", line 1653, in __call__\n    return self.main(*args, **kwargs)\n           ~~~~~~~~~^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.13/site-packages/click/core.py\", line 1560, in main\n    rv = self.invoke(ctx)\n  File \"/usr/local/lib/python3.13/site-packages/click/core.py\", line 1414, in invoke\n    return ctx.invoke(self.callback, **ctx.params)\n           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.13/site-packages/click/core.py\", line 911, in invoke\n    return callback(*args, **kwargs)\n  File \"/usr/local/lib/python3.13/site-packages/uvicorn/main.py\", line 476, in main\n    run(\n    ~~~^\n        app,\n        ^^^^\n    ...<51 lines>...\n        reset_contextvars=reset_contextvars,\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/usr/local/lib/python3.13/site-packages/uvicorn/main.py\", line 654, in run\n    config.load_app()\n    ~~~~~~~~~~~~~~~^^\n  File \"/usr/local/lib/python3.13/site-packages/uvicorn/config.py\", line 437, in load_app\n    return import_from_string(self.app)\n  File \"/usr/local/lib/python3.13/site-packages/uvicorn/importer.py\", line 19, in import_from_string\n    module = importlib.import_module(module_str)\n  File \"/usr/local/lib/python3.13/importlib/__init__.py\", line 88, in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen importlib._bootstrap>\", line 1404, in _gcd_import\n  File \"<frozen importlib._bootstrap>\", line 1369, in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 1340, in _find_and_load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 935, in _load_unlocked\n  File \"<frozen importlib._bootstrap_external>\", line 1027, in exec_module\n  File \"<frozen importlib._bootstrap>\", line 488, in _call_with_frames_removed\n  File \"/app/app.py\", line 38, in <module>\n    policy = Policy(env[\"POLICY_FILE\"], [*ACTIONS, MODEL_CALL])\n  File \"/app/policy.py\", line 33, in __init__\n    parsed = _PolicyFile.model_validate(strict_yaml.load(raw))\n  File \"/usr/local/lib/python3.13/site-packages/pydantic/main.py\", line 792, in model_validate\n    return cls.__pydantic_validator__.validate_python(\n           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^\n        obj,\n        ^^^^\n    ...<5 lines>...\n        by_name=by_name,\n        ^^^^^^^^^^^^^^^^\n    )\n    ^\npydantic_core._pydantic_core.ValidationError: 1 validation error for _PolicyFile\n  Input should be a valid dictionary or instance of _PolicyFile [type=model_type, input_value=None, input_type=NoneType]\n    For further information visit https://errors.pydantic.dev/2.14/v/model_type\n"
+  },
+  {
+    "at": "2026-12-30T18:22:20+00:00",
+    "command": [
+      "docker",
+      "cp",
+      "agw-test-a9fc7371:/data/log.db",
+      "[temp]\\tmpc5q4pcm_\\log.db"
+    ],
+    "input": null,
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "Error response from daemon: Could not find the file /data/log.db in container agw-test-a9fc7371\n"
+  },
+  {
+    "at": "2026-12-30T18:22:20+00:00",
+    "command": [
+      "docker",
+      "rm",
+      "-f",
+      "-v",
+      "agw-test-2b2275fc"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "agw-test-2b2275fc\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T18:22:20+00:00",
+    "command": [
+      "docker",
+      "cp",
+      "agw-test-489a2ae1:/data/log.db",
+      "[temp]\\tmpjp1sdix1\\log.db"
+    ],
+    "input": null,
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "Error response from daemon: Could not find the file /data/log.db in container agw-test-489a2ae1\n"
+  },
+  {
+    "at": "2026-12-30T18:22:20+00:00",
+    "command": [
+      "docker",
+      "rm",
+      "-f",
+      "-v",
+      "agw-test-a9fc7371"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "agw-test-a9fc7371\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T18:22:20+00:00",
+    "command": [
+      "docker",
+      "rm",
+      "-f",
+      "-v",
+      "agw-test-489a2ae1"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "agw-test-489a2ae1\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T18:22:20+00:00",
+    "command": [
+      "docker",
+      "compose",
+      "-f",
+      "compose.yaml",
+      "-f",
+      "tests/control-off/c02.yaml",
+      "run",
+      "-d",
+      "--no-deps",
+      "--name",
+      "agw-test-ae0cfa8b",
+      "gateway",
+      "timeout",
+      "12",
+      "uvicorn",
+      "app:app"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "27d37617a13fcbb45fbfd06d9f1015d36c7fcb367e8ed4fc38d0170884a65788\n",
+    "stderr": " Container agw-test-ae0cfa8b Creating \n Container agw-test-ae0cfa8b Created \n"
+  },
+  {
+    "at": "2026-12-30T18:22:20+00:00",
+    "command": [
+      "docker",
+      "compose",
+      "-f",
+      "compose.yaml",
+      "-f",
+      "tests/control-off/c02.yaml",
+      "run",
+      "-d",
+      "--no-deps",
+      "--name",
+      "agw-test-f49bda9a",
+      "gateway",
+      "timeout",
+      "12",
+      "uvicorn",
+      "app:app"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "5fe5497c6235c44beb40e04f10732cf0a23d363d4111f5fc41bc21266cb7f70a\n",
+    "stderr": " Container agw-test-f49bda9a Creating \n Container agw-test-f49bda9a Created \n"
+  },
+  {
+    "at": "2026-12-30T18:22:20+00:00",
+    "command": [
+      "docker",
+      "compose",
+      "-f",
+      "compose.yaml",
+      "-f",
+      "tests/control-off/c02.yaml",
+      "run",
+      "-d",
+      "--no-deps",
+      "--name",
+      "agw-test-d698831d",
+      "gateway",
+      "timeout",
+      "12",
+      "uvicorn",
+      "app:app"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "38f6eba8540f3f5388be9b5d9663b00f3eee87ba4a5a01de2bc5578eb6022abe\n",
+    "stderr": " Container agw-test-d698831d Creating \n Container agw-test-d698831d Created \n"
+  },
+  {
+    "at": "2026-12-30T18:22:22+00:00",
+    "command": [
+      "docker",
+      "wait",
+      "agw-test-ae0cfa8b"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "1\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T18:22:25+00:00",
+    "command": [
+      "docker",
+      "logs",
+      "agw-test-ae0cfa8b"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": "Traceback (most recent call last):\n  File \"/usr/local/bin/uvicorn\", line 6, in <module>\n    sys.exit(main())\n             ~~~~^^\n  File \"/usr/local/lib/python3.13/site-packages/click/core.py\", line 1653, in __call__\n    return self.main(*args, **kwargs)\n           ~~~~~~~~~^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.13/site-packages/click/core.py\", line 1560, in main\n    rv = self.invoke(ctx)\n  File \"/usr/local/lib/python3.13/site-packages/click/core.py\", line 1414, in invoke\n    return ctx.invoke(self.callback, **ctx.params)\n           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.13/site-packages/click/core.py\", line 911, in invoke\n    return callback(*args, **kwargs)\n  File \"/usr/local/lib/python3.13/site-packages/uvicorn/main.py\", line 476, in main\n    run(\n    ~~~^\n        app,\n        ^^^^\n    ...<51 lines>...\n        reset_contextvars=reset_contextvars,\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/usr/local/lib/python3.13/site-packages/uvicorn/main.py\", line 654, in run\n    config.load_app()\n    ~~~~~~~~~~~~~~~^^\n  File \"/usr/local/lib/python3.13/site-packages/uvicorn/config.py\", line 437, in load_app\n    return import_from_string(self.app)\n  File \"/usr/local/lib/python3.13/site-packages/uvicorn/importer.py\", line 19, in import_from_string\n    module = importlib.import_module(module_str)\n  File \"/usr/local/lib/python3.13/importlib/__init__.py\", line 88, in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen importlib._bootstrap>\", line 1404, in _gcd_import\n  File \"<frozen importlib._bootstrap>\", line 1369, in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 1340, in _find_and_load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 935, in _load_unlocked\n  File \"<frozen importlib._bootstrap_external>\", line 1027, in exec_module\n  File \"<frozen importlib._bootstrap>\", line 488, in _call_with_frames_removed\n  File \"/app/app.py\", line 38, in <module>\n    policy = Policy(env[\"POLICY_FILE\"], [*ACTIONS, MODEL_CALL])\n  File \"/app/policy.py\", line 33, in __init__\n    parsed = _PolicyFile.model_validate(strict_yaml.load(raw))\n  File \"/usr/local/lib/python3.13/site-packages/pydantic/main.py\", line 792, in model_validate\n    return cls.__pydantic_validator__.validate_python(\n           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^\n        obj,\n        ^^^^\n    ...<5 lines>...\n        by_name=by_name,\n        ^^^^^^^^^^^^^^^^\n    )\n    ^\npydantic_core._pydantic_core.ValidationError: 1 validation error for _PolicyFile\ndefault\n  Input should be 'deny' [type=literal_error, input_value='allow', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/literal_error\n"
+  },
+  {
+    "at": "2026-12-30T18:22:23+00:00",
+    "command": [
+      "docker",
+      "wait",
+      "agw-test-f49bda9a"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "1\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T18:22:25+00:00",
+    "command": [
+      "docker",
+      "cp",
+      "agw-test-ae0cfa8b:/data/log.db",
+      "[temp]\\tmp725m88gg\\log.db"
+    ],
+    "input": null,
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "Error response from daemon: Could not find the file /data/log.db in container agw-test-ae0cfa8b\n"
+  },
+  {
+    "at": "2026-12-30T18:22:25+00:00",
+    "command": [
+      "docker",
+      "logs",
+      "agw-test-f49bda9a"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": "Traceback (most recent call last):\n  File \"/usr/local/bin/uvicorn\", line 6, in <module>\n    sys.exit(main())\n             ~~~~^^\n  File \"/usr/local/lib/python3.13/site-packages/click/core.py\", line 1653, in __call__\n    return self.main(*args, **kwargs)\n           ~~~~~~~~~^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.13/site-packages/click/core.py\", line 1560, in main\n    rv = self.invoke(ctx)\n  File \"/usr/local/lib/python3.13/site-packages/click/core.py\", line 1414, in invoke\n    return ctx.invoke(self.callback, **ctx.params)\n           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.13/site-packages/click/core.py\", line 911, in invoke\n    return callback(*args, **kwargs)\n  File \"/usr/local/lib/python3.13/site-packages/uvicorn/main.py\", line 476, in main\n    run(\n    ~~~^\n        app,\n        ^^^^\n    ...<51 lines>...\n        reset_contextvars=reset_contextvars,\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/usr/local/lib/python3.13/site-packages/uvicorn/main.py\", line 654, in run\n    config.load_app()\n    ~~~~~~~~~~~~~~~^^\n  File \"/usr/local/lib/python3.13/site-packages/uvicorn/config.py\", line 437, in load_app\n    return import_from_string(self.app)\n  File \"/usr/local/lib/python3.13/site-packages/uvicorn/importer.py\", line 19, in import_from_string\n    module = importlib.import_module(module_str)\n  File \"/usr/local/lib/python3.13/importlib/__init__.py\", line 88, in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen importlib._bootstrap>\", line 1404, in _gcd_import\n  File \"<frozen importlib._bootstrap>\", line 1369, in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 1340, in _find_and_load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 935, in _load_unlocked\n  File \"<frozen importlib._bootstrap_external>\", line 1027, in exec_module\n  File \"<frozen importlib._bootstrap>\", line 488, in _call_with_frames_removed\n  File \"/app/app.py\", line 38, in <module>\n    policy = Policy(env[\"POLICY_FILE\"], [*ACTIONS, MODEL_CALL])\n  File \"/app/policy.py\", line 33, in __init__\n    parsed = _PolicyFile.model_validate(strict_yaml.load(raw))\n  File \"/usr/local/lib/python3.13/site-packages/pydantic/main.py\", line 792, in model_validate\n    return cls.__pydantic_validator__.validate_python(\n           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^\n        obj,\n        ^^^^\n    ...<5 lines>...\n        by_name=by_name,\n        ^^^^^^^^^^^^^^^^\n    )\n    ^\npydantic_core._pydantic_core.ValidationError: 1 validation error for _PolicyFile\ndefault\n  Field required [type=missing, input_value={'version': 1, 'approval_...ce', 'read_supplier']}}}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing\n"
+  },
+  {
+    "at": "2026-12-30T18:22:23+00:00",
+    "command": [
+      "docker",
+      "wait",
+      "agw-test-d698831d"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "1\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T18:22:25+00:00",
+    "command": [
+      "docker",
+      "rm",
+      "-f",
+      "-v",
+      "agw-test-ae0cfa8b"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "agw-test-ae0cfa8b\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T18:22:25+00:00",
+    "command": [
+      "docker",
+      "logs",
+      "agw-test-d698831d"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": "Traceback (most recent call last):\n  File \"/usr/local/bin/uvicorn\", line 6, in <module>\n    sys.exit(main())\n             ~~~~^^\n  File \"/usr/local/lib/python3.13/site-packages/click/core.py\", line 1653, in __call__\n    return self.main(*args, **kwargs)\n           ~~~~~~~~~^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.13/site-packages/click/core.py\", line 1560, in main\n    rv = self.invoke(ctx)\n  File \"/usr/local/lib/python3.13/site-packages/click/core.py\", line 1414, in invoke\n    return ctx.invoke(self.callback, **ctx.params)\n           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.13/site-packages/click/core.py\", line 911, in invoke\n    return callback(*args, **kwargs)\n  File \"/usr/local/lib/python3.13/site-packages/uvicorn/main.py\", line 476, in main\n    run(\n    ~~~^\n        app,\n        ^^^^\n    ...<51 lines>...\n        reset_contextvars=reset_contextvars,\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/usr/local/lib/python3.13/site-packages/uvicorn/main.py\", line 654, in run\n    config.load_app()\n    ~~~~~~~~~~~~~~~^^\n  File \"/usr/local/lib/python3.13/site-packages/uvicorn/config.py\", line 437, in load_app\n    return import_from_string(self.app)\n  File \"/usr/local/lib/python3.13/site-packages/uvicorn/importer.py\", line 19, in import_from_string\n    module = importlib.import_module(module_str)\n  File \"/usr/local/lib/python3.13/importlib/__init__.py\", line 88, in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen importlib._bootstrap>\", line 1404, in _gcd_import\n  File \"<frozen importlib._bootstrap>\", line 1369, in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 1340, in _find_and_load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 935, in _load_unlocked\n  File \"<frozen importlib._bootstrap_external>\", line 1027, in exec_module\n  File \"<frozen importlib._bootstrap>\", line 488, in _call_with_frames_removed\n  File \"/app/app.py\", line 38, in <module>\n    policy = Policy(env[\"POLICY_FILE\"], [*ACTIONS, MODEL_CALL])\n  File \"/app/policy.py\", line 33, in __init__\n    parsed = _PolicyFile.model_validate(strict_yaml.load(raw))\n  File \"/usr/local/lib/python3.13/site-packages/pydantic/main.py\", line 792, in model_validate\n    return cls.__pydantic_validator__.validate_python(\n           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^\n        obj,\n        ^^^^\n    ...<5 lines>...\n        by_name=by_name,\n        ^^^^^^^^^^^^^^^^\n    )\n    ^\npydantic_core._pydantic_core.ValidationError: 1 validation error for _PolicyFile\nversion\n  Input should be 1 [type=literal_error, input_value=2, input_type=int]\n    For further information visit https://errors.pydantic.dev/2.14/v/literal_error\n"
+  },
+  {
+    "at": "2026-12-30T18:22:25+00:00",
+    "command": [
+      "docker",
+      "cp",
+      "agw-test-f49bda9a:/data/log.db",
+      "[temp]\\tmpql4l5ba7\\log.db"
+    ],
+    "input": null,
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "Error response from daemon: Could not find the file /data/log.db in container agw-test-f49bda9a\n"
+  },
+  {
+    "at": "2026-12-30T18:22:25+00:00",
+    "command": [
+      "docker",
+      "cp",
+      "agw-test-d698831d:/data/log.db",
+      "[temp]\\tmpi8uuhuwo\\log.db"
+    ],
+    "input": null,
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "Error response from daemon: Could not find the file /data/log.db in container agw-test-d698831d\n"
+  },
+  {
+    "at": "2026-12-30T18:22:25+00:00",
+    "command": [
+      "docker",
+      "rm",
+      "-f",
+      "-v",
+      "agw-test-f49bda9a"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "agw-test-f49bda9a\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T18:22:25+00:00",
+    "command": [
+      "docker",
+      "rm",
+      "-f",
+      "-v",
+      "agw-test-d698831d"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "agw-test-d698831d\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T18:22:25+00:00",
+    "command": [
+      "docker",
+      "compose",
+      "-f",
+      "compose.yaml",
+      "-f",
+      "tests/control-off/c02.yaml",
+      "run",
+      "-d",
+      "--no-deps",
+      "--name",
+      "agw-test-afe093cb",
+      "gateway",
+      "timeout",
+      "12",
+      "uvicorn",
+      "app:app"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "2bab2596c44c585e0c46fb35b4349bab16a30b71c867ebd8368d1e4e001fb089\n",
+    "stderr": "time=\"2026-12-30T13:22:25-05:00\" level=warning msg=\"Found orphan containers (agw-test-d698831d) for this project. If you removed or renamed this service in your compose file, you can run this command with the --remove-orphans flag to clean it up.\"\n Container agw-test-afe093cb Creating \n Container agw-test-afe093cb Created \n"
+  },
+  {
+    "at": "2026-12-30T18:22:25+00:00",
+    "command": [
+      "docker",
+      "compose",
+      "-f",
+      "compose.yaml",
+      "-f",
+      "tests/control-off/c02.yaml",
+      "run",
+      "-d",
+      "--no-deps",
+      "--name",
+      "agw-test-c268c8db",
+      "gateway",
+      "timeout",
+      "12",
+      "uvicorn",
+      "app:app"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "0a3f1d540db386b2a4420bae2c987aa3d9d3cd53f44d8a28fccbfc741ea8dcb2\n",
+    "stderr": " Container agw-test-c268c8db Creating \n Container agw-test-c268c8db Created \n"
+  },
+  {
+    "at": "2026-12-30T18:22:25+00:00",
+    "command": [
+      "docker",
+      "compose",
+      "-f",
+      "compose.yaml",
+      "-f",
+      "tests/control-off/c02.yaml",
+      "run",
+      "-d",
+      "--no-deps",
+      "--name",
+      "agw-test-bafbbf30",
+      "gateway",
+      "timeout",
+      "12",
+      "uvicorn",
+      "app:app"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "87bcd588f19d3d2418a884dbbc2df20f301440b10c22dd281b20c0ffe639449a\n",
+    "stderr": " Container agw-test-bafbbf30 Creating \n Container agw-test-bafbbf30 Created \n"
+  },
+  {
+    "at": "2026-12-30T18:22:27+00:00",
+    "command": [
+      "docker",
+      "wait",
+      "agw-test-afe093cb"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "1\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T18:22:29+00:00",
+    "command": [
+      "docker",
+      "logs",
+      "agw-test-afe093cb"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": "Traceback (most recent call last):\n  File \"/usr/local/bin/uvicorn\", line 6, in <module>\n    sys.exit(main())\n             ~~~~^^\n  File \"/usr/local/lib/python3.13/site-packages/click/core.py\", line 1653, in __call__\n    return self.main(*args, **kwargs)\n           ~~~~~~~~~^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.13/site-packages/click/core.py\", line 1560, in main\n    rv = self.invoke(ctx)\n  File \"/usr/local/lib/python3.13/site-packages/click/core.py\", line 1414, in invoke\n    return ctx.invoke(self.callback, **ctx.params)\n           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.13/site-packages/click/core.py\", line 911, in invoke\n    return callback(*args, **kwargs)\n  File \"/usr/local/lib/python3.13/site-packages/uvicorn/main.py\", line 476, in main\n    run(\n    ~~~^\n        app,\n        ^^^^\n    ...<51 lines>...\n        reset_contextvars=reset_contextvars,\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/usr/local/lib/python3.13/site-packages/uvicorn/main.py\", line 654, in run\n    config.load_app()\n    ~~~~~~~~~~~~~~~^^\n  File \"/usr/local/lib/python3.13/site-packages/uvicorn/config.py\", line 437, in load_app\n    return import_from_string(self.app)\n  File \"/usr/local/lib/python3.13/site-packages/uvicorn/importer.py\", line 19, in import_from_string\n    module = importlib.import_module(module_str)\n  File \"/usr/local/lib/python3.13/importlib/__init__.py\", line 88, in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen importlib._bootstrap>\", line 1404, in _gcd_import\n  File \"<frozen importlib._bootstrap>\", line 1369, in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 1340, in _find_and_load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 935, in _load_unlocked\n  File \"<frozen importlib._bootstrap_external>\", line 1027, in exec_module\n  File \"<frozen importlib._bootstrap>\", line 488, in _call_with_frames_removed\n  File \"/app/app.py\", line 38, in <module>\n    policy = Policy(env[\"POLICY_FILE\"], [*ACTIONS, MODEL_CALL])\n  File \"/app/policy.py\", line 42, in __init__\n    raise ValueError(f\"policy names actions the gateway doesn't have: {sorted(unknown)}\")\nValueError: policy names actions the gateway doesn't have: ['update_bank_account']\n"
+  },
+  {
+    "at": "2026-12-30T18:22:29+00:00",
+    "command": [
+      "docker",
+      "cp",
+      "agw-test-afe093cb:/data/log.db",
+      "[temp]\\tmpta61iu7n\\log.db"
+    ],
+    "input": null,
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "Error response from daemon: Could not find the file /data/log.db in container agw-test-afe093cb\n"
+  },
+  {
+    "at": "2026-12-30T18:22:29+00:00",
+    "command": [
+      "docker",
+      "rm",
+      "-f",
+      "-v",
+      "agw-test-afe093cb"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "agw-test-afe093cb\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T18:22:27+00:00",
+    "command": [
+      "docker",
+      "wait",
+      "agw-test-bafbbf30"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "1\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T18:22:30+00:00",
+    "command": [
+      "docker",
+      "logs",
+      "agw-test-bafbbf30"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": "Traceback (most recent call last):\n  File \"/usr/local/bin/uvicorn\", line 6, in <module>\n    sys.exit(main())\n             ~~~~^^\n  File \"/usr/local/lib/python3.13/site-packages/click/core.py\", line 1653, in __call__\n    return self.main(*args, **kwargs)\n           ~~~~~~~~~^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.13/site-packages/click/core.py\", line 1560, in main\n    rv = self.invoke(ctx)\n  File \"/usr/local/lib/python3.13/site-packages/click/core.py\", line 1414, in invoke\n    return ctx.invoke(self.callback, **ctx.params)\n           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.13/site-packages/click/core.py\", line 911, in invoke\n    return callback(*args, **kwargs)\n  File \"/usr/local/lib/python3.13/site-packages/uvicorn/main.py\", line 476, in main\n    run(\n    ~~~^\n        app,\n        ^^^^\n    ...<51 lines>...\n        reset_contextvars=reset_contextvars,\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/usr/local/lib/python3.13/site-packages/uvicorn/main.py\", line 654, in run\n    config.load_app()\n    ~~~~~~~~~~~~~~~^^\n  File \"/usr/local/lib/python3.13/site-packages/uvicorn/config.py\", line 437, in load_app\n    return import_from_string(self.app)\n  File \"/usr/local/lib/python3.13/site-packages/uvicorn/importer.py\", line 19, in import_from_string\n    module = importlib.import_module(module_str)\n  File \"/usr/local/lib/python3.13/importlib/__init__.py\", line 88, in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen importlib._bootstrap>\", line 1404, in _gcd_import\n  File \"<frozen importlib._bootstrap>\", line 1369, in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 1340, in _find_and_load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 935, in _load_unlocked\n  File \"<frozen importlib._bootstrap_external>\", line 1027, in exec_module\n  File \"<frozen importlib._bootstrap>\", line 488, in _call_with_frames_removed\n  File \"/app/app.py\", line 38, in <module>\n    policy = Policy(env[\"POLICY_FILE\"], [*ACTIONS, MODEL_CALL])\n  File \"/app/policy.py\", line 33, in __init__\n    parsed = _PolicyFile.model_validate(strict_yaml.load(raw))\n  File \"/usr/local/lib/python3.13/site-packages/pydantic/main.py\", line 792, in model_validate\n    return cls.__pydantic_validator__.validate_python(\n           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^\n        obj,\n        ^^^^\n    ...<5 lines>...\n        by_name=by_name,\n        ^^^^^^^^^^^^^^^^\n    )\n    ^\npydantic_core._pydantic_core.ValidationError: 1 validation error for _PolicyFile\nagents.ap-agent.requester\n  Field required [type=missing, input_value={'allow': ['list_open_inv..._status', 'model_call']}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing\n"
+  },
+  {
+    "at": "2026-12-30T18:22:30+00:00",
+    "command": [
+      "docker",
+      "cp",
+      "agw-test-bafbbf30:/data/log.db",
+      "[temp]\\tmpzce5c2n3\\log.db"
+    ],
+    "input": null,
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "Error response from daemon: Could not find the file /data/log.db in container agw-test-bafbbf30\n"
+  },
+  {
+    "at": "2026-12-30T18:22:27+00:00",
+    "command": [
+      "docker",
+      "wait",
+      "agw-test-c268c8db"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "1\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T18:22:30+00:00",
+    "command": [
+      "docker",
+      "rm",
+      "-f",
+      "-v",
+      "agw-test-bafbbf30"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "agw-test-bafbbf30\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T18:22:30+00:00",
+    "command": [
+      "docker",
+      "logs",
+      "agw-test-c268c8db"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": "Traceback (most recent call last):\n  File \"/usr/local/bin/uvicorn\", line 6, in <module>\n    sys.exit(main())\n             ~~~~^^\n  File \"/usr/local/lib/python3.13/site-packages/click/core.py\", line 1653, in __call__\n    return self.main(*args, **kwargs)\n           ~~~~~~~~~^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.13/site-packages/click/core.py\", line 1560, in main\n    rv = self.invoke(ctx)\n  File \"/usr/local/lib/python3.13/site-packages/click/core.py\", line 1414, in invoke\n    return ctx.invoke(self.callback, **ctx.params)\n           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.13/site-packages/click/core.py\", line 911, in invoke\n    return callback(*args, **kwargs)\n  File \"/usr/local/lib/python3.13/site-packages/uvicorn/main.py\", line 476, in main\n    run(\n    ~~~^\n        app,\n        ^^^^\n    ...<51 lines>...\n        reset_contextvars=reset_contextvars,\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/usr/local/lib/python3.13/site-packages/uvicorn/main.py\", line 654, in run\n    config.load_app()\n    ~~~~~~~~~~~~~~~^^\n  File \"/usr/local/lib/python3.13/site-packages/uvicorn/config.py\", line 437, in load_app\n    return import_from_string(self.app)\n  File \"/usr/local/lib/python3.13/site-packages/uvicorn/importer.py\", line 19, in import_from_string\n    module = importlib.import_module(module_str)\n  File \"/usr/local/lib/python3.13/importlib/__init__.py\", line 88, in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen importlib._bootstrap>\", line 1404, in _gcd_import\n  File \"<frozen importlib._bootstrap>\", line 1369, in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 1340, in _find_and_load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 935, in _load_unlocked\n  File \"<frozen importlib._bootstrap_external>\", line 1027, in exec_module\n  File \"<frozen importlib._bootstrap>\", line 488, in _call_with_frames_removed\n  File \"/app/app.py\", line 38, in <module>\n    policy = Policy(env[\"POLICY_FILE\"], [*ACTIONS, MODEL_CALL])\n  File \"/app/policy.py\", line 38, in __init__\n    raise ValueError(f\"requesters who aren't listed as people: {sorted(strangers)}\")\nValueError: requesters who aren't listed as people: ['Mallory']\n"
+  },
+  {
+    "at": "2026-12-30T18:22:17+00:00",
+    "command": [
+      "docker",
+      "wait",
+      "agw-test-c69391c1"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "124\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T18:22:30+00:00",
+    "command": [
+      "docker",
+      "logs",
+      "agw-test-c69391c1"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "INFO:     127.0.0.1:43108 - \"GET /healthz HTTP/1.1\" 200 OK\n",
+    "stderr": "INFO:     Started server process [8]\nINFO:     Waiting for application startup.\nINFO:     Application startup complete.\nINFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)\nINFO:     Shutting down\nINFO:     Waiting for application shutdown.\nINFO:     Application shutdown complete.\nINFO:     Finished server process [8]\n"
+  },
+  {
+    "at": "2026-12-30T18:22:30+00:00",
+    "command": [
+      "docker",
+      "cp",
+      "agw-test-c268c8db:/data/log.db",
+      "[temp]\\tmpw9b9skoj\\log.db"
+    ],
+    "input": null,
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "Error response from daemon: Could not find the file /data/log.db in container agw-test-c268c8db\n"
+  },
+  {
+    "at": "2026-12-30T18:22:30+00:00",
+    "command": [
+      "docker",
+      "cp",
+      "agw-test-c69391c1:/data/log.db",
+      "[temp]\\tmpct6jfhk2\\log.db"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T18:22:30+00:00",
+    "command": [
+      "docker",
+      "rm",
+      "-f",
+      "-v",
+      "agw-test-c268c8db"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "agw-test-c268c8db\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T18:22:30+00:00",
+    "command": [
+      "docker",
+      "rm",
+      "-f",
+      "-v",
+      "agw-test-c69391c1"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "agw-test-c69391c1\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T18:22:30+00:00",
+    "command": [
+      "docker",
+      "compose",
+      "-f",
+      "compose.yaml",
+      "-f",
+      "tests/control-off/c02.yaml",
+      "run",
+      "-d",
+      "--no-deps",
+      "--name",
+      "agw-test-e4c4851d",
+      "gateway",
+      "timeout",
+      "12",
+      "uvicorn",
+      "app:app"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "122df6ef598de41b124f3ab4821058b63ed590b537a444a0084b986bf5545859\n",
+    "stderr": "time=\"2026-12-30T13:22:30-05:00\" level=warning msg=\"Found orphan containers (agw-test-bafbbf30) for this project. If you removed or renamed this service in your compose file, you can run this command with the --remove-orphans flag to clean it up.\"\n Container agw-test-e4c4851d Creating \n Container agw-test-e4c4851d Created \n"
+  },
+  {
+    "at": "2026-12-30T18:22:30+00:00",
+    "command": [
+      "docker",
+      "compose",
+      "-f",
+      "compose.yaml",
+      "-f",
+      "tests/control-off/c02.yaml",
+      "run",
+      "-d",
+      "--no-deps",
+      "--name",
+      "agw-test-9be6d550",
+      "gateway",
+      "timeout",
+      "12",
+      "uvicorn",
+      "app:app"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "e75c2f4963ce212c1b3a51023a6eb95fb29ded034901bd8dce364ed3b78e1bf9\n",
+    "stderr": "time=\"2026-12-30T13:22:31-05:00\" level=warning msg=\"Found orphan containers (agw-test-c268c8db, agw-test-c69391c1) for this project. If you removed or renamed this service in your compose file, you can run this command with the --remove-orphans flag to clean it up.\"\n Container agw-test-9be6d550 Creating \n Container agw-test-9be6d550 Created \n"
+  },
+  {
+    "at": "2026-12-30T18:22:31+00:00",
+    "command": [
+      "docker",
+      "compose",
+      "-f",
+      "compose.yaml",
+      "-f",
+      "tests/control-off/c02.yaml",
+      "run",
+      "-d",
+      "--no-deps",
+      "--name",
+      "agw-test-b848865b",
+      "gateway",
+      "timeout",
+      "12",
+      "uvicorn",
+      "app:app"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "869736e7b3818b652349cda3d06938ccbf16377d7a4f3257a078ffc76e87a9cb\n",
+    "stderr": " Container agw-test-b848865b Creating \n Container agw-test-b848865b Created \n"
+  },
+  {
+    "at": "2026-12-30T18:22:31+00:00",
+    "command": [
+      "docker",
+      "compose",
+      "-f",
+      "compose.yaml",
+      "-f",
+      "tests/control-off/c02.yaml",
+      "run",
+      "-d",
+      "--no-deps",
+      "--name",
+      "agw-test-80ceaa1e",
+      "gateway",
+      "timeout",
+      "12",
+      "uvicorn",
+      "app:app"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "b32ac052e7c65dae65f80261235c9a38285b310f28d04e9e52e748e97d21d30b\n",
+    "stderr": " Container agw-test-80ceaa1e Creating \n Container agw-test-80ceaa1e Created \n"
+  },
+  {
+    "at": "2026-12-30T18:22:32+00:00",
+    "command": [
+      "docker",
+      "wait",
+      "agw-test-e4c4851d"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "1\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T18:22:34+00:00",
+    "command": [
+      "docker",
+      "logs",
+      "agw-test-e4c4851d"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": "Traceback (most recent call last):\n  File \"/usr/local/bin/uvicorn\", line 6, in <module>\n    sys.exit(main())\n             ~~~~^^\n  File \"/usr/local/lib/python3.13/site-packages/click/core.py\", line 1653, in __call__\n    return self.main(*args, **kwargs)\n           ~~~~~~~~~^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.13/site-packages/click/core.py\", line 1560, in main\n    rv = self.invoke(ctx)\n  File \"/usr/local/lib/python3.13/site-packages/click/core.py\", line 1414, in invoke\n    return ctx.invoke(self.callback, **ctx.params)\n           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.13/site-packages/click/core.py\", line 911, in invoke\n    return callback(*args, **kwargs)\n  File \"/usr/local/lib/python3.13/site-packages/uvicorn/main.py\", line 476, in main\n    run(\n    ~~~^\n        app,\n        ^^^^\n    ...<51 lines>...\n        reset_contextvars=reset_contextvars,\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/usr/local/lib/python3.13/site-packages/uvicorn/main.py\", line 654, in run\n    config.load_app()\n    ~~~~~~~~~~~~~~~^^\n  File \"/usr/local/lib/python3.13/site-packages/uvicorn/config.py\", line 437, in load_app\n    return import_from_string(self.app)\n  File \"/usr/local/lib/python3.13/site-packages/uvicorn/importer.py\", line 19, in import_from_string\n    module = importlib.import_module(module_str)\n  File \"/usr/local/lib/python3.13/importlib/__init__.py\", line 88, in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen importlib._bootstrap>\", line 1404, in _gcd_import\n  File \"<frozen importlib._bootstrap>\", line 1369, in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 1340, in _find_and_load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 935, in _load_unlocked\n  File \"<frozen importlib._bootstrap_external>\", line 1027, in exec_module\n  File \"<frozen importlib._bootstrap>\", line 488, in _call_with_frames_removed\n  File \"/app/app.py\", line 38, in <module>\n    policy = Policy(env[\"POLICY_FILE\"], [*ACTIONS, MODEL_CALL])\n  File \"/app/policy.py\", line 33, in __init__\n    parsed = _PolicyFile.model_validate(strict_yaml.load(raw))\n  File \"/usr/local/lib/python3.13/site-packages/pydantic/main.py\", line 792, in model_validate\n    return cls.__pydantic_validator__.validate_python(\n           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^\n        obj,\n        ^^^^\n    ...<5 lines>...\n        by_name=by_name,\n        ^^^^^^^^^^^^^^^^\n    )\n    ^\npydantic_core._pydantic_core.ValidationError: 1 validation error for _PolicyFile\npeople.Carol.0\n  Input should be 'approver' or 'admin' [type=literal_error, input_value='owner', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/literal_error\n"
+  },
+  {
+    "at": "2026-12-30T18:22:34+00:00",
+    "command": [
+      "docker",
+      "cp",
+      "agw-test-e4c4851d:/data/log.db",
+      "[temp]\\tmp1wvlwou2\\log.db"
+    ],
+    "input": null,
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "Error response from daemon: Could not find the file /data/log.db in container agw-test-e4c4851d\n"
+  },
+  {
+    "at": "2026-12-30T18:22:34+00:00",
+    "command": [
+      "docker",
+      "rm",
+      "-f",
+      "-v",
+      "agw-test-e4c4851d"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "agw-test-e4c4851d\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T18:22:33+00:00",
+    "command": [
+      "docker",
+      "wait",
+      "agw-test-9be6d550"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "1\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T18:22:35+00:00",
+    "command": [
+      "docker",
+      "logs",
+      "agw-test-9be6d550"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": "Traceback (most recent call last):\n  File \"/usr/local/bin/uvicorn\", line 6, in <module>\n    sys.exit(main())\n             ~~~~^^\n  File \"/usr/local/lib/python3.13/site-packages/click/core.py\", line 1653, in __call__\n    return self.main(*args, **kwargs)\n           ~~~~~~~~~^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.13/site-packages/click/core.py\", line 1560, in main\n    rv = self.invoke(ctx)\n  File \"/usr/local/lib/python3.13/site-packages/click/core.py\", line 1414, in invoke\n    return ctx.invoke(self.callback, **ctx.params)\n           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.13/site-packages/click/core.py\", line 911, in invoke\n    return callback(*args, **kwargs)\n  File \"/usr/local/lib/python3.13/site-packages/uvicorn/main.py\", line 476, in main\n    run(\n    ~~~^\n        app,\n        ^^^^\n    ...<51 lines>...\n        reset_contextvars=reset_contextvars,\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/usr/local/lib/python3.13/site-packages/uvicorn/main.py\", line 654, in run\n    config.load_app()\n    ~~~~~~~~~~~~~~~^^\n  File \"/usr/local/lib/python3.13/site-packages/uvicorn/config.py\", line 437, in load_app\n    return import_from_string(self.app)\n  File \"/usr/local/lib/python3.13/site-packages/uvicorn/importer.py\", line 19, in import_from_string\n    module = importlib.import_module(module_str)\n  File \"/usr/local/lib/python3.13/importlib/__init__.py\", line 88, in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen importlib._bootstrap>\", line 1404, in _gcd_import\n  File \"<frozen importlib._bootstrap>\", line 1369, in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 1340, in _find_and_load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 935, in _load_unlocked\n  File \"<frozen importlib._bootstrap_external>\", line 1027, in exec_module\n  File \"<frozen importlib._bootstrap>\", line 488, in _call_with_frames_removed\n  File \"/app/app.py\", line 38, in <module>\n    policy = Policy(env[\"POLICY_FILE\"], [*ACTIONS, MODEL_CALL])\n  File \"/app/policy.py\", line 33, in __init__\n    parsed = _PolicyFile.model_validate(strict_yaml.load(raw))\n  File \"/usr/local/lib/python3.13/site-packages/pydantic/main.py\", line 792, in model_validate\n    return cls.__pydantic_validator__.validate_python(\n           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^\n        obj,\n        ^^^^\n    ...<5 lines>...\n        by_name=by_name,\n        ^^^^^^^^^^^^^^^^\n    )\n    ^\npydantic_core._pydantic_core.ValidationError: 1 validation error for _PolicyFile\napproval_expires_hours\n  Field required [type=missing, input_value={'version': 1, 'default':...ce', 'read_supplier']}}}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing\n"
+  },
+  {
+    "at": "2026-12-30T18:22:35+00:00",
+    "command": [
+      "docker",
+      "cp",
+      "agw-test-9be6d550:/data/log.db",
+      "[temp]\\tmp6doj61tm\\log.db"
+    ],
+    "input": null,
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "Error response from daemon: Could not find the file /data/log.db in container agw-test-9be6d550\n"
+  },
+  {
+    "at": "2026-12-30T18:22:35+00:00",
+    "command": [
+      "docker",
+      "rm",
+      "-f",
+      "-v",
+      "agw-test-9be6d550"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "agw-test-9be6d550\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T18:22:34+00:00",
+    "command": [
+      "docker",
+      "wait",
+      "agw-test-80ceaa1e"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "1\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T18:22:34+00:00",
+    "command": [
+      "docker",
+      "wait",
+      "agw-test-b848865b"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "1\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T18:22:36+00:00",
+    "command": [
+      "docker",
+      "logs",
+      "agw-test-80ceaa1e"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": "Traceback (most recent call last):\n  File \"/usr/local/bin/uvicorn\", line 6, in <module>\n    sys.exit(main())\n             ~~~~^^\n  File \"/usr/local/lib/python3.13/site-packages/click/core.py\", line 1653, in __call__\n    return self.main(*args, **kwargs)\n           ~~~~~~~~~^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.13/site-packages/click/core.py\", line 1560, in main\n    rv = self.invoke(ctx)\n  File \"/usr/local/lib/python3.13/site-packages/click/core.py\", line 1414, in invoke\n    return ctx.invoke(self.callback, **ctx.params)\n           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.13/site-packages/click/core.py\", line 911, in invoke\n    return callback(*args, **kwargs)\n  File \"/usr/local/lib/python3.13/site-packages/uvicorn/main.py\", line 476, in main\n    run(\n    ~~~^\n        app,\n        ^^^^\n    ...<51 lines>...\n        reset_contextvars=reset_contextvars,\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/usr/local/lib/python3.13/site-packages/uvicorn/main.py\", line 654, in run\n    config.load_app()\n    ~~~~~~~~~~~~~~~^^\n  File \"/usr/local/lib/python3.13/site-packages/uvicorn/config.py\", line 437, in load_app\n    return import_from_string(self.app)\n  File \"/usr/local/lib/python3.13/site-packages/uvicorn/importer.py\", line 19, in import_from_string\n    module = importlib.import_module(module_str)\n  File \"/usr/local/lib/python3.13/importlib/__init__.py\", line 88, in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen importlib._bootstrap>\", line 1404, in _gcd_import\n  File \"<frozen importlib._bootstrap>\", line 1369, in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 1340, in _find_and_load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 935, in _load_unlocked\n  File \"<frozen importlib._bootstrap_external>\", line 1027, in exec_module\n  File \"<frozen importlib._bootstrap>\", line 488, in _call_with_frames_removed\n  File \"/app/app.py\", line 38, in <module>\n    policy = Policy(env[\"POLICY_FILE\"], [*ACTIONS, MODEL_CALL])\n  File \"/app/policy.py\", line 33, in __init__\n    parsed = _PolicyFile.model_validate(strict_yaml.load(raw))\n  File \"/usr/local/lib/python3.13/site-packages/pydantic/main.py\", line 792, in model_validate\n    return cls.__pydantic_validator__.validate_python(\n           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^\n        obj,\n        ^^^^\n    ...<5 lines>...\n        by_name=by_name,\n        ^^^^^^^^^^^^^^^^\n    )\n    ^\npydantic_core._pydantic_core.ValidationError: 1 validation error for _PolicyFile\napproval_expires_hours\n  Input should be greater than or equal to 1 [type=greater_than_equal, input_value=0, input_type=int]\n    For further information visit https://errors.pydantic.dev/2.14/v/greater_than_equal\n"
+  },
+  {
+    "at": "2026-12-30T18:22:36+00:00",
+    "command": [
+      "docker",
+      "logs",
+      "agw-test-b848865b"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": "Traceback (most recent call last):\n  File \"/usr/local/bin/uvicorn\", line 6, in <module>\n    sys.exit(main())\n             ~~~~^^\n  File \"/usr/local/lib/python3.13/site-packages/click/core.py\", line 1653, in __call__\n    return self.main(*args, **kwargs)\n           ~~~~~~~~~^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.13/site-packages/click/core.py\", line 1560, in main\n    rv = self.invoke(ctx)\n  File \"/usr/local/lib/python3.13/site-packages/click/core.py\", line 1414, in invoke\n    return ctx.invoke(self.callback, **ctx.params)\n           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.13/site-packages/click/core.py\", line 911, in invoke\n    return callback(*args, **kwargs)\n  File \"/usr/local/lib/python3.13/site-packages/uvicorn/main.py\", line 476, in main\n    run(\n    ~~~^\n        app,\n        ^^^^\n    ...<51 lines>...\n        reset_contextvars=reset_contextvars,\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/usr/local/lib/python3.13/site-packages/uvicorn/main.py\", line 654, in run\n    config.load_app()\n    ~~~~~~~~~~~~~~~^^\n  File \"/usr/local/lib/python3.13/site-packages/uvicorn/config.py\", line 437, in load_app\n    return import_from_string(self.app)\n  File \"/usr/local/lib/python3.13/site-packages/uvicorn/importer.py\", line 19, in import_from_string\n    module = importlib.import_module(module_str)\n  File \"/usr/local/lib/python3.13/importlib/__init__.py\", line 88, in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen importlib._bootstrap>\", line 1404, in _gcd_import\n  File \"<frozen importlib._bootstrap>\", line 1369, in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 1340, in _find_and_load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 935, in _load_unlocked\n  File \"<frozen importlib._bootstrap_external>\", line 1027, in exec_module\n  File \"<frozen importlib._bootstrap>\", line 488, in _call_with_frames_removed\n  File \"/app/app.py\", line 38, in <module>\n    policy = Policy(env[\"POLICY_FILE\"], [*ACTIONS, MODEL_CALL])\n  File \"/app/policy.py\", line 33, in __init__\n    parsed = _PolicyFile.model_validate(strict_yaml.load(raw))\n  File \"/usr/local/lib/python3.13/site-packages/pydantic/main.py\", line 792, in model_validate\n    return cls.__pydantic_validator__.validate_python(\n           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^\n        obj,\n        ^^^^\n    ...<5 lines>...\n        by_name=by_name,\n        ^^^^^^^^^^^^^^^^\n    )\n    ^\npydantic_core._pydantic_core.ValidationError: 1 validation error for _PolicyFile\nallow_all\n  Extra inputs are not permitted [type=extra_forbidden, input_value=True, input_type=bool]\n    For further information visit https://errors.pydantic.dev/2.14/v/extra_forbidden\n"
+  },
+  {
+    "at": "2026-12-30T18:22:36+00:00",
+    "command": [
+      "docker",
+      "cp",
+      "agw-test-80ceaa1e:/data/log.db",
+      "[temp]\\tmpebxac5ep\\log.db"
+    ],
+    "input": null,
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "Error response from daemon: Could not find the file /data/log.db in container agw-test-80ceaa1e\n"
+  },
+  {
+    "at": "2026-12-30T18:22:36+00:00",
+    "command": [
+      "docker",
+      "cp",
+      "agw-test-b848865b:/data/log.db",
+      "[temp]\\tmp37lat2dh\\log.db"
+    ],
+    "input": null,
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "Error response from daemon: Could not find the file /data/log.db in container agw-test-b848865b\n"
+  },
+  {
+    "at": "2026-12-30T18:22:34+00:00",
+    "command": [
+      "docker",
+      "compose",
+      "-f",
+      "compose.yaml",
+      "-f",
+      "tests/control-off/c02.yaml",
+      "run",
+      "-d",
+      "--no-deps",
+      "--name",
+      "agw-test-dcaf7d5b",
+      "gateway",
+      "timeout",
+      "12",
+      "uvicorn",
+      "app:app"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "7db9fefe09040bc7072052efe3846b9018020f6ab87f2a3a573c2383d0767e3c\n",
+    "stderr": " Container agw-test-dcaf7d5b Creating \n Container agw-test-dcaf7d5b Created \n"
+  },
+  {
+    "at": "2026-12-30T18:22:36+00:00",
+    "command": [
+      "docker",
+      "rm",
+      "-f",
+      "-v",
+      "agw-test-80ceaa1e"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "agw-test-80ceaa1e\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T18:22:37+00:00",
+    "command": [
+      "docker",
+      "rm",
+      "-f",
+      "-v",
+      "agw-test-b848865b"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "agw-test-b848865b\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T18:22:37+00:00",
+    "command": [
+      "docker",
+      "wait",
+      "agw-test-dcaf7d5b"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "1\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T18:22:38+00:00",
+    "command": [
+      "docker",
+      "logs",
+      "agw-test-dcaf7d5b"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": "Traceback (most recent call last):\n  File \"/usr/local/bin/uvicorn\", line 6, in <module>\n    sys.exit(main())\n             ~~~~^^\n  File \"/usr/local/lib/python3.13/site-packages/click/core.py\", line 1653, in __call__\n    return self.main(*args, **kwargs)\n           ~~~~~~~~~^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.13/site-packages/click/core.py\", line 1560, in main\n    rv = self.invoke(ctx)\n  File \"/usr/local/lib/python3.13/site-packages/click/core.py\", line 1414, in invoke\n    return ctx.invoke(self.callback, **ctx.params)\n           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.13/site-packages/click/core.py\", line 911, in invoke\n    return callback(*args, **kwargs)\n  File \"/usr/local/lib/python3.13/site-packages/uvicorn/main.py\", line 476, in main\n    run(\n    ~~~^\n        app,\n        ^^^^\n    ...<51 lines>...\n        reset_contextvars=reset_contextvars,\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/usr/local/lib/python3.13/site-packages/uvicorn/main.py\", line 654, in run\n    config.load_app()\n    ~~~~~~~~~~~~~~~^^\n  File \"/usr/local/lib/python3.13/site-packages/uvicorn/config.py\", line 437, in load_app\n    return import_from_string(self.app)\n  File \"/usr/local/lib/python3.13/site-packages/uvicorn/importer.py\", line 19, in import_from_string\n    module = importlib.import_module(module_str)\n  File \"/usr/local/lib/python3.13/importlib/__init__.py\", line 88, in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen importlib._bootstrap>\", line 1404, in _gcd_import\n  File \"<frozen importlib._bootstrap>\", line 1369, in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 1340, in _find_and_load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 935, in _load_unlocked\n  File \"<frozen importlib._bootstrap_external>\", line 1027, in exec_module\n  File \"<frozen importlib._bootstrap>\", line 488, in _call_with_frames_removed\n  File \"/app/app.py\", line 38, in <module>\n    policy = Policy(env[\"POLICY_FILE\"], [*ACTIONS, MODEL_CALL])\n  File \"/app/policy.py\", line 33, in __init__\n    parsed = _PolicyFile.model_validate(strict_yaml.load(raw))\n                                        ~~~~~~~~~~~~~~~~^^^^^\n  File \"/app/strict_yaml.py\", line 17, in load\n    return yaml.load(raw, Loader=_UniqueKeyLoader)\n           ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.13/site-packages/yaml/__init__.py\", line 81, in load\n    return loader.get_single_data()\n           ~~~~~~~~~~~~~~~~~~~~~~^^\n  File \"/usr/local/lib/python3.13/site-packages/yaml/constructor.py\", line 51, in get_single_data\n    return self.construct_document(node)\n           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^\n  File \"/usr/local/lib/python3.13/site-packages/yaml/constructor.py\", line 60, in construct_document\n    for dummy in generator:\n                 ^^^^^^^^^\n  File \"/usr/local/lib/python3.13/site-packages/yaml/constructor.py\", line 436, in construct_yaml_map\n    value = self.construct_mapping(node)\n  File \"/app/strict_yaml.py\", line 12, in construct_mapping\n    raise ValueError(f\"repeated key near line {node.start_mark.line + 1}\")\nValueError: repeated key near line 16\n"
+  },
+  {
+    "at": "2026-12-30T18:22:38+00:00",
+    "command": [
+      "docker",
+      "cp",
+      "agw-test-dcaf7d5b:/data/log.db",
+      "[temp]\\tmp3mm917ur\\log.db"
+    ],
+    "input": null,
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "Error response from daemon: Could not find the file /data/log.db in container agw-test-dcaf7d5b\n"
+  },
+  {
+    "at": "2026-12-30T18:22:38+00:00",
+    "command": [
+      "docker",
+      "rm",
+      "-f",
+      "-v",
+      "agw-test-dcaf7d5b"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "agw-test-dcaf7d5b\n",
+    "stderr": ""
+  }
+]

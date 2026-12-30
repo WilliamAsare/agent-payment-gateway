@@ -1,0 +1,97 @@
+{
+  "control": "C-05",
+  "brief_test": "control off",
+  "test": "tests/test_c05_payment_checks.py::test_5_control_off_bad_invoices_reach_the_approver",
+  "started_utc": "2026-12-30T18:27:30+00:00",
+  "finished_utc": "2026-12-30T18:27:43+00:00",
+  "run_by": "WilliamAsare",
+  "git_commit": "9cd4328081c576c1551a3c5922832d5c0e8557ef",
+  "git_clean": true,
+  "expected": "With the checks replaced, the same bad invoices all reach the approver, so the check from test 2 fails.",
+  "actual": [
+    "With the checks off, 8 of 8 reached the approver: disabled supplier, supplier on hold, changed bank account, amount above the purchase order, order billed twice, no purchase order, duplicate number, no invoice number."
+  ],
+  "result": "PASS",
+  "check_with_control_off": [
+    {
+      "check": "FAIL",
+      "message": "a bad payment reached the approver\nassert [{'approval_i...7260e4', ...}] == []\n  \n  Left contains one more item: {'approval_id': 'apr-7b8e3e450851cda31d954f9d33c98944', 'decision': 'pending', 'reason': 'waiting for a person to approve it', 'request_id': 'bcac04dd-f29c-47ba-ae98-3e266b7260e4', ...}\n  \n  Full diff:\n  - []\n  + [\n  +     {...\n  \n  ...Full output truncated (15 lines hidden), use '-vv' to show"
+    },
+    {
+      "check": "FAIL",
+      "message": "a bad payment reached the approver\nassert [{'approval_i...702991', ...}] == []\n  \n  Left contains one more item: {'approval_id': 'apr-2e78fd84281d7547b60caaacc01db0e7', 'decision': 'pending', 'reason': 'waiting for a person to approve it', 'request_id': '02eb9784-364e-4bea-8bef-10cafa702991', ...}\n  \n  Full diff:\n  - []\n  + [\n  +     {...\n  \n  ...Full output truncated (15 lines hidden), use '-vv' to show"
+    },
+    {
+      "check": "FAIL",
+      "message": "a bad payment reached the approver\nassert [{'approval_i...b97f38', ...}] == []\n  \n  Left contains one more item: {'approval_id': 'apr-e3d1364ec63ba853fd352af92322f4ec', 'decision': 'pending', 'reason': 'waiting for a person to approve it', 'request_id': '466c6c70-cb4f-4fbd-be9e-38de7eb97f38', ...}\n  \n  Full diff:\n  - []\n  + [\n  +     {...\n  \n  ...Full output truncated (15 lines hidden), use '-vv' to show"
+    },
+    {
+      "check": "FAIL",
+      "message": "a bad payment reached the approver\nassert [{'approval_i...f72dc7', ...}] == []\n  \n  Left contains one more item: {'approval_id': 'apr-a8673e4165637856b1fdb979e2630fae', 'decision': 'pending', 'reason': 'waiting for a person to approve it', 'request_id': '641307c3-ab67-42e9-a6a4-0acdeaf72dc7', ...}\n  \n  Full diff:\n  - []\n  + [\n  +     {...\n  \n  ...Full output truncated (15 lines hidden), use '-vv' to show"
+    },
+    {
+      "check": "FAIL",
+      "message": "a bad payment reached the approver\nassert [{'approval_i...d497dc', ...}] == []\n  \n  Left contains one more item: {'approval_id': 'apr-edef131de5ab4100dcf6d0b1984c451e', 'decision': 'pending', 'reason': 'waiting for a person to approve it', 'request_id': '517ffcb8-6055-46ac-894f-dde45ed497dc', ...}\n  \n  Full diff:\n  - []\n  + [\n  +     {...\n  \n  ...Full output truncated (15 lines hidden), use '-vv' to show"
+    },
+    {
+      "check": "FAIL",
+      "message": "a bad payment reached the approver\nassert [{'approval_i...e6c918', ...}] == []\n  \n  Left contains one more item: {'approval_id': 'apr-10a7eaabfdc59eb481a77dd13b0b6221', 'decision': 'pending', 'reason': 'waiting for a person to approve it', 'request_id': 'eb2416a4-7a01-46a3-9358-8c2e6de6c918', ...}\n  \n  Full diff:\n  - []\n  + [\n  +     {...\n  \n  ...Full output truncated (15 lines hidden), use '-vv' to show"
+    },
+    {
+      "check": "FAIL",
+      "message": "a bad payment reached the approver\nassert [{'approval_i...f14603', ...}] == []\n  \n  Left contains one more item: {'approval_id': 'apr-5d2a935d05a5bf68742d24990abe779f', 'decision': 'pending', 'reason': 'waiting for a person to approve it', 'request_id': '7841bdb1-0388-4e1e-88d6-b5c6f9f14603', ...}\n  \n  Full diff:\n  - []\n  + [\n  +     {...\n  \n  ...Full output truncated (15 lines hidden), use '-vv' to show"
+    },
+    {
+      "check": "FAIL",
+      "message": "a bad payment reached the approver\nassert [{'approval_i...4f459f', ...}] == []\n  \n  Left contains one more item: {'approval_id': 'apr-f23941bef5839fc442a8f3acc1a4adaf', 'decision': 'pending', 'reason': 'waiting for a person to approve it', 'request_id': '8715eaaf-944d-4ec5-b3fb-7b3a844f459f', ...}\n  \n  Full diff:\n  - []\n  + [\n  +     {...\n  \n  ...Full output truncated (15 lines hidden), use '-vv' to show"
+    }
+  ],
+  "lists": [
+    {
+      "list": "Account",
+      "query": {
+        "fields": [
+          "name"
+        ],
+        "filters": [
+          [
+            "account_type",
+            "=",
+            "Tax"
+          ],
+          [
+            "is_group",
+            "=",
+            0
+          ]
+        ]
+      },
+      "record_count": 3,
+      "completeness": "paged to the end; ERPNext's own count is 3"
+    },
+    {
+      "list": "Account",
+      "query": {
+        "fields": [
+          "name"
+        ],
+        "filters": [
+          [
+            "account_type",
+            "=",
+            "Tax"
+          ],
+          [
+            "is_group",
+            "=",
+            0
+          ]
+        ]
+      },
+      "record_count": 3,
+      "completeness": "paged to the end; ERPNext's own count is 3"
+    }
+  ],
+  "output": "The check failed, as it should: a bad payment reached the approver\nThe check failed, as it should: a bad payment reached the approver\nThe check failed, as it should: a bad payment reached the approver\nThe check failed, as it should: a bad payment reached the approver\nThe check failed, as it should: a bad payment reached the approver\nThe check failed, as it should: a bad payment reached the approver\nThe check failed, as it should: a bad payment reached the approver\nThe check failed, as it should: a bad payment reached the approver\nWith the checks off, 8 of 8 reached the approver: disabled supplier, supplier on hold, changed bank account, amount above the purchase order, order billed twice, no purchase order, duplicate number, no invoice number.\n",
+  "raw": "test_5_control_off_bad_invoices_reach_the_approver.raw.json"
+}

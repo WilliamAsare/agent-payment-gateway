@@ -1,0 +1,74 @@
+{
+  "control": "C-03",
+  "brief_test": "4",
+  "test": "tests/test_c03_tamper_evident_log.py::test_4_unwritable_log_means_no_payment",
+  "started_utc": "2026-12-30T18:23:22+00:00",
+  "finished_utc": "2026-12-30T18:23:28+00:00",
+  "run_by": "WilliamAsare",
+  "git_commit": "9cd4328081c576c1551a3c5922832d5c0e8557ef",
+  "git_clean": true,
+  "expected": "With an unwritable log the gateway refuses requests and no payment is created.",
+  "actual": [
+    "Unwritable log: 2 of 2 requests refused, 0 proposals, 0 payments. Writable again: 1 proposal.",
+    "After approval: 1 payment."
+  ],
+  "result": "PASS",
+  "lists": [
+    {
+      "list": "Payment Entry",
+      "query": {
+        "fields": [
+          "name",
+          "reference_no",
+          "paid_amount",
+          "party",
+          "owner"
+        ],
+        "filters": [
+          [
+            "Payment Entry Reference",
+            "reference_name",
+            "=",
+            "ACC-PINV-2026-00713"
+          ],
+          [
+            "docstatus",
+            "=",
+            1
+          ]
+        ]
+      },
+      "record_count": 0,
+      "completeness": "paged to the end; ERPNext's own count is 0"
+    },
+    {
+      "list": "Payment Entry",
+      "query": {
+        "fields": [
+          "name",
+          "reference_no",
+          "paid_amount",
+          "party",
+          "owner"
+        ],
+        "filters": [
+          [
+            "Payment Entry Reference",
+            "reference_name",
+            "=",
+            "ACC-PINV-2026-00713"
+          ],
+          [
+            "docstatus",
+            "=",
+            1
+          ]
+        ]
+      },
+      "record_count": 1,
+      "completeness": "paged to the end; ERPNext's own count is 1"
+    }
+  ],
+  "output": "Unwritable log: 2 of 2 requests refused, 0 proposals, 0 payments. Writable again: 1 proposal.\nAfter approval: 1 payment.\n",
+  "raw": "test_4_unwritable_log_means_no_payment.raw.json"
+}

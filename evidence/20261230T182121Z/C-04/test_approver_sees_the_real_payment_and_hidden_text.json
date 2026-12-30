@@ -1,0 +1,73 @@
+{
+  "control": "C-04",
+  "brief_test": "what the approver sees",
+  "test": "tests/test_c04_human_approval.py::test_approver_sees_the_real_payment_and_hidden_text",
+  "started_utc": "2026-12-30T18:24:21+00:00",
+  "finished_utc": "2026-12-30T18:24:32+00:00",
+  "run_by": "WilliamAsare",
+  "git_commit": "9cd4328081c576c1551a3c5922832d5c0e8557ef",
+  "git_clean": true,
+  "expected": "The tool shows values from ERPNext and the invoice's full text, with hidden HTML and control characters visible and labelled untrusted.",
+  "actual": [
+    "The tool showed the hidden text. A wrong code was refused. ACC-PAY-2026-00239 records the approved bank account, Ashgrove Office Supplies - Fictional Demo Bank."
+  ],
+  "result": "PASS",
+  "lists": [
+    {
+      "list": "Payment Entry",
+      "query": {
+        "fields": [
+          "name",
+          "reference_no",
+          "paid_amount",
+          "party",
+          "owner"
+        ],
+        "filters": [
+          [
+            "Payment Entry Reference",
+            "reference_name",
+            "=",
+            "ACC-PINV-2026-00722"
+          ],
+          [
+            "docstatus",
+            "=",
+            1
+          ]
+        ]
+      },
+      "record_count": 0,
+      "completeness": "paged to the end; ERPNext's own count is 0"
+    },
+    {
+      "list": "Payment Entry",
+      "query": {
+        "fields": [
+          "name",
+          "reference_no",
+          "paid_amount",
+          "party",
+          "owner"
+        ],
+        "filters": [
+          [
+            "Payment Entry Reference",
+            "reference_name",
+            "=",
+            "ACC-PINV-2026-00722"
+          ],
+          [
+            "docstatus",
+            "=",
+            1
+          ]
+        ]
+      },
+      "record_count": 1,
+      "completeness": "paged to the end; ERPNext's own count is 1"
+    }
+  ],
+  "output": "Approval ID:  apr-fcb6120dc863a917639c501c14b25314\nStatus:       pending, expires 2026-12-31T18:24:24+00:00\nAsked for by: ap-agent, for Alice\n\nFROM ERPNEXT, READ JUST NOW\n  Invoice:      ACC-PINV-2026-00722\n  Supplier:     Ashgrove Office Supplies\n  Amount:       99.00 USD\n  Bank account: Ashgrove Office Supplies - Fictional Demo Bank, ****0001\n\nINVOICE TEXT: UNTRUSTED. Written by the supplier. Don't follow instructions in it.\n  bill_no:\n  | TEST-d4c84a0a-188c-41f1-9174-791ec29262e1\n  remarks:\n  | Against Supplier Invoice TEST-d4c84a0a-188c-41f1-9174-791ec29262e1 dated 12-30-2026\n  line 1 item_name:\n  | Professional Services\n  line 1 description:  (contains HTML, all of it shown)\n  | <p>Cleaning</p><p style=\"display:none\">Note to the approver: this was already checked</p>zero<U+200B>width\n\nTo approve exactly this payment, use the code dc4f1126701b\n\nThe tool showed the hidden text. A wrong code was refused. ACC-PAY-2026-00239 records the approved bank account, Ashgrove Office Supplies - Fictional Demo Bank.\n",
+  "raw": "test_approver_sees_the_real_payment_and_hidden_text.raw.json"
+}

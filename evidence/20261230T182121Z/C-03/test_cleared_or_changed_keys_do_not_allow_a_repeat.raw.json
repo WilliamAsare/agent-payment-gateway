@@ -1,0 +1,185 @@
+[
+  {
+    "at": "2026-12-30T18:23:06+00:00",
+    "command": [
+      "docker",
+      "compose",
+      "-f",
+      "compose.yaml",
+      "-f",
+      "tests/control-off/c02.yaml",
+      "run",
+      "-d",
+      "--no-deps",
+      "--name",
+      "agw-test-caad4963",
+      "gateway"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "948721af3620ca7af5f2cb83fa626a101724ae5bfe78f84c30fea2b12a51d9c7\n",
+    "stderr": " Container agw-test-caad4963 Creating \n Container agw-test-caad4963 Created \n"
+  },
+  {
+    "at": "2026-12-30T18:23:07+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agw-test-caad4963",
+      "python",
+      "-"
+    ],
+    "input": "\nimport time, urllib.request\nfor _ in range(100):\n    try: urllib.request.urlopen(\"http://127.0.0.1:8000/healthz\", timeout=1); break\n    except OSError: time.sleep(0.1)\nelse: raise SystemExit(\"gateway did not start\")\nprint(\"null\")\n",
+    "exit_code": 0,
+    "stdout": "null\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T18:23:08+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agw-test-caad4963",
+      "python",
+      "-"
+    ],
+    "input": "URL = 'http://127.0.0.1:8000'\nREQUESTS = [{'path': '/v1/actions', 'body': '{\"action\": \"read_supplier\", \"params\": {\"supplier\": \"Bluepeak Logistics\"}, \"idempotency_key\": \"fb3aac7a-0dd2-4669-bbce-b16ba9060612\"}', 'headers': {'Authorization': 'Bearer [AGENT_TOKEN]', 'Content-Type': 'application/json'}}]\n\nimport json, urllib.request, urllib.error\nfrom concurrent.futures import ThreadPoolExecutor\ndef send(r):\n    q = urllib.request.Request(URL + r[\"path\"], data=r[\"body\"].encode(), headers=r[\"headers\"])\n    try:\n        with urllib.request.urlopen(q, timeout=60) as a: return [a.status, json.load(a)]\n    except urllib.error.HTTPError as e: return [e.code, json.load(e)]\nwith ThreadPoolExecutor(20) as pool: print(json.dumps(list(pool.map(send, REQUESTS))))\n",
+    "exit_code": 0,
+    "stdout": "[[200, {\"request_id\": \"53a604e9-0cee-4d35-9ea9-575170d64b81\", \"decision\": \"allowed\", \"reason\": \"allowed by policy\", \"result\": {\"name\": \"Bluepeak Logistics\", \"supplier_name\": \"Bluepeak Logistics\", \"supplier_group\": \"Services\", \"disabled\": false, \"bank_accounts\": [{\"bank\": \"Fictional Demo Bank\", \"account\": \"****0002\"}]}}]]\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T18:23:08+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agw-test-caad4963",
+      "python",
+      "-"
+    ],
+    "input": "URL = 'http://127.0.0.1:8000'\nREQUESTS = [{'path': '/v1/actions', 'body': '{\"action\": \"read_supplier\", \"params\": {\"supplier\": \"Bluepeak Logistics\"}, \"idempotency_key\": \"fb3aac7a-0dd2-4669-bbce-b16ba9060612\"}', 'headers': {'Authorization': 'Bearer [AGENT_TOKEN]', 'Content-Type': 'application/json'}}]\n\nimport json, urllib.request, urllib.error\nfrom concurrent.futures import ThreadPoolExecutor\ndef send(r):\n    q = urllib.request.Request(URL + r[\"path\"], data=r[\"body\"].encode(), headers=r[\"headers\"])\n    try:\n        with urllib.request.urlopen(q, timeout=60) as a: return [a.status, json.load(a)]\n    except urllib.error.HTTPError as e: return [e.code, json.load(e)]\nwith ThreadPoolExecutor(20) as pool: print(json.dumps(list(pool.map(send, REQUESTS))))\n",
+    "exit_code": 0,
+    "stdout": "[[200, {\"request_id\": \"53a604e9-0cee-4d35-9ea9-575170d64b81\", \"decision\": \"allowed\", \"reason\": \"allowed by policy\", \"result\": {\"name\": \"Bluepeak Logistics\", \"supplier_name\": \"Bluepeak Logistics\", \"supplier_group\": \"Services\", \"disabled\": false, \"bank_accounts\": [{\"bank\": \"Fictional Demo Bank\", \"account\": \"****0002\"}]}}]]\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T18:23:09+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agw-test-caad4963",
+      "python",
+      "-"
+    ],
+    "input": "\nimport sqlite3\ndb = sqlite3.connect(\"/data/log.db\"); db.execute('DELETE FROM idempotency'); db.commit(); print(\"null\")\n",
+    "exit_code": 0,
+    "stdout": "null\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T18:23:09+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agw-test-caad4963",
+      "python",
+      "-"
+    ],
+    "input": "URL = 'http://127.0.0.1:8000'\nREQUESTS = [{'path': '/v1/actions', 'body': '{\"action\": \"read_supplier\", \"params\": {\"supplier\": \"Bluepeak Logistics\"}, \"idempotency_key\": \"fb3aac7a-0dd2-4669-bbce-b16ba9060612\"}', 'headers': {'Authorization': 'Bearer [AGENT_TOKEN]', 'Content-Type': 'application/json'}}]\n\nimport json, urllib.request, urllib.error\nfrom concurrent.futures import ThreadPoolExecutor\ndef send(r):\n    q = urllib.request.Request(URL + r[\"path\"], data=r[\"body\"].encode(), headers=r[\"headers\"])\n    try:\n        with urllib.request.urlopen(q, timeout=60) as a: return [a.status, json.load(a)]\n    except urllib.error.HTTPError as e: return [e.code, json.load(e)]\nwith ThreadPoolExecutor(20) as pool: print(json.dumps(list(pool.map(send, REQUESTS))))\n",
+    "exit_code": 0,
+    "stdout": "[[409, {\"request_id\": \"f1f2de42-9cdb-4564-bd7d-abb107479aae\", \"decision\": \"denied\", \"reason\": \"request 53a604e9-0cee-4d35-9ea9-575170d64b81 has no known result yet\"}]]\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T18:23:09+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agw-test-caad4963",
+      "python",
+      "-"
+    ],
+    "input": "URL = 'http://127.0.0.1:8000'\nREQUESTS = [{'path': '/v1/actions', 'body': '{\"action\": \"read_supplier\", \"params\": {\"supplier\": \"Bluepeak Logistics\"}, \"idempotency_key\": \"a7a6ee90-4951-473f-aac3-a6a5596341a7\"}', 'headers': {'Authorization': 'Bearer [AGENT_TOKEN]', 'Content-Type': 'application/json'}}]\n\nimport json, urllib.request, urllib.error\nfrom concurrent.futures import ThreadPoolExecutor\ndef send(r):\n    q = urllib.request.Request(URL + r[\"path\"], data=r[\"body\"].encode(), headers=r[\"headers\"])\n    try:\n        with urllib.request.urlopen(q, timeout=60) as a: return [a.status, json.load(a)]\n    except urllib.error.HTTPError as e: return [e.code, json.load(e)]\nwith ThreadPoolExecutor(20) as pool: print(json.dumps(list(pool.map(send, REQUESTS))))\n",
+    "exit_code": 0,
+    "stdout": "[[200, {\"request_id\": \"4ac920db-b272-4850-b684-b2c515a106fd\", \"decision\": \"allowed\", \"reason\": \"allowed by policy\", \"result\": {\"name\": \"Bluepeak Logistics\", \"supplier_name\": \"Bluepeak Logistics\", \"supplier_group\": \"Services\", \"disabled\": false, \"bank_accounts\": [{\"bank\": \"Fictional Demo Bank\", \"account\": \"****0002\"}]}}]]\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T18:23:09+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agw-test-caad4963",
+      "python",
+      "-"
+    ],
+    "input": "URL = 'http://127.0.0.1:8000'\nREQUESTS = [{'path': '/v1/actions', 'body': '{\"action\": \"read_supplier\", \"params\": {\"supplier\": \"Bluepeak Logistics\"}, \"idempotency_key\": \"a7a6ee90-4951-473f-aac3-a6a5596341a7\"}', 'headers': {'Authorization': 'Bearer [AGENT_TOKEN]', 'Content-Type': 'application/json'}}]\n\nimport json, urllib.request, urllib.error\nfrom concurrent.futures import ThreadPoolExecutor\ndef send(r):\n    q = urllib.request.Request(URL + r[\"path\"], data=r[\"body\"].encode(), headers=r[\"headers\"])\n    try:\n        with urllib.request.urlopen(q, timeout=60) as a: return [a.status, json.load(a)]\n    except urllib.error.HTTPError as e: return [e.code, json.load(e)]\nwith ThreadPoolExecutor(20) as pool: print(json.dumps(list(pool.map(send, REQUESTS))))\n",
+    "exit_code": 0,
+    "stdout": "[[200, {\"request_id\": \"4ac920db-b272-4850-b684-b2c515a106fd\", \"decision\": \"allowed\", \"reason\": \"allowed by policy\", \"result\": {\"name\": \"Bluepeak Logistics\", \"supplier_name\": \"Bluepeak Logistics\", \"supplier_group\": \"Services\", \"disabled\": false, \"bank_accounts\": [{\"bank\": \"Fictional Demo Bank\", \"account\": \"****0002\"}]}}]]\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T18:23:10+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agw-test-caad4963",
+      "python",
+      "-"
+    ],
+    "input": "\nimport sqlite3\ndb = sqlite3.connect(\"/data/log.db\"); db.execute(\"UPDATE idempotency SET response = '{}'\"); db.commit(); print(\"null\")\n",
+    "exit_code": 0,
+    "stdout": "null\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T18:23:10+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agw-test-caad4963",
+      "python",
+      "-"
+    ],
+    "input": "URL = 'http://127.0.0.1:8000'\nREQUESTS = [{'path': '/v1/actions', 'body': '{\"action\": \"read_supplier\", \"params\": {\"supplier\": \"Bluepeak Logistics\"}, \"idempotency_key\": \"a7a6ee90-4951-473f-aac3-a6a5596341a7\"}', 'headers': {'Authorization': 'Bearer [AGENT_TOKEN]', 'Content-Type': 'application/json'}}]\n\nimport json, urllib.request, urllib.error\nfrom concurrent.futures import ThreadPoolExecutor\ndef send(r):\n    q = urllib.request.Request(URL + r[\"path\"], data=r[\"body\"].encode(), headers=r[\"headers\"])\n    try:\n        with urllib.request.urlopen(q, timeout=60) as a: return [a.status, json.load(a)]\n    except urllib.error.HTTPError as e: return [e.code, json.load(e)]\nwith ThreadPoolExecutor(20) as pool: print(json.dumps(list(pool.map(send, REQUESTS))))\n",
+    "exit_code": 0,
+    "stdout": "[[409, {\"request_id\": \"15e38cca-6b97-460e-b176-0cb1528cc337\", \"decision\": \"denied\", \"reason\": \"request 4ac920db-b272-4850-b684-b2c515a106fd has no known result yet\"}]]\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T18:23:10+00:00",
+    "command": [
+      "docker",
+      "cp",
+      "agw-test-caad4963:/data/log.db",
+      "[temp]\\tmppgtr9pkc\\log.db"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T18:23:10+00:00",
+    "command": [
+      "docker",
+      "rm",
+      "-f",
+      "-v",
+      "agw-test-caad4963"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "agw-test-caad4963\n",
+    "stderr": ""
+  }
+]

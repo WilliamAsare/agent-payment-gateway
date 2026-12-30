@@ -1,0 +1,18 @@
+{
+  "control": "C-06",
+  "brief_test": "limits file",
+  "test": "tests/test_c06_circuit_breaker.py::test_gateway_only_starts_with_valid_limits",
+  "started_utc": "2026-12-30T18:29:58+00:00",
+  "finished_utc": "2026-12-30T18:30:14+00:00",
+  "run_by": "WilliamAsare",
+  "git_commit": "9cd4328081c576c1551a3c5922832d5c0e8557ef",
+  "git_clean": true,
+  "expected": "The gateway refuses missing and invalid limits.",
+  "actual": [
+    "Started with the valid limits. Refused 9 of 9 others."
+  ],
+  "result": "PASS",
+  "lists": [],
+  "output": "Started with the valid limits. Refused 9 of 9 others.\n",
+  "raw": "test_gateway_only_starts_with_valid_limits.raw.json"
+}

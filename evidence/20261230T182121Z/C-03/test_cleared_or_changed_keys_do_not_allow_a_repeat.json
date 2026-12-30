@@ -1,0 +1,18 @@
+{
+  "control": "C-03",
+  "brief_test": "request keys",
+  "test": "tests/test_c03_tamper_evident_log.py::test_cleared_or_changed_keys_do_not_allow_a_repeat",
+  "started_utc": "2026-12-30T18:23:06+00:00",
+  "finished_utc": "2026-12-30T18:23:11+00:00",
+  "run_by": "WilliamAsare",
+  "git_commit": "9cd4328081c576c1551a3c5922832d5c0e8557ef",
+  "git_clean": true,
+  "expected": "A used key can't be used again after the table is cleared or a saved response is changed.",
+  "actual": [
+    "After the table was cleared, and after a saved response was changed, the repeat was refused both times."
+  ],
+  "result": "PASS",
+  "lists": [],
+  "output": "After the table was cleared, and after a saved response was changed, the repeat was refused both times.\n",
+  "raw": "test_cleared_or_changed_keys_do_not_allow_a_repeat.raw.json"
+}

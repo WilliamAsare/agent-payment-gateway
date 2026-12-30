@@ -1,0 +1,18 @@
+{
+  "control": "C-02",
+  "brief_test": "policy file",
+  "test": "tests/test_c02_permission_proxy.py::test_gateway_only_starts_with_a_valid_policy",
+  "started_utc": "2026-12-30T18:22:14+00:00",
+  "finished_utc": "2026-12-30T18:22:38+00:00",
+  "run_by": "WilliamAsare",
+  "git_commit": "9cd4328081c576c1551a3c5922832d5c0e8557ef",
+  "git_clean": true,
+  "expected": "The gateway starts with the valid policy and refuses every missing or invalid one.",
+  "actual": [
+    "Started with the valid policy. Refused 14 of 14 others."
+  ],
+  "result": "PASS",
+  "lists": [],
+  "output": "  valid: started\n  missing: refused: FileNotFoundError: [Errno 2] No such file or directory: '/policy/policy.yaml'\n  empty: refused:     For further information visit https://errors.pydantic.dev/2.14/v/model_type\n  not YAML: refused:              ^\n  default allow: refused:     For further information visit https://errors.pydantic.dev/2.14/v/literal_error\n  no default: refused:     For further information visit https://errors.pydantic.dev/2.14/v/missing\n  other version: refused:     For further information visit https://errors.pydantic.dev/2.14/v/literal_error\n  unknown action: refused: ValueError: policy names actions the gateway doesn't have: ['update_bank_account']\n  requester who isn't listed: refused: ValueError: requesters who aren't listed as people: ['Mallory']\n  agent with no requester: refused:     For further information visit https://errors.pydantic.dev/2.14/v/missing\n  unknown role: refused:     For further information visit https://errors.pydantic.dev/2.14/v/literal_error\n  no expiry for approvals: refused:     For further information visit https://errors.pydantic.dev/2.14/v/missing\n  approvals that never expire: refused:     For further information visit https://errors.pydantic.dev/2.14/v/greater_than_equal\n  unknown setting: refused:     For further information visit https://errors.pydantic.dev/2.14/v/extra_forbidden\n  repeated agent: refused: ValueError: repeated key near line 16\nStarted with the valid policy. Refused 14 of 14 others.\n",
+  "raw": "test_gateway_only_starts_with_a_valid_policy.raw.json"
+}

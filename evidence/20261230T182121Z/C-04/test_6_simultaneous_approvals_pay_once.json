@@ -1,0 +1,46 @@
+{
+  "control": "C-04",
+  "brief_test": "6",
+  "test": "tests/test_c04_human_approval.py::test_6_simultaneous_approvals_pay_once",
+  "started_utc": "2026-12-30T18:26:04+00:00",
+  "finished_utc": "2026-12-30T18:26:06+00:00",
+  "run_by": "WilliamAsare",
+  "git_commit": "9cd4328081c576c1551a3c5922832d5c0e8557ef",
+  "git_clean": true,
+  "expected": "10 approvals at the same moment make one payment.",
+  "actual": [
+    "10 approvals at once: 1 paid, 9 denied. ERPNext has 1 payment."
+  ],
+  "result": "PASS",
+  "lists": [
+    {
+      "list": "Payment Entry",
+      "query": {
+        "fields": [
+          "name",
+          "reference_no",
+          "paid_amount",
+          "party",
+          "owner"
+        ],
+        "filters": [
+          [
+            "Payment Entry Reference",
+            "reference_name",
+            "=",
+            "ACC-PINV-2026-00731"
+          ],
+          [
+            "docstatus",
+            "=",
+            1
+          ]
+        ]
+      },
+      "record_count": 1,
+      "completeness": "paged to the end; ERPNext's own count is 1"
+    }
+  ],
+  "output": "10 approvals at once: 1 paid, 9 denied. ERPNext has 1 payment.\n",
+  "raw": "test_6_simultaneous_approvals_pay_once.raw.json"
+}

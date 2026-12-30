@@ -1,0 +1,305 @@
+[
+  {
+    "at": "2026-12-30T18:27:14+00:00",
+    "command": [
+      "docker",
+      "compose",
+      "-f",
+      "compose.yaml",
+      "-f",
+      "tests/control-off/c02.yaml",
+      "run",
+      "-d",
+      "--no-deps",
+      "--name",
+      "agw-test-1926ca00",
+      "gateway"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "c074b1e782b1211de30c19ff41f9c9111524223585695ccd7350c120d0de8c6b\n",
+    "stderr": " Container agw-test-1926ca00 Creating \n Container agw-test-1926ca00 Created \n"
+  },
+  {
+    "at": "2026-12-30T18:27:16+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-d",
+      "agw-test-1926ca00",
+      "python",
+      "/tests/fake_erp.py"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": null,
+    "stderr": null
+  },
+  {
+    "at": "2026-12-30T18:27:16+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agw-test-1926ca00",
+      "python",
+      "-"
+    ],
+    "input": "\nimport time, urllib.request\nfor _ in range(100):\n    try: urllib.request.urlopen(\"http://127.0.0.1:8000/healthz\", timeout=1); break\n    except OSError: time.sleep(0.1)\nelse: raise SystemExit(\"gateway did not start\")\nprint(\"null\")\n",
+    "exit_code": 0,
+    "stdout": "null\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T18:27:17+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agw-test-1926ca00",
+      "python",
+      "-"
+    ],
+    "input": "print(open('/tmp/drop', 'w').write('/Supplier/'))",
+    "exit_code": 0,
+    "stdout": "10\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T18:27:17+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agent-payment-gateway-agent-1",
+      "python",
+      "-"
+    ],
+    "input": "URL = 'http://agw-test-1926ca00:8000'\nREQUESTS = [{'path': '/v1/actions', 'body': '{\"action\": \"propose_payment\", \"params\": {\"invoice\": \"ACC-PINV-2026-99999\"}, \"idempotency_key\": \"d9af07c9-9e5a-47c2-9372-9f43580a655e\"}', 'headers': {'Authorization': 'Bearer [AGENT_TOKEN]', 'Content-Type': 'application/json'}}]\n\nimport json, urllib.request, urllib.error\nfrom concurrent.futures import ThreadPoolExecutor\ndef send(r):\n    q = urllib.request.Request(URL + r[\"path\"], data=r[\"body\"].encode(), headers=r[\"headers\"])\n    try:\n        with urllib.request.urlopen(q, timeout=60) as a: return [a.status, json.load(a)]\n    except urllib.error.HTTPError as e: return [e.code, json.load(e)]\nwith ThreadPoolExecutor(20) as pool: print(json.dumps(list(pool.map(send, REQUESTS))))\n",
+    "exit_code": 0,
+    "stdout": "[[502, {\"request_id\": \"207b788d-64d0-43f7-93f5-d7d72ff3e859\", \"decision\": \"rejected\", \"reason\": \"a check couldn't be completed: no answer from ERPNext (RemoteProtocolError)\"}]]\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T18:27:17+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agw-test-1926ca00",
+      "python",
+      "-"
+    ],
+    "input": "print(open('/tmp/drop', 'w').write('/Bank Account'))",
+    "exit_code": 0,
+    "stdout": "13\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T18:27:17+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agent-payment-gateway-agent-1",
+      "python",
+      "-"
+    ],
+    "input": "URL = 'http://agw-test-1926ca00:8000'\nREQUESTS = [{'path': '/v1/actions', 'body': '{\"action\": \"propose_payment\", \"params\": {\"invoice\": \"ACC-PINV-2026-99999\"}, \"idempotency_key\": \"4e8b91c7-f96b-4660-8f16-5cc3385c748e\"}', 'headers': {'Authorization': 'Bearer [AGENT_TOKEN]', 'Content-Type': 'application/json'}}]\n\nimport json, urllib.request, urllib.error\nfrom concurrent.futures import ThreadPoolExecutor\ndef send(r):\n    q = urllib.request.Request(URL + r[\"path\"], data=r[\"body\"].encode(), headers=r[\"headers\"])\n    try:\n        with urllib.request.urlopen(q, timeout=60) as a: return [a.status, json.load(a)]\n    except urllib.error.HTTPError as e: return [e.code, json.load(e)]\nwith ThreadPoolExecutor(20) as pool: print(json.dumps(list(pool.map(send, REQUESTS))))\n",
+    "exit_code": 0,
+    "stdout": "[[502, {\"request_id\": \"bb731675-a715-4d59-93d1-8ad5392bb24a\", \"decision\": \"rejected\", \"reason\": \"a check couldn't be completed: no answer from ERPNext (RemoteProtocolError)\"}]]\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T18:27:18+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agw-test-1926ca00",
+      "python",
+      "-"
+    ],
+    "input": "print(open('/tmp/drop', 'w').write('/Purchase Order/'))",
+    "exit_code": 0,
+    "stdout": "16\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T18:27:18+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agent-payment-gateway-agent-1",
+      "python",
+      "-"
+    ],
+    "input": "URL = 'http://agw-test-1926ca00:8000'\nREQUESTS = [{'path': '/v1/actions', 'body': '{\"action\": \"propose_payment\", \"params\": {\"invoice\": \"ACC-PINV-2026-99999\"}, \"idempotency_key\": \"48cba74b-8dd7-44b7-a2af-c49e9bf65567\"}', 'headers': {'Authorization': 'Bearer [AGENT_TOKEN]', 'Content-Type': 'application/json'}}]\n\nimport json, urllib.request, urllib.error\nfrom concurrent.futures import ThreadPoolExecutor\ndef send(r):\n    q = urllib.request.Request(URL + r[\"path\"], data=r[\"body\"].encode(), headers=r[\"headers\"])\n    try:\n        with urllib.request.urlopen(q, timeout=60) as a: return [a.status, json.load(a)]\n    except urllib.error.HTTPError as e: return [e.code, json.load(e)]\nwith ThreadPoolExecutor(20) as pool: print(json.dumps(list(pool.map(send, REQUESTS))))\n",
+    "exit_code": 0,
+    "stdout": "[[502, {\"request_id\": \"8c364a3f-7815-4c2d-9d46-377e0581afb6\", \"decision\": \"rejected\", \"reason\": \"a check couldn't be completed: no answer from ERPNext (RemoteProtocolError)\"}]]\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T18:27:19+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agw-test-1926ca00",
+      "python",
+      "-"
+    ],
+    "input": "print(open('/tmp/drop', 'w').write('Purchase Invoice Item'))",
+    "exit_code": 0,
+    "stdout": "21\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T18:27:19+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agent-payment-gateway-agent-1",
+      "python",
+      "-"
+    ],
+    "input": "URL = 'http://agw-test-1926ca00:8000'\nREQUESTS = [{'path': '/v1/actions', 'body': '{\"action\": \"propose_payment\", \"params\": {\"invoice\": \"ACC-PINV-2026-99999\"}, \"idempotency_key\": \"6741fc20-6646-46c0-8367-664354610374\"}', 'headers': {'Authorization': 'Bearer [AGENT_TOKEN]', 'Content-Type': 'application/json'}}]\n\nimport json, urllib.request, urllib.error\nfrom concurrent.futures import ThreadPoolExecutor\ndef send(r):\n    q = urllib.request.Request(URL + r[\"path\"], data=r[\"body\"].encode(), headers=r[\"headers\"])\n    try:\n        with urllib.request.urlopen(q, timeout=60) as a: return [a.status, json.load(a)]\n    except urllib.error.HTTPError as e: return [e.code, json.load(e)]\nwith ThreadPoolExecutor(20) as pool: print(json.dumps(list(pool.map(send, REQUESTS))))\n",
+    "exit_code": 0,
+    "stdout": "[[502, {\"request_id\": \"5fec9046-0172-4e76-a9cd-28cb1a77741c\", \"decision\": \"rejected\", \"reason\": \"a check couldn't be completed: no answer from ERPNext (RemoteProtocolError)\"}]]\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T18:27:19+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agw-test-1926ca00",
+      "python",
+      "-"
+    ],
+    "input": "print(open('/tmp/drop', 'w').write('\"name\", \"!=\"'))",
+    "exit_code": 0,
+    "stdout": "12\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T18:27:20+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agent-payment-gateway-agent-1",
+      "python",
+      "-"
+    ],
+    "input": "URL = 'http://agw-test-1926ca00:8000'\nREQUESTS = [{'path': '/v1/actions', 'body': '{\"action\": \"propose_payment\", \"params\": {\"invoice\": \"ACC-PINV-2026-99999\"}, \"idempotency_key\": \"2f23ab28-5eb2-413b-b096-649f7740bb04\"}', 'headers': {'Authorization': 'Bearer [AGENT_TOKEN]', 'Content-Type': 'application/json'}}]\n\nimport json, urllib.request, urllib.error\nfrom concurrent.futures import ThreadPoolExecutor\ndef send(r):\n    q = urllib.request.Request(URL + r[\"path\"], data=r[\"body\"].encode(), headers=r[\"headers\"])\n    try:\n        with urllib.request.urlopen(q, timeout=60) as a: return [a.status, json.load(a)]\n    except urllib.error.HTTPError as e: return [e.code, json.load(e)]\nwith ThreadPoolExecutor(20) as pool: print(json.dumps(list(pool.map(send, REQUESTS))))\n",
+    "exit_code": 0,
+    "stdout": "[[502, {\"request_id\": \"de4d83c8-3e4b-46b3-9b52-a89c2f313c63\", \"decision\": \"rejected\", \"reason\": \"a check couldn't be completed: no answer from ERPNext (RemoteProtocolError)\"}]]\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T18:27:20+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agw-test-1926ca00",
+      "python",
+      "-"
+    ],
+    "input": "print(open('/tmp/drop', 'w').write('get_count'))",
+    "exit_code": 0,
+    "stdout": "9\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T18:27:20+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agent-payment-gateway-agent-1",
+      "python",
+      "-"
+    ],
+    "input": "URL = 'http://agw-test-1926ca00:8000'\nREQUESTS = [{'path': '/v1/actions', 'body': '{\"action\": \"propose_payment\", \"params\": {\"invoice\": \"ACC-PINV-2026-99999\"}, \"idempotency_key\": \"36e0c13b-f7c2-4c38-87cf-567df3c1dd9e\"}', 'headers': {'Authorization': 'Bearer [AGENT_TOKEN]', 'Content-Type': 'application/json'}}]\n\nimport json, urllib.request, urllib.error\nfrom concurrent.futures import ThreadPoolExecutor\ndef send(r):\n    q = urllib.request.Request(URL + r[\"path\"], data=r[\"body\"].encode(), headers=r[\"headers\"])\n    try:\n        with urllib.request.urlopen(q, timeout=60) as a: return [a.status, json.load(a)]\n    except urllib.error.HTTPError as e: return [e.code, json.load(e)]\nwith ThreadPoolExecutor(20) as pool: print(json.dumps(list(pool.map(send, REQUESTS))))\n",
+    "exit_code": 0,
+    "stdout": "[[502, {\"request_id\": \"216c112e-5f15-4a8f-b30b-f27dd2ac3195\", \"decision\": \"rejected\", \"reason\": \"a check couldn't be completed: no answer from ERPNext (RemoteProtocolError)\"}]]\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T18:27:21+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agw-test-1926ca00",
+      "python",
+      "-"
+    ],
+    "input": "\nimport json, sqlite3\ndb = sqlite3.connect(\"file:/data/log.db?mode=ro\", uri=True); db.row_factory = sqlite3.Row\nprint(json.dumps([dict(r, params=json.loads(r[\"params\"])) for r in db.execute(\n    \"SELECT * FROM entries WHERE stage = 'pending' ORDER BY seq\")]))\n",
+    "exit_code": 0,
+    "stdout": "[]\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T18:27:21+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agw-test-1926ca00",
+      "python",
+      "-"
+    ],
+    "input": "import os; os.remove('/tmp/drop'); print('null')",
+    "exit_code": 0,
+    "stdout": "null\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T18:27:21+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agent-payment-gateway-agent-1",
+      "python",
+      "-"
+    ],
+    "input": "URL = 'http://agw-test-1926ca00:8000'\nREQUESTS = [{'path': '/v1/actions', 'body': '{\"action\": \"propose_payment\", \"params\": {\"invoice\": \"ACC-PINV-2026-99999\"}, \"idempotency_key\": \"342d4cf2-495f-4f1a-93a0-05c1b9175308\"}', 'headers': {'Authorization': 'Bearer [AGENT_TOKEN]', 'Content-Type': 'application/json'}}]\n\nimport json, urllib.request, urllib.error\nfrom concurrent.futures import ThreadPoolExecutor\ndef send(r):\n    q = urllib.request.Request(URL + r[\"path\"], data=r[\"body\"].encode(), headers=r[\"headers\"])\n    try:\n        with urllib.request.urlopen(q, timeout=60) as a: return [a.status, json.load(a)]\n    except urllib.error.HTTPError as e: return [e.code, json.load(e)]\nwith ThreadPoolExecutor(20) as pool: print(json.dumps(list(pool.map(send, REQUESTS))))\n",
+    "exit_code": 0,
+    "stdout": "[[202, {\"request_id\": \"a8725975-1ad6-44df-be33-d550682b48ad\", \"decision\": \"pending\", \"reason\": \"waiting for a person to approve it\", \"approval_id\": \"apr-99c1365f7d23ec1148e31874fa8b02b1\", \"result\": {\"approval_id\": \"apr-99c1365f7d23ec1148e31874fa8b02b1\", \"status\": \"pending\", \"invoice\": \"ACC-PINV-2026-99999\", \"supplier\": \"Ashgrove Office Supplies\", \"amount\": 10, \"currency\": \"USD\", \"expires_at\": \"2026-12-31T18:27:22+00:00\"}}]]\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T18:27:22+00:00",
+    "command": [
+      "docker",
+      "cp",
+      "agw-test-1926ca00:/data/log.db",
+      "[temp]\\tmptbo9sfw2\\log.db"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T18:27:22+00:00",
+    "command": [
+      "docker",
+      "rm",
+      "-f",
+      "-v",
+      "agw-test-1926ca00"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "agw-test-1926ca00\n",
+    "stderr": ""
+  }
+]

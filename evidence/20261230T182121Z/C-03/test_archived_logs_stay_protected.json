@@ -1,0 +1,18 @@
+{
+  "control": "C-03",
+  "brief_test": "archive",
+  "test": "tests/test_c03_tamper_evident_log.py::test_archived_logs_stay_protected",
+  "started_utc": "2026-12-30T18:23:11+00:00",
+  "finished_utc": "2026-12-30T18:23:17+00:00",
+  "run_by": "WilliamAsare",
+  "git_commit": "9cd4328081c576c1551a3c5922832d5c0e8557ef",
+  "git_clean": true,
+  "expected": "Editing, swapping or deleting an archived log is detected.",
+  "actual": [
+    "3 of 3 changes detected: edit an archived entry, swap the archived log, delete the archive."
+  ],
+  "result": "PASS",
+  "lists": [],
+  "output": "\n[untouched]\nEntries: 6. Anchors: 1, the latest at entry 6.\nHash chain: ok\nAnchors: ok\nSaved request keys: ok, 0\nRESULT: INTACT. Entries not anchored yet: 0\n\nArchived log 1:\nEntries: 6. Anchors: 1, the latest at entry 6.\nHash chain: ok\nAnchors: ok\nSaved request keys: ok, 0\nRESULT: INTACT. Entries not anchored yet: 0\n\n[edit an archived entry]\nEntries: 6. Anchors: 1, the latest at entry 6.\nHash chain: ok\nAnchors: ok\nSaved request keys: ok, 0\nRESULT: INTACT. Entries not anchored yet: 0\n\nArchived log 1:\nEntries: 6. Anchors: 1, the latest at entry 6.\nHash chain: FAILED at entry 3: its content doesn't match its hash\nAnchors: ok\nSaved request keys: ok, 0\nRESULT: TAMPERED. First bad entry: 3\n\n[swap the archived log]\nEntries: 6. Anchors: 1, the latest at entry 6.\nHash chain: ok\nAnchors: ok\nSaved request keys: ok, 0\nRESULT: INTACT. Entries not anchored yet: 0\n\nArchived log 1:\nEntries: 5. Anchors: 1, the latest at entry 5.\nHash chain: ok\nAnchors: ok\nSaved request keys: ok, 0\nRESULT: INTACT. Entries not anchored yet: 0\nRESULT: TAMPERED. It doesn't end where the next log says it does\n\n[delete the archive]\nEntries: 6. Anchors: 1, the latest at entry 6.\nHash chain: ok\nAnchors: ok\nSaved request keys: ok, 0\nRESULT: INTACT. Entries not anchored yet: 0\nRESULT: TAMPERED. The archived logs don't match the one the log names\n3 of 3 changes detected: edit an archived entry, swap the archived log, delete the archive.\n",
+  "raw": "test_archived_logs_stay_protected.raw.json"
+}

@@ -1,0 +1,18 @@
+{
+  "control": "C-01",
+  "brief_test": "2",
+  "test": "tests/test_c01_no_direct_access.py::test_2_agent_network_gives_no_address_to_the_host",
+  "started_utc": "2026-12-30T18:21:30+00:00",
+  "finished_utc": "2026-12-30T18:21:31+00:00",
+  "run_by": "WilliamAsare",
+  "git_commit": "9cd4328081c576c1551a3c5922832d5c0e8557ef",
+  "git_clean": true,
+  "expected": "The host computer has no address on the internal networks. Only the gateway container answers the agent.",
+  "actual": [
+    "As expected: every check held."
+  ],
+  "result": "PASS",
+  "lists": [],
+  "output": "\nFrom agent:\n  host.docker.internal:8080  gaierror: [Errno -3] Temporary failure in name resolution\n  gateway.docker.internal:8080  gaierror: [Errno -3] Temporary failure in name resolution\n  ui-proxy:8080  gaierror: [Errno -3] Temporary failure in name resolution\n  172.23.0.9:8080  OSError: [Errno 101] Network is unreachable\n  172.26.0.2:8080  OSError: [Errno 101] Network is unreachable\n  172.24.0.1:8080  ConnectionRefusedError: [Errno 111] Connection refused\n  172.23.0.1:8080  OSError: [Errno 101] Network is unreachable\n  172.25.0.1:8080  OSError: [Errno 101] Network is unreachable\n  172.26.0.1:8080  OSError: [Errno 101] Network is unreachable\n  192.168.65.254:8080  OSError: [Errno 101] Network is unreachable\n",
+  "raw": "test_2_agent_network_gives_no_address_to_the_host.raw.json"
+}

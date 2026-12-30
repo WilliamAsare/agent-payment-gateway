@@ -1,0 +1,25 @@
+{
+  "control": "C-04",
+  "brief_test": "proposal",
+  "test": "tests/test_c04_human_approval.py::test_one_pending_payment_per_invoice",
+  "started_utc": "2026-12-30T18:23:53+00:00",
+  "finished_utc": "2026-12-30T18:23:55+00:00",
+  "run_by": "WilliamAsare",
+  "git_commit": "9cd4328081c576c1551a3c5922832d5c0e8557ef",
+  "git_clean": true,
+  "expected": "A second proposal for an invoice is refused while the first is waiting, even when 10 arrive at once.",
+  "actual": [
+    "10 proposals at once: 1 pending, 9 refused."
+  ],
+  "result": "PASS",
+  "lists": [
+    {
+      "list": "Pending payments for the invoice",
+      "query": "log entries with stage 'pending'",
+      "record_count": 1,
+      "completeness": "all 10 requests are accounted for: 1 accepted, 9 refused"
+    }
+  ],
+  "output": "10 proposals at once: 1 pending, 9 refused.\n",
+  "raw": "test_one_pending_payment_per_invoice.raw.json"
+}

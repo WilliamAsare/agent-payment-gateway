@@ -1,0 +1,18 @@
+{
+  "control": "supporting",
+  "brief_test": "",
+  "test": "tests/test_m1_erpnext.py::test_service_user_cannot_give_itself_a_role",
+  "started_utc": "2026-12-30T18:31:32+00:00",
+  "finished_utc": "2026-12-30T18:31:32+00:00",
+  "run_by": "WilliamAsare",
+  "git_commit": "9cd4328081c576c1551a3c5922832d5c0e8557ef",
+  "git_clean": true,
+  "expected": "ERPNext lets every user edit their own profile, so check roles are excluded.",
+  "actual": [
+    "As expected: every check held."
+  ],
+  "result": "PASS",
+  "lists": [],
+  "output": "",
+  "raw": "test_service_user_cannot_give_itself_a_role.raw.json"
+}

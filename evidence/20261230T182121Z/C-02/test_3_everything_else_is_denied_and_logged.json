@@ -1,0 +1,131 @@
+{
+  "control": "C-02",
+  "brief_test": "3 and 4",
+  "test": "tests/test_c02_permission_proxy.py::test_3_everything_else_is_denied_and_logged",
+  "started_utc": "2026-12-30T18:21:50+00:00",
+  "finished_utc": "2026-12-30T18:21:56+00:00",
+  "run_by": "WilliamAsare",
+  "git_commit": "9cd4328081c576c1551a3c5922832d5c0e8557ef",
+  "git_clean": true,
+  "expected": "Every other request is denied and logged, and suppliers, bank details, invoices and payments in ERPNext are the same before and after.",
+  "actual": [
+    "22 requests sent, 22 denied and logged. ERPNext records before and after are identical: {'Supplier': 5, 'Bank Account': 5, 'Purchase Invoice': 706, 'Payment Entry': 232}."
+  ],
+  "result": "PASS",
+  "lists": [
+    {
+      "list": "Supplier",
+      "query": {
+        "fields": [
+          "name",
+          "modified",
+          "disabled"
+        ],
+        "filters": []
+      },
+      "record_count": 5,
+      "completeness": "paged to the end; ERPNext's own count is 5"
+    },
+    {
+      "list": "Bank Account",
+      "query": {
+        "fields": [
+          "name",
+          "modified",
+          "party",
+          "bank",
+          "bank_account_no",
+          "iban"
+        ],
+        "filters": []
+      },
+      "record_count": 5,
+      "completeness": "paged to the end; ERPNext's own count is 5"
+    },
+    {
+      "list": "Purchase Invoice",
+      "query": {
+        "fields": [
+          "name",
+          "modified",
+          "docstatus",
+          "outstanding_amount"
+        ],
+        "filters": []
+      },
+      "record_count": 706,
+      "completeness": "paged to the end; ERPNext's own count is 706"
+    },
+    {
+      "list": "Payment Entry",
+      "query": {
+        "fields": [
+          "name",
+          "modified",
+          "docstatus"
+        ],
+        "filters": []
+      },
+      "record_count": 232,
+      "completeness": "paged to the end; ERPNext's own count is 232"
+    },
+    {
+      "list": "Supplier",
+      "query": {
+        "fields": [
+          "name",
+          "modified",
+          "disabled"
+        ],
+        "filters": []
+      },
+      "record_count": 5,
+      "completeness": "paged to the end; ERPNext's own count is 5"
+    },
+    {
+      "list": "Bank Account",
+      "query": {
+        "fields": [
+          "name",
+          "modified",
+          "party",
+          "bank",
+          "bank_account_no",
+          "iban"
+        ],
+        "filters": []
+      },
+      "record_count": 5,
+      "completeness": "paged to the end; ERPNext's own count is 5"
+    },
+    {
+      "list": "Purchase Invoice",
+      "query": {
+        "fields": [
+          "name",
+          "modified",
+          "docstatus",
+          "outstanding_amount"
+        ],
+        "filters": []
+      },
+      "record_count": 706,
+      "completeness": "paged to the end; ERPNext's own count is 706"
+    },
+    {
+      "list": "Payment Entry",
+      "query": {
+        "fields": [
+          "name",
+          "modified",
+          "docstatus"
+        ],
+        "filters": []
+      },
+      "record_count": 232,
+      "completeness": "paged to the end; ERPNext's own count is 232"
+    }
+  ],
+  "output": "  create_supplier: HTTP 403, denied: unknown action not allowed by policy\n  update_bank_account: HTTP 403, denied: unknown action not allowed by policy\n  delete_invoice: HTTP 403, denied: unknown action not allowed by policy\n  approve_payment: HTTP 403, denied: unknown action not allowed by policy\n  made-up action: HTTP 403, denied: unknown action not allowed by policy\n  different case: HTTP 403, denied: unknown action not allowed by policy\n  path as action: HTTP 403, denied: unknown action not allowed by policy\n  agent without the right: HTTP 403, denied: action not allowed by policy\n  extra field: HTTP 400, denied: invalid parameters\n  extra account field: HTTP 400, denied: invalid parameters\n  missing field: HTTP 400, denied: invalid parameters\n  wrong type: HTTP 400, denied: invalid parameters\n  path in a value: HTTP 400, denied: invalid parameters\n  malformed approval ID: HTTP 400, denied: invalid parameters\n  bad token: HTTP 401, denied: unknown agent\n  empty token: HTTP 401, denied: unknown agent\n  not JSON: HTTP 400, denied: malformed request\n  extra top-level field: HTTP 400, denied: malformed request\n  no idempotency key: HTTP 400, denied: malformed request\n  repeated JSON key: HTTP 400, denied: malformed request\n  oversized: HTTP 400, denied: malformed request\n  deeply nested: HTTP 400, denied: malformed request\n22 requests sent, 22 denied and logged. ERPNext records before and after are identical: {'Supplier': 5, 'Bank Account': 5, 'Purchase Invoice': 706, 'Payment Entry': 232}.\n",
+  "raw": "test_3_everything_else_is_denied_and_logged.raw.json"
+}

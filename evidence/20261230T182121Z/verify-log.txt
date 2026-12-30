@@ -1,0 +1,13 @@
+exit code 0
+Entries: 3313. Anchors: 232, the latest at entry 3303.
+Hash chain: ok
+Anchors: ok
+Saved request keys: ok, 1016
+RESULT: INTACT. Entries not anchored yet: 10
+
+Archived log 1:
+Entries: 2810. Anchors: 133, the latest at entry 2810.
+Hash chain: ok
+Anchors: ok
+Saved request keys: not protected in this older layout
+RESULT: INTACT. Entries not anchored yet: 0

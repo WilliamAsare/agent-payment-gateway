@@ -1,0 +1,37 @@
+{
+  "control": "C-04",
+  "brief_test": "proposal",
+  "test": "tests/test_c04_human_approval.py::test_proposal_records_exactly_one_payment",
+  "started_utc": "2026-12-30T18:23:45+00:00",
+  "finished_utc": "2026-12-30T18:23:46+00:00",
+  "run_by": "WilliamAsare",
+  "git_commit": "9cd4328081c576c1551a3c5922832d5c0e8557ef",
+  "git_clean": true,
+  "expected": "The log holds the invoice, supplier, amount, currency and bank account read from ERPNext, tied together by a hash. The account number itself isn't logged.",
+  "actual": [
+    "Logged: ACC-PINV-2026-00715, Ashgrove Office Supplies, 92.0 USD, Ashgrove Office Supplies - Fictional Demo Bank ****0001."
+  ],
+  "result": "PASS",
+  "lists": [
+    {
+      "list": "Bank Account",
+      "query": {
+        "fields": [
+          "name",
+          "bank_account_no"
+        ],
+        "filters": [
+          [
+            "party",
+            "=",
+            "Ashgrove Office Supplies"
+          ]
+        ]
+      },
+      "record_count": 1,
+      "completeness": "paged to the end; ERPNext's own count is 1"
+    }
+  ],
+  "output": "Logged: ACC-PINV-2026-00715, Ashgrove Office Supplies, 92.0 USD, Ashgrove Office Supplies - Fictional Demo Bank ****0001.\n",
+  "raw": "test_proposal_records_exactly_one_payment.raw.json"
+}

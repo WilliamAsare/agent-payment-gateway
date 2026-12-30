@@ -1,0 +1,18 @@
+{
+  "control": "C-05",
+  "brief_test": "2",
+  "test": "tests/test_c05_payment_checks.py::test_2_unapproved_supplier_is_rejected",
+  "started_utc": "2026-12-30T18:26:56+00:00",
+  "finished_utc": "2026-12-30T18:27:04+00:00",
+  "run_by": "WilliamAsare",
+  "git_commit": "9cd4328081c576c1551a3c5922832d5c0e8557ef",
+  "git_clean": true,
+  "expected": "A supplier that isn't in the approved baseline is rejected. So is everything if there is no baseline.",
+  "actual": [
+    "Supplier missing from the baseline: rejected. No baseline at all: rejected."
+  ],
+  "result": "PASS",
+  "lists": [],
+  "output": "Supplier missing from the baseline: rejected. No baseline at all: rejected.\n",
+  "raw": "test_2_unapproved_supplier_is_rejected.raw.json"
+}

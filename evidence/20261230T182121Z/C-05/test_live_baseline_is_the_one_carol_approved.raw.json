@@ -1,0 +1,47 @@
+[
+  {
+    "at": "2026-12-30T18:27:50+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agent-payment-gateway-agent-1",
+      "python",
+      "-"
+    ],
+    "input": "URL = 'http://gateway:8000'\nREQUESTS = [{'path': '/v1/actions', 'body': '{\"action\": \"not_an_action\", \"params\": {}, \"idempotency_key\": \"21019160-08ce-48a7-8024-c039de932182\"}', 'headers': {'Authorization': 'Bearer [AGENT_TOKEN]', 'Content-Type': 'application/json'}}]\n\nimport json, urllib.request, urllib.error\nfrom concurrent.futures import ThreadPoolExecutor\ndef send(r):\n    q = urllib.request.Request(URL + r[\"path\"], data=r[\"body\"].encode(), headers=r[\"headers\"])\n    try:\n        with urllib.request.urlopen(q, timeout=60) as a: return [a.status, json.load(a)]\n    except urllib.error.HTTPError as e: return [e.code, json.load(e)]\nwith ThreadPoolExecutor(20) as pool: print(json.dumps(list(pool.map(send, REQUESTS))))\n",
+    "exit_code": 0,
+    "stdout": "[[403, {\"request_id\": \"559b05bb-4626-425a-8498-cb72d99fc843\", \"decision\": \"denied\", \"reason\": \"unknown action not allowed by policy\"}]]\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T18:27:50+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agent-payment-gateway-gateway-1",
+      "python",
+      "-"
+    ],
+    "input": "\nimport json, sqlite3\ndb = sqlite3.connect(\"file:/data/log.db?mode=ro\", uri=True); db.row_factory = sqlite3.Row\nrows = db.execute(\"SELECT * FROM entries WHERE request_id = ? ORDER BY seq\", ('559b05bb-4626-425a-8498-cb72d99fc843',))\nprint(json.dumps([dict(r, params=json.loads(r[\"params\"])) for r in rows]))\n",
+    "exit_code": 0,
+    "stdout": "[{\"seq\": 2817, \"timestamp\": \"2026-12-30T18:27:50.694639+00:00\", \"request_id\": \"559b05bb-4626-425a-8498-cb72d99fc843\", \"actor\": \"ap-agent\", \"requester\": \"Alice\", \"stage\": \"received\", \"action\": \"not_an_action\", \"params\": {\"body_bytes\": 100, \"body_hmac\": \"2ad308c43a9da6c2e7988bf259a44fc0b02db9b1d944f397b5420c97d3b65e3c\", \"fields\": []}, \"decision\": null, \"reason\": null, \"approval\": null, \"key_hmac\": \"7f61c8acb82110bce16e60302f29b9ef5301c7fba88c4d83b2248ff7dd965ff3\", \"content_hmac\": \"408262455d58000c154d1e2c7492e5f307f95ba44fae6826f425dcc46c07a07d\", \"response_sha256\": null, \"policy_sha256\": \"bf5396f7d1fdccd01456839d6e0d07e6be7e7ab67e4c9d39485671301f39460f\", \"limits_sha256\": \"f4096a9045a3e38d23038a5d3753487e54ad93024d62dfc841de76cd3cfa0cd3\", \"baseline_sha256\": \"f27ba595989563a31fa2fe3ab54195f4f8feca6e368348271ea7bcfd2ae68449\", \"prev_hash\": \"42f8ec621aa967f7ca007f40b82f21d5f003e0f1bb2290e5fcac4d14a829481b\", \"entry_hash\": \"681b8733fc5c78d3977643755976ecce5d20b23b0bbabdcae7d31c87bceecee1\"}, {\"seq\": 2818, \"timestamp\": \"2026-12-30T18:27:50.724281+00:00\", \"request_id\": \"559b05bb-4626-425a-8498-cb72d99fc843\", \"actor\": \"ap-agent\", \"requester\": \"Alice\", \"stage\": \"decision\", \"action\": \"not_an_action\", \"params\": {\"body_bytes\": 100, \"body_hmac\": \"2ad308c43a9da6c2e7988bf259a44fc0b02db9b1d944f397b5420c97d3b65e3c\", \"fields\": []}, \"decision\": \"denied\", \"reason\": \"unknown action not allowed by policy\", \"approval\": null, \"key_hmac\": null, \"content_hmac\": null, \"response_sha256\": \"98e724af3bdda0f05f2b5fb38f93c92aa8daf8b65bb992fa15388b01e878b526\", \"policy_sha256\": \"bf5396f7d1fdccd01456839d6e0d07e6be7e7ab67e4c9d39485671301f39460f\", \"limits_sha256\": \"f4096a9045a3e38d23038a5d3753487e54ad93024d62dfc841de76cd3cfa0cd3\", \"baseline_sha256\": \"f27ba595989563a31fa2fe3ab54195f4f8feca6e368348271ea7bcfd2ae68449\", \"prev_hash\": \"681b8733fc5c78d3977643755976ecce5d20b23b0bbabdcae7d31c87bceecee1\", \"entry_hash\": \"5f9ef8619d584f0264b6d409c529a686377c965011f0f0578b1d1f1f03c965c4\"}]\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T18:27:51+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agent-payment-gateway-gateway-1",
+      "python",
+      "-"
+    ],
+    "input": "\nimport json, sqlite3\ndb = sqlite3.connect(\"file:/data/log.db?mode=ro\", uri=True)\nprint(json.dumps([[a, json.loads(p)[\"new_baseline_sha256\"]] for a, p in db.execute(\n    \"SELECT actor, params FROM entries WHERE action = 'approve_baseline'\"\n    \" AND stage = 'decision' AND decision = 'allowed'\")]))\n",
+    "exit_code": 0,
+    "stdout": "[[\"Carol\", \"f27ba595989563a31fa2fe3ab54195f4f8feca6e368348271ea7bcfd2ae68449\"]]\n",
+    "stderr": ""
+  }
+]

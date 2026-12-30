@@ -1,0 +1,48 @@
+[
+  {
+    "at": "2026-12-30T18:31:17+00:00",
+    "command": [
+      "docker",
+      "compose",
+      "--profile",
+      "*",
+      "exec",
+      "-T",
+      "ui-proxy",
+      "wget",
+      "-q",
+      "-T",
+      "10",
+      "-O",
+      "/dev/null",
+      "https://example.com"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T18:31:18+00:00",
+    "command": [
+      "docker",
+      "compose",
+      "--profile",
+      "*",
+      "exec",
+      "-T",
+      "backend",
+      "curl",
+      "-sS",
+      "-m",
+      "10",
+      "-o",
+      "/dev/null",
+      "https://example.com"
+    ],
+    "input": null,
+    "exit_code": 6,
+    "stdout": "",
+    "stderr": "curl: (6) Could not resolve host: example.com\n"
+  }
+]
