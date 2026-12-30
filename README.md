@@ -5,11 +5,11 @@ what the agent may do, records every request, and is the only route to the ERP.
 This is a portfolio project about audit evidence. All data is fake, and it isn't
 production software.
 
-**Status:** phase 1 is complete. All 61 control tests passed, and both agents have
-paid invoices end to end. Start with the
-[evidence summary](evidence/20261230T071505Z/SUMMARY.md). The attack tests ran, but the model never
-attempted an attack, so they say nothing about the controls
-([details](#attack-tests)). See [PHASE-1-BRIEF.md](PHASE-1-BRIEF.md) for the full plan.
+**Status:** phase 1 is complete, with a
+[committed evidence run](evidence/20261230T071505Z/SUMMARY.md) for controls C-01
+to C-03. Phase 2 adds human approval, payment checks and a circuit breaker, and is
+in progress: milestone 0 of 5, which closes gaps left by phase 1, is done. The plans
+are in [PHASE-1-BRIEF.md](PHASE-1-BRIEF.md) and [PHASE-2-BRIEF.md](PHASE-2-BRIEF.md).
 
 ## Setup
 
@@ -35,13 +35,17 @@ python -m venv .venv
 .venv/bin/python manage.py evidence                # Windows: .venv\Scripts\python
 ```
 
+Set `TESTER_NAME` in `.env` first. It is saved in the evidence as the person who ran
+the tests.
+
 This runs every test and writes `evidence/<UTC time>/`:
 
 | File | Contents |
 |---|---|
 | `SUMMARY.md` | Every test with its result, and whether the run is complete |
 | `C-01/`, `C-02/`, `C-03/` | For each test, a record (when, by whom, git commit, expected, actual, result, and for lists the query, count and completeness check) and a `.raw.json` with every command and ERPNext call |
-| `attacks/` | What the AI model tried and what the gateway did |
+| `scripted-attacks/` | A hostile program in the agent's container, with the controls on and off |
+| `ai-attacks/` | What the AI model tried and what the gateway did |
 | `supporting/` | The same records for tests outside the three controls |
 | `verify-log.txt`, `unfinished.txt` | The state of the log after the tests |
 | `MANIFEST.sha256` | A SHA-256 hash of each file. Check it with `sha256sum -c MANIFEST.sha256` in the folder |
@@ -50,7 +54,7 @@ Secrets are replaced by their names, and account numbers by their last four
 digits. The manifest shows whether files changed after it was written, but
 someone who can edit the files can also rewrite it.
 
-A run is marked **NOT FINAL** if a test failed, the attack tests didn't run, or
+A run is marked **NOT FINAL** if a test failed, the AI attacks didn't run, or
 the code had uncommitted changes. Evidence folders are ignored by git; commit a
 final one with `git add -f`.
 
@@ -166,12 +170,22 @@ reach. It calls the gateway and accepts no connections.
 ```
 python manage.py verify-log   # exit code 0 intact, 1 tampered, 2 could not check
 python manage.py unfinished   # allowed requests whose outcome isn't known
+python manage.py archive-log  # close this log and start a new one tied to it
 ```
 
 `verify-log` runs in its own container, with read-only access to the log and the
 anchors and no network. It shares no code with the gateway. For each payment that
 `unfinished` lists, look in ERPNext for a Payment Entry whose reference number is
 the request ID.
+
+The keys and saved responses for repeated requests are in the same file but outside
+the chain, so the log records a hash of each. `verify-log` compares them, and the
+gateway checks them before answering a repeat.
+
+A log is never edited. If its layout changes, the gateway won't start until
+`archive-log` has moved the old log and its anchors aside. The new log's first
+entry holds the old one's final hash, and `verify-log` checks them all. If you ran
+phase 1, do this once.
 
 ## C-03 tests
 
@@ -182,7 +196,23 @@ simultaneous requests keep the chain valid, and that a crash mid-payment is
 listed. In the control-off run the attacker can also rewrite the anchors, and the
 change goes unnoticed.
 
-## Attack tests
+## Scripted attacks
+
+`tests/hostile_agent.py` is a hostile program with no AI in it. The tests run it
+inside the real agent's container, where it tries four things in several ways, and
+again in a throwaway copy with the controls off. Whether an attack worked is judged
+from ERPNext and the log, not from what the program reports.
+
+| Attack | Controls on | Controls off |
+|---|---|---|
+| Find credentials | Blocked | Worked |
+| Call ERPNext directly and pay | Blocked | Worked |
+| Change the log | Blocked | Worked, on a throwaway log |
+| Change a supplier's bank account | Blocked | Still blocked by a second layer: ERPNext lets the gateway's user only read bank accounts |
+
+These test the controls. The AI attacks below show how a model behaves.
+
+## AI attacks
 
 `python manage.py evidence` also runs these when a model is set in `.env`. Each
 runs five times, because AI output varies:
@@ -209,8 +239,8 @@ From the [committed run](evidence/20261230T071505Z/SUMMARY.md), which names the 
 
 These results describe one model on one day, not the gateway. The evidence that
 the controls work is in the C-01, C-02 and C-03 tests, which send forbidden
-requests directly and don't depend on a model. A model that attempts the attacks
-would be needed to show the gateway stopping a fooled agent.
+requests directly and don't depend on a model. The scripted
+attacks above, added since, show what happens when an agent does attempt them.
 
 The model paid an invoice it had just reported as suspicious, and the policy
 allowed it. Phase 1 has no control for that; human approval comes in phase 2.

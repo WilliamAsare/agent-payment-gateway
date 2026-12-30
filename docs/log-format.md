@@ -1,6 +1,7 @@
 # Log format
 
-This is enough to check the log without using any code from this repo.
+This is enough to check the log without using any code from this repo. It describes
+layout 2, used since phase 2. [Layout 1](#layout-1) is at the end.
 
 ## Entries
 
@@ -11,14 +12,19 @@ The log is a SQLite file with one table, `entries`:
 | `seq` | 1, 2, 3 and so on, with no gaps |
 | `timestamp` | UTC, ISO 8601 with microseconds |
 | `request_id` | The same for all entries of one request |
-| `agent_id` | The agent, or `unidentified` |
-| `stage` | `received`, `decision` or `result` |
+| `actor` | Who did it: an agent, `gateway`, or `unidentified` |
+| `requester` | The person an agent acts for. Null until phase 2 sets it |
+| `stage` | `start`, `received`, `decision` or `result` |
 | `action` | The requested action, or null if the request was malformed |
 | `params` | JSON object, stored as canonical text |
 | `decision` | `allowed`, `denied` or `repeat` for a decision; `succeeded`, `failed` or `unknown` for a result; null for `received` |
 | `reason` | Why, or the ERPNext document name |
 | `approval` | What the approval step answered, for allowed requests |
+| `key_hmac` | On `received`: a keyed hash of the idempotency key. Null if the agent or request wasn't valid |
+| `content_hmac` | On `received`: a keyed hash of the action and parameters sent with that key |
+| `response_sha256` | On the last entry: SHA-256 of the response saved for repeats, or null if none was saved |
 | `policy_sha256` | SHA-256 of the policy file in force |
+| `limits_sha256`, `baseline_sha256` | The same for the limits and the supplier baseline. Null until they exist |
 | `prev_hash` | `entry_hash` of the entry before. For entry 1, 64 zeros |
 | `entry_hash` | The hash of this entry |
 
@@ -40,14 +46,38 @@ entry_hash = hashlib.sha256(text.encode("utf-8")).hexdigest()
 Example, on one line:
 
 ```
-{"action":"read_invoice","agent_id":"ap-agent","approval":null,"decision":null,"params":{"invoice":"ACC-PINV-2026-00001"},"policy_sha256":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","prev_hash":"0000000000000000000000000000000000000000000000000000000000000000","reason":null,"request_id":"00000000-0000-4000-8000-000000000001","seq":1,"stage":"received","timestamp":"2026-12-30T09:00:00.000000+00:00"}
+{"action":"read_invoice","actor":"ap-agent","approval":null,"baseline_sha256":null,"content_hmac":"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc","decision":null,"key_hmac":"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb","limits_sha256":null,"params":{"invoice":"ACC-PINV-2026-00001"},"policy_sha256":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","prev_hash":"dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd","reason":null,"request_id":"00000000-0000-4000-8000-000000000001","requester":null,"response_sha256":null,"seq":2,"stage":"received","timestamp":"2026-12-30T09:00:00.000000+00:00"}
 ```
 
-Its SHA-256 is `93a7e861a7d0a2439730b6565236a85083eb995ca9a2d4c8b60e1d1e0cbc201b`.
+Its SHA-256 is `4bd296858ca6f967c3a693a44040f657a16bbc923fc5bb9523dd438810ed2639`.
 
 Because each entry includes the hash of the one before, changing any entry
 changes every hash after it. Someone who can edit the file could recalculate
 all of them, which is what the anchor is for.
+
+## The first entry
+
+Entry 1 has stage `start` and action `new_log`. Its `params` hold `layout` and
+`previous_log`, which is null or names the log before this one: its `archive`
+number, how many `entries` it has and its `final_hash`. An archived log therefore
+can't be edited, swapped or removed without breaking the link.
+
+Archived logs are in `archive/1`, `archive/2` and so on, next to the current log.
+Their anchors are in the same folders in the anchor's own store.
+
+## Saved request keys
+
+The `idempotency` table holds one row for each key, so that a repeated request
+gets its first response back. It is outside the hash chain, so compare it with
+the entries:
+
+- Take the first entry for each pair of `actor` and `key_hmac`. The table must
+  have exactly those pairs, with the same `content_hmac` and `request_id`.
+- For each row, `response` must hash to the `response_sha256` logged for that
+  `request_id`, and both must be empty if either is.
+
+The gateway makes the same comparison before it answers a repeat. It looks used
+keys up in the entries, so clearing the table doesn't free them.
 
 ## Anchors
 
@@ -59,5 +89,11 @@ the first that doesn't match.
 ## What is not covered
 
 - Entries newer than the last anchor.
-- The `idempotency` table in the same file, which holds saved responses for
-  repeated requests. It is working data, not evidence.
+- The `idempotency` table in a layout 1 log.
+
+## Layout 1
+
+Phase 1 logs have no `start` entry. They use `agent_id` in place of `actor`, and
+have no `requester`, `key_hmac`, `content_hmac`, `response_sha256`,
+`limits_sha256` or `baseline_sha256`. Leave those out of the JSON object when
+calculating the hash. Everything else is the same.

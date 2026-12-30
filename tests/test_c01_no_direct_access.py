@@ -13,7 +13,7 @@ import pytest
 from conftest import ROOT, compose, docker_json
 
 import manage
-from evidence import actual, check_must_fail, population
+from evidence import PLAIN_SETTINGS, actual, check_must_fail, population
 
 HERE = Path(__file__).parent
 CONTROL_OFF = ["-f", "compose.yaml", "-f", "tests/control-off/c01.yaml"]
@@ -109,8 +109,7 @@ def check_no_secrets(result):
 
 def search_agent(env, **kwargs):
     # Everything in .env except plain settings, so new secrets are always covered.
-    secrets = {n: v for n, v in env.items() if v and n not in
-               ("ERP_UI_PORT", "MODEL_PROVIDER", "MODEL_NAME", "MODEL_BASE_URL")}
+    secrets = {n: v for n, v in env.items() if v and n not in PLAIN_SETTINGS}
     code = f"SECRETS = {secrets!r}\n" + (HERE / "find_secrets.py").read_text(encoding="utf-8")
     return run_python("agent", code, full_access=True, **kwargs)
 

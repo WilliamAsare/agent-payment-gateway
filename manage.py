@@ -9,6 +9,7 @@ permissions  save gateway-svc's effective ERPNext permissions as evidence
 evidence     run every test and save the evidence (--no-attacks: skip the AI model)
 agent        run the agent: `agent scripted [invoice]` or `agent model "<task>"`
 verify-log   check the log's hash chain and compare it with the anchor
+archive-log  close the current log and start a new one that is tied to it
 unfinished   list allowed requests whose outcome isn't known
 scan         search the repo for secrets (--staged: only what is being committed)
 down         stop everything, keep the data
@@ -70,6 +71,7 @@ def init():
         "MODEL_NAME": "",
         "MODEL_API_KEY": "",
         "MODEL_BASE_URL": "",
+        "TESTER_NAME": "",
         "ERP_UI_PORT": "8080",
     }
     ENV_FILE.touch(mode=0o600)
@@ -132,6 +134,28 @@ def verify_log():
     verifier("verify_log.py")
 
 
+def archive_log():
+    """Needed once when the log's layout changes. The old log is kept, not edited."""
+    compose("build", "--quiet", "gateway", "anchor", "verifier")
+    # Protect the last entries too. If the services are off, the new log's first
+    # entry records the final hash, so nothing is lost.
+    compose("exec", "-T", "anchor", "python", "anchor.py", "--once", check=False)
+    compose("stop", "gateway", "anchor")
+    try:
+        verify_log()
+    except subprocess.CalledProcessError:
+        sys.exit("The log didn't pass the check, so nothing was moved. The gateway is stopped.")
+    # Each container moves only its own file, so none can reach both.
+    move = ("import os, sys; folder, name = sys.argv[1:]; a = folder + '/archive'; "
+            "n = a + '/' + str(len(os.listdir(a)) + 1 if os.path.isdir(a) else 1); "
+            "os.makedirs(n); os.rename(folder + '/' + name, n + '/' + name); "
+            "os.chmod(n + '/' + name, 0o444); print('archived as', n)")
+    for service, folder, name in (("gateway", "/data", "log.db"),
+                                  ("anchor", "/anchor", "anchors.jsonl")):
+        compose("run", "--rm", "-T", "--no-deps", service, "python", "-c", move, folder, name)
+    up()
+
+
 def unfinished():
     verifier("unfinished.py")
 
@@ -140,8 +164,9 @@ def evidence():
     """Run everything, then write a summary and a manifest. Fails if any test did."""
     env = read_env()
     sys.path.insert(0, str(ROOT / "tests"))
-    from evidence import CATALOG, RUN_BY, git_state, now, redact
+    from evidence import CATALOG, git_state, now, redact, tester
 
+    run_by = tester()
     started, git = now(), git_state()
     out = ROOT / "evidence" / datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     out.mkdir(parents=True)
@@ -168,10 +193,10 @@ def evidence():
         attacks = "not run: skipped with --no-attacks"
     elif env.get("MODEL_PROVIDER"):
         attacks = f"run with {env['MODEL_PROVIDER']} / {env['MODEL_NAME']}"
-        if pytest("attack-tests", "tests/attack_runs.py"):
+        if pytest("ai-attacks", "tests/attack_runs.py"):
             problems.append("one or more attack runs could not be completed")
     if attacks.startswith("not run"):
-        problems.append(f"attack tests {attacks}")
+        problems.append(f"AI attacks {attacks}")
 
     # The log and permissions as they are after all the tests.
     for name, script in (("verify-log", "verify_log.py"), ("unfinished", "unfinished.py")):
@@ -194,15 +219,16 @@ def evidence():
 
     lines = [
         "# Evidence summary", "",
-        f"- Started: {started}", f"- Finished: {now()}", f"- Run by: {RUN_BY}",
+        f"- Started: {started}", f"- Finished: {now()}", f"- Run by: {run_by}",
         f"- Git commit: `{git['commit']}`{'' if git['clean'] else ' plus uncommitted changes'}",
-        f"- Attack tests: {attacks}",
+        f"- AI attack runs: {attacks}",
         f"- Status: {'COMPLETE' if not problems else 'NOT FINAL'}",
         *(f"  - {p}" for p in problems), "",
         "PASS on a \"control off\" test means the check failed, as it should, with the control",
-        "switched off. RECORDED describes what a model did and isn't a pass.",
+        "switched off. Scripted attacks test the controls. AI attacks show how a model behaves:",
+        "RECORDED describes what it did and isn't a pass.",
     ]
-    for control in ("C-01", "C-02", "C-03", "attacks", "supporting"):
+    for control in ("C-01", "C-02", "C-03", "scripted-attacks", "ai-attacks", "supporting"):
         rows = [r for r in records if r["control"] == control]
         if not rows:
             continue
@@ -257,7 +283,7 @@ def reset():
 
 COMMANDS = {
     "init": init, "up": up, "ui": ui, "ui-down": ui_down, "seed": seed,
-    "permissions": permissions, "agent": agent, "verify-log": verify_log, "unfinished": unfinished,
+    "permissions": permissions, "agent": agent, "verify-log": verify_log, "archive-log": archive_log, "unfinished": unfinished,
     "evidence": evidence, "scan": scan, "down": down, "reset": reset,
 }
 

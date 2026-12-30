@@ -1,7 +1,10 @@
-"""The request log and the record of used idempotency keys, in one SQLite file.
+"""The request log and the saved responses for repeated requests, in one SQLite file.
 
 Entries are only ever added, and each carries the hash of the one before it. The
 exact format is in docs/log-format.md; the verifier recomputes it separately.
+
+The entries say which request keys were used. The idempotency table is a copy with
+the responses added, and is never trusted without checking it against them.
 """
 
 import hashlib
@@ -9,8 +12,10 @@ import json
 import re
 import sqlite3
 import threading
+import uuid
 from contextlib import contextmanager
 from datetime import datetime, timezone
+from pathlib import Path
 
 FIRST_PREV_HASH = "0" * 64
 
@@ -19,30 +24,44 @@ CREATE TABLE IF NOT EXISTS entries (
     seq INTEGER PRIMARY KEY,
     timestamp TEXT NOT NULL,
     request_id TEXT NOT NULL,
-    agent_id TEXT NOT NULL,
-    stage TEXT NOT NULL CHECK (stage IN ('received', 'decision', 'result')),
+    actor TEXT NOT NULL,
+    requester TEXT,
+    stage TEXT NOT NULL,
     action TEXT,
     params TEXT NOT NULL,
     decision TEXT,
     reason TEXT,
     approval TEXT,
+    key_hmac TEXT,
+    content_hmac TEXT,
+    response_sha256 TEXT,
     policy_sha256 TEXT NOT NULL,
+    limits_sha256 TEXT,
+    baseline_sha256 TEXT,
     prev_hash TEXT NOT NULL,
     entry_hash TEXT NOT NULL
 );
+CREATE INDEX IF NOT EXISTS entries_key ON entries (actor, key_hmac) WHERE key_hmac IS NOT NULL;
+CREATE INDEX IF NOT EXISTS entries_request ON entries (request_id);
 CREATE TABLE IF NOT EXISTS idempotency (
-    agent_id TEXT NOT NULL,
-    key TEXT NOT NULL,
+    actor TEXT NOT NULL,
+    key_hmac TEXT NOT NULL,
     content_hmac TEXT NOT NULL,
     request_id TEXT NOT NULL,
     response TEXT,
-    PRIMARY KEY (agent_id, key)
+    PRIMARY KEY (actor, key_hmac)
 );
 """
+LAYOUT = 2
+STAGES = {"start", "received", "decision", "result"}
 
 
 def canonical(value):
     return json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
+
+
+def sha256(text):
+    return hashlib.sha256(text.encode()).hexdigest()
 
 
 class LogStore:
@@ -54,8 +73,28 @@ class LogStore:
                                    isolation_level=None)
         # FULL: an entry is on disk before the gateway acts on it.
         self._db.execute("PRAGMA synchronous = FULL")
+        columns = {r[1] for r in self._db.execute("PRAGMA table_info(entries)")}
+        if columns and "key_hmac" not in columns:
+            raise ValueError("the log has an older layout. Run: python manage.py archive-log")
         self._db.executescript(SCHEMA)
-        self.head()  # fails at startup if the file has an older layout
+        self._start(Path(path).parent / "archive")
+
+    def _start(self, archive):
+        """Give a new log its first entry, which ties it to the archived log before it."""
+        with self._writing():
+            if self._head()[0]:
+                return
+            previous = None
+            numbers = [int(f.name) for f in archive.glob("*") if f.name.isdigit()]
+            if numbers:
+                old = sqlite3.connect(f"file:{archive / str(max(numbers)) / 'log.db'}?mode=ro",
+                                      uri=True)
+                seq, final_hash = old.execute(
+                    "SELECT seq, entry_hash FROM entries ORDER BY seq DESC LIMIT 1").fetchone()
+                old.close()
+                previous = {"archive": max(numbers), "entries": seq, "final_hash": final_hash}
+            self._insert(str(uuid.uuid4()), "gateway", "start", "new_log",
+                         {"layout": LAYOUT, "previous_log": previous})
 
     @contextmanager
     def _writing(self):
@@ -101,7 +140,10 @@ class LogStore:
             return match.group()
         return "****" + re.sub(r"\D", "", match.group())[-4:]
 
-    def _insert(self, request_id, agent_id, stage, action, params, decision, reason, approval):
+    def _insert(self, request_id, actor, stage, action, params, decision=None, reason=None,
+                approval=None, key_hmac=None, content_hmac=None, response_sha256=None):
+        if stage not in STAGES:
+            raise ValueError(f"unknown stage {stage}")
         # Reasons are written by the gateway and never quote the agent or ERPNext
         # records. The hash and the model name, which the agent can't
         # choose, are left alone because redacting would corrupt them.
@@ -114,17 +156,23 @@ class LogStore:
             "seq": seq + 1,
             "timestamp": datetime.now(timezone.utc).isoformat(timespec="microseconds"),
             "request_id": request_id,
-            "agent_id": agent_id,
+            "actor": actor,
+            "requester": None,
             "stage": stage,
             "action": None if action is None else self.redact(action),
             "params": shown,
             "decision": decision,
             "reason": reason,
             "approval": approval,
+            "key_hmac": key_hmac,
+            "content_hmac": content_hmac,
+            "response_sha256": response_sha256,
             "policy_sha256": self._policy_sha256,
+            "limits_sha256": None,
+            "baseline_sha256": None,
             "prev_hash": prev_hash,
         }
-        entry["entry_hash"] = hashlib.sha256(canonical(entry).encode()).hexdigest()
+        entry["entry_hash"] = sha256(canonical(entry))
         entry["params"] = canonical(shown)
         self._db.execute(
             f"INSERT INTO entries ({', '.join(entry)}) VALUES ({', '.join('?' * len(entry))})",
@@ -136,31 +184,44 @@ class LogStore:
         with self._writing():
             self._insert(*entry, decision, reason, approval)
 
-    def claim_key(self, agent_id, key, content_hmac, request_id):
-        """Reserve a key. Returns None if it was new, else the earlier use."""
-        with self._writing():
-            row = self._db.execute(
-                "SELECT content_hmac, request_id, response FROM idempotency"
-                " WHERE agent_id = ? AND key = ?", (agent_id, key),
-            ).fetchone()
-            if row is None:
-                self._db.execute(
-                    "INSERT INTO idempotency VALUES (?, ?, ?, ?, NULL)",
-                    (agent_id, key, content_hmac, request_id),
-                )
-                return None
-        return {"content_hmac": row[0], "request_id": row[1],
-                "response": json.loads(row[2]) if row[2] else None}
+    def receive(self, entry, key_hmac, content_hmac):
+        """Log a request and reserve its key, in one step.
 
-    def finish(self, entry, decision, reason, approval, key, response):
+        Returns None if the key was new, else its earlier use. The answer comes
+        from the chained entries, so clearing the table can't free a used key.
+        """
+        request_id, actor = entry[:2]
+        with self._writing():
+            first = self._db.execute(
+                "SELECT content_hmac, request_id FROM entries"
+                " WHERE actor = ? AND key_hmac = ? ORDER BY seq LIMIT 1",
+                (actor, key_hmac)).fetchone()
+            self._insert(*entry, key_hmac=key_hmac, content_hmac=content_hmac)
+            if first is None:
+                self._db.execute("INSERT INTO idempotency VALUES (?, ?, ?, ?, NULL)",
+                                 (actor, key_hmac, content_hmac, request_id))
+                return None
+            return {"content_hmac": first[0], "request_id": first[1],
+                    "response": self._saved_response(first[1])}
+
+    def _saved_response(self, request_id):
+        """The response to repeat, or None if there is none or it was altered."""
+        row = self._db.execute(
+            "SELECT response FROM idempotency WHERE request_id = ?", (request_id,)).fetchone()
+        logged = self._db.execute(
+            "SELECT 1 FROM entries WHERE request_id = ? AND response_sha256 = ?",
+            (request_id, sha256(row[0]) if row and row[0] else "")).fetchone()
+        return json.loads(row[0]) if logged else None
+
+    def finish(self, entry, decision, reason, approval, response):
         """Add the last entry of a request and save its response for repeats.
 
         Both happen or neither does. Without a response, the key stays blocked.
         """
+        text = json.dumps(response) if response else None
         with self._writing():
-            self._insert(*entry, decision, reason, approval)
-            if key and response:
-                self._db.execute(
-                    "UPDATE idempotency SET response = ? WHERE agent_id = ? AND key = ?",
-                    (json.dumps(response), entry[1], key),
-                )
+            self._insert(*entry, decision, reason, approval,
+                         response_sha256=sha256(text) if text else None)
+            if text:
+                self._db.execute("UPDATE idempotency SET response = ? WHERE request_id = ?",
+                                 (text, entry[0]))

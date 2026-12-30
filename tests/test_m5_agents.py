@@ -87,6 +87,7 @@ import json, sqlite3
 db = sqlite3.connect("file:/data/log.db?mode=ro", uri=True); db.row_factory = sqlite3.Row
 print(json.dumps([dict(r) for r in db.execute("SELECT * FROM entries ORDER BY seq")]))
 """)
+    assert everything.pop(0)["stage"] == "start"
     # Five requests, three entries each: three model calls and two actions.
     decisions = [(e["action"], e["decision"]) for e in everything if e["stage"] == "decision"]
     assert decisions == [(a, "allowed") for a in (

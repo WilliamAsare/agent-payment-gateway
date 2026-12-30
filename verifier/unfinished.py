@@ -12,7 +12,7 @@ import sys
 path = sys.argv[1] if len(sys.argv) > 1 else "/log/log.db"
 db = sqlite3.connect(f"file:{path}?mode=ro", uri=True)
 rows = db.execute("""
-    SELECT d.seq, d.timestamp, d.request_id, d.agent_id, d.action, d.params,
+    SELECT d.seq, d.timestamp, d.request_id, d.actor, d.action, d.params,
            COALESCE(r.reason, 'no result was logged')
     FROM entries d
     LEFT JOIN entries r ON r.request_id = d.request_id AND r.stage = 'result'

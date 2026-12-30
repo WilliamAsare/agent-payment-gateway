@@ -138,10 +138,10 @@ def handle(auth_header, body):
     request = parse(body)
 
     # Work out what can be logged. Values are logged only once validated.
-    action, params, key = None, None, None
+    action, params = None, None
     shown = {"body_hmac": keyed_hash(body), "body_bytes": len(body)}
     if request:
-        action, key = safe_name(request["action"]), request["idempotency_key"]
+        action = safe_name(request["action"])
         shown["fields"] = sorted(log.redact(safe_name(f)) for f in request["params"])
         if request["action"] in ACTIONS:
             try:
@@ -152,8 +152,17 @@ def handle(auth_header, body):
 
     entry = (request_id, agent)
     try:
-        log.write(*entry, "received", action, shown)
-        return decide(entry, action, params, shown, key, request)
+        received = (*entry, "received", action, shown)
+        content_hmac, earlier = None, None
+        if request and agent != UNIDENTIFIED:
+            # Only hashes of the key are kept, because the agent chooses its text.
+            content = json.dumps([request["action"], request["params"]], sort_keys=True)
+            content_hmac = keyed_hash(content.encode())
+            earlier = log.receive(received, keyed_hash(request["idempotency_key"].encode()),
+                                  content_hmac)
+        else:
+            log.write(*received)
+        return decide(entry, action, params, shown, request, content_hmac, earlier)
     except sqlite3.Error:
         # Raised before ERPNext is called, or after a payment whose result
         # couldn't be logged. The log then shows a decision with no result.
@@ -161,13 +170,13 @@ def handle(auth_header, body):
                      "reason": "the log can't be written"}
 
 
-def decide(entry, action, params, shown, key, request):
+def decide(entry, action, params, shown, request, content_hmac, earlier):
     request_id, agent = entry
 
     def deny(status, reason, save=False):
         response = {"request_id": request_id, "decision": "denied", "reason": reason}
         log.finish((*entry, "decision", action, shown), "denied", reason, None,
-                   key, {"status": status, "body": response} if save else None)
+                   {"status": status, "body": response} if save else None)
         return status, response
 
     if agent == UNIDENTIFIED:
@@ -175,9 +184,6 @@ def decide(entry, action, params, shown, key, request):
     if request is None:
         return deny(400, "malformed request")
 
-    content = json.dumps([request["action"], request["params"]], sort_keys=True).encode()
-    content_hmac = keyed_hash(content)
-    earlier = log.claim_key(agent, key, content_hmac, request_id)
     if earlier:
         if not hmac.compare_digest(earlier["content_hmac"], content_hmac):
             return deny(409, "idempotency key already used with different content")
@@ -203,15 +209,15 @@ def decide(entry, action, params, shown, key, request):
         result, summary = ACTIONS[action][1](erp, params, request_id)
     except ErpRefused as e:
         response["error"] = str(e)
-        log.finish(result_entry, "failed", str(e), None, key, {"status": 422, "body": response})
+        log.finish(result_entry, "failed", str(e), None, {"status": 422, "body": response})
         return 422, response
     except ErpUnknown as e:
         # No response is saved, so a repeat is refused instead of paying twice.
         response["error"] = f"{e}; the outcome is unknown"
-        log.finish(result_entry, "unknown", str(e), None, key, None)
+        log.finish(result_entry, "unknown", str(e), None, None)
         return 502, response
     response["result"] = result
-    log.finish(result_entry, "succeeded", summary, None, key, {"status": 200, "body": response})
+    log.finish(result_entry, "succeeded", summary, None, {"status": 200, "body": response})
     return 200, response
 
 

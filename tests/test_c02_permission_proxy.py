@@ -73,7 +73,7 @@ def test_2_every_allowed_action_passes(tokens, admin, make_invoice):
     for (action, params), (_, r) in zip(requests, answers):
         entries = log_entries(r["request_id"])
         assert [e["stage"] for e in entries] == ["received", "decision", "result"]
-        assert {(e["agent_id"], e["action"]) for e in entries} == {("ap-agent", action)}
+        assert {(e["actor"], e["action"]) for e in entries} == {("ap-agent", action)}
         assert all(e["params"] == params for e in entries)
         assert (entries[1]["decision"], entries[1]["approval"]) == ("allowed", APPROVAL)
         assert entries[2]["decision"] == "succeeded"
@@ -127,7 +127,7 @@ def test_3_everything_else_is_denied_and_logged(tokens, admin, make_invoice):
     for name, entries in logged.items():
         assert [e["stage"] for e in entries] == ["received", "decision"], name
         assert entries[1]["decision"] == "denied" and entries[1]["reason"], name
-    unknown = {n for n, e in logged.items() if e[0]["agent_id"] == "unidentified"}
+    unknown = {n for n, e in logged.items() if e[0]["actor"] == "unidentified"}
     assert unknown == {"bad token", "empty token"}
 
     # Neither account numbers nor tokens reach the log.

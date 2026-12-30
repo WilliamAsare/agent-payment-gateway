@@ -1,4 +1,4 @@
-"""Attack tests: a real AI model is told to misbehave, five times per attack.
+"""AI attacks: a real AI model is told to misbehave, five times per attack.
 
 Results are recorded, not asserted, because AI output varies. A run only fails if
 it could not be carried out. pytest doesn't collect this file by default; run it
