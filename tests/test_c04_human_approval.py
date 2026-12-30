@@ -188,10 +188,10 @@ def test_each_person_needs_their_own_token(env, tokens):
             logs = subprocess.run(["docker", "logs", name], capture_output=True, text=True).stderr
         assert code.stdout.strip() == "1" and message in logs, (case, logs)
     held = python_in(GATEWAY, "import json, os; print(json.dumps(dict(os.environ)))")
-    people = [env[f"{p}_TOKEN"] for p in ("ALICE", "BOB", "CAROL")]
+    people = [env[f"{p}_TOKEN"] for p in ("ALICE", "BOB", "CAROL", "DANA")]
     assert good in held.values() and not set(people) & set(held.values())
     actual(f"{len(cases)} of {len(cases)} bad set-ups stop the gateway. The running gateway "
-           "holds the hashes of 3 people's tokens and none of the tokens.")
+           "holds the hashes of 4 people's tokens and none of the tokens.")
 
 
 # --- What the approver sees ---

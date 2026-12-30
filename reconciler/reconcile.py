@@ -9,7 +9,8 @@ in full there is no report at all.
 
 Usage: reconcile.py [--from TIME] [--to TIME]
 Times are UTC, such as 2026-12-30T17:00:00. An entry belongs to the period in which it
-was created. Default: everything up to two minutes ago.
+was created. Each report starts where the last one ended and goes up to two minutes ago.
+Only the first can have a --from. Without it, that one starts at the beginning.
 
 Exit code: 0 = report made, with or without exceptions; 1 = the log isn't intact;
 2 = something couldn't be read.
@@ -24,13 +25,14 @@ import tempfile
 from collections import defaultdict
 from datetime import datetime, timedelta, timezone
 
+import earlier_reports
 import gateway_log
 from bank_ledger import ACCOUNT, BankLedger, Incomplete, money
 
 GATEWAY_USER = "gateway-svc@example.com"
 # ERPNext stamps an entry a moment before it saves it, so the newest entries wait for the
 # next report. A very slow one could still be stamped before the cut-off and saved after
-# the report. A report from the beginning, which is the default, would include it.
+# the report. The next report finds it, because each one lists the entries it covered.
 SETTLE = timedelta(minutes=2)
 # Paid in phase 1 on the author's system, before approvals existed. Other systems use the
 # same payment numbers for other payments, so the reference has to match as well.
@@ -42,6 +44,8 @@ MATCHED, KNOWN = "Matched", "Known exception"
 NOT_IN_LOG, NOT_IN_ERPNEXT, DIFFERENT, USED_TWICE, CANCELLED, UNKNOWN = EXCEPTIONS = (
     "Not in the log", "Not in ERPNext", "Different", "Used twice", "Cancelled",
     "Unknown outcome")
+LEDGER_CHANGED = "Ledger changed"
+RESULTS = (MATCHED, KNOWN, *EXCEPTIONS, LEDGER_CHANGED, *earlier_reports.RESULTS)
 
 
 def utc(text):
@@ -133,9 +137,40 @@ def examine(kind, number, entries, payment, logged, others, last_four):
     return (UNKNOWN if logged.unknown else MATCHED), notes
 
 
-def reconcile(ledger, logged, start, end):
+def follow_on(ledger, earlier, start):
+    """Fit the period to the reports before it. Returns (the names of the entries this
+    report covers, those that are gone, [(result, what it is about, details)])."""
+    entries, balances = ledger["entries"], ledger["balances"]
+    covered = ({name for r in earlier for name in r["entries"]}
+               - {name for r in earlier for name in r["entries_gone"]})  # reported already
+    first = earlier[0]["period"]["from"] if earlier else None
+    late = [e for e in entries if earlier and utc(e["creation"]) < start
+            and e["name"] not in covered and (not first or utc(e["creation"]) >= utc(first))]
+    mine = [*late, *(e for e in entries if utc(e["creation"]) >= start)]
+    names = {e["name"] for e in mine}
+    if not earlier:
+        return names, [], []
+    # Start from what the last report ended with, not from what ERPNext says about it now.
+    opening = money(earlier[-1]["balances"]["closing"])
+    money_in, money_out = (sum((money(e[side]) for e in mine), money(0))
+                           for side in ("debit", "credit"))
+    unexplained = money(balances["closing"]) - (opening + money_in - money_out)
+    balances |= {"opening": str(opening), "money_in": str(money_in), "money_out": str(money_out),
+                 "unexplained": str(unexplained), "entries_in_period": len(mine),
+                 "entries_saved_late": len(late)}
+    details = []
+    if gone := sorted(covered - {e["name"] for e in entries}):
+        details.append(f"{len(gone)} entries from earlier reports are gone: "
+                       f"{', '.join(gone[:5])}{' and more' if gone[5:] else ''}")
+    if unexplained:
+        details.append(f"the last report's closing balance and the entries since don't explain "
+                       f"{unexplained} of the balance now")
+    return names, gone, [(LEDGER_CHANGED, ACCOUNT, details)] if details else []
+
+
+def reconcile(ledger, logged, covers, start, end):
     """Every payment, journal entry or other document that moved money in the period, and
-    every logged payment that should have."""
+    every logged payment that should have. `covers` has the names of the period's entries."""
     vouchers = defaultdict(list)
     for e in ledger["entries"]:  # oldest first
         vouchers[e["voucher_type"], e["voucher_no"]].append(e)
@@ -163,12 +198,14 @@ def reconcile(ledger, logged, start, end):
             "time": when, "details": notes})
 
     for (kind, number), entries in vouchers.items():
-        if not any(utc(e["creation"]) >= start for e in entries):
+        if not any(e["name"] in covers for e in entries):
             continue
         payment, record = records[kind, number]
         others = [n for n in used[record.reference] if n != number] if record else []
         result, notes = examine(kind, number, entries, payment, record, others,
                                 ledger["last_four"])
+        if any(e["name"] in covers and utc(e["creation"]) < start for e in entries):
+            notes.append("saved in ERPNext after the last report was made")
         add(result, notes, number, record, left(split(entries)[0]), entries[0]["creation"],
             supplier=(payment or {}).get("party") or entries[0]["against"])
 
@@ -200,16 +237,23 @@ def show(report):
         "", f"Reconciliation of {report['account']}",
         f"Entries created from {period['from'] or 'the beginning'} up to {period['to']} (UTC)", "",
         f"Opening balance {b['opening']:>14}", f"Money in        {b['money_in']:>14}",
-        f"Money out       {b['money_out']:>14}", f"Closing balance {b['closing']:>14}",
+        f"Money out       {b['money_out']:>14}",
+        *([f"Unexplained     {b['unexplained']:>14}"] if b.get("unexplained", "0.00") != "0.00"
+          else []), f"Closing balance {b['closing']:>14}",
         f"Ledger entries: {b['entries_read']} read, {b['entries_counted_by_erpnext']} by ERPNext's "
         f"count, {b['entries_in_period']} in this period",
         f"Log: intact, {report['log']['entries']} entries, "
-        f"{report['log']['entries_not_anchored']} not anchored yet", ""]
+        f"{report['log']['entries_not_anchored']} not anchored yet",
+        f"Report before this one: {(report['previous'] or {}).get('report', 'none')}", ""]
+    if not report["previous"] and period["from"]:
+        lines.insert(3, "This is the first report, so nothing has checked the entries before it")
     lines += [f"{result:16} {n:5}" for result, n in report["counts"].items()]
     for item in report["items"]:
         if item["result"] != MATCHED:
-            lines += ["", f"{item['result'].upper()}: {item['document'] or 'no payment'}, "
-                          f"{item['amount']} to {item['supplier']}, {item['time']}",
+            number = f"{item['exception']}. " if item["exception"] else ""
+            amount = f", {item['amount']} to {item['supplier']}" if item["amount"] else ""
+            lines += ["", f"{number}{item['result'].upper()}: {item['document'] or 'no payment'}"
+                          f"{amount}, {item['time']}",
                       *(f"  approval {item['approval_id']}" for _ in [0] if item["approval_id"]),
                       *(f"  {d}" for d in item["details"])]
     print("\n".join(visible(line) for line in lines), file=sys.stderr)
@@ -221,16 +265,23 @@ def main():
     parser.add_argument("--to", dest="end", type=utc)
     args = parser.parse_args()
     now = datetime.now(timezone.utc)
-    start = args.start or datetime(2000, 1, 1, tzinfo=timezone.utc)
     end = args.end or now - SETTLE
-    if not start < end <= now:
-        parser.error("the period has to end after it starts, and not in the future")
     try:
+        earlier = earlier_reports.load("/reports")
+        if earlier and args.start:
+            parser.error("only the first report can have --from. The next ones start where "
+                         "the last one ended")
+        start = (utc(earlier[-1]["period"]["to"]) if earlier else
+                 args.start or datetime(2000, 1, 1, tzinfo=timezone.utc))
+        if not start < end <= now:
+            parser.error("the period has to end after it starts, and not in the future")
         with tempfile.TemporaryDirectory() as folder:
-            logged, log = gateway_log.read("/log/log.db", "/anchor/anchors.jsonl", folder)
+            logged, reviews, log = gateway_log.read("/log/log.db", "/anchor/anchors.jsonl", folder)
         ledger = BankLedger(os.environ["ERP_URL"], os.environ["RECON_API_KEY"],
                             os.environ["RECON_API_SECRET"]).read(erp_time(start), erp_time(end))
-        items = reconcile(ledger, logged, start, end)
+        covers, gone, others = follow_on(ledger, earlier, start)
+        items = reconcile(ledger, logged, covers, start, end)
+        others += earlier_reports.exceptions(earlier, reviews, now)
     except gateway_log.NotIntact:
         print("\nNO REPORT: the log isn't intact, so comparing with it would prove nothing.",
               file=sys.stderr)
@@ -240,12 +291,26 @@ def main():
         why = e if isinstance(e, Incomplete) else f"{type(e).__name__}: {e}"
         print(f"\nNO REPORT: {why}", file=sys.stderr)
         return 2
+    items += [{"result": result, "document": about, "approval_id": None, "amount": None,
+               "supplier": None, "invoice": None, "approved_by": None,
+               "time": now.isoformat(timespec="seconds"), "details": details}
+              for result, about, details in others]
+    # Each exception has a number, and needs an explanation before the report is signed off.
+    items = [{"exception": None, **i} for i in items]
+    for number, item in enumerate((i for i in items if i["result"] not in (MATCHED, KNOWN)), 1):
+        item["exception"] = number
     report = {
         "control": "C-10", "account": ACCOUNT, "made_at": now.isoformat(timespec="seconds"),
-        "period": {"from": args.start and start.isoformat(), "to": end.isoformat()},
+        "period": {"from": start.isoformat() if earlier or args.start else None,
+                   "to": end.isoformat()},
+        "previous": {"report": earlier[-1]["name"], "sha256": earlier[-1]["sha256"]}
+                    if earlier else None,
+        "sign_off_due": earlier_reports.sign_off_due(now).isoformat(),
         "log": log, "balances": ledger["balances"],
-        "counts": {r: sum(i["result"] == r for i in items) for r in (MATCHED, KNOWN, *EXCEPTIONS)},
+        "counts": {r: sum(i["result"] == r for i in items) for r in RESULTS},
         "items": items,
+        "entries": sorted(covers),
+        "entries_gone": gone,
     }
     show(report)
     print(json.dumps(report, indent=1))

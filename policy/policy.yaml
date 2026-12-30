@@ -8,10 +8,12 @@ default: deny
 approval_expires_hours: 24
 # Each person has their own token in .env. Nobody can decide on a payment that
 # their own agent asked for. Alice is an approver so that the tests can prove it.
+# A reviewer checks what the others did, so they can have no other role and no agent.
 people:
   Alice: [approver]
   Bob: [approver]
   Carol: [admin]
+  Dana: [reviewer]
 agents:
   ap-agent:
     requester: Alice

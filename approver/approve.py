@@ -1,4 +1,4 @@
-"""The command-line tool for approvers and the admin.
+"""The command-line tool for approvers, the admin and the reviewer.
 
 list                    payments waiting for a decision
 show <ID>               one payment, read from ERPNext now, and the invoice's text
@@ -11,8 +11,14 @@ For the admin:
 reset-breaker <reason>  let the agent start again. The totals still count
 baseline                the suppliers in ERPNext, compared with the approved baseline
 baseline <code>         approve them. Prints the new baseline file
+
+For the reviewer, with the reconciliation report on standard input:
+report                  its exceptions, and which still need an explanation
+explain <number> <text> explain one exception
+sign-report             sign it off, once every exception is explained
 """
 
+import hashlib
 import html
 import json
 import os
@@ -22,9 +28,9 @@ import urllib.error
 import urllib.request
 
 
-def ask(request):
+def ask(request, path="/v1/approvals"):
     q = urllib.request.Request(
-        os.environ["GATEWAY_URL"] + "/v1/approvals", data=json.dumps(request).encode(),
+        os.environ["GATEWAY_URL"] + path, data=json.dumps(request).encode(),
         headers={"Authorization": f"Bearer {os.environ['PERSON_TOKEN']}",
                  "Content-Type": "application/json"})
     try:
@@ -34,7 +40,7 @@ def ask(request):
         return e.code, json.load(e)
     except (OSError, ValueError) as e:
         sys.exit(f"No clear answer from the gateway ({type(e).__name__}). "
-                 "Run `show` to see where the payment stands.")
+                 "Look at where it stands before you try again.")
 
 
 def visible(value):
@@ -88,6 +94,54 @@ def show_baseline(result):
     print(f"\nTo approve exactly these suppliers and accounts, use the code {result['code']}")
 
 
+def show_report(text, review):
+    report = json.loads(text)
+    b = report["balances"]
+    print(f"Reconciliation of {visible(report['account'])}, made at {report['made_at']}")
+    print(f"Period: {report['period']['from'] or 'the beginning'} to {report['period']['to']}")
+    print(f"Opening {b['opening']}, in {b['money_in']}, out {b['money_out']}, "
+          f"closing {b['closing']}\n")
+    for name, number in report["counts"].items():
+        if number:
+            print(f"{number:5} {name}")
+    still_open = 0
+    for item in (i for i in report["items"] if i["exception"] is not None):
+        amount = f", {item['amount']} to {visible(item['supplier'])}" if item["amount"] else ""
+        print(f"\n{item['exception']}. {item['result']}: {visible(item['document'])}{amount}, "
+              f"{item['time']}")
+        for detail in item["details"]:
+            print(f"   {visible(detail)}")
+        if said := review["explained"].get(str(item["exception"])):
+            print(f"   EXPLAINED by {said['by']}: {visible(said['note'])}")
+        else:
+            print("   OPEN: needs an explanation")
+            still_open += 1
+    signed = review["signed"]
+    print(f"\nSigned off by {signed['by']} at {signed['at']}" if signed else
+          f"\nNot signed off. Due before {report['sign_off_due']}. {still_open} open")
+
+
+def review_report(command, rest):
+    text = sys.stdin.buffer.read().decode()
+    sha256 = hashlib.sha256(text.encode()).hexdigest()
+    request = {"action": "show", "report_sha256": sha256}
+    if command == "explain":
+        if not rest[0].isdigit():
+            sys.exit(__doc__)
+        request = {"action": "explain", "report_sha256": sha256, "exception": int(rest[0]),
+                   "note": " ".join(rest[1:])}
+    elif command == "sign-report":
+        request = {"action": "sign", "report": text}
+    status, answer = ask(request, "/v1/review")
+    if status != 200:
+        sys.exit(f"{answer['decision'].upper()}: {answer['reason']}")
+    if command == "report":
+        show_report(text, answer["result"])
+    else:
+        print(f"{answer['decision'].upper()}: {answer['reason']}")
+    print(f"Report SHA-256: {sha256}")
+
+
 def show_breaker(result):
     print("TRIPPED" if result["tripped"] else "Not tripped")
     if last := result["last_change"]:
@@ -103,9 +157,12 @@ def main(args):
     command, rest = (args[0], args[1:]) if args else ("", [])
     limits = {"list": (0, 0), "show": (1, 1), "approve": (2, 2), "reject": (1, 99), "pay": (1, 1),
               "baseline": (0, 1),
-              "breaker": (0, 0), "reset-breaker": (1, 99)}
+              "breaker": (0, 0), "reset-breaker": (1, 99),
+              "report": (0, 0), "explain": (2, 99), "sign-report": (0, 0)}
     if command not in limits or not limits[command][0] <= len(rest) <= limits[command][1]:
         sys.exit(__doc__)
+    if command in ("report", "explain", "sign-report"):
+        return review_report(command, rest)
     request = {"action": command}
     if command == "baseline":
         request = {"action": "approve_baseline", "code": rest[0]} if rest else {

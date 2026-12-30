@@ -1,5 +1,5 @@
 # The reconciler for tests: it reads a copy of a throwaway gateway's log, and a test can
-# put tests/stopping_erp.py between it and ERPNext.
+# put tests/stopping_erp.py between it and ERPNext. TEST_LEDGER_CODE can limit C-10.
 services:
   reconciler:
     environment:
@@ -7,4 +7,7 @@ services:
     volumes:
       - ${TEST_LOG_DIR:?}:/log:ro
       - ${TEST_ANCHOR_DIR:?}:/anchor:ro
+      - ${TEST_REPORTS_DIR:?}:/reports:ro
+      - ${TEST_LEDGER_CODE:-./reconciler/bank_ledger.py}:/app/bank_ledger.py:ro
+      - ./reconciler/bank_ledger.py:/app/real_bank_ledger.py:ro
       - ./tests/stopping_erp.py:/tests/stopping_erp.py:ro

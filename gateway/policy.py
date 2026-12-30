@@ -22,7 +22,7 @@ class _PolicyFile(_Strict):
     version: Literal[1]
     default: Literal["deny"]
     approval_expires_hours: int = Field(ge=1, le=168)
-    people: dict[str, list[Literal["approver", "admin"]]]
+    people: dict[str, list[Literal["approver", "admin", "reviewer"]]]
     agents: dict[str, _Agent]
 
 
@@ -36,6 +36,9 @@ class Policy:
         self._requesters = {name: a.requester for name, a in parsed.agents.items()}
         if strangers := set(self._requesters.values()) - set(self.people):
             raise ValueError(f"requesters who aren't listed as people: {sorted(strangers)}")
+        for person, roles in self.people.items():
+            if "reviewer" in roles and (len(roles) > 1 or person in self._requesters.values()):
+                raise ValueError(f"{person} reviews payments, so can't have another part in them")
         self._allowed = {name: frozenset(a.allow) for name, a in parsed.agents.items()}
         unknown = set().union(*self._allowed.values()) - set(known_actions)
         if unknown:

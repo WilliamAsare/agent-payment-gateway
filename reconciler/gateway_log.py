@@ -1,4 +1,4 @@
-"""Check the gateway's log, then read its payments. Written from docs/log-format.md."""
+"""Check the gateway's log, then read its payments and sign-offs. Written from docs/log-format.md."""
 
 import json
 import shutil
@@ -63,17 +63,28 @@ def rows_of(path):
 
 
 def read(log, anchors, folder):
-    """Returns ({approval ID: LoggedPayment}, facts about the log). Archived logs count."""
+    """Archived logs count. Returns ({approval ID: LoggedPayment}, {report hash: its
+    review}, facts about the log)."""
     log, anchors = copy_log(log, anchors, folder)
     with redirect_stdout(sys.stderr):
         print("Checking the log first.")
         if verify_log.main(log, anchors) != 0:
             raise NotIntact
     archives = sorted((log.parent / "archive").glob("*"), key=lambda f: int(f.name))
-    payments = {}
+    payments, reviews = {}, {}
     for path in [*(f / "log.db" for f in archives), log]:
         rows = rows_of(path)
         for e in rows:
+            if e["stage"] == "review":
+                params = json.loads(e["params"])
+                review = reviews.setdefault(params["report_sha256"], {
+                    "explained": set(), "signed_at": None, "signed_by": None, "period_to": None})
+                if e["decision"] == "signed":
+                    review |= {"signed_at": e["timestamp"], "signed_by": e["actor"],
+                               "period_to": params["period_to"]}
+                else:
+                    review["explained"].add(params["exception"])
+                continue
             if e["stage"] in ("pending", "approval", "payment"):
                 reference = e["approval"]
             elif (e["stage"], e["action"], e["decision"]) == (
@@ -84,6 +95,6 @@ def read(log, anchors, folder):
                 continue
             payments.setdefault(reference, LoggedPayment(reference)).add(e)
     last_anchor = max(json.loads(line)["seq"] for line in anchors.read_text().splitlines())
-    return payments, {
+    return payments, reviews, {
         "entries": len(rows), "final_hash": rows[-1]["entry_hash"],
         "entries_not_anchored": max(0, len(rows) - last_anchor), "archived_logs": len(archives)}

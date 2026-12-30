@@ -14,10 +14,10 @@ The log is a SQLite file with one table, `entries`:
 | `request_id` | The same for all entries of one request |
 | `actor` | Who did it: an agent, a person, `gateway`, or `unidentified` |
 | `requester` | The person an agent acts for. Null for people, and in entries made before C-04 |
-| `stage` | `start`, `received`, `decision`, `limits`, `checks`, `pending`, `approval`, `payment`, `breaker` or `result` |
+| `stage` | `start`, `received`, `decision`, `limits`, `checks`, `pending`, `approval`, `payment`, `breaker`, `review` or `result` |
 | `action` | The requested action, or null if the request was malformed |
 | `params` | JSON object, stored as canonical text |
-| `decision` | `allowed`, `denied` or `repeat` for a decision; `succeeded`, `failed` or `unknown` for a result; `refused` for limits; `tripped` or `reset` for the breaker; `passed` or `rejected` for checks; see [Payments](#payments) for the others; null for `received` |
+| `decision` | `allowed`, `denied` or `repeat` for a decision; `succeeded`, `failed` or `unknown` for a result; `refused` for limits; `tripped` or `reset` for the breaker; `passed` or `rejected` for checks; `explained` or `signed` for a review; see [Payments](#payments) for the others; null for `received` |
 | `reason` | Why, or the ERPNext document name |
 | `approval` | On an allowed `decision`: whether a person's approval is needed. On `pending`, `approval` and `payment`: the approval ID |
 | `key_hmac` | On `received`: a keyed hash of the idempotency key. Null if the agent or request wasn't valid |
@@ -127,6 +127,16 @@ number), `account_last_four` (written as `****1234`), `payment_sha256`, `expires
 `payment_sha256` ties the payment together. It is the SHA-256 of a JSON array of the
 first six values in that order, as Python's `json.dumps` writes it with
 `ensure_ascii=False`.
+
+## Reviews of the reconciliation
+
+Entries with stage `review` are made by the reviewer. `report_sha256` in their `params` is the
+SHA-256 of the report file.
+
+- `explained`: `exception` is its number in the report, and `note` the explanation. The
+  latest one counts.
+- `signed`: every exception had an explanation. `exceptions` is how many there were, and
+  `period_to` is the end of the report's period.
 
 ## Saved request keys
 

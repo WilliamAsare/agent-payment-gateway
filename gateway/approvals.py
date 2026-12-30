@@ -44,6 +44,10 @@ class PersonRequest(BaseModel):
         """The action's name in the log."""
         return self.action if "_" in self.action else f"{self.action}_payment"
 
+    @property
+    def shown(self):
+        return {"approval_id": self.approval_id}
+
 
 class Approvals:
     def __init__(self, log, erp, policy, baseline, keyed_hash, limits):

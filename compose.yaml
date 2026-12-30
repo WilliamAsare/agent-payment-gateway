@@ -51,6 +51,7 @@ services:
       ALICE_TOKEN_SHA256: ${ALICE_TOKEN_SHA256:?run python manage.py init}
       BOB_TOKEN_SHA256: ${BOB_TOKEN_SHA256:?run python manage.py init}
       CAROL_TOKEN_SHA256: ${CAROL_TOKEN_SHA256:?run python manage.py init}
+      DANA_TOKEN_SHA256: ${DANA_TOKEN_SHA256:?run python manage.py init}
       # Optional. The model agent needs them; everything else works without.
       MODEL_PROVIDER: ${MODEL_PROVIDER:-}
       MODEL_NAME: ${MODEL_NAME:-}
@@ -133,6 +134,7 @@ services:
     volumes:
       - gateway-log:/log:ro
       - anchor-store:/anchor:ro
+      - ./reports:/reports:ro
 
   db:
     image: mariadb:11.8@sha256:2b25eed044d8a905fc485627cd479a424b44561ae5f5a39b63cc3e89edbb20d8

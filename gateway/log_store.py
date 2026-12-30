@@ -56,7 +56,7 @@ CREATE TABLE IF NOT EXISTS idempotency (
 """
 LAYOUT = 2
 STAGES = {"start", "received", "decision", "limits", "checks", "pending", "approval",
-          "payment", "breaker", "result"}
+          "payment", "breaker", "review", "result"}
 TRIPPED = "the circuit breaker is tripped"
 # The state a proposal is in after an entry with this decision.
 STATES = {"pending": "pending", "approved": "approved", "rejected": "rejected",
@@ -65,7 +65,7 @@ STATES = {"pending": "pending", "approved": "approved", "rejected": "rejected",
 # Fixed-format values the gateway checks or makes itself. Shortening digit runs in
 # them would corrupt them.
 EXACT = {"body_hmac", "new_baseline_sha256", "model", "approval_id", "account_hmac", "payment_sha256",
-         "expires_at"}
+         "expires_at", "report_sha256", "period_to"}
 
 
 def canonical(value):
@@ -158,6 +158,8 @@ class LogStore:
             r"\d{4}-\d{5}(-\d{1,2})?", match.group()
         ):
             return match.group()
+        if re.fullmatch(r"20\d\d-[01]\d-[0-3]\d", match.group()):
+            return match.group()  # a date
         return "****" + re.sub(r"\D", "", match.group())[-4:]
 
     def _insert(self, request_id, actor, stage, action, params, decision=None, reason=None,
@@ -394,6 +396,43 @@ class LogStore:
                 return False
             self._insert(*entry, "reset", "reset by an admin")
             return True
+
+    def _review(self, report):
+        """Everything logged about the report with this hash."""
+        found = {"explained": {}, "signed": None}
+        for person, at, decision, params in self._db.execute(
+                "SELECT actor, timestamp, decision, params FROM entries WHERE stage = 'review'"
+                " AND json_extract(params, '$.report_sha256') = ? ORDER BY seq", (report,)):
+            if decision == "signed":
+                found["signed"] = {"by": person, "at": at}
+            else:  # the latest explanation counts
+                params = json.loads(params)
+                found["explained"][params["exception"]] = {
+                    "by": person, "at": at, "note": params["note"]}
+        return found
+
+    def review(self, report):
+        with self._lock:
+            return self._review(report)
+
+    def explain(self, entry):
+        """Returns None, or why it can't be explained any more."""
+        with self._writing():
+            if self._review(entry[4]["report_sha256"])["signed"]:
+                return "the report is already signed off"
+            self._insert(*entry, "explained", "explained by a reviewer")
+
+    def sign(self, entry, exceptions):
+        """Returns None, or why it can't be signed. Checked and logged in one step."""
+        with self._writing():
+            review = self._review(entry[4]["report_sha256"])
+            if review["signed"]:
+                return "the report is already signed off"
+            mine = {n for n, e in review["explained"].items() if e["by"] == entry[1]}
+            if missing := [n for n in exceptions if n not in mine]:
+                more = f" and {len(missing) - 10} more" if missing[10:] else ""
+                return f"no explanation yet for exception {', '.join(map(str, missing[:10]))}{more}"
+            self._insert(*entry, "signed", "signed off by a reviewer")
 
     def breaker(self):
         with self._lock:

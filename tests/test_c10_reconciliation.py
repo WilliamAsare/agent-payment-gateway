@@ -18,10 +18,10 @@ from decimal import Decimal
 import manage
 import pytest
 from conftest import ROOT, Erp, cancel, compose, invoice_maker, payments_for
-from evidence import actual, population
+from evidence import actual, check_must_fail, population
 from gateway_helpers import (
-    GATEWAY, approval, approve_and_pay, as_person, body, policy_folder, python_in, send,
-    throwaway_gateway, url_of, wait_until_ready,
+    GATEWAY, approval, approve_and_pay, as_person, body, log_entries, policy_folder,
+    python_in, send, throwaway_gateway, url_of, wait_until_ready,
 )
 
 sys.path.insert(0, str(ROOT / "verifier"))
@@ -77,7 +77,7 @@ def copy_log(tmp_path):
     """Copies a gateway's log to a folder the reconciler can read."""
     def copy(gateway):
         folder = tmp_path / str(len(list(tmp_path.iterdir())))
-        for name in ("log", "anchor"):
+        for name in ("log", "anchor", "reports"):
             (folder / name).mkdir(parents=True)
             (folder / name).chmod(0o755)
         subprocess.run(["docker", "cp", f"{gateway}:/data/log.db",
@@ -87,11 +87,12 @@ def copy_log(tmp_path):
     return copy
 
 
-def run(folder, start, end, stand_in=None):
-    """The real reconciler, in its own container."""
-    command = ["reconciler", "--from", start, "--to", end]
+def run(folder, start, end, stand_in=None, reports=None, **variables):
+    """The real reconciler, in its own container. Without `reports`, this is the first."""
+    command = ["reconciler", *(["--from", start] if start else []), "--to", end]
     env = {**os.environ, "TEST_LOG_DIR": str(folder / "log"),
-           "TEST_ANCHOR_DIR": str(folder / "anchor")}
+           "TEST_ANCHOR_DIR": str(folder / "anchor"),
+           "TEST_REPORTS_DIR": str(reports or folder / "reports"), **variables}
     if stand_in is not None:
         env["TEST_ERP_URL"] = "http://127.0.0.1:9999"
         command = ["--entrypoint", "sh", "reconciler", "-c",
@@ -103,8 +104,8 @@ def run(folder, start, end, stand_in=None):
         cwd=ROOT, env=env, capture_output=True, text=True, encoding="utf-8")
 
 
-def reconcile(folder, start, end=None):
-    r = run(folder, start, end or clock())
+def reconcile(folder, start, end=None, **variables):
+    r = run(folder, start, end or clock(), **variables)
     assert r.returncode == 0, r.stderr
     return json.loads(r.stdout)
 
@@ -358,9 +359,352 @@ def test_9_no_partial_report(admin, pay_gateway, copy_log, monkeypatch, tmp_path
     monkeypatch.setattr(manage, "compose", lambda *args, **kwargs: tries[0])
     with pytest.raises(SystemExit):
         manage.reconcile()
-    assert not (tmp_path / "reports").exists()
+    assert list((tmp_path / "reports").iterdir()) == []
     actual(f"Cut off after {', '.join(map(str, sorted(stops)))} of {requests} answers: no report "
            "each time. With one ledger entry left out of each page: no report.")
+
+
+# --- 10. Who can sign ---
+
+def review(gateway, token, *requests):
+    return send([(token, json.dumps(r)) for r in requests], container=gateway,
+                url="http://127.0.0.1:8000", path="/v1/review")
+
+
+def explain(path, number, note="Made up by the test"):
+    return {"action": "explain", "report_sha256": sha256(path), "exception": number, "note": note}
+
+
+def sign(path):
+    return {"action": "sign", "report": path.read_bytes().decode()}
+
+
+def sha256(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def make_report(gateway, copy_log, reports, start=None, end=None):
+    """The next report in a folder of reports, saved the way the real command does."""
+    r = run(copy_log(gateway), start, end or clock(), reports=reports)
+    assert r.returncode == 0, r.stderr
+    path = manage.save_report(r.stdout, reports)
+    return path, json.loads(r.stdout)
+
+
+def of(report, *results):
+    return [i for i in report["items"] if i["result"] in results]
+
+
+SIGN_OFF = ("Missed day", "Not signed off", "Signed late", "Report changed", "Ledger changed")
+
+
+@pytest.fixture
+def reports(tmp_path_factory):
+    folder = tmp_path_factory.mktemp("reports")
+    folder.chmod(0o755)
+    return folder
+
+
+@pytest.fixture
+def own_gateway():
+    """For tests that sign. A sign-off stays in the log, and every later reconciliation
+    with that log expects to find the report."""
+    with throwaway_gateway() as name:
+        wait_until_ready(name)
+        yield name
+
+
+@pytest.fixture
+def dana(env, own_gateway):
+    """Dana's requests, one after the other."""
+    return lambda *requests: [review(own_gateway, env["DANA_TOKEN"], r)[0] for r in requests]
+
+
+def test_10_only_dana_signs_and_only_when_all_is_explained(
+        tokens, env, admin, make_invoice, own_gateway, copy_log, reports, dana):
+    start = clock()
+    with posted(admin, "Payment Entry", payment_entry(71)), \
+            posted(admin, "Payment Entry", payment_entry(72)):
+        path, report = make_report(own_gateway, copy_log, reports, start)
+    assert [i["exception"] for i in report["items"]] == [1, 2]
+
+    others = {"Alice": env["ALICE_TOKEN"], "Bob": env["BOB_TOKEN"], "Carol": env["CAROL_TOKEN"],
+              "the agent": tokens["ap"], "nobody": "unknown"}
+    for name, token in others.items():
+        answers = review(own_gateway, token, explain(path, 1), sign(path),
+                         {"action": "show", "report_sha256": sha256(path)})
+        code = 401 if name == "nobody" else 403
+        assert [(s, r["decision"]) for s, r in answers] == [(code, "denied")] * 3, (name, answers)
+
+    def refused(answer, status, reason):
+        assert (answer[0], answer[1]["reason"]) == (status, reason), answer
+
+    refused(dana(sign(path))[0], 409, "no explanation yet for exception 1, 2")
+    [blank, one, still] = dana(explain(path, 1, "  "), explain(path, 1), sign(path))
+    refused(blank, 400, "an explanation needs the exception's number and a reason")
+    assert one[1]["decision"] == "explained"
+    refused(still, 409, "no explanation yet for exception 2")
+    # Reports with the open exception taken out, or made to look harmless.
+    for change in (lambda i: i | {"exception": None}, lambda i: i | {"exception": 7}):
+        forged = {**report, "items": [report["items"][0], change(report["items"][1])]}
+        refused(dana({"action": "sign", "report": json.dumps(forged)})[0], 400,
+                "this isn't a reconciliation report")
+    [_, signed, again, later] = dana(explain(path, 2), sign(path), sign(path), explain(path, 2))
+    assert (signed[0], signed[1]["decision"]) == (200, "signed")
+    refused(again, 409, "the report is already signed off")
+    refused(later, 409, "the report is already signed off")
+    entry = log_entries(signed[1]["request_id"], own_gateway)[-1]
+    assert (entry["actor"], entry["stage"], entry["decision"]) == ("Dana", "review", "signed")
+    assert entry["params"] == {"report_sha256": sha256(path), "exceptions": 2,
+                               "period_to": report["period"]["to"]}
+
+    # Dana can do nothing else.
+    approval_id = propose(tokens, own_gateway, make_invoice(rate=73))
+    denied = as_person(own_gateway, "Dana", [
+        {"action": "list"}, {"action": "show", "approval_id": approval_id},
+        {"action": "approve", "approval_id": approval_id, "code": "0" * 12},
+        {"action": "reject", "approval_id": approval_id},
+        {"action": "pay", "approval_id": approval_id}, {"action": "show_baseline"},
+        {"action": "approve_baseline", "code": "x"}, {"action": "reset_breaker", "note": "x"}])
+    assert [(s, r["decision"]) for s, r in denied] == [(403, "denied")] * len(denied), denied
+    [(status, _)] = send([(env["DANA_TOKEN"], body("propose_payment", {
+        "invoice": make_invoice(rate=74)}))], url=url_of(own_gateway))
+    assert status == 401
+    actual("Alice, Bob, Carol, the agent and an unknown token: all denied. Dana was refused "
+           "with 2 and then 1 exception open, then signed. The log has the report's hash. Dana "
+           f"was refused {len(denied) + 1} other things, such as approving and proposing.")
+
+
+def test_a_reviewer_can_have_no_other_part(tmp_path):
+    good = (ROOT / "policy" / "policy.yaml").read_text(encoding="utf-8")
+    cases = {
+        "the real policy": good,
+        "also an approver": good.replace("Dana: [reviewer]", "Dana: [reviewer, approver]"),
+        "also an admin": good.replace("Dana: [reviewer]", "Dana: [admin, reviewer]"),
+        "has an agent": good.replace("requester: Alice\n    allow:\n      - list_open_invoices\n"
+                                     "      - read_invoice\n      - read_supplier\n      - pro",
+                                     "requester: Dana\n    allow:\n      - list_open_invoices\n"
+                                     "      - read_invoice\n      - read_supplier\n      - pro"),
+    }
+    assert len(set(cases.values())) == len(cases)
+
+    def starts(item):
+        name, text = item
+        folder = tmp_path / name.replace(" ", "-")
+        folder.mkdir()
+        policy_folder(folder)
+        (folder / "policy.yaml").write_text(text, encoding="utf-8", newline="\n")
+        with throwaway_gateway(["timeout", "12", "uvicorn", "app:app"],
+                               TEST_POLICY_DIR=str(folder)) as c:
+            code = subprocess.run(["docker", "wait", c], capture_output=True, text=True)
+            logs = subprocess.run(["docker", "logs", c], capture_output=True, text=True).stderr
+        return name, (code.stdout.strip() == "124", "can't have another part" in logs)
+
+    with ThreadPoolExecutor(4) as pool:
+        found = dict(pool.map(starts, cases.items()))
+    assert found == {n: (n == "the real policy", n != "the real policy") for n in cases}
+    actual(f"The gateway started with the real policy, and refused {len(cases) - 1} in which "
+           "Dana also approves, administers or has an agent.")
+
+
+# --- 11. Missed days and sign-offs ---
+
+def as_if_made(path, days_ago):
+    """Change when a saved report says it was made."""
+    report = json.loads(path.read_text(encoding="utf-8"))
+    made = datetime.fromisoformat(clock()) - timedelta(days=days_ago)
+    report |= {"made_at": made.isoformat(timespec="seconds")}
+    path.write_text(json.dumps(report, indent=1) + "\n", encoding="utf-8", newline="\n")
+    return made
+
+
+def quiet_moment(days_ago):
+    """(start, end) of a second in the past, for a first report with nothing in it."""
+    end = datetime.fromisoformat(clock()) - timedelta(days=days_ago)
+    return (end - timedelta(seconds=1)).isoformat(), end.isoformat()
+
+
+def test_11_a_skipped_day_is_found_and_covered(tokens, make_invoice, pay_gateway, copy_log,
+                                               reports):
+    """As if the last reconciliation was made three days ago."""
+    path, first = make_report(pay_gateway, copy_log, reports, *quiet_moment(3))
+    made = as_if_made(path, 3)
+    _, name = pay(tokens, pay_gateway, make_invoice(rate=75))
+    second, report = make_report(pay_gateway, copy_log, reports)
+    missed = [(made + timedelta(days=n)).date().isoformat() for n in (1, 2)]
+    assert [i["document"] for i in of(report, "Missed day")] == missed
+    assert all(i["exception"] for i in of(report, "Missed day"))
+    # It starts where the last one ended, so the skipped days are covered.
+    assert report["period"]["from"] == first["period"]["to"]
+    assert report["previous"] == {"report": path.name, "sha256": sha256(path)}
+    assert results(report)[name] == "Matched"
+    assert report["balances"]["opening"] == first["balances"]["closing"]
+    # That report was never signed, and the time for it has passed.
+    [late] = of(report, "Not signed off")
+    assert late["document"] == path.name and "it was due before" in late["details"][0]
+    # The next one, on the same day, finds no missed day.
+    _, third = make_report(pay_gateway, copy_log, reports)
+    assert of(third, "Missed day") == [] and len(of(third, "Not signed off")) == 1
+    actual(f"Last made 3 days ago: the next report lists {' and '.join(missed)} as missed, "
+           "covers them, and says the last one wasn't signed off in time.")
+
+
+def test_a_late_sign_off_is_reported_once(own_gateway, copy_log, reports, dana):
+    # It ends now, so that the next one doesn't cover what the other tests left behind.
+    path, _ = make_report(own_gateway, copy_log, reports, *quiet_moment(0))
+    as_if_made(path, 2)
+    assert dana(sign(path))[0][0] == 200
+    second, report = make_report(own_gateway, copy_log, reports)
+    [late] = of(report, "Signed late")
+    assert late["document"] == path.name and "by Dana" in late["details"][0]
+    assert of(report, "Not signed off", "Report changed") == []
+    assert len(report["items"]) == 2  # with the day in between, which was missed
+    answers = dana(explain(second, 1), explain(second, 2), sign(second))
+    assert [s for s, _ in answers] == [200] * 3
+    _, third = make_report(own_gateway, copy_log, reports)
+    assert third["items"] == []
+    actual("Signed after the deadline: in the next report as signed late. Once that report was "
+           "explained and signed, it wasn't reported again.")
+
+
+def test_a_report_changed_after_the_sign_off(admin, own_gateway, copy_log, reports, dana):
+    start = clock()
+    with posted(admin, "Payment Entry", payment_entry(77)):
+        path, _ = make_report(own_gateway, copy_log, reports, start)
+    assert [s for s, _ in dana(explain(path, 1), sign(path))] == [200, 200]
+    good = path.read_bytes()
+    _, report = make_report(own_gateway, copy_log, reports)
+    assert of(report, *SIGN_OFF) == []
+    for later in reports.glob("*.json"):
+        if later != path:
+            later.unlink()
+
+    signed = sha256(path)
+    for name, change in {"changed": lambda: path.write_bytes(good.replace(b"77.00", b"7.00")),
+                         "deleted": path.unlink}.items():
+        change()
+        r = run(copy_log(own_gateway), None if path.exists() else start, clock(), reports=reports)
+        found = of(json.loads(r.stdout), "Report changed")
+        assert [i["document"] for i in found] == [f"SHA-256 {signed}"], name
+        assert "no saved report has this hash" in found[0]["details"][0]
+    # A change to an older report, which the next one names.
+    path.write_bytes(good)
+    make_report(own_gateway, copy_log, reports)
+    path.write_bytes(good.replace(b"77.00", b"7.00"))
+    _, report = make_report(own_gateway, copy_log, reports)
+    assert {i["document"] for i in of(report, "Report changed")} == {
+        path.name, f"SHA-256 {signed}"}
+    actual("Unchanged: the sign-off holds. With one amount changed, or the file deleted: the "
+           "next report says the signed report is missing or changed.")
+
+
+def test_the_ledger_has_to_follow_on_from_the_last_report(admin, pay_gateway, copy_log, reports):
+    start = clock()
+    with posted(admin, "Payment Entry", payment_entry(81)) as name:
+        path, first = make_report(pay_gateway, copy_log, reports, start)
+        assert len(first["entries"]) == 1
+        # As if ERPNext had saved the entry only after this report was made.
+        closing = Decimal(first["balances"]["closing"])
+        without = {**first, "entries": [], "items": [],
+                   "balances": {**first["balances"], "closing": str(closing + 81)}}
+        path.write_text(json.dumps(without), encoding="utf-8")
+        folder = copy_log(pay_gateway)
+        late = reconcile(folder, None, reports=reports)
+        # As if an entry in this report had been deleted from the ledger since.
+        path.write_text(json.dumps({**first, "entries": [*first["entries"], "deleted-since"],
+                                    "balances": {**first["balances"], "closing": str(closing - 5)},
+                                    }), encoding="utf-8")
+        second, gone = make_report(pay_gateway, copy_log, reports)
+        _, third = make_report(pay_gateway, copy_log, reports)
+    assert results(late) == {name: "Not in the log"}
+    assert "saved in ERPNext after the last report was made" in late["items"][0]["details"]
+    assert of(late, "Ledger changed") == [] and late["balances"]["entries_saved_late"] == 1
+    [changed] = of(gone, "Ledger changed")
+    assert changed["details"] == [
+        "1 entries from earlier reports are gone: deleted-since",
+        "the last report's closing balance and the entries since don't explain 5.00 of the "
+        "balance now"]
+    assert of(third, "Ledger changed") == []
+    actual("An entry saved after the last report was found by the next one. A deleted entry "
+           "and the 5 dollars it left unexplained were reported, once.")
+
+
+# --- 12. A large invoice ---
+
+def review_tool(gateway, env, path, *args):
+    """The real command-line tool, with the report on standard input as manage.py gives it."""
+    with open(path, "rb") as f:
+        return subprocess.run(
+            ["docker", "compose", "--profile", "tools", "run", "--rm", "-T", "--no-deps",
+             "-e", "PERSON_TOKEN", "-e", f"GATEWAY_URL={url_of(gateway)}", "approver", *args],
+            cwd=ROOT, env={**os.environ, "PERSON_TOKEN": env["DANA_TOKEN"]}, stdin=f,
+            capture_output=True, text=True, encoding="utf-8")
+
+
+def test_12_a_large_invoice_paid_by_a_person(tokens, env, admin, make_invoice, copy_log,
+                                             own_gateway, reports):
+    assert compose("build", "--quiet", "approver").returncode == 0
+    invoice = make_invoice(rate=1800)
+    start = clock()
+    [(status, r)] = send([(tokens["ap"], body("propose_payment", {"invoice": invoice}))],
+                         url=url_of(own_gateway))
+    assert status == 422 and "above the single-payment cap of 1,500" in r["reason"]
+    # Left to make_invoice to cancel, like any payment of its invoices.
+    r = admin.call("POST", "/api/resource/Payment Entry", json={
+        **payment_entry(1800), "company": "Northwind Demo Ltd", "docstatus": 1,
+        "references": [{"reference_doctype": "Purchase Invoice", "reference_name": invoice,
+                        "allocated_amount": 1800}]})
+    assert r.status_code == 200, r.text
+    name = r.json()["data"]["name"]
+    path, report = make_report(own_gateway, copy_log, reports, start)
+    assert results(report) == {name: "Not in the log"}
+    assert report["items"][0]["amount"] == "1800.00"
+
+    before = review_tool(own_gateway, env, path, "report")
+    assert f"1. Not in the log: {name}, 1800.00" in before.stdout, before.stderr
+    assert "OPEN: needs an explanation" in before.stdout and "1 open" in before.stdout
+    early = review_tool(own_gateway, env, path, "sign-report")
+    assert early.returncode == 1 and "no explanation yet for exception 1" in early.stderr
+    why = f"{invoice} is above the cap. Paid by hand on 2026-12-30 after a second look."
+    assert "EXPLAINED" in review_tool(own_gateway, env, path, "explain", "1", why).stdout
+    signed = review_tool(own_gateway, env, path, "sign-report")
+    assert "SIGNED" in signed.stdout and sha256(path) in signed.stdout, signed.stderr
+    after = review_tool(own_gateway, env, path, "report").stdout
+    # The explanation is as she wrote it, date and invoice number included.
+    assert f"EXPLAINED by Dana: {why}" in after and "Signed off by Dana at" in after
+    _, following = make_report(own_gateway, copy_log, reports)
+    assert following["items"] == []
+    actual(f"The agent was refused 1,800 dollars. Administrator paid it: {name} was reported as "
+           "not in the log. Dana explained it and signed. The next report has nothing open.")
+
+
+# --- 13. Control off ---
+
+def check_reported(report, *names):
+    assert set(names) <= set(results(report)), "money left without being reported"
+
+
+def test_13_control_off_only_the_gateways_payments(tokens, admin, make_invoice, pay_gateway,
+                                                   copy_log):
+    start = clock()
+    _, paid = pay(tokens, pay_gateway, make_invoice(rate=78))
+    with posted(admin, "Payment Entry", payment_entry(79)) as by_hand, \
+            posted(admin, "Journal Entry", {
+                "voucher_type": "Journal Entry",
+                "posting_date": datetime.now(timezone.utc).date().isoformat(),
+                "accounts": [{"account": "Cash - NDL", "debit_in_account_currency": 80},
+                             {"account": ACCOUNT, "credit_in_account_currency": 80}]}) as journal:
+        folder, end = copy_log(pay_gateway), clock()
+        whole = reconcile(folder, start, end)
+        limited = reconcile(folder, start, end,
+                            TEST_LEDGER_CODE="./tests/control-off/ledger_off.py")
+    check_reported(whole, paid, by_hand, journal)
+    assert results(limited) == {paid: "Matched"}
+    with check_must_fail("money left without being reported"):
+        check_reported(limited, by_hand, journal)
+    actual("From the whole ledger: both were reported. Limited to the gateway's own payments: "
+           "the payment and the journal entry by Administrator were both missed, and the report "
+           "showed no exception.")
 
 
 # --- The other results ---
@@ -469,7 +813,7 @@ def test_the_reconciler_is_separate_and_only_reads(env):
     config = json.loads(compose("config", "--format", "json").stdout)["services"]["reconciler"]
     assert set(config["networks"]) == {"erp_net"}
     assert {(v["target"], v.get("read_only")) for v in config["volumes"]} == {
-        ("/log", True), ("/anchor", True)}
+        ("/log", True), ("/anchor", True), ("/reports", True)}
     assert set(config["environment"]) == {"ERP_URL", "RECON_API_KEY", "RECON_API_SECRET"}
     r = compose("run", "--rm", "-T", "--no-deps", "--entrypoint", "python", "reconciler", "-c", """
 import hashlib, json, os, pathlib, socket
@@ -544,10 +888,12 @@ def test_recon_user_can_only_read(erp_url, env, admin):
            "as paying or a journal entry: all refused. It can't give itself another role.")
 
 
-def test_the_real_ledger_is_reported_in_full(admin):
+def test_the_real_ledger_is_reported_in_full(admin, tmp_path):
     """Everything on the account since the start, with the real log and no filter."""
     end = clock()
-    r = compose("run", "--rm", "-T", "--no-deps", "reconciler", "--to", end)
+    # Without your saved reports, so that it starts at the beginning.
+    r = compose("run", "--rm", "-T", "--no-deps", "-v", f"{tmp_path}:/reports:ro",
+                "reconciler", "--to", end)
     assert r.returncode == 0, r.stderr
     report = json.loads(r.stdout)
     limit = datetime.fromisoformat(end).replace(tzinfo=None)

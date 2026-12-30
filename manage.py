@@ -15,6 +15,8 @@ baseline     approve the suppliers as the admin: `baseline Carol`, then `baselin
 verify-log   check the log's hash chain and compare it with the anchor
 archive-log  close the current log and start a new one that is tied to it
 reconcile    compare the bank account in ERPNext with the log, and save the report in reports/
+review       act as the reviewer: `review Dana [show]`, `review Dana explain <number> <text>`,
+             `review Dana sign`. For the newest report, or add `--report <name>`
 unfinished   list allowed requests whose outcome isn't known
 scan         search the repo for secrets (--staged: only what is being committed)
 down         stop everything, keep the data
@@ -39,13 +41,14 @@ GITLEAKS = (
 )
 
 
-def run(*args, capture=False, check=True):
+def run(*args, capture=False, check=True, stdin=None):
     return subprocess.run(
         args,
         cwd=ROOT,
         check=check,
         text=True,
         encoding="utf-8",
+        stdin=stdin,
         stdout=subprocess.PIPE if capture else None,
     )
 
@@ -78,6 +81,7 @@ def init():
         "ALICE_TOKEN": secrets.token_hex(24),
         "BOB_TOKEN": secrets.token_hex(24),
         "CAROL_TOKEN": secrets.token_hex(24),
+        "DANA_TOKEN": secrets.token_hex(24),
         "MODEL_PROVIDER": "",
         "MODEL_NAME": "",
         "MODEL_API_KEY": "",
@@ -87,7 +91,7 @@ def init():
     }
     ENV_FILE.touch(mode=0o600)
     # The gateway gets only a hash of each person's token.
-    for name in ("ALICE_TOKEN", "BOB_TOKEN", "CAROL_TOKEN"):
+    for name in ("ALICE_TOKEN", "BOB_TOKEN", "CAROL_TOKEN", "DANA_TOKEN"):
         token = read_env().get(name, values[name])
         values[f"{name}_SHA256"] = hashlib.sha256(token.encode()).hexdigest()
     # Existing values are kept. Only missing ones are added.
@@ -208,16 +212,44 @@ def archive_log():
 
 def reconcile():
     """The report is saved only if it is complete, and exactly as the reconciler wrote it."""
+    folder = ROOT / "reports"
+    folder.mkdir(exist_ok=True)
     r = compose("--profile", "tools", "run", "--rm", "-T", "--build", "--quiet-build",
                 "reconciler", *sys.argv[2:], capture=True, check=False)
     if r.returncode:
         sys.exit(r.returncode)
-    to = datetime.fromisoformat(json.loads(r.stdout)["period"]["to"])
-    out = ROOT / "reports" / f"{to:%Y%m%dT%H%M%SZ}.json"
-    out.parent.mkdir(exist_ok=True)
-    out.write_text(r.stdout, encoding="utf-8", newline="\n")
-    print(f"\nSaved {out.relative_to(ROOT).as_posix()}, "
-          f"SHA-256 {hashlib.sha256(out.read_bytes()).hexdigest()}")
+    out = save_report(r.stdout, folder)
+    print(f"\nSaved reports/{out.name}, SHA-256 {hashlib.sha256(out.read_bytes()).hexdigest()}")
+    print("Next: python manage.py review Dana")
+
+
+def save_report(text, folder):
+    to = datetime.fromisoformat(json.loads(text)["period"]["to"])
+    out = folder / f"{to:%Y%m%dT%H%M%SZ}.json"
+    with open(out, "x", encoding="utf-8", newline="\n") as f:  # never over an earlier one
+        f.write(text)
+    return out
+
+
+def review():
+    """The report is passed on byte for byte, because the sign-off covers its hash."""
+    args = sys.argv[2:]
+    names = sorted(f.name for f in (ROOT / "reports").glob("*.json"))
+    name = names[-1] if names else sys.exit("No report yet. Run: python manage.py reconcile")
+    if "--report" in args[:-1]:
+        at = args.index("--report")
+        name = Path(args[at + 1]).name
+        del args[at:at + 2]
+        if name not in names:
+            sys.exit(f"No reports/{name}")
+    commands = {"show": "report", "explain": "explain", "sign": "sign-report"}
+    person, command, *rest = args if len(args) > 1 else [*args, "show"] if args else ["", ""]
+    if command not in commands:
+        sys.exit("Usage: python manage.py review <person> [show|explain <number> <text>|sign] "
+                 "[--report <name>]")
+    print(f"reports/{name}\n", flush=True)
+    with open(ROOT / "reports" / name, "rb") as f:
+        as_person(person, commands[command], *rest, stdin=f)
 
 
 def unfinished():
@@ -409,7 +441,7 @@ COMMANDS = {
     "permissions": permissions, "agent": agent, "approvals": approvals, "baseline": baseline,
     "breaker": breaker,
     "verify-log": verify_log, "archive-log": archive_log, "unfinished": unfinished,
-    "reconcile": reconcile,
+    "reconcile": reconcile, "review": review,
     "evidence": evidence, "check-evidence": check_evidence, "scan": scan, "down": down, "reset": reset,
 }
 

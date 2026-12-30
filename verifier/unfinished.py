@@ -24,7 +24,7 @@ rows = db.execute("""
     WHERE d.stage = 'decision' AND d.decision = 'allowed'
       AND (d.action IS NULL OR d.action NOT IN ('list_payment', 'show_payment',
                                                     'show_baseline', 'approve_baseline',
-                                                    'show_breaker'))
+                                                    'show_breaker', 'show_report'))
       AND (r.seq IS NULL OR r.decision = 'unknown')
     ORDER BY d.seq
 """).fetchall()

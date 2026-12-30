@@ -25,9 +25,11 @@ from limits import Limits
 from log_store import LogStore
 from model import ModelError, ModelRelay, ModelRequest
 from policy import Policy
+from review import ReviewRequest, Reviews
 
 MAX_BODY = 16 * 1024
 MAX_MODEL_BODY = 1024 * 1024  # a whole conversation
+MAX_REVIEW_BODY = 4 * 1024 * 1024  # a whole reconciliation report
 MODEL_CALL = "model_call"  # the policy name for using the model relay
 UNIDENTIFIED = "unidentified"
 
@@ -64,6 +66,7 @@ model = ModelRelay(env["MODEL_PROVIDER"], env["MODEL_NAME"], env["MODEL_API_KEY"
                    env["MODEL_BASE_URL"])
 erp = Erp(env["ERP_URL"], env["ERP_API_KEY"], env["ERP_API_SECRET"])
 approvals = Approvals(log, erp, policy, baseline, keyed_hash, limits)
+reviews = Reviews(log)
 
 app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
 
@@ -91,6 +94,11 @@ async def actions(request: Request):
 @app.post("/v1/approvals")
 async def people(request: Request):
     return await answer(request, handle_person, MAX_BODY)
+
+
+@app.post("/v1/review")
+async def review(request: Request):
+    return await answer(request, handle_reviewer, MAX_REVIEW_BODY)
 
 
 @app.post("/v1/model")
@@ -249,29 +257,35 @@ def decide(entry, action, params, shown, request, content_hmac, earlier):
     return 200, response
 
 
-def handle_person(auth_header, body):
-    """An approver's request. Agents' tokens are recognised, refused and logged."""
+def handle_reviewer(auth_header, body):
+    return handle_person(auth_header, body, ReviewRequest, reviews.handle, MAX_REVIEW_BODY)
+
+
+def handle_person(auth_header, body, shape=PersonRequest, handler=approvals.handle,
+                  limit=MAX_BODY):
+    """A person's request. Agents' tokens are recognised, refused and logged."""
     request_id = str(uuid.uuid4())
     token = auth_header.removeprefix("Bearer ") if auth_header.startswith("Bearer ") else ""
     digest = hashlib.sha256(token.encode()).hexdigest()
     person = next((n for n, d in PERSON_TOKENS.items() if hmac.compare_digest(d, digest)), None)
     entry = (request_id, person or identify(auth_header))
     try:
-        request = PersonRequest.model_validate_json(body) if len(body) <= MAX_BODY else None
+        request = shape.model_validate_json(body) if len(body) <= limit else None
     except ValidationError:
         request = None
     action = request.label if request else None
-    shown = ({"approval_id": request.approval_id} if request else
+    shown = (request.shown if request else
              {"body_hmac": keyed_hash(body), "body_bytes": len(body)})
     try:
         log.write(*entry, "received", action, shown)
-        denial = ((403, "agents can't use the approval endpoint") if entry[1] in AGENT_TOKENS
+        denial = ((403, "agents can't use the approval endpoint" if shape is PersonRequest else
+                   "agents can't review") if entry[1] in AGENT_TOKENS
                   else (401, "unknown person") if not person
                   else (400, "malformed request") if not request else None)
         if denial:
             log.write(*entry, "decision", action, shown, decision="denied", reason=denial[1])
             return denial[0], {"request_id": request_id, "decision": "denied", "reason": denial[1]}
-        return approvals.handle(entry, policy.roles(person), request)
+        return handler(entry, policy.roles(person), request)
     except sqlite3.Error:
         # If ERPNext had already been asked to pay, the log shows a start with no outcome.
         return 503, {"request_id": request_id, "decision": "refused",

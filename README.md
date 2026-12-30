@@ -18,7 +18,7 @@ since, so `python manage.py check-evidence` fails until the run that ends phase 
 | C-04 | The agent can only propose a payment. Someone who didn't request it has to approve it |
 | C-05 | Bad payments are rejected before anyone is asked to approve them |
 | C-06 | A circuit breaker stops the agent at set limits |
-| C-10 | Every movement on the bank account is compared with the log. Review and sign-off are still to come |
+| C-10 | Every movement on the bank account is compared with the log. A reviewer explains and signs off every difference |
 
 Each control also has a test with the control switched off, to show that the check can
 fail. The plans are in [PHASE-1-BRIEF.md](PHASE-1-BRIEF.md),
@@ -202,6 +202,7 @@ requester each agent acts for:
 | Alice | Requester, approver | Her agent asks for payments. She is an approver so that the tests can prove she can't approve them |
 | Bob | Approver | Can approve them |
 | Carol | Admin | Can't approve payments. Approves the supplier baseline and resets the circuit breaker |
+| Dana | Reviewer | Only explains and signs off the reconciliation reports |
 
 - **Credentials:** each person has their own token. The gateway holds only a hash of
   each, so it can't act as a person, and the agent's container holds none of them.
@@ -374,11 +375,14 @@ The other controls can only see payments that go through the gateway. This one s
 the bank account in ERPNext's general ledger and compares every movement with the log:
 
 ```
-python manage.py reconcile                              # everything up to two minutes ago
-python manage.py reconcile --from 2026-12-30T00:00:00   # times are UTC
+python manage.py reconcile                      # once a day. Saves a report in reports/
+python manage.py review Dana                    # its exceptions, and which are still open
+python manage.py review Dana explain 1 "why"    # one explanation for each exception
+python manage.py review Dana sign               # once every exception is explained
 ```
 
-It prints the result and saves the report in `reports/`, with its SHA-256.
+Each report starts where the last one ended. The first starts at the beginning, or at
+`--from 2026-12-30T00:00:00` (UTC). `--report <name>` chooses an older report to review.
 
 | Result | Meaning |
 |---|---|
@@ -390,6 +394,12 @@ It prints the result and saves the report in `reports/`, with its SHA-256.
 | Cancelled | Paid through the gateway, then cancelled in ERPNext |
 | Unknown outcome | The gateway never got a clear answer. The report says what ERPNext has |
 | Known exception | The two phase 1 payments, matched on number and reference |
+| Missed day | No reconciliation was made on that day (UTC). This report covers it |
+| Not signed off, Signed late | An earlier report wasn't signed off by the end of the next day (UTC) |
+| Report changed | An earlier report is missing, or isn't the one that was signed |
+| Ledger changed | Entries that earlier reports covered are gone, or the balances don't follow on |
+
+Everything except "Matched" and "Known exception" needs an explanation.
 
 - **Why the ledger:** money can also leave through a journal entry, which a list of
   payments would never show.
@@ -403,15 +413,18 @@ It prints the result and saves the report in `reports/`, with its SHA-256.
   anything is missing or ERPNext stops answering, there is no report.
 - **Cut-off:** an entry belongs to the period in which it was created, whatever date it
   carries. If the two dates differ, the report says so. The last two minutes wait for the
-  next report, because ERPNext may still be saving something. An entry that took longer
-  than that to save would be missing from this report, but not from a later one that
-  starts at the beginning.
+  next report, because ERPNext may still be saving something. Each report
+  lists the entries it covered, so the next one finds any that were saved later still.
 - **Cancelled payments:** ERPNext cancels by adding the opposite entry. Both are counted.
 
 On the author's system nearly everything shows as "Not in the log". Those are test payments
 from throwaway gateways, whose logs aren't the real one. They aren't filtered out.
 
-Reviewing and signing the reports comes in the next milestone.
+**The review.** Dana has the `reviewer` role, which can't be combined with another role or
+with having an agent: the gateway doesn't start with such a policy. Her explanations and her
+sign-off are entries in the chained log, with the SHA-256 of the exact report file. The
+gateway refuses a sign-off while an exception is unexplained. The next reconciliation checks
+the sign-offs again from the log, without asking the gateway.
 
 ## C-10 tests
 
@@ -423,6 +436,11 @@ They reconcile a normal day; pay as Administrator with a payment entry and with 
 entry; add a payment to a copy of the log; cancel a payment; date one last week; change the
 log; make 105 payments; and cut ERPNext off partway. They also reuse an approval ID, change
 each compared field, leave an outcome unknown, and try to post with `recon-svc`.
+
+For the review, everyone else tries to sign, and Dana tries with an exception open. Days are
+skipped, a report is signed late, and a signed report is changed and deleted. A large invoice
+is paid by a person, explained and signed off. With C-10 limited to the gateway's own
+payments (`tests/control-off/ledger_off.py`), money moved by Administrator goes unnoticed.
 
 ## Scripted attacks
 
@@ -504,8 +522,8 @@ the hidden text or the duplicate warning.
   the anchor. In real use the anchor would sit in a separately owned system.
 - The two payments made in phase 1 (`ACC-PAY-2026-00029` and `ACC-PAY-2026-00093`
   on the author's system) had no human approval, which didn't exist yet.
-- I play Alice, Bob and Carol. The system enforces the separation, but one person holds
-  every credential, in one `.env` file on one computer.
+- I play Alice, Bob, Carol and Dana. The system enforces the separation, but one person
+  holds every credential, in one `.env` file on one computer.
 - The gateway re-checks ERPNext and then pays, in two calls. A change in the moment
   between them wouldn't be noticed.
 - The baseline is only as good as Carol's review. If a bank account was already wrong
@@ -521,7 +539,12 @@ the hidden text or the duplicate warning.
   because real invoice numbers often do. It is up to the approver to act on it. If the
   amount was also changed by more than 5%, there is no warning at all.
 - Payments above the single-payment cap are made in ERPNext, outside the gateway. The
-  reconciliation reports them, but nobody has to review the report yet.
+  reconciliation reports them afterwards, and Dana has to explain them.
+- Dana can write a poor explanation. The sign-off proves that she gave one, not that it is
+  right.
+- Nothing runs the reconciliation by itself. A missed day shows only in the next report.
+- A report that is changed after it was made and before Dana signs isn't noticed, because
+  the log first hears of a report from her.
 - The reconciliation finds a bad payment after the money has gone. It doesn't stop it.
 - It covers one bank account, and compares ERPNext with the log, not with a real bank
   statement. Whoever controls the computer can change what both sides say.
