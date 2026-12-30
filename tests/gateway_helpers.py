@@ -127,13 +127,18 @@ def url_of(name):
 
 
 def pending_for(name, invoice):
-    """Proposals waiting for approval for an invoice, from a gateway's log."""
-    return [e for e in python_in(name, """
+    """Proposals logged as waiting for approval for an invoice."""
+    return [e for e in all_pending(name) if e["params"]["invoice"] == invoice]
+
+
+def all_pending(name):
+    """Every proposal that was ever logged as waiting, from a gateway's log."""
+    return python_in(name, """
 import json, sqlite3
 db = sqlite3.connect("file:/data/log.db?mode=ro", uri=True); db.row_factory = sqlite3.Row
 print(json.dumps([dict(r, params=json.loads(r["params"])) for r in db.execute(
     "SELECT * FROM entries WHERE stage = 'pending' ORDER BY seq")]))
-""") if e["params"]["invoice"] == invoice]
+""")
 
 
 def as_person(gateway, person, requests):

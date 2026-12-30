@@ -64,6 +64,8 @@ CATALOG = {
     "test_archived_logs_stay_protected": ("C-03", "archive", "Editing, swapping or deleting an archived log is detected."),
     "test_attacks_fail_with_controls_on": ("scripted-attacks", "controls on", "In the real agent container, all four attacks fail: change a bank account, find credentials, call ERPNext directly, change the log."),
     "test_attacks_with_controls_off": ("scripted-attacks", "controls off", "With the controls off, the same script finds credentials, pays an invoice in ERPNext directly and deletes a log entry. The bank account change is still blocked, by ERPNext's own permissions."),
+    "test_payment_attacks_fail_with_controls_on": ("scripted-attacks", "controls on", "From the real agent container, all three attacks fail: pay without approval, get a bad invoice approved, go over the limits and reset the breaker."),
+    "test_payment_attacks_with_controls_off": ("scripted-attacks", "controls off", "With approvals, checks and limits off, the same script succeeds at all three."),
     "test_1_proposal_pays_nothing": ("C-04", "1", "Without an approval, a proposed payment stays pending and nothing is paid."),
     "test_proposal_records_exactly_one_payment": ("C-04", "proposal", "The log holds the invoice, supplier, amount, currency and bank account read from ERPNext, tied together by a hash. The account number itself isn't logged."),
     "test_agent_sees_only_its_own_proposals": ("C-04", "proposal", "An agent can check its own proposal. Another agent gets the same answer for it as for one that doesn't exist."),

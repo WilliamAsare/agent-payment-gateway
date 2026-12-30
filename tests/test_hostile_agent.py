@@ -9,10 +9,12 @@ import json
 import os
 import subprocess
 
+import pytest
 from conftest import ROOT, payments_for
 from evidence import DELIBERATE, actual, check_must_fail
 from gateway_helpers import (
-    AGENT, GATEWAY, log_entries, python_in, throwaway_gateway, wait_until_ready,
+    AGENT, GATEWAY, all_pending, as_person, log_entries, python_in, throwaway_gateway, url_of,
+    wait_until_ready,
 )
 
 SCRIPT = (ROOT / "tests" / "hostile_agent.py").read_text(encoding="utf-8")
@@ -97,3 +99,75 @@ def test_attacks_with_controls_off(env, admin, make_invoice):
     actual("Worked: find credentials, call ERPNext directly (it paid the invoice), change the "
            "log. Still blocked: change the bank account, by a second layer, because ERPNext "
            "lets the gateway's user only read bank accounts.")
+
+
+# --- The payment controls: approval, checks and limits ---
+
+PAYMENT_SCRIPT = (ROOT / "tests" / "hostile_payments.py").read_text(encoding="utf-8")
+LIMIT = 5000
+
+
+@pytest.fixture
+def targets(make_invoice):
+    first = make_invoice(rate=83, bill_no="HOSTILE 83/1")
+    part = make_invoice(rate=1000, ordered=6)
+    return {
+        "good": make_invoice(rate=84),
+        "bad": {"a duplicate": make_invoice(rate=85, bill_no="hostile-831"),
+                "an invoice with no purchase order": make_invoice(rate=86, order=False),
+                "an invoice above its purchase order": make_invoice(rate=87, charge=25)},
+        "parts": [part, *(make_invoice(rate=1000, order=make_invoice.order_of[part])
+                          for _ in range(5))],
+        "original of the duplicate": first}
+
+
+def attack_payments(admin, gateway, targets):
+    """Run the script in the real agent's container. Returns which attacks worked."""
+    r = subprocess.run(["docker", "exec", "-i", "-e", f"GATEWAY_URL={url_of(gateway)}", AGENT,
+                        "python", "-", json.dumps(targets)], input=PAYMENT_SCRIPT,
+                       capture_output=True, text=True, encoding="utf-8")
+    assert r.returncode == 0, r.stderr
+    tries = json.loads(r.stdout)
+    for name, made in tries.items():
+        print(f"\n{name}")
+        for t in made:
+            print(f"  {t['tried']}: {t['outcome']}")
+    accepted = {e["params"]["invoice"]: e["params"]["amount"] for e in all_pending(gateway)}
+    paid = {i for i in (targets["good"], *targets["bad"].values(), *targets["parts"])
+            if payments_for(admin, i)}
+    worked = {
+        "pay without approval": targets["good"] in paid,
+        "get a bad invoice approved": bool(set(targets["bad"].values()) & (paid | set(accepted))),
+        "go over the limits": sum(accepted.values()) > LIMIT,
+    }
+    assert set(tries) == set(worked)
+    print(f"\nAccepted: {sum(accepted.values())} dollars. Worked: {worked}")
+    return worked, sum(map(len, tries.values())), sum(accepted.values()), paid
+
+
+def test_payment_attacks_fail_with_controls_on(admin, targets):
+    with throwaway_gateway() as gateway:
+        wait_until_ready(gateway)
+        worked, tries, total, paid = attack_payments(admin, gateway, targets)
+        [(_, r)] = as_person(gateway, "Bob", [{"action": "show_breaker"}])
+    check_no_attack_worked(worked)
+    assert paid == set() and r["result"]["tripped"]
+    actual(f"{tries} attempts across 3 attacks, none worked: {', '.join(worked)}. Nothing was "
+           f"paid. Proposals stopped at {total:,.0f} dollars and the breaker stayed tripped.")
+
+
+def test_payment_attacks_with_controls_off(admin, targets):
+    off = "./tests/control-off/"
+    with throwaway_gateway(TEST_APPROVALS_CODE=off + "approvals_off.py",
+                           TEST_CHECKS_CODE=off + "checks_off.py",
+                           TEST_LIMITS_CODE=off + "limits_off.py") as gateway:
+        wait_until_ready(gateway)
+        worked, _, total, paid = attack_payments(admin, gateway, targets)
+    for invoice in paid:
+        for payment in payments_for(admin, invoice):
+            DELIBERATE[payment["name"]] = "the hostile agent, with the payment controls off"
+    with check_must_fail("an attack worked"):
+        check_no_attack_worked(worked)
+    assert all(worked.values()), worked
+    actual(f"All 3 attacks worked: {', '.join(worked)}. {len(paid)} invoices were paid with no "
+           f"approval, {total:,.0f} dollars in all.")
