@@ -1,0 +1,3 @@
+#!/bin/sh
+# Block the commit if gitleaks finds a secret in the staged changes, or can't run.
+exec python manage.py scan --staged

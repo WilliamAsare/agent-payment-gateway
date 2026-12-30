@@ -1,0 +1,18 @@
+# What each agent may do. Anything not listed is denied.
+# The gateway reads this file once, at startup, and logs its SHA-256 hash with
+# every entry. The approved version is the one committed to git.
+version: 1
+default: deny
+agents:
+  ap-agent:
+    allow:
+      - list_open_invoices
+      - read_invoice
+      - read_supplier
+      - propose_payment
+  # Reads only. Used to test that a real, working action is denied by policy.
+  ap-readonly:
+    allow:
+      - list_open_invoices
+      - read_invoice
+      - read_supplier

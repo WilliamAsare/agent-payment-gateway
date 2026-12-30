@@ -1,0 +1,13 @@
+# A throwaway gateway for C-02 tests. It keeps its log in memory, so it never
+# writes to the real log, and takes its policy code and ERPNext address from the
+# test. With POLICY_CODE set to policy_off.py, C-02 is switched off.
+services:
+  gateway:
+    environment:
+      LOG_DB: /tmp/log.db
+      ERP_URL: ${TEST_ERP_URL:-http://frontend:8080}
+    tmpfs: [/tmp]
+    volumes:
+      - ${TEST_POLICY_CODE:-./gateway/policy.py}:/app/policy.py:ro
+      - ${TEST_POLICY_DIR:-./policy}:/policy:ro
+      - ./tests/fake_erp.py:/tests/fake_erp.py:ro

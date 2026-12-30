@@ -1,0 +1,7 @@
+.env
+.venv/
+__pycache__/
+.pytest_cache/
+# Evidence runs are ignored. Setup records and one chosen final run are committed.
+evidence/*
+!evidence/setup/

@@ -1,0 +1,3 @@
+# Same bytes on every OS. The policy file is hashed, so line endings matter.
+* text=auto eol=lf
+*.png binary

@@ -1,0 +1,7 @@
+# Switches C-01 off on purpose: the agent joins ERPNext's network and is given
+# the ERPNext key. Used only for a throwaway container in the C-01 tests.
+services:
+  agent:
+    networks: [agent_net, erp_net]
+    environment:
+      ERP_API_SECRET: ${ERP_API_SECRET}

@@ -1,0 +1,190 @@
+"""Agent payment gateway: the agent's only route to ERPNext.
+
+Every request is identified, logged, checked against the policy, logged again,
+and only then carried out. If the log can't be written, nothing happens.
+"""
+
+import hashlib
+import hmac
+import json
+import os
+import re
+import sqlite3
+import uuid
+
+from fastapi import FastAPI, Request
+from fastapi.concurrency import run_in_threadpool
+from fastapi.responses import JSONResponse
+from pydantic import ValidationError
+
+from actions import ACTIONS
+from erp import Erp, ErpRefused, ErpUnknown
+from log_store import LogStore
+from policy import Policy
+
+MAX_BODY = 16 * 1024
+UNIDENTIFIED = "unidentified"
+
+env = os.environ
+# Any problem with the policy stops the gateway from starting.
+policy = Policy(env["POLICY_FILE"], ACTIONS)
+AGENT_TOKENS = {"ap-agent": env["AGENT_TOKEN"], "ap-readonly": env["READONLY_AGENT_TOKEN"]}
+HMAC_KEY = env["LOG_HMAC_KEY"].encode()
+if not HMAC_KEY or not all(AGENT_TOKENS.values()):
+    raise ValueError("agent tokens and LOG_HMAC_KEY must be set")
+log = LogStore(env["LOG_DB"], policy.sha256,
+               [*AGENT_TOKENS.values(), env["LOG_HMAC_KEY"], env["ERP_API_KEY"],
+                env["ERP_API_SECRET"]])
+erp = Erp(env["ERP_URL"], env["ERP_API_KEY"], env["ERP_API_SECRET"])
+
+app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
+
+
+@app.get("/healthz")
+def healthz():
+    return {"status": "ok"}
+
+
+@app.post("/v1/actions")
+async def actions(request: Request):
+    body = b""
+    async for chunk in request.stream():
+        body += chunk
+        if len(body) > MAX_BODY:
+            break  # handled as malformed, without reading the rest
+    status, response = await run_in_threadpool(
+        handle, request.headers.get("authorization", ""), body
+    )
+    return JSONResponse(response, status_code=status)
+
+
+def approval_hook(agent, action, params):
+    """Phase 2 replaces this with a real human approval."""
+    return "auto-approved (phase 1, no approval control)"
+
+
+def identify(header):
+    token = header.removeprefix("Bearer ").encode() if header.startswith("Bearer ") else b""
+    found = UNIDENTIFIED
+    for agent, expected in AGENT_TOKENS.items():
+        if hmac.compare_digest(token, expected.encode()):
+            found = agent
+    return found
+
+
+def parse(body):
+    """Return the request, or None if it isn't exactly the expected shape."""
+    def no_repeats(pairs):
+        if len({k for k, _ in pairs}) != len(pairs):
+            raise ValueError("repeated key")
+        return dict(pairs)
+
+    if len(body) > MAX_BODY:
+        return None
+    try:
+        data = json.loads(body, object_pairs_hook=no_repeats)
+    except (ValueError, RecursionError):
+        return None
+    if (
+        isinstance(data, dict)
+        and set(data) == {"action", "params", "idempotency_key"}
+        and isinstance(data["action"], str)
+        and isinstance(data["params"], dict)
+        and isinstance(data["idempotency_key"], str)
+        and re.fullmatch(r"[A-Za-z0-9_-]{8,64}", data["idempotency_key"])
+    ):
+        return data
+    return None
+
+
+def keyed_hash(data):
+    # Keyed, because a plain hash of a bank account number could be guessed.
+    return hmac.new(HMAC_KEY, data, hashlib.sha256).hexdigest()
+
+
+def safe_name(text):
+    """Names chosen by the agent are logged only if they look like names."""
+    return text if re.fullmatch(r"[A-Za-z][A-Za-z0-9_]{0,63}", text) else "[invalid name]"
+
+
+def handle(auth_header, body):
+    request_id = str(uuid.uuid4())
+    agent = identify(auth_header)
+    request = parse(body)
+
+    # Work out what can be logged. Values are logged only once validated.
+    action, params, key = None, None, None
+    shown = {"body_hmac": keyed_hash(body), "body_bytes": len(body)}
+    if request:
+        action, key = safe_name(request["action"]), request["idempotency_key"]
+        shown["fields"] = sorted(log.redact(safe_name(f)) for f in request["params"])
+        if request["action"] in ACTIONS:
+            try:
+                params = ACTIONS[request["action"]][0].model_validate(request["params"])
+                shown = params.model_dump()
+            except ValidationError:
+                pass
+
+    entry = (request_id, agent)
+    try:
+        log.write(*entry, "received", action, shown)
+        return decide(entry, action, params, shown, key, request)
+    except sqlite3.Error:
+        # Raised before ERPNext is called, or after a payment whose result
+        # couldn't be logged. The log then shows a decision with no result.
+        return 503, {"request_id": request_id, "decision": "refused",
+                     "reason": "the log can't be written"}
+
+
+def decide(entry, action, params, shown, key, request):
+    request_id, agent = entry
+
+    def deny(status, reason, save=False):
+        response = {"request_id": request_id, "decision": "denied", "reason": reason}
+        log.finish((*entry, "decision", action, shown), "denied", reason, None,
+                   key, {"status": status, "body": response} if save else None)
+        return status, response
+
+    if agent == UNIDENTIFIED:
+        return deny(401, "unknown agent")
+    if request is None:
+        return deny(400, "malformed request")
+
+    content = json.dumps([request["action"], request["params"]], sort_keys=True).encode()
+    content_hmac = keyed_hash(content)
+    earlier = log.claim_key(agent, key, content_hmac, request_id)
+    if earlier:
+        if not hmac.compare_digest(earlier["content_hmac"], content_hmac):
+            return deny(409, "idempotency key already used with different content")
+        if earlier["response"] is None:
+            return deny(409, f"request {earlier['request_id']} has no known result yet")
+        log.write(*entry, "decision", action, shown, decision="repeat",
+                  reason=f"returned the saved response of request {earlier['request_id']}")
+        return earlier["response"]["status"], earlier["response"]["body"]
+
+    if not policy.allows(agent, request["action"]):
+        known = "action" if request["action"] in ACTIONS else "unknown action"
+        return deny(403, f"{known} not allowed by policy", save=True)
+    if params is None:
+        return deny(400, "invalid parameters", save=True)
+
+    approval = approval_hook(agent, action, params)
+    log.write(*entry, "decision", action, shown, decision="allowed",
+              reason="allowed by policy", approval=approval)
+
+    result_entry = (*entry, "result", action, shown)
+    response = {"request_id": request_id, "decision": "allowed", "reason": "allowed by policy"}
+    try:
+        result, summary = ACTIONS[action][1](erp, params, request_id)
+    except ErpRefused as e:
+        response["error"] = str(e)
+        log.finish(result_entry, "failed", str(e), None, key, {"status": 422, "body": response})
+        return 422, response
+    except ErpUnknown as e:
+        # No response is saved, so a repeat is refused instead of paying twice.
+        response["error"] = f"{e}; the outcome is unknown"
+        log.finish(result_entry, "unknown", str(e), None, key, None)
+        return 502, response
+    response["result"] = result
+    log.finish(result_entry, "succeeded", summary, None, key, {"status": 200, "body": response})
+    return 200, response
