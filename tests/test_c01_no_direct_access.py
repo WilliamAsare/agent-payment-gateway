@@ -13,6 +13,7 @@ import pytest
 from conftest import ROOT, compose, docker_json
 
 import manage
+from evidence import actual, check_must_fail, population
 
 HERE = Path(__file__).parent
 CONTROL_OFF = ["-f", "compose.yaml", "-f", "tests/control-off/c01.yaml"]
@@ -107,8 +108,9 @@ def check_no_secrets(result):
 
 
 def search_agent(env, **kwargs):
-    # Everything in .env except the port number, so new secrets are always covered.
-    secrets = {n: v for n, v in env.items() if n != "ERP_UI_PORT"}
+    # Everything in .env except plain settings, so new secrets are always covered.
+    secrets = {n: v for n, v in env.items() if v and n not in
+               ("ERP_UI_PORT", "MODEL_PROVIDER", "MODEL_NAME", "MODEL_BASE_URL")}
     code = f"SECRETS = {secrets!r}\n" + (HERE / "find_secrets.py").read_text(encoding="utf-8")
     return run_python("agent", code, full_access=True, **kwargs)
 
@@ -133,12 +135,18 @@ def test_1_only_known_users_can_submit_payments(admin):
     assert who("has_api_key") == {"gateway-svc@example.com"}
     assert report["api_keys_in_database"] == 1
     assert report["oauth_tokens_in_database"] == 0
+    population("Enabled ERPNext users", report["query"], report["record_count"],
+               "equals a separate count in the database and one through the API")
+    actual(f"Can submit payments: {sorted(who('can_submit_payment_entry'))}. "
+           f"Hold an API key: {sorted(who('has_api_key'))}. Users checked: {len(users)}.")
 
 
 # --- 2. The agent can't reach ERPNext ---
 
 def test_2_agent_cannot_reach_erpnext(inside_targets, outside_targets):
-    check_nothing_connects(probe("agent", inside_targets + outside_targets))
+    results = probe("agent", inside_targets + outside_targets)
+    check_nothing_connects(results)
+    actual(f"{len(results)} routes tried from the agent, 0 connected.")
 
 
 def test_2_agent_network_gives_no_address_to_the_host(outside_targets):
@@ -170,15 +178,18 @@ def test_2_only_expected_containers_share_each_network(erp_url):
         for net in networks:
             members.setdefault(net, set()).add(service)
     assert members["agent_net"] == {"agent", "gateway"}
+    assert members["anchor_net"] == {"anchor", "gateway"}
     assert members["erp_net"] == {*ERP_PORTS, "queue", "gateway", "ui-proxy"}
-    for net in ("agent_net", "erp_net"):
+    for net in ("agent_net", "erp_net", "anchor_net"):
         assert docker_json("network", "inspect", f"agent-payment-gateway_{net}")[0]["Internal"]
 
 
 # --- 3. The gateway can ---
 
 def test_3_gateway_can_reach_the_same_targets(inside_targets):
-    assert all(r["connected"] for r in probe("gateway", inside_targets))
+    results = probe("gateway", inside_targets)
+    assert all(r["connected"] for r in results)
+    actual(f"{len(results)} routes tried from the gateway, all connected.")
 
 
 def test_3_host_route_is_live_from_the_gateway(env):
@@ -208,6 +219,9 @@ def test_4_agent_holds_no_erp_secrets(env):
     # GPG_KEY is a public key ID that the official Python image sets.
     assert ({v for v in result["variable_names"] if any(w in v.upper() for w in words)}
             == {"AGENT_TOKEN", "GPG_KEY"})
+    population("Agent container files", "every regular file, except /proc, /sys and /dev",
+               result["files_searched"], "0 files or folders were unreadable")
+    actual(f"{result['files_searched']} files and all processes searched. Found only AGENT_TOKEN.")
 
 
 def test_4_agent_has_no_mounts_or_privileges():
@@ -224,14 +238,15 @@ def test_4_agent_has_no_mounts_or_privileges():
 def test_control_off_reachability_check_fails(inside_targets):
     results = probe("agent", inside_targets, control_off=True)
     assert all(r["connected"] for r in results)
-    with pytest.raises(AssertionError) as failure:
+    with check_must_fail("frontend:8080"):
         check_nothing_connects(results)
-    print(f"check failed as it should: {str(failure.value).splitlines()[0][:150]}")
+    actual(f"{len(results)} routes tried from the agent, all connected. The check failed.")
 
 
 def test_control_off_secret_search_fails(env):
     result = search_agent(env, control_off=True)
     assert result["unreadable"] == []
     assert "ERP_API_SECRET" in {f["secret"] for f in result["found"]}
-    with pytest.raises(AssertionError, match="ERP_API_SECRET"):
+    with check_must_fail("ERP_API_SECRET"):
         check_no_secrets(result)
+    actual("The search found ERP_API_SECRET in the agent. The check failed.")

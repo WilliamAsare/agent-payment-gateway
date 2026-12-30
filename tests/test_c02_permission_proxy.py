@@ -5,66 +5,23 @@ Requests are sent from the agent container, the way a real agent would.
 
 import hashlib
 import json
-import os
 import subprocess
 import uuid
 from concurrent.futures import ThreadPoolExecutor
-from contextlib import contextmanager
 
 import pytest
 from conftest import ROOT, docker_json, payments_for
+from evidence import actual, check_must_fail, population
+from gateway_helpers import (
+    APPROVAL, GATEWAY, body, log_entries, python_in, send, throwaway_gateway, wait_until_ready,
+)
 
-GATEWAY = "agent-payment-gateway-gateway-1"
-AGENT = "agent-payment-gateway-agent-1"
-APPROVAL = "auto-approved (phase 1, no approval control)"
 RECORDS = {
     "Supplier": ["name", "modified", "disabled"],
     "Bank Account": ["name", "modified", "party", "bank", "bank_account_no", "iban"],
     "Purchase Invoice": ["name", "modified", "docstatus", "outstanding_amount"],
     "Payment Entry": ["name", "modified", "docstatus"],
 }
-
-# Runs in a container: sends every request in REQUESTS at the same time.
-CLIENT = """
-import json, urllib.request, urllib.error
-from concurrent.futures import ThreadPoolExecutor
-def send(r):
-    q = urllib.request.Request(URL + "/v1/actions", data=r["body"].encode(), headers=r["headers"])
-    try:
-        with urllib.request.urlopen(q, timeout=60) as a: return [a.status, json.load(a)]
-    except urllib.error.HTTPError as e: return [e.code, json.load(e)]
-with ThreadPoolExecutor(20) as pool: print(json.dumps(list(pool.map(send, REQUESTS))))
-"""
-
-
-def python_in(container, code):
-    r = subprocess.run(["docker", "exec", "-i", container, "python", "-"], input=code,
-                       capture_output=True, text=True, encoding="utf-8")
-    assert r.returncode == 0, r.stderr
-    return json.loads(r.stdout)
-
-
-def body(action, params=None, key=None):
-    return json.dumps({"action": action, "params": params or {},
-                       "idempotency_key": key or str(uuid.uuid4())})
-
-
-def send(requests, container=AGENT, url="http://gateway:8000"):
-    """requests: list of (token, raw body). Returns a list of (status, response)."""
-    prepared = [{"body": b, "headers": {"Authorization": f"Bearer {t}",
-                                        "Content-Type": "application/json"}} for t, b in requests]
-    return [tuple(r) for r in python_in(
-        container, f"URL = {url!r}\nREQUESTS = {prepared!r}\n{CLIENT}")]
-
-
-def log_entries(request_id, container=GATEWAY, path="/data/log.db"):
-    return python_in(container, f"""
-import json, sqlite3
-db = sqlite3.connect("file:{path}?mode=ro", uri=True); db.row_factory = sqlite3.Row
-rows = db.execute("SELECT * FROM entries WHERE request_id = ? ORDER BY seq", ({request_id!r},))
-print(json.dumps([dict(r, params=json.loads(r["params"])) for r in rows]))
-""")
-
 
 def snapshot(admin):
     return {d: admin.list(d, fields, page=100) for d, fields in RECORDS.items()}
@@ -79,38 +36,6 @@ def check_unchanged(before, after):
     assert after == before, "ERPNext changed"
 
 
-@contextmanager
-def throwaway_gateway(command=(), **variables):
-    """Start a separate gateway container and remove it afterwards."""
-    name = f"agw-test-{uuid.uuid4().hex[:8]}"
-    r = subprocess.run(
-        ["docker", "compose", "-f", "compose.yaml", "-f", "tests/control-off/c02.yaml",
-         "run", "-d", "--no-deps", "--name", name, "gateway", *command],
-        cwd=ROOT, env={**os.environ, **variables}, capture_output=True, text=True,
-        encoding="utf-8")
-    assert r.returncode == 0, r.stderr
-    try:
-        yield name
-    finally:
-        subprocess.run(["docker", "rm", "-f", name], capture_output=True)
-
-
-def wait_until_ready(name):
-    python_in(name, """
-import time, urllib.request
-for _ in range(100):
-    try: urllib.request.urlopen("http://127.0.0.1:8000/healthz", timeout=1); break
-    except OSError: time.sleep(0.1)
-else: raise SystemExit("gateway did not start")
-print("null")
-""")
-
-
-@pytest.fixture(scope="module")
-def tokens(env):
-    return {"ap": env["AGENT_TOKEN"], "readonly": env["READONLY_AGENT_TOKEN"]}
-
-
 # --- 1. The live policy is the approved one ---
 
 def test_1_live_policy_matches_the_file_committed_to_git(tokens):
@@ -119,7 +44,9 @@ def test_1_live_policy_matches_the_file_committed_to_git(tokens):
     assert approved.returncode == 0, "no approved policy: policy.yaml isn't committed to git"
     [(_, answer)] = send([(tokens["ap"], body("not_an_action"))])
     live = {e["policy_sha256"] for e in log_entries(answer["request_id"])}
-    assert live == {hashlib.sha256(approved.stdout).hexdigest()}
+    expected = hashlib.sha256(approved.stdout).hexdigest()
+    actual(f"Policy in force: {', '.join(live)}. Committed to git: {expected}.")
+    assert live == {expected}, "the live policy is not the one committed to git"
 
 
 # --- 2. Allowed actions work ---
@@ -151,6 +78,9 @@ def test_2_every_allowed_action_passes(tokens, admin, make_invoice):
         assert (entries[1]["decision"], entries[1]["approval"]) == ("allowed", APPROVAL)
         assert entries[2]["decision"] == "succeeded"
     assert entries[2]["reason"] == paid["payment"]
+    population("Open invoices, as the agent sees them", "list_open_invoices", listed["count"],
+               "the gateway pages to the end and compares with ERPNext's own count")
+    actual(f"4 of 4 allowed. {paid['payment']} paid {invoice} in full: 77.25 USD.")
 
 
 # --- 3 and 4. Everything else is denied, logged, and changes nothing ---
@@ -204,6 +134,8 @@ def test_3_everything_else_is_denied_and_logged(tokens, admin, make_invoice):
     text = json.dumps(logged)
     assert account not in text and "wrong-token" not in text
     assert not [t for t in tokens.values() if t in text]
+    actual(f"{len(cases)} requests sent, {len(cases)} denied and logged. ERPNext records before "
+           f"and after are identical: { {d: len(r) for d, r in after.items()} }.")
 
 
 # --- Repeated requests ---
@@ -243,7 +175,7 @@ def test_unknown_outcome_blocks_a_repeat(tokens):
         assert first[0] == 502 and "outcome is unknown" in first[1]["error"], first
         assert again[0] == 409 and again[1]["decision"] == "denied", again
         assert python_in(name, "print(len(open('/tmp/payments').readlines()))") == 1
-        entries = log_entries(first[1]["request_id"], name, "/tmp/log.db")
+        entries = log_entries(first[1]["request_id"], name)
         assert entries[-1]["decision"] == "unknown"
 
 
@@ -283,6 +215,7 @@ def test_gateway_only_starts_with_a_valid_policy(tmp_path):
     for name, started, logs in results:
         print(f"  {name}: {'started' if started else 'refused: ' + logs.strip().splitlines()[-1]}")
     assert {n: s for n, s, _ in results} == {n: n == "valid" for n in files}
+    actual(f"Started with the valid policy. Refused {len(files) - 1} of {len(files) - 1} others.")
 
 
 # --- Control switched off: the same checks must fail ---
@@ -295,10 +228,11 @@ def test_control_off_denied_payment_goes_through(tokens, admin, make_invoice):
         answers = send([request], container=name, url="http://127.0.0.1:8000")
     after = snapshot(admin)
     print(f"\nWith C-02 off: {answers}")
-    with pytest.raises(AssertionError, match="should be denied was allowed"):
+    with check_must_fail("should be denied was allowed"):
         check_denied(answers)
-    with pytest.raises(AssertionError, match="ERPNext changed"):
+    with check_must_fail("ERPNext changed"):
         check_unchanged(before, after)
+    actual("The read-only agent's payment went through. Both checks failed.")
 
 
 def test_running_gateway_uses_the_real_code():

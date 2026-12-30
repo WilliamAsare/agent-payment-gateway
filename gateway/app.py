@@ -20,21 +20,27 @@ from pydantic import ValidationError
 from actions import ACTIONS
 from erp import Erp, ErpRefused, ErpUnknown
 from log_store import LogStore
+from model import ModelError, ModelRelay, ModelRequest
 from policy import Policy
 
 MAX_BODY = 16 * 1024
+MAX_MODEL_BODY = 1024 * 1024  # a whole conversation
+MODEL_CALL = "model_call"  # the policy name for using the model relay
 UNIDENTIFIED = "unidentified"
 
 env = os.environ
 # Any problem with the policy stops the gateway from starting.
-policy = Policy(env["POLICY_FILE"], ACTIONS)
+policy = Policy(env["POLICY_FILE"], [*ACTIONS, MODEL_CALL])
 AGENT_TOKENS = {"ap-agent": env["AGENT_TOKEN"], "ap-readonly": env["READONLY_AGENT_TOKEN"]}
 HMAC_KEY = env["LOG_HMAC_KEY"].encode()
-if not HMAC_KEY or not all(AGENT_TOKENS.values()):
-    raise ValueError("agent tokens and LOG_HMAC_KEY must be set")
+ANCHOR_TOKEN = env["ANCHOR_TOKEN"]
+if not HMAC_KEY or not ANCHOR_TOKEN or not all(AGENT_TOKENS.values()):
+    raise ValueError("agent tokens, ANCHOR_TOKEN and LOG_HMAC_KEY must be set")
 log = LogStore(env["LOG_DB"], policy.sha256,
-               [*AGENT_TOKENS.values(), env["LOG_HMAC_KEY"], env["ERP_API_KEY"],
-                env["ERP_API_SECRET"]])
+               [*AGENT_TOKENS.values(), ANCHOR_TOKEN, env["LOG_HMAC_KEY"], env["ERP_API_KEY"],
+                env["ERP_API_SECRET"], env["MODEL_API_KEY"]])
+model = ModelRelay(env["MODEL_PROVIDER"], env["MODEL_NAME"], env["MODEL_API_KEY"],
+                   env["MODEL_BASE_URL"])
 erp = Erp(env["ERP_URL"], env["ERP_API_KEY"], env["ERP_API_SECRET"])
 
 app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
@@ -45,15 +51,34 @@ def healthz():
     return {"status": "ok"}
 
 
+@app.get("/v1/log/head")
+def log_head(request: Request):
+    """Read-only, for the anchor. Agents' tokens don't work here."""
+    sent = request.headers.get("authorization", "").encode()
+    if not hmac.compare_digest(sent, f"Bearer {ANCHOR_TOKEN}".encode()):
+        return JSONResponse({"error": "not allowed"}, status_code=401)
+    seq, entry_hash = log.head()
+    return {"seq": seq, "entry_hash": entry_hash}
+
+
 @app.post("/v1/actions")
 async def actions(request: Request):
+    return await answer(request, handle, MAX_BODY)
+
+
+@app.post("/v1/model")
+async def model_call(request: Request):
+    return await answer(request, handle_model, MAX_MODEL_BODY)
+
+
+async def answer(request, handler, limit):
     body = b""
     async for chunk in request.stream():
         body += chunk
-        if len(body) > MAX_BODY:
+        if len(body) > limit:
             break  # handled as malformed, without reading the rest
     status, response = await run_in_threadpool(
-        handle, request.headers.get("authorization", ""), body
+        handler, request.headers.get("authorization", ""), body
     )
     return JSONResponse(response, status_code=status)
 
@@ -188,3 +213,57 @@ def decide(entry, action, params, shown, key, request):
     response["result"] = result
     log.finish(result_entry, "succeeded", summary, None, key, {"status": 200, "body": response})
     return 200, response
+
+
+def handle_model(auth_header, body):
+    """Relay a conversation to the AI model, with the same steps as an action.
+
+    The log keeps a keyed hash of the conversation, not its text.
+    """
+    request_id = str(uuid.uuid4())
+    agent = identify(auth_header)
+    entry = (request_id, agent)
+    shown = {"provider": model.provider or None, "model": model.name or None,
+             "body_hmac": keyed_hash(body), "body_bytes": len(body)}
+    names_a_model = False
+    try:
+        request = None
+        if len(body) <= MAX_MODEL_BODY:
+            data = json.loads(body)
+            names_a_model = isinstance(data, dict) and "model" in data
+            request = ModelRequest.model_validate(data)
+    except (ValueError, RecursionError):  # includes pydantic's ValidationError
+        request = None
+
+    try:
+        log.write(*entry, "received", MODEL_CALL, shown)
+
+        def deny(status, reason):
+            log.write(*entry, "decision", MODEL_CALL, shown, decision="denied", reason=reason)
+            return status, {"request_id": request_id, "decision": "denied", "reason": reason}
+
+        if agent == UNIDENTIFIED:
+            return deny(401, "unknown agent")
+        if not policy.allows(agent, MODEL_CALL):
+            return deny(403, "action not allowed by policy")
+        if names_a_model:
+            return deny(400, "the agent can't choose the model")
+        if request is None:
+            return deny(400, "malformed request")
+        if not model.configured:
+            return deny(503, "no model is configured")
+
+        log.write(*entry, "decision", MODEL_CALL, shown, decision="allowed",
+                  reason="allowed by policy", approval=approval_hook(agent, MODEL_CALL, shown))
+        response = {"request_id": request_id, "decision": "allowed",
+                    "reason": "allowed by policy"}
+        try:
+            response["result"], summary = model.ask(request)
+        except ModelError as e:
+            log.write(*entry, "result", MODEL_CALL, shown, decision="failed", reason=str(e))
+            return 502, {**response, "error": str(e)}
+        log.write(*entry, "result", MODEL_CALL, shown, decision="succeeded", reason=summary)
+        return 200, response
+    except sqlite3.Error:
+        return 503, {"request_id": request_id, "decision": "refused",
+                     "reason": "the log can't be written"}

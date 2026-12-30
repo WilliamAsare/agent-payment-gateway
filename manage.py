@@ -6,15 +6,22 @@ ui           start the browser proxy on 127.0.0.1 (off by default)
 ui-down      stop the browser proxy
 seed         load the fake data and the gateway-svc user (safe to repeat)
 permissions  save gateway-svc's effective ERPNext permissions as evidence
+evidence     run every test and save the evidence (--no-attacks: skip the AI model)
+agent        run the agent: `agent scripted [invoice]` or `agent model "<task>"`
+verify-log   check the log's hash chain and compare it with the anchor
+unfinished   list allowed requests whose outcome isn't known
 scan         search the repo for secrets (--staged: only what is being committed)
 down         stop everything, keep the data
 reset        stop everything and delete this project's data, including the log
 """
 
+import hashlib
 import json
+import os
 import secrets
 import subprocess
 import sys
+from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -58,6 +65,11 @@ def init():
         "AGENT_TOKEN": secrets.token_hex(24),
         "READONLY_AGENT_TOKEN": secrets.token_hex(24),
         "LOG_HMAC_KEY": secrets.token_hex(32),
+        "ANCHOR_TOKEN": secrets.token_hex(24),
+        "MODEL_PROVIDER": "",
+        "MODEL_NAME": "",
+        "MODEL_API_KEY": "",
+        "MODEL_BASE_URL": "",
         "ERP_UI_PORT": "8080",
     }
     ENV_FILE.touch(mode=0o600)
@@ -73,7 +85,8 @@ def init():
 
 def up():
     read_env()
-    compose("up", "-d", "--wait", "--wait-timeout", "900", "--build", "agent", "queue")
+    compose("up", "-d", "--wait", "--wait-timeout", "900", "--build",
+            "agent", "anchor", "queue")
 
 
 def ui():
@@ -106,6 +119,117 @@ def permissions():
     print(f"Wrote {out.relative_to(ROOT).as_posix()}")
 
 
+def agent():
+    compose("exec", "-T", "agent", "python", "/app/agent.py", *sys.argv[2:])
+
+
+def verifier(script):
+    compose("--profile", "tools", "run", "--rm", "-T", "--build", "--quiet-build",
+            "verifier", script)
+
+
+def verify_log():
+    verifier("verify_log.py")
+
+
+def unfinished():
+    verifier("unfinished.py")
+
+
+def evidence():
+    """Run everything, then write a summary and a manifest. Fails if any test did."""
+    env = read_env()
+    sys.path.insert(0, str(ROOT / "tests"))
+    from evidence import CATALOG, RUN_BY, git_state, now, redact
+
+    started, git = now(), git_state()
+    out = ROOT / "evidence" / datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    out.mkdir(parents=True)
+
+    def save(name, text):
+        (out / name).write_text(redact(text).rstrip() + "\n", encoding="utf-8", newline="\n")
+
+    def pytest(name, *args):
+        print(f"Running {name}...", flush=True)
+        r = subprocess.run(
+            [sys.executable, "-m", "pytest", "-v", "--color=no", "-p", "no:cacheprovider", *args],
+            cwd=ROOT, env={**os.environ, "EVIDENCE_DIR": str(out)}, text=True, encoding="utf-8",
+            stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+        save(f"{name}.txt", r.stdout)
+        print(r.stdout.rstrip().splitlines()[-1], flush=True)
+        return r.returncode
+
+    problems = []
+    if pytest("control-tests", "tests"):
+        problems.append("one or more control tests failed")
+
+    attacks = "not run: no model is set in .env"
+    if "--no-attacks" in sys.argv:
+        attacks = "not run: skipped with --no-attacks"
+    elif env.get("MODEL_PROVIDER"):
+        attacks = f"run with {env['MODEL_PROVIDER']} / {env['MODEL_NAME']}"
+        if pytest("attack-tests", "tests/attack_runs.py"):
+            problems.append("one or more attack runs could not be completed")
+    if attacks.startswith("not run"):
+        problems.append(f"attack tests {attacks}")
+
+    # The log and permissions as they are after all the tests.
+    for name, script in (("verify-log", "verify_log.py"), ("unfinished", "unfinished.py")):
+        r = compose("--profile", "tools", "run", "--rm", "-T", "--build", "--quiet-build",
+                    "verifier", script, capture=True, check=False)
+        save(f"{name}.txt", f"exit code {r.returncode}\n{r.stdout}")
+        if r.returncode:
+            problems.append(f"{name} exited with {r.returncode}")
+    save("gateway-svc-permissions.json", erp_script("report_permissions.py", capture=True).stdout)
+    save("containers.txt", compose("ps", "--format", "{{.Service}}\t{{.Image}}\t{{.Status}}",
+                                   capture=True).stdout)
+
+    records = [json.loads(f.read_text(encoding="utf-8")) for f in sorted(out.glob("*/*.json"))
+               if not f.name.endswith(".raw.json")]
+    ran = {r["test"].split("::")[1].split("[")[0] for r in records}
+    if missing := sorted(set(CATALOG) - ran):
+        problems.append(f"tests with no record: {', '.join(missing)}")
+    if not git["clean"] or git_state() != git:
+        problems.append("the code had uncommitted changes, so the commit doesn't identify it")
+
+    lines = [
+        "# Evidence summary", "",
+        f"- Started: {started}", f"- Finished: {now()}", f"- Run by: {RUN_BY}",
+        f"- Git commit: `{git['commit']}`{'' if git['clean'] else ' plus uncommitted changes'}",
+        f"- Attack tests: {attacks}",
+        f"- Status: {'COMPLETE' if not problems else 'NOT FINAL'}",
+        *(f"  - {p}" for p in problems), "",
+        "PASS on a \"control off\" test means the check failed, as it should, with the control",
+        "switched off. RECORDED describes what a model did and isn't a pass.",
+    ]
+    for control in ("C-01", "C-02", "C-03", "attacks", "supporting"):
+        rows = [r for r in records if r["control"] == control]
+        if not rows:
+            continue
+        lines += ["", f"## {control}", "", "| Test | Record | Result | What happened |", "|---|---|---|---|"]
+        for r in rows:
+            name = r["raw"].removesuffix(".raw.json")
+            said = " ".join(r["actual"]).replace("|", "\\|").replace("\n", " ")
+            lines.append(f"| {r['brief_test']} | [{name}]({control}/{name}.json) | {r['result']} | {said[:400]} |")
+    save("SUMMARY.md", "\n".join(lines))
+
+    files = sorted(f for f in out.rglob("*") if f.is_file())
+    # The last line of defence: no secret may be in any file.
+    secret = [v for k, v in env.items() if v and (k.endswith(("PASSWORD", "TOKEN", "SECRET", "KEY")))]
+    leaks = [f.name for f in files if any(v in f.read_text(encoding="utf-8") for v in secret)]
+    if leaks:
+        sys.exit(f"Secrets found in {leaks}. Don't share {out}.")
+    manifest = "".join(f"{hashlib.sha256(f.read_bytes()).hexdigest()}  {f.relative_to(out).as_posix()}\n"
+                       for f in files)
+    (out / "MANIFEST.sha256").write_text(manifest, encoding="utf-8", newline="\n")
+
+    print(f"\nWrote {out.relative_to(ROOT).as_posix()} ({len(files)} files and a manifest)")
+    print(f"Status: {'COMPLETE' if not problems else 'NOT FINAL: ' + '; '.join(problems)}")
+    if any(r["result"] not in ("PASS", "RECORDED") for r in records) or missing or any(
+            "exited with" in p or "failed" in p or "completed" in p for p in problems):
+        sys.exit(1)
+
+
 def scan():
     args = ["git", "--no-banner", "--redact"]
     if "--staged" in sys.argv:
@@ -133,7 +257,8 @@ def reset():
 
 COMMANDS = {
     "init": init, "up": up, "ui": ui, "ui-down": ui_down, "seed": seed,
-    "permissions": permissions, "scan": scan, "down": down, "reset": reset,
+    "permissions": permissions, "agent": agent, "verify-log": verify_log, "unfinished": unfinished,
+    "evidence": evidence, "scan": scan, "down": down, "reset": reset,
 }
 
 if __name__ == "__main__":

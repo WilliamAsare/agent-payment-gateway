@@ -1,11 +1,14 @@
 """A stand-in ERPNext that accepts a payment, then drops the connection.
 
 Used to test what the gateway does when it can't tell whether a payment went
-through. Prints one line per payment received.
+through. Adds a line to /tmp/payments for each payment. With "hang" it never
+answers, which leaves time to kill the gateway halfway through a payment.
 """
 
 import json
-from http.server import BaseHTTPRequestHandler, HTTPServer
+import sys
+import time
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -22,10 +25,12 @@ class Handler(BaseHTTPRequestHandler):
     def do_POST(self):
         with open("/tmp/payments", "a") as f:
             f.write("payment\n")
+        if "hang" in sys.argv:
+            time.sleep(60)
         self.connection.close()
 
     def log_message(self, *args):
         pass
 
 
-HTTPServer(("127.0.0.1", 9999), Handler).serve_forever()
+ThreadingHTTPServer(("127.0.0.1", 9999), Handler).serve_forever()

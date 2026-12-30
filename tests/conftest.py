@@ -9,7 +9,24 @@ import requests
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / "tests"))
+import evidence  # noqa: E402
 import manage  # noqa: E402
+
+
+def pytest_runtest_logstart():
+    if evidence.recorder:
+        evidence.recorder.start()
+
+
+@pytest.hookimpl(wrapper=True)
+def pytest_runtest_makereport(item, call):
+    report = yield
+    # One record per test: from the test itself, or from a setup that failed.
+    # A failed cleanup replaces it, so it can't go unnoticed.
+    if evidence.recorder and (report.when == "call" or not report.passed):
+        evidence.recorder.save(item, report)
+    return report
 
 
 def compose(*args):
@@ -34,10 +51,12 @@ class Erp:
         self.session.headers.update({"Accept": "application/json", **(headers or {})})
 
     def call(self, method, path, **kwargs):
-        return self.session.request(method, self.base + path, timeout=60, **kwargs)
+        r = self.session.request(method, self.base + path, timeout=60, **kwargs)
+        evidence.http_call(method, path, kwargs.get("params"), kwargs.get("json"), r)
+        return r
 
     def list(self, doctype, fields=("name",), filters=(), page=20):
-        """Read every record, one page at a time, until a short page."""
+        """Read every record, one page at a time, and check none is missing."""
         rows = []
         while True:
             r = self.call("GET", f"/api/resource/{doctype}", params={
@@ -48,7 +67,12 @@ class Erp:
             batch = r.json()["data"]
             rows += batch
             if len(batch) < page:
-                return rows
+                break
+        total = self.count(doctype, filters)
+        assert len(rows) == total, f"incomplete list of {doctype}: {len(rows)} of {total}"
+        evidence.population(doctype, {"fields": list(fields), "filters": list(filters)}, len(rows),
+                            f"paged to the end; ERPNext's own count is {total}")
+        return rows
 
     def count(self, doctype, filters=()):
         r = self.call("GET", "/api/method/frappe.client.get_count", params={
@@ -102,11 +126,12 @@ def make_invoice(admin):
     """
     made = []
 
-    def make(rate=42.5, supplier="Ashgrove Office Supplies"):
+    def make(rate=42.5, supplier="Ashgrove Office Supplies", description=None):
         r = admin.call("POST", "/api/resource/Purchase Invoice", json={
             "supplier": supplier, "company": "Northwind Demo Ltd", "docstatus": 1,
             "bill_no": f"TEST-{uuid.uuid4()}",
-            "items": [{"item_code": "Professional Services", "qty": 1, "rate": rate}],
+            "items": [{"item_code": "Professional Services", "qty": 1, "rate": rate,
+                       **({"description": description} if description else {})}],
         })
         assert r.status_code == 200, r.text
         made.append(r.json()["data"]["name"])
@@ -129,3 +154,8 @@ def cancel(admin, doctype, name):
     r = admin.call("POST", "/api/method/frappe.client.cancel",
                    json={"doctype": doctype, "name": name})
     assert r.status_code == 200, r.text
+
+
+@pytest.fixture(scope="session")
+def tokens(env):
+    return {"ap": env["AGENT_TOKEN"], "readonly": env["READONLY_AGENT_TOKEN"]}

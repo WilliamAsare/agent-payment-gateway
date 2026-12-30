@@ -10,6 +10,7 @@ agents:
       - read_invoice
       - read_supplier
       - propose_payment
+      - model_call  # talk to the AI model through the gateway
   # Reads only. Used to test that a real, working action is denied by policy.
   ap-readonly:
     allow:

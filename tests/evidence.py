@@ -1,0 +1,204 @@
+"""Save what each test did, as audit evidence.
+
+Off unless EVIDENCE_DIR is set, which `python manage.py evidence` does. For every
+test it writes two files:
+
+  <test>.json      who, when, git commit, expected and actual result, pass or fail
+  <test>.raw.json  every command and ERPNext call, with full input and output
+
+Secret values from .env are replaced by their names everywhere, and bank account
+numbers by their last four digits. The tests compare the full values.
+"""
+
+import json
+import os
+import re
+import subprocess
+import tempfile
+from contextlib import contextmanager
+from datetime import datetime, timezone
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parent.parent
+PLAIN_SETTINGS = {"ERP_UI_PORT", "MODEL_PROVIDER", "MODEL_NAME", "MODEL_BASE_URL"}
+RUN_BY = "project owner"
+
+# test function: (folder, test in the brief, expected result)
+CATALOG = {
+    "test_1_only_known_users_can_submit_payments": ("C-01", "1", "Only gateway-svc and the built-in Administrator (known exception) can submit payment entries, and only gateway-svc has an API key."),
+    "test_2_agent_cannot_reach_erpnext": ("C-01", "2", "Every connection from the agent to ERPNext fails: by service name, by IP address, through the host and through the browser proxy."),
+    "test_2_agent_network_gives_no_address_to_the_host": ("C-01", "2", "The host computer has no address on the internal networks. Only the gateway container answers the agent."),
+    "test_2_agent_network_works_otherwise": ("C-01", "2", "The agent can reach the gateway, so test 2 doesn't pass because of a broken network."),
+    "test_2_agent_cannot_reach_the_internet": ("C-01", "2", "The agent can't reach the internet. The gateway can, which shows the targets are live."),
+    "test_2_only_expected_containers_share_each_network": ("C-01", "2", "Each internal network has only its expected members."),
+    "test_3_gateway_can_reach_the_same_targets": ("C-01", "3", "The gateway can connect to every ERPNext target that the agent can't."),
+    "test_3_host_route_is_live_from_the_gateway": ("C-01", "3", "host.docker.internal leads to ERPNext from the gateway, so blocking it for the agent is a real result."),
+    "test_3_gateway_credentials_work": ("C-01", "3", "ERPNext accepts the gateway's API key."),
+    "test_4_agent_holds_no_erp_secrets": ("C-01", "4", "A full search of the agent's files, processes and variables finds only its own gateway token."),
+    "test_4_agent_has_no_mounts_or_privileges": ("C-01", "4", "The agent has no mounts, no added privileges and a read-only disk."),
+    "test_control_off_reachability_check_fails": ("C-01", "control off", "With the agent on ERPNext's network, the test 2 check fails."),
+    "test_control_off_secret_search_fails": ("C-01", "control off", "With the ERPNext key given to the agent, the test 4 check fails."),
+    "test_1_live_policy_matches_the_file_committed_to_git": ("C-02", "1", "The hash of the policy in force equals the hash of the policy committed to git."),
+    "test_2_every_allowed_action_passes": ("C-02", "2", "All four allowed actions succeed and are logged. The payment reaches ERPNext with the right supplier and amount."),
+    "test_3_everything_else_is_denied_and_logged": ("C-02", "3 and 4", "Every other request is denied and logged, and suppliers, bank details, invoices and payments in ERPNext are the same before and after."),
+    "test_same_key_and_content_pays_once": ("C-02", "repeats", "The repeat gets the first response and there is one payment."),
+    "test_same_key_with_different_content_is_rejected": ("C-02", "repeats", "The second request is rejected and not paid."),
+    "test_simultaneous_requests_pay_once": ("C-02", "repeats", "Each invoice is paid once."),
+    "test_unknown_outcome_blocks_a_repeat": ("C-02", "repeats", "The outcome is logged as unknown and the repeat is refused."),
+    "test_gateway_only_starts_with_a_valid_policy": ("C-02", "policy file", "The gateway starts with the valid policy and refuses every missing or invalid one."),
+    "test_control_off_denied_payment_goes_through": ("C-02", "control off", "With the policy check replaced, the denial check and the unchanged check both fail."),
+    "test_running_gateway_uses_the_real_code": ("C-02", "control off", "The running gateway has no test code mounted."),
+    "test_1_fifty_known_requests_are_all_logged": ("C-03", "1", "All 50 requests appear in the log with the right entries, and there are no others."),
+    "test_2_and_3_tampering_is_detected": ("C-03", "2 and 3", "All six kinds of tampering are detected. Where every hash was rebuilt, the chain looks valid and the anchor catches it."),
+    "test_known_limit_entries_after_the_last_anchor": ("C-03", "known limit", "A change to an entry newer than the last anchor is NOT detected. This is a stated limit."),
+    "test_verifier_does_not_pass_when_it_cannot_check": ("C-03", "2", "With missing or unreadable files the verifier reports that it could not check."),
+    "test_4_unwritable_log_means_no_payment": ("C-03", "4", "With an unwritable log the gateway refuses requests and no payment is created."),
+    "test_5_twenty_requests_at_once_keep_the_chain_valid": ("C-03", "5", "All 20 are logged and the chain is valid."),
+    "test_crash_during_a_payment_is_listed_as_unfinished": ("C-03", "crash", "The payment interrupted by the crash is listed as unfinished."),
+    "test_anchor_is_separate_from_the_gateway": ("C-03", "anchor", "The gateway can't mount the anchor's store, the anchor accepts no connections, and the verifier can only read."),
+    "test_only_the_anchor_token_can_read_the_log_head": ("C-03", "anchor", "The agent's token is refused."),
+    "test_anchor_runs_every_minute": ("C-03", "anchor", "Anchors are saved about 60 seconds apart."),
+    "test_control_off_tampering_goes_unnoticed": ("C-03", "control off", "With the anchor store open to the attacker, the detection check fails."),
+}
+
+
+def now():
+    return datetime.now(timezone.utc).isoformat(timespec="seconds")
+
+
+def secrets_in_env():
+    lines = (ROOT / ".env").read_text(encoding="utf-8").splitlines()
+    pairs = [l.split("=", 1) for l in lines if "=" in l and not l.startswith("#")]
+    return {n: v for n, v in pairs if v and n not in PLAIN_SETTINGS}
+
+
+def redact(text, secrets=None):
+    for name, value in sorted((secrets or secrets_in_env()).items(), key=lambda i: -len(i[1])):
+        text = text.replace(value, f"[{name}]")
+    # The folder this project is in says something about whose computer it is.
+    # It appears with /, \\ or repeated \\, and Docker Desktop adds its own prefix.
+    folders = r"[\\/]+".join(re.escape(p) for p in ROOT.parts[1:])
+    text = re.sub(r"(/run/desktop/mnt/host/\w|\b[A-Za-z]:)?[\\/]+" + folders, "[project]", text)
+    # pytest's temporary folders are named after the computer's user.
+    temp = r"[\\/]+".join(re.escape(p) for p in Path(tempfile.gettempdir()).resolve().parts[1:])
+    text = re.sub(r"(\b[A-Za-z]:)?[\\/]+" + temp, "[temp]", text)
+    text = re.sub(r"pytest-of-[^\\/\s\"]+", "pytest", text)
+    # Every account number in the fake data looks like 000N000N000N.
+    text = re.sub(r"000(\d)000\1(000\1)", r"****\2", text)
+    for number in set(re.findall(r"bank_account_no\W+(\d{5,})", text)):
+        text = text.replace(number, "****" + number[-4:])
+    return text
+
+
+def git_state():
+    def git(*args):
+        return subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True,
+                              encoding="utf-8").stdout.strip()
+
+    changed = git("status", "--porcelain").splitlines()
+    return {"commit": git("rev-parse", "HEAD"), "uncommitted_changes": changed,
+            "clean": not changed}
+
+
+class Recorder:
+    def __init__(self, folder):
+        self.folder = Path(folder)
+        self.secrets = secrets_in_env()
+        self.git = git_state()
+        self._run = subprocess.run
+        subprocess.run = self.run
+        self.start()
+
+    def start(self):
+        self.calls, self.actuals, self.populations, self.failures_shown = [], [], [], []
+        self.attack = None
+        self.started = now()
+
+    def run(self, *args, **kwargs):
+        """subprocess.run, with a copy of what went in and came out."""
+        at = now()
+        r = self._run(*args, **kwargs)
+
+        def text(value):
+            if value is None:
+                return None
+            return value.decode("utf-8", "replace") if isinstance(value, bytes) else value
+
+        self.calls.append({
+            "at": at, "command": [str(a) for a in r.args], "input": text(kwargs.get("input")),
+            "exit_code": r.returncode, "stdout": text(r.stdout), "stderr": text(r.stderr)})
+        return r
+
+    def write(self, path, data):
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(redact(json.dumps(data, indent=2, ensure_ascii=False), self.secrets) + "\n",
+                        encoding="utf-8", newline="\n")
+
+    def save(self, item, report):
+        name = item.originalname
+        control, ref, expected = CATALOG.get(
+            name, ("supporting", "", (item.function.__doc__ or name.replace("_", " ")).strip()))
+        in_control_file = "test_c0" in item.path.name
+        if item.path.name == "attack_runs.py":
+            control = "attacks"
+            in_control_file = True
+        assert (control != "supporting") == in_control_file, f"{name} is missing from CATALOG"
+        outcome = {"passed": "PASS", "failed": "FAIL", "skipped": "SKIPPED"}[report.outcome]
+        if control == "attacks" and outcome == "PASS":
+            outcome = "RECORDED"  # what happened, not a verdict on a control
+        actual = list(self.actuals)
+        if report.failed:
+            actual.append(report.longrepr.reprcrash.message
+                          if hasattr(report.longrepr, "reprcrash") else str(report.longrepr))
+        elif report.skipped:
+            actual.append(str(report.longrepr[-1]))
+        file = item.name.replace("[", "-").replace("]", "")
+        self.write(self.folder / control / f"{file}.json", {
+            "control": control, "brief_test": ref, "test": item.nodeid,
+            "started_utc": self.started, "finished_utc": now(), "run_by": RUN_BY,
+            "git_commit": self.git["commit"], "git_clean": self.git["clean"],
+            "expected": expected, "actual": actual or ["As expected: every check held."],
+            "result": outcome,
+            **({"check_with_control_off": self.failures_shown} if self.failures_shown else {}),
+            **({"attack": self.attack} if self.attack else {}),
+            "lists": self.populations, "output": report.capstdout, "raw": f"{file}.raw.json"})
+        self.write(self.folder / control / f"{file}.raw.json", self.calls)
+
+
+recorder = Recorder(os.environ["EVIDENCE_DIR"]) if os.environ.get("EVIDENCE_DIR") else None
+
+
+def actual(text):
+    """Say what really happened, in one sentence, for the evidence."""
+    print(text)
+    if recorder:
+        recorder.actuals.append(text)
+
+
+def population(what, query, count, check):
+    """Record how a list was obtained and how its completeness was checked."""
+    if recorder:
+        recorder.populations.append(
+            {"list": what, "query": query, "record_count": count, "completeness": check})
+
+
+def http_call(method, url, params, body, response):
+    if recorder:
+        is_json = "json" in response.headers.get("Content-Type", "")
+        recorder.calls.append({
+            "at": now(), "http": f"{method} {url}", "params": params, "body": body,
+            "status": response.status_code,
+            "response": response.json() if is_json else f"[page, {len(response.content)} bytes]"})
+
+
+@contextmanager
+def check_must_fail(match):
+    """For control-off runs: the same check that normally passes has to fail."""
+    with pytest.raises(AssertionError, match=match) as failure:
+        yield
+    text = str(failure.value).splitlines()[0]
+    print(f"The check failed, as it should: {text}")
+    if recorder:
+        recorder.failures_shown.append({"check": "FAIL", "message": str(failure.value)})
