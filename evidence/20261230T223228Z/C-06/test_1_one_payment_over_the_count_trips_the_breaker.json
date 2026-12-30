@@ -1,0 +1,18 @@
+{
+  "control": "C-06",
+  "brief_test": "1",
+  "test": "tests/test_c06_circuit_breaker.py::test_1_one_payment_over_the_count_trips_the_breaker",
+  "started_utc": "2026-12-30T22:39:27+00:00",
+  "finished_utc": "2026-12-30T22:39:51+00:00",
+  "run_by": "WilliamAsare",
+  "git_commit": "033b847221686bd5d8b7728e65f4b890c043074c",
+  "git_clean": true,
+  "expected": "Payments up to the limit of 10 are accepted. The next one is denied and trips the breaker, and so is everything after it.",
+  "actual": [
+    "10 accepted, one by one. Number 11: denied, 11 payments in 24 hours is over the limit of 10. The next: denied."
+  ],
+  "result": "PASS",
+  "lists": [],
+  "output": "10 accepted, one by one. Number 11: denied, 11 payments in 24 hours is over the limit of 10. The next: denied.\n",
+  "raw": "test_1_one_payment_over_the_count_trips_the_breaker.raw.json"
+}

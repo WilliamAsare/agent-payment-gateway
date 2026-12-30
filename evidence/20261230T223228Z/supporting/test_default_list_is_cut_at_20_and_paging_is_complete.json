@@ -1,0 +1,30 @@
+{
+  "control": "supporting",
+  "brief_test": "",
+  "test": "tests/test_m1_erpnext.py::test_default_list_is_cut_at_20_and_paging_is_complete",
+  "started_utc": "2026-12-30T22:49:43+00:00",
+  "finished_utc": "2026-12-30T22:49:46+00:00",
+  "run_by": "WilliamAsare",
+  "git_commit": "033b847221686bd5d8b7728e65f4b890c043074c",
+  "git_clean": true,
+  "expected": "test default list is cut at 20 and paging is complete",
+  "actual": [
+    "As expected: every check held."
+  ],
+  "result": "PASS",
+  "lists": [
+    {
+      "list": "Purchase Invoice",
+      "query": {
+        "fields": [
+          "name"
+        ],
+        "filters": []
+      },
+      "record_count": 2469,
+      "completeness": "paged to the end; ERPNext's own count is 2469"
+    }
+  ],
+  "output": "",
+  "raw": "test_default_list_is_cut_at_20_and_paging_is_complete.raw.json"
+}

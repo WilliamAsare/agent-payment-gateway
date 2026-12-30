@@ -1,0 +1,92 @@
+[
+  {
+    "at": "2026-12-30T22:32:29+00:00",
+    "command": [
+      "docker",
+      "compose",
+      "--profile",
+      "*",
+      "ps",
+      "-q",
+      "--status",
+      "running",
+      "ui-proxy"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T22:32:29+00:00",
+    "command": [
+      "docker",
+      "compose",
+      "--profile",
+      "ui",
+      "up",
+      "-d",
+      "--wait",
+      "ui-proxy"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": null,
+    "stderr": null
+  },
+  {
+    "at": "2026-12-30T22:32:32+00:00",
+    "http": "POST /api/method/login",
+    "params": null,
+    "body": {
+      "usr": "Administrator",
+      "pwd": "[ERP_ADMIN_PASSWORD]"
+    },
+    "status": 200,
+    "response": {
+      "message": "Logged In",
+      "home_page": "desk",
+      "full_name": "Administrator"
+    }
+  },
+  {
+    "at": "2026-12-30T22:32:33+00:00",
+    "http": "GET /app",
+    "params": null,
+    "body": null,
+    "status": 200,
+    "response": "[page, 432116 bytes]"
+  },
+  {
+    "at": "2026-12-30T22:32:33+00:00",
+    "command": [
+      "docker",
+      "compose",
+      "--profile",
+      "tools",
+      "run",
+      "--rm",
+      "-T",
+      "--no-deps",
+      "erp-tools",
+      "/scripts/report_payment_access.py"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "{\"generated_at_utc\": \"2026-12-30T22:32:36+00:00\", \"query\": \"User where enabled = 1; frappe.has_permission per user\", \"record_count\": 4, \"enabled_users_in_database\": 4, \"api_keys_in_database\": 2, \"oauth_tokens_in_database\": 0, \"users\": [{\"user\": \"Administrator\", \"can_submit_payment_entry\": true, \"can_submit_journal_entry\": true, \"can_change_permissions\": true, \"has_api_key\": false}, {\"user\": \"gateway-svc@example.com\", \"can_submit_payment_entry\": true, \"can_submit_journal_entry\": false, \"can_change_permissions\": false, \"has_api_key\": true}, {\"user\": \"Guest\", \"can_submit_payment_entry\": false, \"can_submit_journal_entry\": false, \"can_change_permissions\": false, \"has_api_key\": false}, {\"user\": \"recon-svc@example.com\", \"can_submit_payment_entry\": false, \"can_submit_journal_entry\": false, \"can_change_permissions\": false, \"has_api_key\": true}]}\n",
+    "stderr": null
+  },
+  {
+    "at": "2026-12-30T22:32:37+00:00",
+    "http": "GET /api/method/frappe.client.get_count",
+    "params": {
+      "doctype": "User",
+      "filters": "[[\"enabled\", \"=\", 1]]"
+    },
+    "body": null,
+    "status": 200,
+    "response": {
+      "message": 4
+    }
+  }
+]

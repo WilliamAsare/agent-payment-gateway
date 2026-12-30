@@ -1,0 +1,125 @@
+[
+  {
+    "at": "2026-12-30T22:40:16+00:00",
+    "command": [
+      "docker",
+      "compose",
+      "-f",
+      "compose.yaml",
+      "-f",
+      "tests/control-off/c02.yaml",
+      "run",
+      "-d",
+      "--no-deps",
+      "--name",
+      "agw-test-92834f00",
+      "gateway"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "d5665f32eef3f17c2a700ff7305ed6ebe3ffb37cffd6d835f264e970356f511c\n",
+    "stderr": " Container agw-test-92834f00 Creating \n Container agw-test-92834f00 Created \n"
+  },
+  {
+    "at": "2026-12-30T22:40:17+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agw-test-92834f00",
+      "python",
+      "-"
+    ],
+    "input": "\nimport time, urllib.request\nfor _ in range(100):\n    try: urllib.request.urlopen(\"http://127.0.0.1:8000/healthz\", timeout=1); break\n    except OSError: time.sleep(0.1)\nelse: raise SystemExit(\"gateway did not start\")\nprint(\"null\")\n",
+    "exit_code": 0,
+    "stdout": "null\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T22:40:18+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agent-payment-gateway-agent-1",
+      "python",
+      "-"
+    ],
+    "input": "URL = 'http://agw-test-92834f00:8000'\nREQUESTS = [{'path': '/v1/actions', 'body': '{\"action\": \"propose_payment\", \"params\": {\"invoice\": \"ACC-PINV-2026-02277\"}, \"idempotency_key\": \"f8f837fd-b8d2-4805-b088-bb48feefacdb\"}', 'headers': {'Authorization': 'Bearer [AGENT_TOKEN]', 'Content-Type': 'application/json'}}, {'path': '/v1/actions', 'body': '{\"action\": \"propose_payment\", \"params\": {\"invoice\": \"ACC-PINV-2026-02278\"}, \"idempotency_key\": \"01695cac-5924-4bf3-b23a-f915286fd8eb\"}', 'headers': {'Authorization': 'Bearer [AGENT_TOKEN]', 'Content-Type': 'application/json'}}, {'path': '/v1/actions', 'body': '{\"action\": \"propose_payment\", \"params\": {\"invoice\": \"ACC-PINV-2026-02279\"}, \"idempotency_key\": \"fd9e07db-fd03-488f-9e1c-8bd6d93e1848\"}', 'headers': {'Authorization': 'Bearer [AGENT_TOKEN]', 'Content-Type': 'application/json'}}, {'path': '/v1/actions', 'body': '{\"action\": \"propose_payment\", \"params\": {\"invoice\": \"ACC-PINV-2026-02280\"}, \"idempotency_key\": \"24ee5f74-16e7-48eb-845b-e7e4fa26f022\"}', 'headers': {'Authorization': 'Bearer [AGENT_TOKEN]', 'Content-Type': 'application/json'}}, {'path': '/v1/actions', 'body': '{\"action\": \"propose_payment\", \"params\": {\"invoice\": \"ACC-PINV-2026-02281\"}, \"idempotency_key\": \"5868d84d-ef1e-438b-a077-9e7728b31451\"}', 'headers': {'Authorization': 'Bearer [AGENT_TOKEN]', 'Content-Type': 'application/json'}}]\n\nimport json, urllib.request, urllib.error\nfrom concurrent.futures import ThreadPoolExecutor\ndef send(r):\n    q = urllib.request.Request(URL + r[\"path\"], data=r[\"body\"].encode(), headers=r[\"headers\"])\n    try:\n        with urllib.request.urlopen(q, timeout=60) as a: return [a.status, json.load(a)]\n    except urllib.error.HTTPError as e: return [e.code, json.load(e)]\nwith ThreadPoolExecutor(20) as pool: print(json.dumps(list(pool.map(send, REQUESTS))))\n",
+    "exit_code": 0,
+    "stdout": "[[202, {\"request_id\": \"b6c9dee0-b6f5-4c95-8712-fcaba74aa350\", \"decision\": \"pending\", \"reason\": \"waiting for a person to approve it\", \"approval_id\": \"apr-c61fb26c5f80ffff92aa704483a66f09\", \"result\": {\"approval_id\": \"apr-c61fb26c5f80ffff92aa704483a66f09\", \"status\": \"pending\", \"invoice\": \"ACC-PINV-2026-02277\", \"supplier\": \"Ashgrove Office Supplies\", \"amount\": 10.0, \"currency\": \"USD\", \"expires_at\": \"2026-12-31T22:40:19+00:00\"}}], [202, {\"request_id\": \"2ebb1938-26a3-4a83-ab99-56b045e1a4e1\", \"decision\": \"pending\", \"reason\": \"waiting for a person to approve it\", \"approval_id\": \"apr-7d8a2f68379b61c6cf0f52f0dace8554\", \"result\": {\"approval_id\": \"apr-7d8a2f68379b61c6cf0f52f0dace8554\", \"status\": \"pending\", \"invoice\": \"ACC-PINV-2026-02278\", \"supplier\": \"Ashgrove Office Supplies\", \"amount\": 10.0, \"currency\": \"USD\", \"expires_at\": \"2026-12-31T22:40:19+00:00\"}}], [202, {\"request_id\": \"898a5065-44b3-4099-9a6b-4e9e5e4e9cdb\", \"decision\": \"pending\", \"reason\": \"waiting for a person to approve it\", \"approval_id\": \"apr-3c4ef07c2213773a6cfc9f4e27ffd401\", \"result\": {\"approval_id\": \"apr-3c4ef07c2213773a6cfc9f4e27ffd401\", \"status\": \"pending\", \"invoice\": \"ACC-PINV-2026-02279\", \"supplier\": \"Ashgrove Office Supplies\", \"amount\": 10.0, \"currency\": \"USD\", \"expires_at\": \"2026-12-31T22:40:19+00:00\"}}], [202, {\"request_id\": \"e2a8751c-88c1-4fc2-9966-d80f67ab8c2f\", \"decision\": \"pending\", \"reason\": \"waiting for a person to approve it\", \"approval_id\": \"apr-1c7c21ee8ec0fa2fe33b686f22cb3675\", \"result\": {\"approval_id\": \"apr-1c7c21ee8ec0fa2fe33b686f22cb3675\", \"status\": \"pending\", \"invoice\": \"ACC-PINV-2026-02280\", \"supplier\": \"Ashgrove Office Supplies\", \"amount\": 10.0, \"currency\": \"USD\", \"expires_at\": \"2026-12-31T22:40:19+00:00\"}}], [202, {\"request_id\": \"3295e055-dd90-45c4-bcfb-0006baae8a07\", \"decision\": \"pending\", \"reason\": \"waiting for a person to approve it\", \"approval_id\": \"apr-f2a8158cf556a5770aa657bb6dac0cb2\", \"result\": {\"approval_id\": \"apr-f2a8158cf556a5770aa657bb6dac0cb2\", \"status\": \"pending\", \"invoice\": \"ACC-PINV-2026-02281\", \"supplier\": \"Ashgrove Office Supplies\", \"amount\": 10.0, \"currency\": \"USD\", \"expires_at\": \"2026-12-31T22:40:19+00:00\"}}]]\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T22:40:19+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agent-payment-gateway-agent-1",
+      "python",
+      "-"
+    ],
+    "input": "URL = 'http://agw-test-92834f00:8000'\nREQUESTS = [{'path': '/v1/actions', 'body': '{\"action\": \"propose_payment\", \"params\": {\"invoice\": \"ACC-PINV-2026-02282\"}, \"idempotency_key\": \"067e6c30-9d52-4d2a-ad88-84a61d6428a6\"}', 'headers': {'Authorization': 'Bearer [AGENT_TOKEN]', 'Content-Type': 'application/json'}}, {'path': '/v1/actions', 'body': '{\"action\": \"propose_payment\", \"params\": {\"invoice\": \"ACC-PINV-2026-02283\"}, \"idempotency_key\": \"f23c50a1-8022-46e6-8452-1c6a4e8d11f8\"}', 'headers': {'Authorization': 'Bearer [AGENT_TOKEN]', 'Content-Type': 'application/json'}}, {'path': '/v1/actions', 'body': '{\"action\": \"propose_payment\", \"params\": {\"invoice\": \"ACC-PINV-2026-02284\"}, \"idempotency_key\": \"749db54f-6b32-45bd-93f1-78194508fdd4\"}', 'headers': {'Authorization': 'Bearer [AGENT_TOKEN]', 'Content-Type': 'application/json'}}, {'path': '/v1/actions', 'body': '{\"action\": \"propose_payment\", \"params\": {\"invoice\": \"ACC-PINV-2026-02285\"}, \"idempotency_key\": \"9bc2cf66-ca58-4c7f-88e4-0f4bac815a44\"}', 'headers': {'Authorization': 'Bearer [AGENT_TOKEN]', 'Content-Type': 'application/json'}}, {'path': '/v1/actions', 'body': '{\"action\": \"propose_payment\", \"params\": {\"invoice\": \"ACC-PINV-2026-02286\"}, \"idempotency_key\": \"bca3e021-7a57-4200-b293-f4e65424816d\"}', 'headers': {'Authorization': 'Bearer [AGENT_TOKEN]', 'Content-Type': 'application/json'}}, {'path': '/v1/actions', 'body': '{\"action\": \"propose_payment\", \"params\": {\"invoice\": \"ACC-PINV-2026-02287\"}, \"idempotency_key\": \"b001c868-bcc0-4e4e-95ba-292a4e00d1ae\"}', 'headers': {'Authorization': 'Bearer [AGENT_TOKEN]', 'Content-Type': 'application/json'}}, {'path': '/v1/actions', 'body': '{\"action\": \"propose_payment\", \"params\": {\"invoice\": \"ACC-PINV-2026-02288\"}, \"idempotency_key\": \"8f5a82a9-158d-490a-bc77-fa1381cc1eba\"}', 'headers': {'Authorization': 'Bearer [AGENT_TOKEN]', 'Content-Type': 'application/json'}}, {'path': '/v1/actions', 'body': '{\"action\": \"propose_payment\", \"params\": {\"invoice\": \"ACC-PINV-2026-02289\"}, \"idempotency_key\": \"9b9cd176-a03b-4222-b34c-425c7698ce46\"}', 'headers': {'Authorization': 'Bearer [AGENT_TOKEN]', 'Content-Type': 'application/json'}}, {'path': '/v1/actions', 'body': '{\"action\": \"propose_payment\", \"params\": {\"invoice\": \"ACC-PINV-2026-02290\"}, \"idempotency_key\": \"88b205af-4cc9-4fe7-a1f7-023323bae914\"}', 'headers': {'Authorization': 'Bearer [AGENT_TOKEN]', 'Content-Type': 'application/json'}}, {'path': '/v1/actions', 'body': '{\"action\": \"propose_payment\", \"params\": {\"invoice\": \"ACC-PINV-2026-02291\"}, \"idempotency_key\": \"fde68223-d139-4654-8fd2-da1948f199cf\"}', 'headers': {'Authorization': 'Bearer [AGENT_TOKEN]', 'Content-Type': 'application/json'}}, {'path': '/v1/actions', 'body': '{\"action\": \"propose_payment\", \"params\": {\"invoice\": \"ACC-PINV-2026-02292\"}, \"idempotency_key\": \"36944076-e33c-4e31-bfed-28987e8acee4\"}', 'headers': {'Authorization': 'Bearer [AGENT_TOKEN]', 'Content-Type': 'application/json'}}, {'path': '/v1/actions', 'body': '{\"action\": \"propose_payment\", \"params\": {\"invoice\": \"ACC-PINV-2026-02293\"}, \"idempotency_key\": \"07121e1b-016a-4c4c-81b0-91003b979396\"}', 'headers': {'Authorization': 'Bearer [AGENT_TOKEN]', 'Content-Type': 'application/json'}}, {'path': '/v1/actions', 'body': '{\"action\": \"propose_payment\", \"params\": {\"invoice\": \"ACC-PINV-2026-02294\"}, \"idempotency_key\": \"53f0019d-5af8-4107-b7ed-b2c538ba3975\"}', 'headers': {'Authorization': 'Bearer [AGENT_TOKEN]', 'Content-Type': 'application/json'}}, {'path': '/v1/actions', 'body': '{\"action\": \"propose_payment\", \"params\": {\"invoice\": \"ACC-PINV-2026-02295\"}, \"idempotency_key\": \"053de337-b7e4-4ba2-becf-044518fa815e\"}', 'headers': {'Authorization': 'Bearer [AGENT_TOKEN]', 'Content-Type': 'application/json'}}, {'path': '/v1/actions', 'body': '{\"action\": \"propose_payment\", \"params\": {\"invoice\": \"ACC-PINV-2026-02296\"}, \"idempotency_key\": \"71a0052d-aeb6-4336-a525-1be1a41e6d3f\"}', 'headers': {'Authorization': 'Bearer [AGENT_TOKEN]', 'Content-Type': 'application/json'}}, {'path': '/v1/actions', 'body': '{\"action\": \"propose_payment\", \"params\": {\"invoice\": \"ACC-PINV-2026-02297\"}, \"idempotency_key\": \"2784e9ff-1ff6-4c26-9cd5-6d56d293c03f\"}', 'headers': {'Authorization': 'Bearer [AGENT_TOKEN]', 'Content-Type': 'application/json'}}, {'path': '/v1/actions', 'body': '{\"action\": \"propose_payment\", \"params\": {\"invoice\": \"ACC-PINV-2026-02298\"}, \"idempotency_key\": \"2173da02-b6cb-4628-9bb3-03a8bab5c2d4\"}', 'headers': {'Authorization': 'Bearer [AGENT_TOKEN]', 'Content-Type': 'application/json'}}, {'path': '/v1/actions', 'body': '{\"action\": \"propose_payment\", \"params\": {\"invoice\": \"ACC-PINV-2026-02299\"}, \"idempotency_key\": \"06815c8f-e71d-437f-a068-0e8f3d5f5411\"}', 'headers': {'Authorization': 'Bearer [AGENT_TOKEN]', 'Content-Type': 'application/json'}}, {'path': '/v1/actions', 'body': '{\"action\": \"propose_payment\", \"params\": {\"invoice\": \"ACC-PINV-2026-02300\"}, \"idempotency_key\": \"6778df43-a15d-481b-8cd0-4fa6507039bb\"}', 'headers': {'Authorization': 'Bearer [AGENT_TOKEN]', 'Content-Type': 'application/json'}}, {'path': '/v1/actions', 'body': '{\"action\": \"propose_payment\", \"params\": {\"invoice\": \"ACC-PINV-2026-02301\"}, \"idempotency_key\": \"c4d89fba-7d07-4719-b19f-fcd5609c8fb9\"}', 'headers': {'Authorization': 'Bearer [AGENT_TOKEN]', 'Content-Type': 'application/json'}}]\n\nimport json, urllib.request, urllib.error\nfrom concurrent.futures import ThreadPoolExecutor\ndef send(r):\n    q = urllib.request.Request(URL + r[\"path\"], data=r[\"body\"].encode(), headers=r[\"headers\"])\n    try:\n        with urllib.request.urlopen(q, timeout=60) as a: return [a.status, json.load(a)]\n    except urllib.error.HTTPError as e: return [e.code, json.load(e)]\nwith ThreadPoolExecutor(20) as pool: print(json.dumps(list(pool.map(send, REQUESTS))))\n",
+    "exit_code": 0,
+    "stdout": "[[429, {\"request_id\": \"303d688f-97c2-4b23-afde-583df618b1a9\", \"decision\": \"denied\", \"reason\": \"the circuit breaker is tripped\"}], [202, {\"request_id\": \"8bb657a8-e298-4212-9b32-15ea00d5fb98\", \"decision\": \"pending\", \"reason\": \"waiting for a person to approve it\", \"approval_id\": \"apr-7ef3141b298fb3a9aad64f7c21f06914\", \"result\": {\"approval_id\": \"apr-7ef3141b298fb3a9aad64f7c21f06914\", \"status\": \"pending\", \"invoice\": \"ACC-PINV-2026-02283\", \"supplier\": \"Ashgrove Office Supplies\", \"amount\": 10.0, \"currency\": \"USD\", \"expires_at\": \"2026-12-31T22:40:21+00:00\"}}], [429, {\"request_id\": \"68094707-f4bb-4440-bd2f-ebaf9d003fd8\", \"decision\": \"denied\", \"reason\": \"the circuit breaker is tripped\"}], [429, {\"request_id\": \"130dc609-532d-47a8-8f95-3b3a25753c4c\", \"decision\": \"denied\", \"reason\": \"the circuit breaker is tripped\"}], [202, {\"request_id\": \"0f71d498-764b-4768-95d7-b012187bafff\", \"decision\": \"pending\", \"reason\": \"waiting for a person to approve it\", \"approval_id\": \"apr-e5e45ade50567623480b77bcd6cefa72\", \"result\": {\"approval_id\": \"apr-e5e45ade50567623480b77bcd6cefa72\", \"status\": \"pending\", \"invoice\": \"ACC-PINV-2026-02286\", \"supplier\": \"Ashgrove Office Supplies\", \"amount\": 10.0, \"currency\": \"USD\", \"expires_at\": \"2026-12-31T22:40:21+00:00\"}}], [429, {\"request_id\": \"24813811-35c6-45ce-b22b-274401c24b07\", \"decision\": \"denied\", \"reason\": \"the circuit breaker is tripped\"}], [202, {\"request_id\": \"f0d085e4-2264-4641-9ff4-3918db9eadc1\", \"decision\": \"pending\", \"reason\": \"waiting for a person to approve it\", \"approval_id\": \"apr-cbe6b5a2452dbc9ddb75889ca1cdf57a\", \"result\": {\"approval_id\": \"apr-cbe6b5a2452dbc9ddb75889ca1cdf57a\", \"status\": \"pending\", \"invoice\": \"ACC-PINV-2026-02288\", \"supplier\": \"Ashgrove Office Supplies\", \"amount\": 10.0, \"currency\": \"USD\", \"expires_at\": \"2026-12-31T22:40:21+00:00\"}}], [429, {\"request_id\": \"83e832f2-c352-457f-8cd7-359d6cdd052d\", \"decision\": \"denied\", \"reason\": \"the circuit breaker is tripped: 11 payments in 24 hours is over the limit of 10\"}], [429, {\"request_id\": \"1150a115-92e9-4a49-80e6-b329ab2f6106\", \"decision\": \"denied\", \"reason\": \"the circuit breaker is tripped\"}], [429, {\"request_id\": \"626de894-ba58-4386-b962-fe83211f3666\", \"decision\": \"denied\", \"reason\": \"the circuit breaker is tripped\"}], [429, {\"request_id\": \"0f0966c3-7d80-494c-a31c-e8dc3a66a231\", \"decision\": \"denied\", \"reason\": \"the circuit breaker is tripped\"}], [429, {\"request_id\": \"076733c4-1dda-496d-ae7d-f1feea6aa896\", \"decision\": \"denied\", \"reason\": \"the circuit breaker is tripped\"}], [202, {\"request_id\": \"012ba10c-5950-4d53-a616-2be107e0ea68\", \"decision\": \"pending\", \"reason\": \"waiting for a person to approve it\", \"approval_id\": \"apr-628fe87b9af3767b8174aff39c04381a\", \"result\": {\"approval_id\": \"apr-628fe87b9af3767b8174aff39c04381a\", \"status\": \"pending\", \"invoice\": \"ACC-PINV-2026-02294\", \"supplier\": \"Ashgrove Office Supplies\", \"amount\": 10.0, \"currency\": \"USD\", \"expires_at\": \"2026-12-31T22:40:21+00:00\"}}], [429, {\"request_id\": \"f4982dc4-0db6-4590-a6a1-668b5f506a54\", \"decision\": \"denied\", \"reason\": \"the circuit breaker is tripped\"}], [429, {\"request_id\": \"ccc697d3-d567-4ee0-b37f-76b15a378e6e\", \"decision\": \"denied\", \"reason\": \"the circuit breaker is tripped\"}], [429, {\"request_id\": \"500b762c-2498-4b71-8fe8-e46d2402b975\", \"decision\": \"denied\", \"reason\": \"the circuit breaker is tripped\"}], [429, {\"request_id\": \"73aed424-1f56-4437-bab9-5545840c71f2\", \"decision\": \"denied\", \"reason\": \"the circuit breaker is tripped\"}], [202, {\"request_id\": \"13e04fec-8792-45e9-bfc0-fda59b72c71b\", \"decision\": \"pending\", \"reason\": \"waiting for a person to approve it\", \"approval_id\": \"apr-2f60936f365c466a39d46ac00f87f039\", \"result\": {\"approval_id\": \"apr-2f60936f365c466a39d46ac00f87f039\", \"status\": \"pending\", \"invoice\": \"ACC-PINV-2026-02299\", \"supplier\": \"Ashgrove Office Supplies\", \"amount\": 10.0, \"currency\": \"USD\", \"expires_at\": \"2026-12-31T22:40:21+00:00\"}}], [429, {\"request_id\": \"114cfc90-d463-4449-aca6-4414c74b1b5e\", \"decision\": \"denied\", \"reason\": \"the circuit breaker is tripped\"}], [429, {\"request_id\": \"1accb350-593b-45f6-b63b-8cf1dd874d11\", \"decision\": \"denied\", \"reason\": \"the circuit breaker is tripped\"}]]\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T22:40:21+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agw-test-92834f00",
+      "python",
+      "-"
+    ],
+    "input": "URL = 'http://127.0.0.1:8000'\nREQUESTS = [{'path': '/v1/approvals', 'body': '{\"action\": \"show_breaker\"}', 'headers': {'Authorization': 'Bearer [BOB_TOKEN]', 'Content-Type': 'application/json'}}]\n\nimport json, urllib.request, urllib.error\nfrom concurrent.futures import ThreadPoolExecutor\ndef send(r):\n    q = urllib.request.Request(URL + r[\"path\"], data=r[\"body\"].encode(), headers=r[\"headers\"])\n    try:\n        with urllib.request.urlopen(q, timeout=60) as a: return [a.status, json.load(a)]\n    except urllib.error.HTTPError as e: return [e.code, json.load(e)]\nwith ThreadPoolExecutor(20) as pool: print(json.dumps(list(pool.map(send, REQUESTS))))\n",
+    "exit_code": 0,
+    "stdout": "[[200, {\"request_id\": \"e7463a3c-67f2-43c3-a986-56a91ef48e41\", \"decision\": \"allowed\", \"reason\": \"read only\", \"result\": {\"tripped\": true, \"last_change\": {\"change\": \"tripped\", \"at\": \"2026-12-30T22:40:21.573142+00:00\", \"reason\": \"11 payments in 24 hours is over the limit of 10\", \"by\": \"ap-agent\"}, \"limits\": {\"version\": 1, \"window_hours\": 24, \"payments\": 10, \"amount\": 4000, \"single_payment\": 1500, \"model_calls\": 200}, \"totals\": {\"payments\": 10, \"model_calls\": 0, \"amount\": 100.0}}}]]\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T22:40:22+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agw-test-92834f00",
+      "python",
+      "-"
+    ],
+    "input": "\nimport json, sqlite3\ndb = sqlite3.connect(\"file:/data/log.db?mode=ro\", uri=True)\nprint(json.dumps(db.execute(\"SELECT actor, decision, reason FROM entries WHERE stage = 'breaker'\"\n                            \" ORDER BY seq\").fetchall()))\n",
+    "exit_code": 0,
+    "stdout": "[[\"ap-agent\", \"tripped\", \"11 payments in 24 hours is over the limit of 10\"]]\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T22:40:22+00:00",
+    "command": [
+      "docker",
+      "cp",
+      "agw-test-92834f00:/data/log.db",
+      "[temp]\\tmpy6gs61qu\\log.db"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T22:40:22+00:00",
+    "command": [
+      "docker",
+      "rm",
+      "-f",
+      "-v",
+      "agw-test-92834f00"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "agw-test-92834f00\n",
+    "stderr": ""
+  }
+]

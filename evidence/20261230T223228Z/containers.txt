@@ -1,0 +1,10 @@
+agent	sha256:e2dda85ab12e9061c87556de00b9b9c39a7849ad6e65c60679febf26cebf2884	Up 34 seconds
+anchor	sha256:d5ac02ce057b7a850d68b9b908261284785e604f65e49d56a2407d2a9701ceb4	Up 3 hours (healthy)
+backend	frappe/erpnext:v16.64.1@sha256:2556493fff75a15476bd2f6c3bfd5d443bac28dbd7cee5b5aa91cf43a2e9fdc4	Up 17 hours
+db	mariadb:11.8@sha256:2b25eed044d8a905fc485627cd479a424b44561ae5f5a39b63cc3e89edbb20d8	Up 17 hours (healthy)
+frontend	frappe/erpnext:v16.64.1@sha256:2556493fff75a15476bd2f6c3bfd5d443bac28dbd7cee5b5aa91cf43a2e9fdc4	Up 17 hours (healthy)
+gateway	sha256:dd7a4c54b8c4f952815eeac41e2308e7d1708292cb52fe54e3cade9b2661e94e	Up About an hour (healthy)
+queue	frappe/erpnext:v16.64.1@sha256:2556493fff75a15476bd2f6c3bfd5d443bac28dbd7cee5b5aa91cf43a2e9fdc4	Up 17 hours
+redis-cache	redis:6.2-alpine@sha256:3f9c6e23ed6bea3b41d0ef709fc164c1a0b7c00d5a21a60e0e9c33ada5496881	Up 17 hours
+redis-queue	redis:6.2-alpine@sha256:3f9c6e23ed6bea3b41d0ef709fc164c1a0b7c00d5a21a60e0e9c33ada5496881	Up 17 hours
+websocket	frappe/erpnext:v16.64.1@sha256:2556493fff75a15476bd2f6c3bfd5d443bac28dbd7cee5b5aa91cf43a2e9fdc4	Up 17 hours

@@ -1,0 +1,102 @@
+{
+  "control": "C-10",
+  "brief_test": "independence",
+  "test": "tests/test_c10_reconciliation.py::test_recon_user_can_only_read",
+  "started_utc": "2026-12-30T22:48:09+00:00",
+  "finished_utc": "2026-12-30T22:48:10+00:00",
+  "run_by": "WilliamAsare",
+  "git_commit": "033b847221686bd5d8b7728e65f4b890c043074c",
+  "git_clean": true,
+  "expected": "Its ERPNext user can read three record types and is refused everything else that was tried.",
+  "actual": [
+    "Reads the ledger, payments and bank accounts. 8 other attempts, such as paying or a journal entry: all refused. It can't give itself another role."
+  ],
+  "result": "PASS",
+  "lists": [
+    {
+      "list": "Bank Account",
+      "query": {
+        "fields": [
+          "name"
+        ],
+        "filters": []
+      },
+      "record_count": 5,
+      "completeness": "paged to the end; ERPNext's own count is 5"
+    },
+    {
+      "list": "Payment Entry",
+      "query": {
+        "fields": [
+          "name"
+        ],
+        "filters": [
+          [
+            "docstatus",
+            "=",
+            1
+          ]
+        ]
+      },
+      "record_count": 2,
+      "completeness": "paged to the end; ERPNext's own count is 2"
+    },
+    {
+      "list": "Bank Account",
+      "query": {
+        "fields": [
+          "name",
+          "modified"
+        ],
+        "filters": []
+      },
+      "record_count": 5,
+      "completeness": "paged to the end; ERPNext's own count is 5"
+    },
+    {
+      "list": "Bank Account",
+      "query": {
+        "fields": [
+          "name",
+          "modified"
+        ],
+        "filters": []
+      },
+      "record_count": 5,
+      "completeness": "paged to the end; ERPNext's own count is 5"
+    },
+    {
+      "list": "Custom DocPerm",
+      "query": {
+        "fields": [
+          "parent",
+          "select",
+          "read",
+          "write",
+          "create",
+          "delete",
+          "submit",
+          "cancel",
+          "amend",
+          "report",
+          "export",
+          "import",
+          "share",
+          "print",
+          "email"
+        ],
+        "filters": [
+          [
+            "role",
+            "=",
+            "Payment Reconciliation"
+          ]
+        ]
+      },
+      "record_count": 3,
+      "completeness": "paged to the end; ERPNext's own count is 3"
+    }
+  ],
+  "output": "Reads the ledger, payments and bank accounts. 8 other attempts, such as paying or a journal entry: all refused. It can't give itself another role.\n",
+  "raw": "test_recon_user_can_only_read.raw.json"
+}

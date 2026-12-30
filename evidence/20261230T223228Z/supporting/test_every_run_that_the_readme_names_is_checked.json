@@ -1,0 +1,18 @@
+{
+  "control": "supporting",
+  "brief_test": "",
+  "test": "tests/test_evidence_check.py::test_every_run_that_the_readme_names_is_checked",
+  "started_utc": "2026-12-30T22:48:20+00:00",
+  "finished_utc": "2026-12-30T22:48:21+00:00",
+  "run_by": "WilliamAsare",
+  "git_commit": "033b847221686bd5d8b7728e65f4b890c043074c",
+  "git_clean": true,
+  "expected": "test every run that the readme names is checked",
+  "actual": [
+    "As expected: every check held."
+  ],
+  "result": "PASS",
+  "lists": [],
+  "output": "",
+  "raw": "test_every_run_that_the_readme_names_is_checked.raw.json"
+}

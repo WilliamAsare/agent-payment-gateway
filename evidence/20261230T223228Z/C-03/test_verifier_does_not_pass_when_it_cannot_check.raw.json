@@ -1,0 +1,74 @@
+[
+  {
+    "at": "2026-12-30T22:34:33+00:00",
+    "command": [
+      "docker",
+      "compose",
+      "--profile",
+      "*",
+      "run",
+      "--rm",
+      "-T",
+      "--no-deps",
+      "-v",
+      "[temp]\\pytest\\pytest-228\\test_verifier_does_not_pass_wh0\\3503b05ce9e948c38d09f2916e969bb2:/copy:ro",
+      "verifier",
+      "verify_log.py",
+      "--no-archive",
+      "/copy/log.db",
+      "/copy/anchors.jsonl"
+    ],
+    "input": null,
+    "exit_code": 2,
+    "stdout": "RESULT: COULD NOT CHECK. ValueError: the anchor store is empty\n",
+    "stderr": " Container agent-payment-gateway-verifier-run-e5be94ffaef3 Creating \n Container agent-payment-gateway-verifier-run-e5be94ffaef3 Created \n"
+  },
+  {
+    "at": "2026-12-30T22:34:35+00:00",
+    "command": [
+      "docker",
+      "compose",
+      "--profile",
+      "*",
+      "run",
+      "--rm",
+      "-T",
+      "--no-deps",
+      "-v",
+      "[temp]\\pytest\\pytest-228\\test_verifier_does_not_pass_wh0\\4562350b9b1b42718dfb9956307f2953:/copy:ro",
+      "verifier",
+      "verify_log.py",
+      "--no-archive",
+      "/copy/log.db",
+      "/copy/anchors.jsonl"
+    ],
+    "input": null,
+    "exit_code": 2,
+    "stdout": "RESULT: COULD NOT CHECK. FileNotFoundError: [Errno 2] No such file or directory: '/copy/anchors.jsonl'\n",
+    "stderr": " Container agent-payment-gateway-verifier-run-00ea2d551cbe Creating \n Container agent-payment-gateway-verifier-run-00ea2d551cbe Created \n"
+  },
+  {
+    "at": "2026-12-30T22:34:36+00:00",
+    "command": [
+      "docker",
+      "compose",
+      "--profile",
+      "*",
+      "run",
+      "--rm",
+      "-T",
+      "--no-deps",
+      "-v",
+      "[temp]\\pytest\\pytest-228\\test_verifier_does_not_pass_wh0\\2c2b186e37854bfa97d9ef1fe4978625:/copy:ro",
+      "verifier",
+      "verify_log.py",
+      "--no-archive",
+      "/copy/log.db",
+      "/copy/anchors.jsonl"
+    ],
+    "input": null,
+    "exit_code": 2,
+    "stdout": "RESULT: COULD NOT CHECK. DatabaseError: file is not a database\n",
+    "stderr": " Container agent-payment-gateway-verifier-run-dc641523c42c Creating \n Container agent-payment-gateway-verifier-run-dc641523c42c Created \n"
+  }
+]

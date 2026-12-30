@@ -1,0 +1,18 @@
+{
+  "control": "C-06",
+  "brief_test": "totals",
+  "test": "tests/test_c06_circuit_breaker.py::test_what_counts_towards_the_totals",
+  "started_utc": "2026-12-30T22:41:17+00:00",
+  "finished_utc": "2026-12-30T22:41:17+00:00",
+  "run_by": "WilliamAsare",
+  "git_commit": "033b847221686bd5d8b7728e65f4b890c043074c",
+  "git_clean": true,
+  "expected": "Waiting, paid and unknown payments count. Rejected and expired ones don't, and a paid one stops counting after 24 hours.",
+  "actual": [
+    "Counted: waiting, approved, being paid, paid, unknown. Not counted: rejected, refused by ERPNext. After 23 h 59 min: all still counted. After 24 h 1 min: none."
+  ],
+  "result": "PASS",
+  "lists": [],
+  "output": "Counted: waiting, approved, being paid, paid, unknown. Not counted: rejected, refused by ERPNext. After 23 h 59 min: all still counted. After 24 h 1 min: none.\n",
+  "raw": "test_what_counts_towards_the_totals.raw.json"
+}

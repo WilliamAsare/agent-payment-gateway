@@ -1,0 +1,71 @@
+{
+  "control": "C-10",
+  "brief_test": "other results",
+  "test": "tests/test_c10_reconciliation.py::test_a_changed_payment_is_different",
+  "started_utc": "2026-12-30T22:47:54+00:00",
+  "finished_utc": "2026-12-30T22:48:00+00:00",
+  "run_by": "WilliamAsare",
+  "git_commit": "033b847221686bd5d8b7728e65f4b890c043074c",
+  "git_clean": true,
+  "expected": "A change to any compared field is reported, naming the field.",
+  "actual": [
+    "The unchanged payment matched. 11 changes, one at a time: each was reported, naming the field."
+  ],
+  "result": "PASS",
+  "lists": [
+    {
+      "list": "Payment Entry",
+      "query": {
+        "fields": [
+          "name",
+          "reference_no",
+          "paid_amount",
+          "party",
+          "owner"
+        ],
+        "filters": [
+          [
+            "Payment Entry Reference",
+            "reference_name",
+            "=",
+            "ACC-PINV-2026-02442"
+          ],
+          [
+            "docstatus",
+            "=",
+            1
+          ]
+        ]
+      },
+      "record_count": 1,
+      "completeness": "paged to the end; ERPNext's own count is 1"
+    },
+    {
+      "list": "GL Entry",
+      "query": {
+        "fields": [
+          "creation",
+          "debit",
+          "credit",
+          "is_cancelled"
+        ],
+        "filters": [
+          [
+            "account",
+            "=",
+            "Operating Account - NDL"
+          ],
+          [
+            "voucher_no",
+            "=",
+            "ACC-PAY-2026-01320"
+          ]
+        ]
+      },
+      "record_count": 1,
+      "completeness": "paged to the end; ERPNext's own count is 1"
+    }
+  ],
+  "output": "The unchanged payment matched. 11 changes, one at a time: each was reported, naming the field.\n",
+  "raw": "test_a_changed_payment_is_different.raw.json"
+}

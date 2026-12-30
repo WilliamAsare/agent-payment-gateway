@@ -1,0 +1,24 @@
+{
+  "control": "C-03",
+  "brief_test": "control off",
+  "test": "tests/test_c03_tamper_evident_log.py::test_control_off_tampering_goes_unnoticed",
+  "started_utc": "2026-12-30T22:34:56+00:00",
+  "finished_utc": "2026-12-30T22:34:57+00:00",
+  "run_by": "WilliamAsare",
+  "git_commit": "033b847221686bd5d8b7728e65f4b890c043074c",
+  "git_clean": true,
+  "expected": "With the anchor store open to the attacker, the detection check fails.",
+  "actual": [
+    "The verifier reported the changed log as intact. The check failed."
+  ],
+  "result": "PASS",
+  "check_with_control_off": [
+    {
+      "check": "FAIL",
+      "message": "the tampering was not detected\nassert (0 == 1)"
+    }
+  ],
+  "lists": [],
+  "output": "\nWith C-03 off:\nEntries: 4311. Anchors: 486, the latest at entry 4311.\nHash chain: ok\nAnchors: ok\nSaved request keys: ok, 1364\nRESULT: INTACT. Entries not anchored yet: 0\nArchived logs: not checked\n\nThe check failed, as it should: the tampering was not detected\nThe verifier reported the changed log as intact. The check failed.\n",
+  "raw": "test_control_off_tampering_goes_unnoticed.raw.json"
+}

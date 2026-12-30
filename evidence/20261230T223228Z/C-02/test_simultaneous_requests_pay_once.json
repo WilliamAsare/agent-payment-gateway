@@ -1,0 +1,73 @@
+{
+  "control": "C-02",
+  "brief_test": "repeats",
+  "test": "tests/test_c02_permission_proxy.py::test_simultaneous_requests_pay_once",
+  "started_utc": "2026-12-30T22:33:13+00:00",
+  "finished_utc": "2026-12-30T22:33:18+00:00",
+  "run_by": "WilliamAsare",
+  "git_commit": "033b847221686bd5d8b7728e65f4b890c043074c",
+  "git_clean": true,
+  "expected": "Each invoice is paid once.",
+  "actual": [
+    "As expected: every check held."
+  ],
+  "result": "PASS",
+  "lists": [
+    {
+      "list": "Payment Entry",
+      "query": {
+        "fields": [
+          "name",
+          "reference_no",
+          "paid_amount",
+          "party",
+          "owner"
+        ],
+        "filters": [
+          [
+            "Payment Entry Reference",
+            "reference_name",
+            "=",
+            "ACC-PINV-2026-02222"
+          ],
+          [
+            "docstatus",
+            "=",
+            1
+          ]
+        ]
+      },
+      "record_count": 1,
+      "completeness": "paged to the end; ERPNext's own count is 1"
+    },
+    {
+      "list": "Payment Entry",
+      "query": {
+        "fields": [
+          "name",
+          "reference_no",
+          "paid_amount",
+          "party",
+          "owner"
+        ],
+        "filters": [
+          [
+            "Payment Entry Reference",
+            "reference_name",
+            "=",
+            "ACC-PINV-2026-02223"
+          ],
+          [
+            "docstatus",
+            "=",
+            1
+          ]
+        ]
+      },
+      "record_count": 1,
+      "completeness": "paged to the end; ERPNext's own count is 1"
+    }
+  ],
+  "output": "",
+  "raw": "test_simultaneous_requests_pay_once.raw.json"
+}

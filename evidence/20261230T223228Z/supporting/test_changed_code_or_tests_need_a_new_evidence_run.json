@@ -1,0 +1,18 @@
+{
+  "control": "supporting",
+  "brief_test": "",
+  "test": "tests/test_evidence_check.py::test_changed_code_or_tests_need_a_new_evidence_run",
+  "started_utc": "2026-12-30T22:48:17+00:00",
+  "finished_utc": "2026-12-30T22:48:20+00:00",
+  "run_by": "WilliamAsare",
+  "git_commit": "033b847221686bd5d8b7728e65f4b890c043074c",
+  "git_clean": true,
+  "expected": "test changed code or tests need a new evidence run",
+  "actual": [
+    "5 kinds of change, each uncommitted and committed: all 10 were reported."
+  ],
+  "result": "PASS",
+  "lists": [],
+  "output": "code, uncommitted: changed since the tested commit: gateway/app.py\ncode, committed: changed since the tested commit: gateway/app.py\na test, uncommitted: changed since the tested commit: tests/test_app.py\na test, committed: changed since the tested commit: tests/test_app.py\na setting, uncommitted: changed since the tested commit: policy/limits.yaml\na setting, committed: changed since the tested commit: policy/limits.yaml\na deleted test, uncommitted: changed since the tested commit: tests/test_app.py\na deleted test, committed: changed since the tested commit: tests/test_app.py\ncode renamed to a document, uncommitted: changed since the tested commit: gateway/app.py\ncode renamed to a document, committed: changed since the tested commit: gateway/app.py\n5 kinds of change, each uncommitted and committed: all 10 were reported.\n",
+  "raw": "test_changed_code_or_tests_need_a_new_evidence_run.raw.json"
+}

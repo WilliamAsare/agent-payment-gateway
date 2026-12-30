@@ -1,0 +1,18 @@
+{
+  "control": "C-10",
+  "brief_test": "11",
+  "test": "tests/test_c10_reconciliation.py::test_11_a_skipped_day_is_found_and_covered",
+  "started_utc": "2026-12-30T22:46:03+00:00",
+  "finished_utc": "2026-12-30T22:46:16+00:00",
+  "run_by": "WilliamAsare",
+  "git_commit": "033b847221686bd5d8b7728e65f4b890c043074c",
+  "git_clean": true,
+  "expected": "The next report lists each skipped day, covers it, and reports a missing sign-off.",
+  "actual": [
+    "Last made 3 days ago: the next report lists 2026-12-28 and 2026-12-29 as missed, covers them, and says the last one wasn't signed off in time."
+  ],
+  "result": "PASS",
+  "lists": [],
+  "output": "Last made 3 days ago: the next report lists 2026-12-28 and 2026-12-29 as missed, covers them, and says the last one wasn't signed off in time.\n",
+  "raw": "test_11_a_skipped_day_is_found_and_covered.raw.json"
+}

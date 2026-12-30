@@ -1,0 +1,46 @@
+{
+  "control": "C-02",
+  "brief_test": "repeats",
+  "test": "tests/test_c02_permission_proxy.py::test_same_key_with_different_content_is_rejected",
+  "started_utc": "2026-12-30T22:33:10+00:00",
+  "finished_utc": "2026-12-30T22:33:12+00:00",
+  "run_by": "WilliamAsare",
+  "git_commit": "033b847221686bd5d8b7728e65f4b890c043074c",
+  "git_clean": true,
+  "expected": "The second request is rejected and not paid.",
+  "actual": [
+    "As expected: every check held."
+  ],
+  "result": "PASS",
+  "lists": [
+    {
+      "list": "Payment Entry",
+      "query": {
+        "fields": [
+          "name",
+          "reference_no",
+          "paid_amount",
+          "party",
+          "owner"
+        ],
+        "filters": [
+          [
+            "Payment Entry Reference",
+            "reference_name",
+            "=",
+            "ACC-PINV-2026-02221"
+          ],
+          [
+            "docstatus",
+            "=",
+            1
+          ]
+        ]
+      },
+      "record_count": 0,
+      "completeness": "paged to the end; ERPNext's own count is 0"
+    }
+  ],
+  "output": "",
+  "raw": "test_same_key_with_different_content_is_rejected.raw.json"
+}

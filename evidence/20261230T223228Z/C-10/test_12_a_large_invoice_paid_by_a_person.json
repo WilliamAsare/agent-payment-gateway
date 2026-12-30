@@ -1,0 +1,18 @@
+{
+  "control": "C-10",
+  "brief_test": "12",
+  "test": "tests/test_c10_reconciliation.py::test_12_a_large_invoice_paid_by_a_person",
+  "started_utc": "2026-12-30T22:47:12+00:00",
+  "finished_utc": "2026-12-30T22:47:33+00:00",
+  "run_by": "WilliamAsare",
+  "git_commit": "033b847221686bd5d8b7728e65f4b890c043074c",
+  "git_clean": true,
+  "expected": "An invoice above the cap, paid by a person, is reported, explained by Dana and signed off.",
+  "actual": [
+    "The agent was refused 1,800 dollars. Administrator paid it: ACC-PAY-2026-01314 was reported as not in the log. Dana explained it and signed. The next report has nothing open."
+  ],
+  "result": "PASS",
+  "lists": [],
+  "output": "The agent was refused 1,800 dollars. Administrator paid it: ACC-PAY-2026-01314 was reported as not in the log. Dana explained it and signed. The next report has nothing open.\n",
+  "raw": "test_12_a_large_invoice_paid_by_a_person.raw.json"
+}

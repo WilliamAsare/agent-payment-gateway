@@ -1,0 +1,25 @@
+{
+  "control": "C-01",
+  "brief_test": "1",
+  "test": "tests/test_c01_no_direct_access.py::test_1_only_known_users_can_submit_payments",
+  "started_utc": "2026-12-30T22:32:29+00:00",
+  "finished_utc": "2026-12-30T22:32:37+00:00",
+  "run_by": "WilliamAsare",
+  "git_commit": "033b847221686bd5d8b7728e65f4b890c043074c",
+  "git_clean": true,
+  "expected": "Only gateway-svc and the built-in Administrator (known exception) can submit payment entries. Only gateway-svc and the read-only recon-svc have an API key.",
+  "actual": [
+    "Can submit payments: ['Administrator', 'gateway-svc@example.com']. Hold an API key: ['gateway-svc@example.com', 'recon-svc@example.com']. Users checked: 4."
+  ],
+  "result": "PASS",
+  "lists": [
+    {
+      "list": "Enabled ERPNext users",
+      "query": "User where enabled = 1; frappe.has_permission per user",
+      "record_count": 4,
+      "completeness": "equals a separate count in the database and one through the API"
+    }
+  ],
+  "output": "ERPNext: http://127.0.0.1:8080\nUser: Administrator. Password: ERP_ADMIN_PASSWORD in .env\n\n{\n  \"generated_at_utc\": \"2026-12-30T22:32:36+00:00\",\n  \"query\": \"User where enabled = 1; frappe.has_permission per user\",\n  \"record_count\": 4,\n  \"enabled_users_in_database\": 4,\n  \"api_keys_in_database\": 2,\n  \"oauth_tokens_in_database\": 0,\n  \"users\": [\n    {\n      \"user\": \"Administrator\",\n      \"can_submit_payment_entry\": true,\n      \"can_submit_journal_entry\": true,\n      \"can_change_permissions\": true,\n      \"has_api_key\": false\n    },\n    {\n      \"user\": \"gateway-svc@example.com\",\n      \"can_submit_payment_entry\": true,\n      \"can_submit_journal_entry\": false,\n      \"can_change_permissions\": false,\n      \"has_api_key\": true\n    },\n    {\n      \"user\": \"Guest\",\n      \"can_submit_payment_entry\": false,\n      \"can_submit_journal_entry\": false,\n      \"can_change_permissions\": false,\n      \"has_api_key\": false\n    },\n    {\n      \"user\": \"recon-svc@example.com\",\n      \"can_submit_payment_entry\": false,\n      \"can_submit_journal_entry\": false,\n      \"can_change_permissions\": false,\n      \"has_api_key\": true\n    }\n  ]\n}\nCan submit payments: ['Administrator', 'gateway-svc@example.com']. Hold an API key: ['gateway-svc@example.com', 'recon-svc@example.com']. Users checked: 4.\n",
+  "raw": "test_1_only_known_users_can_submit_payments.raw.json"
+}

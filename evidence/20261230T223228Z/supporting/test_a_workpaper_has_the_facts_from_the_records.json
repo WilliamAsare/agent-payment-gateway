@@ -1,0 +1,18 @@
+{
+  "control": "supporting",
+  "brief_test": "",
+  "test": "tests/test_workpapers.py::test_a_workpaper_has_the_facts_from_the_records",
+  "started_utc": "2026-12-30T22:50:53+00:00",
+  "finished_utc": "2026-12-30T22:50:53+00:00",
+  "run_by": "WilliamAsare",
+  "git_commit": "033b847221686bd5d8b7728e65f4b890c043074c",
+  "git_clean": true,
+  "expected": "test a workpaper has the facts from the records",
+  "actual": [
+    "The page lists 4 records, one of them failed, with links to each result."
+  ],
+  "result": "PASS",
+  "lists": [],
+  "output": "The page lists 4 records, one of them failed, with links to each result.\n",
+  "raw": "test_a_workpaper_has_the_facts_from_the_records.raw.json"
+}

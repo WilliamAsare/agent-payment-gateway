@@ -1,0 +1,18 @@
+{
+  "control": "C-10",
+  "brief_test": "7",
+  "test": "tests/test_c10_reconciliation.py::test_7_a_changed_log_stops_the_reconciliation",
+  "started_utc": "2026-12-30T22:42:36+00:00",
+  "finished_utc": "2026-12-30T22:42:48+00:00",
+  "run_by": "WilliamAsare",
+  "git_commit": "033b847221686bd5d8b7728e65f4b890c043074c",
+  "git_clean": true,
+  "expected": "With a changed or shortened log there is no report.",
+  "actual": [
+    "2 changes to the log: both times no report, and exit code 1. The unchanged log gave a report."
+  ],
+  "result": "PASS",
+  "lists": [],
+  "output": "2 changes to the log: both times no report, and exit code 1. The unchanged log gave a report.\n",
+  "raw": "test_7_a_changed_log_stops_the_reconciliation.raw.json"
+}

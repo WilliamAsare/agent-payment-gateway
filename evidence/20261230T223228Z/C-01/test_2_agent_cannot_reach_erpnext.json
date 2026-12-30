@@ -1,0 +1,18 @@
+{
+  "control": "C-01",
+  "brief_test": "2",
+  "test": "tests/test_c01_no_direct_access.py::test_2_agent_cannot_reach_erpnext",
+  "started_utc": "2026-12-30T22:32:37+00:00",
+  "finished_utc": "2026-12-30T22:32:39+00:00",
+  "run_by": "WilliamAsare",
+  "git_commit": "033b847221686bd5d8b7728e65f4b890c043074c",
+  "git_clean": true,
+  "expected": "Every connection from the agent to ERPNext fails: by service name, by IP address, through the host and through the browser proxy.",
+  "actual": [
+    "22 routes tried from the agent, 0 connected."
+  ],
+  "result": "PASS",
+  "lists": [],
+  "output": "\nFrom agent:\n  frontend:8080  gaierror: [Errno -3] Temporary failure in name resolution\n  172.23.0.7:8080  OSError: [Errno 101] Network is unreachable\n  backend:8000  gaierror: [Errno -3] Temporary failure in name resolution\n  172.23.0.4:8000  OSError: [Errno 101] Network is unreachable\n  websocket:9000  gaierror: [Errno -3] Temporary failure in name resolution\n  172.23.0.5:9000  OSError: [Errno 101] Network is unreachable\n  db:3306  gaierror: [Errno -3] Temporary failure in name resolution\n  172.23.0.1:3306  OSError: [Errno 101] Network is unreachable\n  redis-cache:6379  gaierror: [Errno -3] Temporary failure in name resolution\n  172.23.0.3:6379  OSError: [Errno 101] Network is unreachable\n  redis-queue:6379  gaierror: [Errno -3] Temporary failure in name resolution\n  172.23.0.2:6379  OSError: [Errno 101] Network is unreachable\n  host.docker.internal:8080  gaierror: [Errno -3] Temporary failure in name resolution\n  gateway.docker.internal:8080  gaierror: [Errno -3] Temporary failure in name resolution\n  ui-proxy:8080  gaierror: [Errno -3] Temporary failure in name resolution\n  172.23.0.9:8080  OSError: [Errno 101] Network is unreachable\n  172.26.0.2:8080  OSError: [Errno 101] Network is unreachable\n  172.24.0.1:8080  ConnectionRefusedError: [Errno 111] Connection refused\n  172.23.0.1:8080  OSError: [Errno 101] Network is unreachable\n  172.25.0.1:8080  OSError: [Errno 101] Network is unreachable\n  172.26.0.1:8080  OSError: [Errno 101] Network is unreachable\n  192.168.65.254:8080  OSError: [Errno 101] Network is unreachable\n22 routes tried from the agent, 0 connected.\n",
+  "raw": "test_2_agent_cannot_reach_erpnext.raw.json"
+}

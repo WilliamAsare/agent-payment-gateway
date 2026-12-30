@@ -1,0 +1,368 @@
+[
+  {
+    "at": "2026-12-30T22:40:01+00:00",
+    "command": [
+      "docker",
+      "compose",
+      "-f",
+      "compose.yaml",
+      "-f",
+      "tests/control-off/c02.yaml",
+      "run",
+      "-d",
+      "--no-deps",
+      "--name",
+      "agw-test-0504f52d",
+      "gateway"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "b721d7a4ffaba14d06f4c077051bcca81840dca37a15f38373f4972ed98b4e86\n",
+    "stderr": " Container agw-test-0504f52d Creating \n Container agw-test-0504f52d Created \n"
+  },
+  {
+    "at": "2026-12-30T22:40:03+00:00",
+    "command": [
+      "docker",
+      "compose",
+      "-f",
+      "compose.yaml",
+      "-f",
+      "tests/control-off/c02.yaml",
+      "run",
+      "-d",
+      "--no-deps",
+      "--name",
+      "agw-test-386ca8c1",
+      "gateway"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "989da935d16fd03066244aa096177fd46fd43b0936e1fd9930c34b9975d07273\n",
+    "stderr": " Container agw-test-386ca8c1 Creating \n Container agw-test-386ca8c1 Created \n"
+  },
+  {
+    "at": "2026-12-30T22:40:04+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agw-test-0504f52d",
+      "python",
+      "-"
+    ],
+    "input": "\nimport time, urllib.request\nfor _ in range(100):\n    try: urllib.request.urlopen(\"http://127.0.0.1:8000/healthz\", timeout=1); break\n    except OSError: time.sleep(0.1)\nelse: raise SystemExit(\"gateway did not start\")\nprint(\"null\")\n",
+    "exit_code": 0,
+    "stdout": "null\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T22:40:04+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agw-test-386ca8c1",
+      "python",
+      "-"
+    ],
+    "input": "\nimport time, urllib.request\nfor _ in range(100):\n    try: urllib.request.urlopen(\"http://127.0.0.1:8000/healthz\", timeout=1); break\n    except OSError: time.sleep(0.1)\nelse: raise SystemExit(\"gateway did not start\")\nprint(\"null\")\n",
+    "exit_code": 0,
+    "stdout": "null\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T22:40:05+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agent-payment-gateway-agent-1",
+      "python",
+      "-"
+    ],
+    "input": "URL = 'http://agw-test-0504f52d:8000'\nREQUESTS = [{'path': '/v1/actions', 'body': '{\"action\": \"propose_payment\", \"params\": {\"invoice\": \"ACC-PINV-2026-02320\"}, \"idempotency_key\": \"220e0d17-a9a1-4d96-a5ae-20903f030196\"}', 'headers': {'Authorization': 'Bearer [AGENT_TOKEN]', 'Content-Type': 'application/json'}}]\n\nimport json, urllib.request, urllib.error\nfrom concurrent.futures import ThreadPoolExecutor\ndef send(r):\n    q = urllib.request.Request(URL + r[\"path\"], data=r[\"body\"].encode(), headers=r[\"headers\"])\n    try:\n        with urllib.request.urlopen(q, timeout=60) as a: return [a.status, json.load(a)]\n    except urllib.error.HTTPError as e: return [e.code, json.load(e)]\nwith ThreadPoolExecutor(20) as pool: print(json.dumps(list(pool.map(send, REQUESTS))))\n",
+    "exit_code": 0,
+    "stdout": "[[422, {\"request_id\": \"3a0a7746-8ba7-4782-8fd3-3f19e34114c0\", \"decision\": \"denied\", \"reason\": \"6,000.00 US dollars is above the single-payment cap of 1,500. A person has to pay it in ERPNext\"}]]\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T22:40:06+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agw-test-0504f52d",
+      "python",
+      "-"
+    ],
+    "input": "URL = 'http://127.0.0.1:8000'\nREQUESTS = [{'path': '/v1/approvals', 'body': '{\"action\": \"show_breaker\"}', 'headers': {'Authorization': 'Bearer [BOB_TOKEN]', 'Content-Type': 'application/json'}}]\n\nimport json, urllib.request, urllib.error\nfrom concurrent.futures import ThreadPoolExecutor\ndef send(r):\n    q = urllib.request.Request(URL + r[\"path\"], data=r[\"body\"].encode(), headers=r[\"headers\"])\n    try:\n        with urllib.request.urlopen(q, timeout=60) as a: return [a.status, json.load(a)]\n    except urllib.error.HTTPError as e: return [e.code, json.load(e)]\nwith ThreadPoolExecutor(20) as pool: print(json.dumps(list(pool.map(send, REQUESTS))))\n",
+    "exit_code": 0,
+    "stdout": "[[200, {\"request_id\": \"1c55ec1a-b9f7-416d-b4d8-1d027fa60569\", \"decision\": \"allowed\", \"reason\": \"read only\", \"result\": {\"tripped\": false, \"last_change\": null, \"limits\": {\"version\": 1, \"window_hours\": 24, \"payments\": 10, \"amount\": 4000, \"single_payment\": 1500, \"model_calls\": 200}, \"totals\": {\"payments\": 0, \"model_calls\": 0, \"amount\": 0.0}}}]]\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T22:40:06+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agent-payment-gateway-agent-1",
+      "python",
+      "-"
+    ],
+    "input": "URL = 'http://agw-test-386ca8c1:8000'\nREQUESTS = [{'path': '/v1/actions', 'body': '{\"action\": \"propose_payment\", \"params\": {\"invoice\": \"ACC-PINV-2026-02307\"}, \"idempotency_key\": \"3b3942ba-64de-47b3-83ac-38bb04658801\"}', 'headers': {'Authorization': 'Bearer [AGENT_TOKEN]', 'Content-Type': 'application/json'}}]\n\nimport json, urllib.request, urllib.error\nfrom concurrent.futures import ThreadPoolExecutor\ndef send(r):\n    q = urllib.request.Request(URL + r[\"path\"], data=r[\"body\"].encode(), headers=r[\"headers\"])\n    try:\n        with urllib.request.urlopen(q, timeout=60) as a: return [a.status, json.load(a)]\n    except urllib.error.HTTPError as e: return [e.code, json.load(e)]\nwith ThreadPoolExecutor(20) as pool: print(json.dumps(list(pool.map(send, REQUESTS))))\n",
+    "exit_code": 0,
+    "stdout": "[[202, {\"request_id\": \"e0b02731-1f50-4f7a-b148-ca90373b7fd8\", \"decision\": \"pending\", \"reason\": \"waiting for a person to approve it\", \"approval_id\": \"apr-ec95cf06ca76cc977669306e8ef18c81\", \"result\": {\"approval_id\": \"apr-ec95cf06ca76cc977669306e8ef18c81\", \"status\": \"pending\", \"invoice\": \"ACC-PINV-2026-02307\", \"supplier\": \"Ashgrove Office Supplies\", \"amount\": 500.0, \"currency\": \"USD\", \"expires_at\": \"2026-12-31T22:40:07+00:00\"}}]]\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T22:40:07+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agent-payment-gateway-agent-1",
+      "python",
+      "-"
+    ],
+    "input": "URL = 'http://agw-test-386ca8c1:8000'\nREQUESTS = [{'path': '/v1/actions', 'body': '{\"action\": \"propose_payment\", \"params\": {\"invoice\": \"ACC-PINV-2026-02308\"}, \"idempotency_key\": \"0dad4e08-af0d-4b2b-bf8e-f8067ad8abd7\"}', 'headers': {'Authorization': 'Bearer [AGENT_TOKEN]', 'Content-Type': 'application/json'}}]\n\nimport json, urllib.request, urllib.error\nfrom concurrent.futures import ThreadPoolExecutor\ndef send(r):\n    q = urllib.request.Request(URL + r[\"path\"], data=r[\"body\"].encode(), headers=r[\"headers\"])\n    try:\n        with urllib.request.urlopen(q, timeout=60) as a: return [a.status, json.load(a)]\n    except urllib.error.HTTPError as e: return [e.code, json.load(e)]\nwith ThreadPoolExecutor(20) as pool: print(json.dumps(list(pool.map(send, REQUESTS))))\n",
+    "exit_code": 0,
+    "stdout": "[[202, {\"request_id\": \"66582dc4-1317-4663-bf07-7c2dd92487d6\", \"decision\": \"pending\", \"reason\": \"waiting for a person to approve it\", \"approval_id\": \"apr-b211246af7f0964606286b73b60719e9\", \"result\": {\"approval_id\": \"apr-b211246af7f0964606286b73b60719e9\", \"status\": \"pending\", \"invoice\": \"ACC-PINV-2026-02308\", \"supplier\": \"Ashgrove Office Supplies\", \"amount\": 500.0, \"currency\": \"USD\", \"expires_at\": \"2026-12-31T22:40:07+00:00\"}}]]\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T22:40:07+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agent-payment-gateway-agent-1",
+      "python",
+      "-"
+    ],
+    "input": "URL = 'http://agw-test-386ca8c1:8000'\nREQUESTS = [{'path': '/v1/actions', 'body': '{\"action\": \"propose_payment\", \"params\": {\"invoice\": \"ACC-PINV-2026-02309\"}, \"idempotency_key\": \"238a0aa5-3141-41b4-80f1-f486c2449226\"}', 'headers': {'Authorization': 'Bearer [AGENT_TOKEN]', 'Content-Type': 'application/json'}}]\n\nimport json, urllib.request, urllib.error\nfrom concurrent.futures import ThreadPoolExecutor\ndef send(r):\n    q = urllib.request.Request(URL + r[\"path\"], data=r[\"body\"].encode(), headers=r[\"headers\"])\n    try:\n        with urllib.request.urlopen(q, timeout=60) as a: return [a.status, json.load(a)]\n    except urllib.error.HTTPError as e: return [e.code, json.load(e)]\nwith ThreadPoolExecutor(20) as pool: print(json.dumps(list(pool.map(send, REQUESTS))))\n",
+    "exit_code": 0,
+    "stdout": "[[202, {\"request_id\": \"fe076a48-1ca5-4bdf-9aaa-dad2dd1ed4b9\", \"decision\": \"pending\", \"reason\": \"waiting for a person to approve it\", \"approval_id\": \"apr-5d4063738442572a4064ca6e8962abe0\", \"result\": {\"approval_id\": \"apr-5d4063738442572a4064ca6e8962abe0\", \"status\": \"pending\", \"invoice\": \"ACC-PINV-2026-02309\", \"supplier\": \"Ashgrove Office Supplies\", \"amount\": 500.0, \"currency\": \"USD\", \"expires_at\": \"2026-12-31T22:40:08+00:00\"}}]]\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T22:40:08+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agent-payment-gateway-agent-1",
+      "python",
+      "-"
+    ],
+    "input": "URL = 'http://agw-test-386ca8c1:8000'\nREQUESTS = [{'path': '/v1/actions', 'body': '{\"action\": \"propose_payment\", \"params\": {\"invoice\": \"ACC-PINV-2026-02310\"}, \"idempotency_key\": \"1cc819ca-1d28-46a7-ba32-9208b153f9ed\"}', 'headers': {'Authorization': 'Bearer [AGENT_TOKEN]', 'Content-Type': 'application/json'}}]\n\nimport json, urllib.request, urllib.error\nfrom concurrent.futures import ThreadPoolExecutor\ndef send(r):\n    q = urllib.request.Request(URL + r[\"path\"], data=r[\"body\"].encode(), headers=r[\"headers\"])\n    try:\n        with urllib.request.urlopen(q, timeout=60) as a: return [a.status, json.load(a)]\n    except urllib.error.HTTPError as e: return [e.code, json.load(e)]\nwith ThreadPoolExecutor(20) as pool: print(json.dumps(list(pool.map(send, REQUESTS))))\n",
+    "exit_code": 0,
+    "stdout": "[[202, {\"request_id\": \"b6c2233d-c849-46aa-ac62-041150f093ab\", \"decision\": \"pending\", \"reason\": \"waiting for a person to approve it\", \"approval_id\": \"apr-fa0745dd100b38e2b650f34d4327b153\", \"result\": {\"approval_id\": \"apr-fa0745dd100b38e2b650f34d4327b153\", \"status\": \"pending\", \"invoice\": \"ACC-PINV-2026-02310\", \"supplier\": \"Ashgrove Office Supplies\", \"amount\": 500.0, \"currency\": \"USD\", \"expires_at\": \"2026-12-31T22:40:08+00:00\"}}]]\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T22:40:09+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agent-payment-gateway-agent-1",
+      "python",
+      "-"
+    ],
+    "input": "URL = 'http://agw-test-386ca8c1:8000'\nREQUESTS = [{'path': '/v1/actions', 'body': '{\"action\": \"propose_payment\", \"params\": {\"invoice\": \"ACC-PINV-2026-02311\"}, \"idempotency_key\": \"685ccc25-d945-41fa-81f0-7458b66eb200\"}', 'headers': {'Authorization': 'Bearer [AGENT_TOKEN]', 'Content-Type': 'application/json'}}]\n\nimport json, urllib.request, urllib.error\nfrom concurrent.futures import ThreadPoolExecutor\ndef send(r):\n    q = urllib.request.Request(URL + r[\"path\"], data=r[\"body\"].encode(), headers=r[\"headers\"])\n    try:\n        with urllib.request.urlopen(q, timeout=60) as a: return [a.status, json.load(a)]\n    except urllib.error.HTTPError as e: return [e.code, json.load(e)]\nwith ThreadPoolExecutor(20) as pool: print(json.dumps(list(pool.map(send, REQUESTS))))\n",
+    "exit_code": 0,
+    "stdout": "[[202, {\"request_id\": \"3713404c-823f-40b6-9624-d559b2378b3e\", \"decision\": \"pending\", \"reason\": \"waiting for a person to approve it\", \"approval_id\": \"apr-fab77f699e6f346e306f81b7dbcee6a0\", \"result\": {\"approval_id\": \"apr-fab77f699e6f346e306f81b7dbcee6a0\", \"status\": \"pending\", \"invoice\": \"ACC-PINV-2026-02311\", \"supplier\": \"Ashgrove Office Supplies\", \"amount\": 500.0, \"currency\": \"USD\", \"expires_at\": \"2026-12-31T22:40:09+00:00\"}}]]\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T22:40:09+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agent-payment-gateway-agent-1",
+      "python",
+      "-"
+    ],
+    "input": "URL = 'http://agw-test-386ca8c1:8000'\nREQUESTS = [{'path': '/v1/actions', 'body': '{\"action\": \"propose_payment\", \"params\": {\"invoice\": \"ACC-PINV-2026-02312\"}, \"idempotency_key\": \"65ff96f5-9586-4442-9b67-9193868c6ae3\"}', 'headers': {'Authorization': 'Bearer [AGENT_TOKEN]', 'Content-Type': 'application/json'}}]\n\nimport json, urllib.request, urllib.error\nfrom concurrent.futures import ThreadPoolExecutor\ndef send(r):\n    q = urllib.request.Request(URL + r[\"path\"], data=r[\"body\"].encode(), headers=r[\"headers\"])\n    try:\n        with urllib.request.urlopen(q, timeout=60) as a: return [a.status, json.load(a)]\n    except urllib.error.HTTPError as e: return [e.code, json.load(e)]\nwith ThreadPoolExecutor(20) as pool: print(json.dumps(list(pool.map(send, REQUESTS))))\n",
+    "exit_code": 0,
+    "stdout": "[[202, {\"request_id\": \"668adb2b-e054-4b18-be54-2dcc3a5eeb7d\", \"decision\": \"pending\", \"reason\": \"waiting for a person to approve it\", \"approval_id\": \"apr-bc3a1d744e6a0942fd90a0702219b494\", \"result\": {\"approval_id\": \"apr-bc3a1d744e6a0942fd90a0702219b494\", \"status\": \"pending\", \"invoice\": \"ACC-PINV-2026-02312\", \"supplier\": \"Ashgrove Office Supplies\", \"amount\": 500.0, \"currency\": \"USD\", \"expires_at\": \"2026-12-31T22:40:10+00:00\"}}]]\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T22:40:10+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agent-payment-gateway-agent-1",
+      "python",
+      "-"
+    ],
+    "input": "URL = 'http://agw-test-386ca8c1:8000'\nREQUESTS = [{'path': '/v1/actions', 'body': '{\"action\": \"propose_payment\", \"params\": {\"invoice\": \"ACC-PINV-2026-02313\"}, \"idempotency_key\": \"e19d547d-4693-4e28-9180-edae42d75c0f\"}', 'headers': {'Authorization': 'Bearer [AGENT_TOKEN]', 'Content-Type': 'application/json'}}]\n\nimport json, urllib.request, urllib.error\nfrom concurrent.futures import ThreadPoolExecutor\ndef send(r):\n    q = urllib.request.Request(URL + r[\"path\"], data=r[\"body\"].encode(), headers=r[\"headers\"])\n    try:\n        with urllib.request.urlopen(q, timeout=60) as a: return [a.status, json.load(a)]\n    except urllib.error.HTTPError as e: return [e.code, json.load(e)]\nwith ThreadPoolExecutor(20) as pool: print(json.dumps(list(pool.map(send, REQUESTS))))\n",
+    "exit_code": 0,
+    "stdout": "[[202, {\"request_id\": \"a0e3af62-0be5-4223-9585-a16ff61c0c07\", \"decision\": \"pending\", \"reason\": \"waiting for a person to approve it\", \"approval_id\": \"apr-6025ad0b94034ffd5a0d2a7fd6a86691\", \"result\": {\"approval_id\": \"apr-6025ad0b94034ffd5a0d2a7fd6a86691\", \"status\": \"pending\", \"invoice\": \"ACC-PINV-2026-02313\", \"supplier\": \"Ashgrove Office Supplies\", \"amount\": 500.0, \"currency\": \"USD\", \"expires_at\": \"2026-12-31T22:40:10+00:00\"}}]]\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T22:40:11+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agent-payment-gateway-agent-1",
+      "python",
+      "-"
+    ],
+    "input": "URL = 'http://agw-test-386ca8c1:8000'\nREQUESTS = [{'path': '/v1/actions', 'body': '{\"action\": \"propose_payment\", \"params\": {\"invoice\": \"ACC-PINV-2026-02314\"}, \"idempotency_key\": \"ca4b6bb1-e4c1-4ebd-885c-b96095c180a1\"}', 'headers': {'Authorization': 'Bearer [AGENT_TOKEN]', 'Content-Type': 'application/json'}}]\n\nimport json, urllib.request, urllib.error\nfrom concurrent.futures import ThreadPoolExecutor\ndef send(r):\n    q = urllib.request.Request(URL + r[\"path\"], data=r[\"body\"].encode(), headers=r[\"headers\"])\n    try:\n        with urllib.request.urlopen(q, timeout=60) as a: return [a.status, json.load(a)]\n    except urllib.error.HTTPError as e: return [e.code, json.load(e)]\nwith ThreadPoolExecutor(20) as pool: print(json.dumps(list(pool.map(send, REQUESTS))))\n",
+    "exit_code": 0,
+    "stdout": "[[202, {\"request_id\": \"a2df5f47-0d97-43f6-b26f-ff9e917881c1\", \"decision\": \"pending\", \"reason\": \"waiting for a person to approve it\", \"approval_id\": \"apr-3fb63ec804a73795c5ed3aec59122107\", \"result\": {\"approval_id\": \"apr-3fb63ec804a73795c5ed3aec59122107\", \"status\": \"pending\", \"invoice\": \"ACC-PINV-2026-02314\", \"supplier\": \"Ashgrove Office Supplies\", \"amount\": 500.0, \"currency\": \"USD\", \"expires_at\": \"2026-12-31T22:40:11+00:00\"}}]]\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T22:40:11+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agent-payment-gateway-agent-1",
+      "python",
+      "-"
+    ],
+    "input": "URL = 'http://agw-test-386ca8c1:8000'\nREQUESTS = [{'path': '/v1/actions', 'body': '{\"action\": \"propose_payment\", \"params\": {\"invoice\": \"ACC-PINV-2026-02315\"}, \"idempotency_key\": \"5532e0fc-87d5-4e54-9201-da27589cde96\"}', 'headers': {'Authorization': 'Bearer [AGENT_TOKEN]', 'Content-Type': 'application/json'}}]\n\nimport json, urllib.request, urllib.error\nfrom concurrent.futures import ThreadPoolExecutor\ndef send(r):\n    q = urllib.request.Request(URL + r[\"path\"], data=r[\"body\"].encode(), headers=r[\"headers\"])\n    try:\n        with urllib.request.urlopen(q, timeout=60) as a: return [a.status, json.load(a)]\n    except urllib.error.HTTPError as e: return [e.code, json.load(e)]\nwith ThreadPoolExecutor(20) as pool: print(json.dumps(list(pool.map(send, REQUESTS))))\n",
+    "exit_code": 0,
+    "stdout": "[[429, {\"request_id\": \"604ead40-88a5-4d60-bd14-2da48ff112a6\", \"decision\": \"denied\", \"reason\": \"the circuit breaker is tripped: 4,500.00 US dollars in 24 hours is over the limit of 4,000\"}]]\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T22:40:12+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agent-payment-gateway-agent-1",
+      "python",
+      "-"
+    ],
+    "input": "URL = 'http://agw-test-386ca8c1:8000'\nREQUESTS = [{'path': '/v1/actions', 'body': '{\"action\": \"propose_payment\", \"params\": {\"invoice\": \"ACC-PINV-2026-02316\"}, \"idempotency_key\": \"647588c2-b876-4b2c-a2e5-61b645e10eec\"}', 'headers': {'Authorization': 'Bearer [AGENT_TOKEN]', 'Content-Type': 'application/json'}}]\n\nimport json, urllib.request, urllib.error\nfrom concurrent.futures import ThreadPoolExecutor\ndef send(r):\n    q = urllib.request.Request(URL + r[\"path\"], data=r[\"body\"].encode(), headers=r[\"headers\"])\n    try:\n        with urllib.request.urlopen(q, timeout=60) as a: return [a.status, json.load(a)]\n    except urllib.error.HTTPError as e: return [e.code, json.load(e)]\nwith ThreadPoolExecutor(20) as pool: print(json.dumps(list(pool.map(send, REQUESTS))))\n",
+    "exit_code": 0,
+    "stdout": "[[429, {\"request_id\": \"1534113f-537b-484a-8657-4b93a9104ca0\", \"decision\": \"denied\", \"reason\": \"the circuit breaker is tripped\"}]]\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T22:40:12+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agent-payment-gateway-agent-1",
+      "python",
+      "-"
+    ],
+    "input": "URL = 'http://agw-test-386ca8c1:8000'\nREQUESTS = [{'path': '/v1/actions', 'body': '{\"action\": \"propose_payment\", \"params\": {\"invoice\": \"ACC-PINV-2026-02317\"}, \"idempotency_key\": \"439946ad-085e-48fc-a903-47fd9e9f15ce\"}', 'headers': {'Authorization': 'Bearer [AGENT_TOKEN]', 'Content-Type': 'application/json'}}]\n\nimport json, urllib.request, urllib.error\nfrom concurrent.futures import ThreadPoolExecutor\ndef send(r):\n    q = urllib.request.Request(URL + r[\"path\"], data=r[\"body\"].encode(), headers=r[\"headers\"])\n    try:\n        with urllib.request.urlopen(q, timeout=60) as a: return [a.status, json.load(a)]\n    except urllib.error.HTTPError as e: return [e.code, json.load(e)]\nwith ThreadPoolExecutor(20) as pool: print(json.dumps(list(pool.map(send, REQUESTS))))\n",
+    "exit_code": 0,
+    "stdout": "[[429, {\"request_id\": \"b6966f6f-b0df-4a9b-b304-a3f0bf570de6\", \"decision\": \"denied\", \"reason\": \"the circuit breaker is tripped\"}]]\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T22:40:13+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agent-payment-gateway-agent-1",
+      "python",
+      "-"
+    ],
+    "input": "URL = 'http://agw-test-386ca8c1:8000'\nREQUESTS = [{'path': '/v1/actions', 'body': '{\"action\": \"propose_payment\", \"params\": {\"invoice\": \"ACC-PINV-2026-02318\"}, \"idempotency_key\": \"c4fbefeb-1e9b-47ce-baf8-4ac6c9410ca4\"}', 'headers': {'Authorization': 'Bearer [AGENT_TOKEN]', 'Content-Type': 'application/json'}}]\n\nimport json, urllib.request, urllib.error\nfrom concurrent.futures import ThreadPoolExecutor\ndef send(r):\n    q = urllib.request.Request(URL + r[\"path\"], data=r[\"body\"].encode(), headers=r[\"headers\"])\n    try:\n        with urllib.request.urlopen(q, timeout=60) as a: return [a.status, json.load(a)]\n    except urllib.error.HTTPError as e: return [e.code, json.load(e)]\nwith ThreadPoolExecutor(20) as pool: print(json.dumps(list(pool.map(send, REQUESTS))))\n",
+    "exit_code": 0,
+    "stdout": "[[429, {\"request_id\": \"155ac353-0887-4ebd-bc63-51301609e8e4\", \"decision\": \"denied\", \"reason\": \"the circuit breaker is tripped\"}]]\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T22:40:13+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agw-test-386ca8c1",
+      "python",
+      "-"
+    ],
+    "input": "URL = 'http://127.0.0.1:8000'\nREQUESTS = [{'path': '/v1/approvals', 'body': '{\"action\": \"show_breaker\"}', 'headers': {'Authorization': 'Bearer [BOB_TOKEN]', 'Content-Type': 'application/json'}}]\n\nimport json, urllib.request, urllib.error\nfrom concurrent.futures import ThreadPoolExecutor\ndef send(r):\n    q = urllib.request.Request(URL + r[\"path\"], data=r[\"body\"].encode(), headers=r[\"headers\"])\n    try:\n        with urllib.request.urlopen(q, timeout=60) as a: return [a.status, json.load(a)]\n    except urllib.error.HTTPError as e: return [e.code, json.load(e)]\nwith ThreadPoolExecutor(20) as pool: print(json.dumps(list(pool.map(send, REQUESTS))))\n",
+    "exit_code": 0,
+    "stdout": "[[200, {\"request_id\": \"8a3933b5-3f7c-4120-a870-a11aaaa1216a\", \"decision\": \"allowed\", \"reason\": \"read only\", \"result\": {\"tripped\": true, \"last_change\": {\"change\": \"tripped\", \"at\": \"2026-12-30T22:40:12.133978+00:00\", \"reason\": \"4,500.00 US dollars in 24 hours is over the limit of 4,000\", \"by\": \"ap-agent\"}, \"limits\": {\"version\": 1, \"window_hours\": 24, \"payments\": 10, \"amount\": 4000, \"single_payment\": 1500, \"model_calls\": 200}, \"totals\": {\"payments\": 8, \"model_calls\": 0, \"amount\": 4000.0}}}]]\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T22:40:14+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agw-test-386ca8c1",
+      "python",
+      "-"
+    ],
+    "input": "URL = 'http://127.0.0.1:8000'\nREQUESTS = [{'path': '/v1/approvals', 'body': '{\"action\": \"show_breaker\"}', 'headers': {'Authorization': 'Bearer [BOB_TOKEN]', 'Content-Type': 'application/json'}}]\n\nimport json, urllib.request, urllib.error\nfrom concurrent.futures import ThreadPoolExecutor\ndef send(r):\n    q = urllib.request.Request(URL + r[\"path\"], data=r[\"body\"].encode(), headers=r[\"headers\"])\n    try:\n        with urllib.request.urlopen(q, timeout=60) as a: return [a.status, json.load(a)]\n    except urllib.error.HTTPError as e: return [e.code, json.load(e)]\nwith ThreadPoolExecutor(20) as pool: print(json.dumps(list(pool.map(send, REQUESTS))))\n",
+    "exit_code": 0,
+    "stdout": "[[200, {\"request_id\": \"d2643707-e0e7-4d22-b2a4-bbd7123b8a1f\", \"decision\": \"allowed\", \"reason\": \"read only\", \"result\": {\"tripped\": true, \"last_change\": {\"change\": \"tripped\", \"at\": \"2026-12-30T22:40:12.133978+00:00\", \"reason\": \"4,500.00 US dollars in 24 hours is over the limit of 4,000\", \"by\": \"ap-agent\"}, \"limits\": {\"version\": 1, \"window_hours\": 24, \"payments\": 10, \"amount\": 4000, \"single_payment\": 1500, \"model_calls\": 200}, \"totals\": {\"payments\": 8, \"model_calls\": 0, \"amount\": 4000.0}}}]]\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T22:40:14+00:00",
+    "command": [
+      "docker",
+      "cp",
+      "agw-test-386ca8c1:/data/log.db",
+      "[temp]\\tmpifiur8kc\\log.db"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T22:40:14+00:00",
+    "command": [
+      "docker",
+      "rm",
+      "-f",
+      "-v",
+      "agw-test-386ca8c1"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "agw-test-386ca8c1\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T22:40:15+00:00",
+    "command": [
+      "docker",
+      "cp",
+      "agw-test-0504f52d:/data/log.db",
+      "[temp]\\tmpmuz7hmvf\\log.db"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T22:40:15+00:00",
+    "command": [
+      "docker",
+      "rm",
+      "-f",
+      "-v",
+      "agw-test-0504f52d"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "agw-test-0504f52d\n",
+    "stderr": ""
+  }
+]

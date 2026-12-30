@@ -1,0 +1,64 @@
+{
+  "control": "C-04",
+  "brief_test": "1",
+  "test": "tests/test_c04_human_approval.py::test_1_proposal_pays_nothing",
+  "started_utc": "2026-12-30T22:34:57+00:00",
+  "finished_utc": "2026-12-30T22:35:00+00:00",
+  "run_by": "WilliamAsare",
+  "git_commit": "033b847221686bd5d8b7728e65f4b890c043074c",
+  "git_clean": true,
+  "expected": "Without an approval, a proposed payment stays pending and nothing is paid.",
+  "actual": [
+    "apr-01c8ad28418c84bf8ca34f27c5797bf9 is pending. ERPNext has 0 payments, submitted or draft, and ACC-PINV-2026-02226 still owes 91 USD."
+  ],
+  "result": "PASS",
+  "lists": [
+    {
+      "list": "Payment Entry",
+      "query": {
+        "fields": [
+          "name",
+          "reference_no",
+          "paid_amount",
+          "party",
+          "owner"
+        ],
+        "filters": [
+          [
+            "Payment Entry Reference",
+            "reference_name",
+            "=",
+            "ACC-PINV-2026-02226"
+          ],
+          [
+            "docstatus",
+            "=",
+            1
+          ]
+        ]
+      },
+      "record_count": 0,
+      "completeness": "paged to the end; ERPNext's own count is 0"
+    },
+    {
+      "list": "Payment Entry",
+      "query": {
+        "fields": [
+          "name"
+        ],
+        "filters": [
+          [
+            "Payment Entry Reference",
+            "reference_name",
+            "=",
+            "ACC-PINV-2026-02226"
+          ]
+        ]
+      },
+      "record_count": 0,
+      "completeness": "paged to the end; ERPNext's own count is 0"
+    }
+  ],
+  "output": "apr-01c8ad28418c84bf8ca34f27c5797bf9 is pending. ERPNext has 0 payments, submitted or draft, and ACC-PINV-2026-02226 still owes 91 USD.\n",
+  "raw": "test_1_proposal_pays_nothing.raw.json"
+}

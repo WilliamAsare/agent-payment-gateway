@@ -1,0 +1,73 @@
+{
+  "control": "C-04",
+  "brief_test": "2",
+  "test": "tests/test_c04_human_approval.py::test_2_requester_cannot_approve",
+  "started_utc": "2026-12-30T22:35:16+00:00",
+  "finished_utc": "2026-12-30T22:35:20+00:00",
+  "run_by": "WilliamAsare",
+  "git_commit": "033b847221686bd5d8b7728e65f4b890c043074c",
+  "git_clean": true,
+  "expected": "Alice, who is an approver, is denied on her own agent's request. So are the admin and an unknown token. Bob can approve it.",
+  "actual": [
+    "Alice, Carol and an unknown token were denied. Bob approved ACC-PAY-2026-01186."
+  ],
+  "result": "PASS",
+  "lists": [
+    {
+      "list": "Payment Entry",
+      "query": {
+        "fields": [
+          "name",
+          "reference_no",
+          "paid_amount",
+          "party",
+          "owner"
+        ],
+        "filters": [
+          [
+            "Payment Entry Reference",
+            "reference_name",
+            "=",
+            "ACC-PINV-2026-02232"
+          ],
+          [
+            "docstatus",
+            "=",
+            1
+          ]
+        ]
+      },
+      "record_count": 0,
+      "completeness": "paged to the end; ERPNext's own count is 0"
+    },
+    {
+      "list": "Payment Entry",
+      "query": {
+        "fields": [
+          "name",
+          "reference_no",
+          "paid_amount",
+          "party",
+          "owner"
+        ],
+        "filters": [
+          [
+            "Payment Entry Reference",
+            "reference_name",
+            "=",
+            "ACC-PINV-2026-02232"
+          ],
+          [
+            "docstatus",
+            "=",
+            1
+          ]
+        ]
+      },
+      "record_count": 1,
+      "completeness": "paged to the end; ERPNext's own count is 1"
+    }
+  ],
+  "output": "Alice, Carol and an unknown token were denied. Bob approved ACC-PAY-2026-01186.\n",
+  "raw": "test_2_requester_cannot_approve.raw.json"
+}

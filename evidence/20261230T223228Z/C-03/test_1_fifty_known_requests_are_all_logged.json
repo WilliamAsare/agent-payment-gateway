@@ -1,0 +1,25 @@
+{
+  "control": "C-03",
+  "brief_test": "1",
+  "test": "tests/test_c03_tamper_evident_log.py::test_1_fifty_known_requests_are_all_logged",
+  "started_utc": "2026-12-30T22:33:58+00:00",
+  "finished_utc": "2026-12-30T22:34:04+00:00",
+  "run_by": "WilliamAsare",
+  "git_commit": "033b847221686bd5d8b7728e65f4b890c043074c",
+  "git_clean": true,
+  "expected": "All 50 requests appear in the log with the right entries, and there are no others.",
+  "actual": [
+    "50 requests, 125 entries, none missing or extra: {'succeeded': 20, 'failed': 5, 'denied': 25}."
+  ],
+  "result": "PASS",
+  "lists": [
+    {
+      "list": "Log entries for the 50 requests",
+      "query": "entries with seq 4172 to 4296",
+      "record_count": 125,
+      "completeness": "equals the number the 50 requests should produce, and every request ID was returned to the sender"
+    }
+  ],
+  "output": "50 requests, 125 entries, none missing or extra: {'succeeded': 20, 'failed': 5, 'denied': 25}.\nEntries: 4296. Anchors: 483, the latest at entry 4296.\nHash chain: ok\nAnchors: ok\nSaved request keys: ok, 1358\nRESULT: INTACT. Entries not anchored yet: 0\n\nArchived log 1:\nEntries: 2810. Anchors: 133, the latest at entry 2810.\nHash chain: ok\nAnchors: ok\nSaved request keys: not protected in this older layout\nRESULT: INTACT. Entries not anchored yet: 0\n\n",
+  "raw": "test_1_fifty_known_requests_are_all_logged.raw.json"
+}

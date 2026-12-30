@@ -1,0 +1,140 @@
+[
+  {
+    "at": "2026-12-30T22:49:54+00:00",
+    "http": "GET /api/resource/Custom DocPerm",
+    "params": {
+      "fields": "[\"parent\", \"permlevel\", \"select\", \"read\", \"write\", \"create\", \"delete\", \"submit\", \"cancel\", \"amend\", \"report\", \"export\", \"import\", \"share\", \"print\", \"email\"]",
+      "filters": "[[\"role\", \"=\", \"Payment Gateway\"]]",
+      "order_by": "name asc",
+      "limit_start": 0,
+      "limit_page_length": 20
+    },
+    "body": null,
+    "status": 200,
+    "response": {
+      "data": [
+        {
+          "parent": "Purchase Order",
+          "permlevel": 0,
+          "select": 0,
+          "read": 1,
+          "write": 0,
+          "create": 0,
+          "delete": 0,
+          "submit": 0,
+          "cancel": 0,
+          "amend": 0,
+          "report": 0,
+          "export": 0,
+          "import": 0,
+          "share": 0,
+          "print": 0,
+          "email": 0
+        },
+        {
+          "parent": "Supplier",
+          "permlevel": 0,
+          "select": 0,
+          "read": 1,
+          "write": 0,
+          "create": 0,
+          "delete": 0,
+          "submit": 0,
+          "cancel": 0,
+          "amend": 0,
+          "report": 0,
+          "export": 0,
+          "import": 0,
+          "share": 0,
+          "print": 0,
+          "email": 0
+        },
+        {
+          "parent": "Bank Account",
+          "permlevel": 0,
+          "select": 0,
+          "read": 1,
+          "write": 0,
+          "create": 0,
+          "delete": 0,
+          "submit": 0,
+          "cancel": 0,
+          "amend": 0,
+          "report": 0,
+          "export": 0,
+          "import": 0,
+          "share": 0,
+          "print": 0,
+          "email": 0
+        },
+        {
+          "parent": "Purchase Invoice",
+          "permlevel": 0,
+          "select": 0,
+          "read": 1,
+          "write": 0,
+          "create": 0,
+          "delete": 0,
+          "submit": 0,
+          "cancel": 0,
+          "amend": 0,
+          "report": 0,
+          "export": 0,
+          "import": 0,
+          "share": 0,
+          "print": 0,
+          "email": 0
+        },
+        {
+          "parent": "Payment Entry",
+          "permlevel": 0,
+          "select": 0,
+          "read": 1,
+          "write": 0,
+          "create": 1,
+          "delete": 0,
+          "submit": 1,
+          "cancel": 0,
+          "amend": 0,
+          "report": 0,
+          "export": 0,
+          "import": 0,
+          "share": 0,
+          "print": 0,
+          "email": 0
+        },
+        {
+          "parent": "Account",
+          "permlevel": 0,
+          "select": 1,
+          "read": 0,
+          "write": 0,
+          "create": 0,
+          "delete": 0,
+          "submit": 0,
+          "cancel": 0,
+          "amend": 0,
+          "report": 0,
+          "export": 0,
+          "import": 0,
+          "share": 0,
+          "print": 0,
+          "email": 0
+        }
+      ]
+    }
+  },
+  {
+    "at": "2026-12-30T22:49:54+00:00",
+    "http": "GET /api/method/frappe.client.get_count",
+    "params": {
+      "doctype": "Custom DocPerm",
+      "filters": "[[\"role\", \"=\", \"Payment Gateway\"]]"
+    },
+    "body": null,
+    "status": 200,
+    "response": {
+      "message": 6
+    }
+  }
+]

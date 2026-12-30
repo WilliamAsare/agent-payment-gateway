@@ -1,0 +1,18 @@
+{
+  "control": "C-04",
+  "brief_test": "proposal",
+  "test": "tests/test_c04_human_approval.py::test_agent_sees_only_its_own_proposals",
+  "started_utc": "2026-12-30T22:35:02+00:00",
+  "finished_utc": "2026-12-30T22:35:08+00:00",
+  "run_by": "WilliamAsare",
+  "git_commit": "033b847221686bd5d8b7728e65f4b890c043074c",
+  "git_clean": true,
+  "expected": "An agent can check its own proposal. Another agent gets the same answer for it as for one that doesn't exist.",
+  "actual": [
+    "Its own: pending. Another agent's and a made-up one: the same refusal."
+  ],
+  "result": "PASS",
+  "lists": [],
+  "output": "Its own: pending. Another agent's and a made-up one: the same refusal.\n",
+  "raw": "test_agent_sees_only_its_own_proposals.raw.json"
+}

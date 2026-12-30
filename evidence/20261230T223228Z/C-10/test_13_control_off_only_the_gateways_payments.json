@@ -1,0 +1,24 @@
+{
+  "control": "C-10",
+  "brief_test": "control off",
+  "test": "tests/test_c10_reconciliation.py::test_13_control_off_only_the_gateways_payments",
+  "started_utc": "2026-12-30T22:47:35+00:00",
+  "finished_utc": "2026-12-30T22:47:45+00:00",
+  "run_by": "WilliamAsare",
+  "git_commit": "033b847221686bd5d8b7728e65f4b890c043074c",
+  "git_clean": true,
+  "expected": "Limited to the gateway's own payments, the reconciliation misses what tests 2 and 3 find.",
+  "actual": [
+    "From the whole ledger: both were reported. Limited to the gateway's own payments: the payment and the journal entry by Administrator were both missed, and the report showed no exception."
+  ],
+  "result": "PASS",
+  "check_with_control_off": [
+    {
+      "check": "FAIL",
+      "message": "money left without being reported\nassert {'ACC-JV-2026...Y-2026-01316'} <= {'ACC-PAY-2026-01315'}\n  \n  Extra items in the left set:\n  'ACC-PAY-2026-01316'\n  'ACC-JV-2026-00015'"
+    }
+  ],
+  "lists": [],
+  "output": "The check failed, as it should: money left without being reported\nFrom the whole ledger: both were reported. Limited to the gateway's own payments: the payment and the journal entry by Administrator were both missed, and the report showed no exception.\n",
+  "raw": "test_13_control_off_only_the_gateways_payments.raw.json"
+}

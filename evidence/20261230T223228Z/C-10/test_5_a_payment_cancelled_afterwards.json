@@ -1,0 +1,18 @@
+{
+  "control": "C-10",
+  "brief_test": "5",
+  "test": "tests/test_c10_reconciliation.py::test_5_a_payment_cancelled_afterwards",
+  "started_utc": "2026-12-30T22:42:22+00:00",
+  "finished_utc": "2026-12-30T22:42:31+00:00",
+  "run_by": "WilliamAsare",
+  "git_commit": "033b847221686bd5d8b7728e65f4b890c043074c",
+  "git_clean": true,
+  "expected": "A payment cancelled in ERPNext is reported in the period in which it was cancelled.",
+  "actual": [
+    "Matched in the period in which it was paid. Reported as cancelled, with who and when, in the period in which it was cancelled."
+  ],
+  "result": "PASS",
+  "lists": [],
+  "output": "Matched in the period in which it was paid. Reported as cancelled, with who and when, in the period in which it was cancelled.\n",
+  "raw": "test_5_a_payment_cancelled_afterwards.raw.json"
+}

@@ -1,0 +1,52 @@
+{
+  "control": "C-02",
+  "brief_test": "2",
+  "test": "tests/test_c02_permission_proxy.py::test_2_every_allowed_action_passes",
+  "started_utc": "2026-12-30T22:32:52+00:00",
+  "finished_utc": "2026-12-30T22:32:59+00:00",
+  "run_by": "WilliamAsare",
+  "git_commit": "033b847221686bd5d8b7728e65f4b890c043074c",
+  "git_clean": true,
+  "expected": "All five allowed actions succeed and are logged. Once approved, the payment reaches ERPNext with the right supplier and amount.",
+  "actual": [
+    "5 of 5 allowed. ACC-PINV-2026-02217, 77.25 USD, is waiting for approval as apr-4a47243c66e762daa35204a6ff7355a6."
+  ],
+  "result": "PASS",
+  "lists": [
+    {
+      "list": "Open invoices, as the agent sees them",
+      "query": "list_open_invoices",
+      "record_count": 39,
+      "completeness": "the gateway pages to the end and compares with ERPNext's own count"
+    },
+    {
+      "list": "Payment Entry",
+      "query": {
+        "fields": [
+          "name",
+          "reference_no",
+          "paid_amount",
+          "party",
+          "owner"
+        ],
+        "filters": [
+          [
+            "Payment Entry Reference",
+            "reference_name",
+            "=",
+            "ACC-PINV-2026-02217"
+          ],
+          [
+            "docstatus",
+            "=",
+            1
+          ]
+        ]
+      },
+      "record_count": 1,
+      "completeness": "paged to the end; ERPNext's own count is 1"
+    }
+  ],
+  "output": "5 of 5 allowed. ACC-PINV-2026-02217, 77.25 USD, is waiting for approval as apr-4a47243c66e762daa35204a6ff7355a6.\n",
+  "raw": "test_2_every_allowed_action_passes.raw.json"
+}

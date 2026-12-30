@@ -1,0 +1,167 @@
+{
+  "generated_at_utc": "2026-12-30T22:58:56+00:00",
+  "method": "frappe.has_permission(doctype, right) as the user, for every non-child DocType",
+  "doctypes_checked": 493,
+  "user": "recon-svc@example.com",
+  "user_type": "Website User",
+  "assigned_roles": [
+    "Payment Reconciliation"
+  ],
+  "effective_roles": [
+    "All",
+    "Guest",
+    "Payment Reconciliation"
+  ],
+  "granted_by_seed": {
+    "GL Entry": [
+      "read"
+    ],
+    "Payment Entry": [
+      "read"
+    ],
+    "Bank Account": [
+      "read"
+    ]
+  },
+  "effective_permissions": {
+    "Address": [
+      "select",
+      "read",
+      "create"
+    ],
+    "Bank Account": [
+      "select",
+      "read"
+    ],
+    "Communication": [
+      "select",
+      "read"
+    ],
+    "Connected App": [
+      "select",
+      "read"
+    ],
+    "Contact": [
+      "select",
+      "read",
+      "create"
+    ],
+    "Country": [
+      "select",
+      "read",
+      "print",
+      "email",
+      "report"
+    ],
+    "Event": [
+      "select",
+      "read",
+      "print",
+      "email",
+      "report",
+      "export",
+      "share"
+    ],
+    "File": [
+      "select",
+      "read",
+      "write",
+      "create",
+      "delete"
+    ],
+    "Gender": [
+      "select",
+      "read"
+    ],
+    "GL Entry": [
+      "select",
+      "read"
+    ],
+    "Language": [
+      "select",
+      "read"
+    ],
+    "Module Def": [
+      "select",
+      "read",
+      "report"
+    ],
+    "Notification Log": [
+      "select",
+      "read",
+      "print",
+      "email",
+      "report",
+      "export",
+      "share"
+    ],
+    "Notification Settings": [
+      "select",
+      "read",
+      "write",
+      "create",
+      "print",
+      "email",
+      "report",
+      "export",
+      "share"
+    ],
+    "Payment Entry": [
+      "select",
+      "read"
+    ],
+    "Personal Data Download Request": [
+      "select",
+      "read"
+    ],
+    "Salutation": [
+      "select",
+      "read"
+    ],
+    "Tag": [
+      "select",
+      "read",
+      "write",
+      "create",
+      "print",
+      "email",
+      "report",
+      "export",
+      "share"
+    ],
+    "Tag Link": [
+      "select",
+      "read",
+      "write",
+      "create",
+      "print",
+      "email",
+      "report",
+      "export",
+      "share"
+    ],
+    "ToDo": [
+      "select",
+      "read",
+      "write",
+      "create",
+      "delete",
+      "print",
+      "email",
+      "report",
+      "share"
+    ],
+    "Token Cache": [
+      "select",
+      "read"
+    ],
+    "User": [
+      "select",
+      "read",
+      "write",
+      "print",
+      "email",
+      "share"
+    ]
+  }
+}

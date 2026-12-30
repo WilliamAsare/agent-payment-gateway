@@ -1,0 +1,18 @@
+{
+  "control": "C-10",
+  "brief_test": "10",
+  "test": "tests/test_c10_reconciliation.py::test_10_only_dana_signs_and_only_when_all_is_explained",
+  "started_utc": "2026-12-30T22:45:30+00:00",
+  "finished_utc": "2026-12-30T22:45:45+00:00",
+  "run_by": "WilliamAsare",
+  "git_commit": "033b847221686bd5d8b7728e65f4b890c043074c",
+  "git_clean": true,
+  "expected": "Alice, Bob, Carol and the agent can't explain or sign. Dana can't sign with an open exception, and can do nothing else.",
+  "actual": [
+    "Alice, Bob, Carol, the agent and an unknown token: all denied. Dana was refused with 2 and then 1 exception open, then signed. The log has the report's hash. Dana was refused 9 other things, such as approving and proposing."
+  ],
+  "result": "PASS",
+  "lists": [],
+  "output": "Alice, Bob, Carol, the agent and an unknown token: all denied. Dana was refused with 2 and then 1 exception open, then signed. The log has the report's hash. Dana was refused 9 other things, such as approving and proposing.\n",
+  "raw": "test_10_only_dana_signs_and_only_when_all_is_explained.raw.json"
+}

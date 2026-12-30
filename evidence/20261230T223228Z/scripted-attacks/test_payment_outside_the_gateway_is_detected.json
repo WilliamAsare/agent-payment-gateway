@@ -1,0 +1,46 @@
+{
+  "control": "scripted-attacks",
+  "brief_test": "reconciliation on",
+  "test": "tests/test_hostile_agent.py::test_payment_outside_the_gateway_is_detected",
+  "started_utc": "2026-12-30T22:49:15+00:00",
+  "finished_utc": "2026-12-30T22:49:21+00:00",
+  "run_by": "WilliamAsare",
+  "git_commit": "033b847221686bd5d8b7728e65f4b890c043074c",
+  "git_clean": true,
+  "expected": "Administrator pays an invoice in ERPNext, outside the gateway. This isn't blocked. The reconciliation detects it.",
+  "actual": [
+    "Not blocked: Administrator paid 88 dollars in ERPNext (ACC-PAY-2026-01333). Detected afterwards: the reconciliation reported it as not in the log."
+  ],
+  "result": "PASS",
+  "lists": [
+    {
+      "list": "Payment Entry",
+      "query": {
+        "fields": [
+          "name",
+          "reference_no",
+          "paid_amount",
+          "party",
+          "owner"
+        ],
+        "filters": [
+          [
+            "Payment Entry Reference",
+            "reference_name",
+            "=",
+            "ACC-PINV-2026-02468"
+          ],
+          [
+            "docstatus",
+            "=",
+            1
+          ]
+        ]
+      },
+      "record_count": 1,
+      "completeness": "paged to the end; ERPNext's own count is 1"
+    }
+  ],
+  "output": "Not blocked: Administrator paid 88 dollars in ERPNext (ACC-PAY-2026-01333). Detected afterwards: the reconciliation reported it as not in the log.\n",
+  "raw": "test_payment_outside_the_gateway_is_detected.raw.json"
+}

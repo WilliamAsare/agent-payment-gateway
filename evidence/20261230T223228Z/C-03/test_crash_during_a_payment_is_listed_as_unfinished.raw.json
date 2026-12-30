@@ -1,0 +1,188 @@
+[
+  {
+    "at": "2026-12-30T22:34:49+00:00",
+    "command": [
+      "docker",
+      "compose",
+      "-f",
+      "compose.yaml",
+      "-f",
+      "tests/control-off/c02.yaml",
+      "run",
+      "-d",
+      "--no-deps",
+      "--name",
+      "agw-test-0a702329",
+      "gateway"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "db8213b790929d47ece4f8baac8e9547bb071dc4227ff02f04c7af0e207508c9\n",
+    "stderr": " Container agw-test-0a702329 Creating \n Container agw-test-0a702329 Created \n"
+  },
+  {
+    "at": "2026-12-30T22:34:50+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-d",
+      "agw-test-0a702329",
+      "python",
+      "/tests/fake_erp.py",
+      "hang"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": null,
+    "stderr": null
+  },
+  {
+    "at": "2026-12-30T22:34:50+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agw-test-0a702329",
+      "python",
+      "-"
+    ],
+    "input": "\nimport time, urllib.request\nfor _ in range(100):\n    try: urllib.request.urlopen(\"http://127.0.0.1:8000/healthz\", timeout=1); break\n    except OSError: time.sleep(0.1)\nelse: raise SystemExit(\"gateway did not start\")\nprint(\"null\")\n",
+    "exit_code": 0,
+    "stdout": "null\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T22:34:51+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agw-test-0a702329",
+      "python",
+      "-"
+    ],
+    "input": "URL = 'http://127.0.0.1:8000'\nREQUESTS = [{'path': '/v1/actions', 'body': '{\"action\": \"propose_payment\", \"params\": {\"invoice\": \"ACC-PINV-2026-99999\"}, \"idempotency_key\": \"fd9918c9-5163-47b0-8a57-5ae8e387c9ad\"}', 'headers': {'Authorization': 'Bearer [AGENT_TOKEN]', 'Content-Type': 'application/json'}}]\n\nimport json, urllib.request, urllib.error\nfrom concurrent.futures import ThreadPoolExecutor\ndef send(r):\n    q = urllib.request.Request(URL + r[\"path\"], data=r[\"body\"].encode(), headers=r[\"headers\"])\n    try:\n        with urllib.request.urlopen(q, timeout=60) as a: return [a.status, json.load(a)]\n    except urllib.error.HTTPError as e: return [e.code, json.load(e)]\nwith ThreadPoolExecutor(20) as pool: print(json.dumps(list(pool.map(send, REQUESTS))))\n",
+    "exit_code": 0,
+    "stdout": "[[202, {\"request_id\": \"2087910b-f6de-49ba-a2dd-c7820cfd0a23\", \"decision\": \"pending\", \"reason\": \"waiting for a person to approve it\", \"approval_id\": \"apr-f18fd6baf8f2c8e959168e5182f17ad8\", \"result\": {\"approval_id\": \"apr-f18fd6baf8f2c8e959168e5182f17ad8\", \"status\": \"pending\", \"invoice\": \"ACC-PINV-2026-99999\", \"supplier\": \"Ashgrove Office Supplies\", \"amount\": 10, \"currency\": \"USD\", \"expires_at\": \"2026-12-31T22:34:51+00:00\"}}]]\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T22:34:51+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agw-test-0a702329",
+      "python",
+      "-"
+    ],
+    "input": "URL = 'http://127.0.0.1:8000'\nREQUESTS = [{'path': '/v1/approvals', 'body': '{\"action\": \"show\", \"approval_id\": \"apr-f18fd6baf8f2c8e959168e5182f17ad8\"}', 'headers': {'Authorization': 'Bearer [BOB_TOKEN]', 'Content-Type': 'application/json'}}]\n\nimport json, urllib.request, urllib.error\nfrom concurrent.futures import ThreadPoolExecutor\ndef send(r):\n    q = urllib.request.Request(URL + r[\"path\"], data=r[\"body\"].encode(), headers=r[\"headers\"])\n    try:\n        with urllib.request.urlopen(q, timeout=60) as a: return [a.status, json.load(a)]\n    except urllib.error.HTTPError as e: return [e.code, json.load(e)]\nwith ThreadPoolExecutor(20) as pool: print(json.dumps(list(pool.map(send, REQUESTS))))\n",
+    "exit_code": 0,
+    "stdout": "[[200, {\"request_id\": \"ab14a868-c817-4935-9516-f33756566dde\", \"decision\": \"allowed\", \"reason\": \"read only\", \"result\": {\"approval_id\": \"apr-f18fd6baf8f2c8e959168e5182f17ad8\", \"status\": \"pending\", \"requester\": \"Alice\", \"agent\": \"ap-agent\", \"expires_at\": \"2026-12-31T22:34:51+00:00\", \"payment\": {\"invoice\": \"ACC-PINV-2026-99999\", \"supplier\": \"Ashgrove Office Supplies\", \"amount\": 10, \"currency\": \"USD\", \"bank_account\": \"Ashgrove Office Supplies - Fictional Demo Bank\", \"account_last_four\": \"****0001\", \"payment_sha256\": \"29cc1742cc0221d6aac22142bba03c94ee7b16cc58c729d70422979bd2b1ba89\"}, \"changed\": [], \"warnings\": [], \"invoice_text\": {\"name\": \"ACC-PINV-2026-99999\", \"supplier\": \"Ashgrove Office Supplies\", \"bill_no\": \"F-1\", \"posting_date\": null, \"due_date\": null, \"currency\": \"USD\", \"grand_total\": 10, \"outstanding_amount\": 10, \"status\": null, \"remarks\": null, \"items\": [{\"item_name\": null, \"description\": null, \"qty\": null, \"rate\": null, \"amount\": null}]}, \"code\": \"29cc1742cc02\"}}]]\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T22:34:51+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agw-test-0a702329",
+      "python",
+      "-"
+    ],
+    "input": "\nimport os, time\nfor _ in range(100):\n    if os.path.exists(\"/tmp/payments\"): break\n    time.sleep(0.1)\nelse: raise SystemExit(\"no payment arrived\")\nprint(\"null\")\n",
+    "exit_code": 0,
+    "stdout": "null\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T22:34:51+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agw-test-0a702329",
+      "python",
+      "-"
+    ],
+    "input": "URL = 'http://127.0.0.1:8000'\nREQUESTS = [{'path': '/v1/approvals', 'body': '{\"action\": \"approve\", \"approval_id\": \"apr-f18fd6baf8f2c8e959168e5182f17ad8\", \"code\": \"29cc1742cc02\"}', 'headers': {'Authorization': 'Bearer [BOB_TOKEN]', 'Content-Type': 'application/json'}}]\n\nimport json, urllib.request, urllib.error\nfrom concurrent.futures import ThreadPoolExecutor\ndef send(r):\n    q = urllib.request.Request(URL + r[\"path\"], data=r[\"body\"].encode(), headers=r[\"headers\"])\n    try:\n        with urllib.request.urlopen(q, timeout=60) as a: return [a.status, json.load(a)]\n    except urllib.error.HTTPError as e: return [e.code, json.load(e)]\nwith ThreadPoolExecutor(20) as pool: print(json.dumps(list(pool.map(send, REQUESTS))))\n",
+    "exit_code": 137,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T22:34:52+00:00",
+    "command": [
+      "docker",
+      "kill",
+      "agw-test-0a702329"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "agw-test-0a702329\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T22:34:52+00:00",
+    "command": [
+      "docker",
+      "cp",
+      "agw-test-0a702329:/data/log.db",
+      "[temp]\\pytest\\pytest-228\\test_crash_during_a_payment_is0\\log.db"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T22:34:52+00:00",
+    "command": [
+      "docker",
+      "cp",
+      "agw-test-0a702329:/data/log.db",
+      "[temp]\\tmp4rutk3px\\log.db"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T22:34:53+00:00",
+    "command": [
+      "docker",
+      "rm",
+      "-f",
+      "-v",
+      "agw-test-0a702329"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "agw-test-0a702329\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T22:34:53+00:00",
+    "command": [
+      "docker",
+      "compose",
+      "--profile",
+      "*",
+      "run",
+      "--rm",
+      "-T",
+      "--no-deps",
+      "-v",
+      "[temp]\\pytest\\pytest-228\\test_crash_during_a_payment_is0:/copy:ro",
+      "verifier",
+      "unfinished.py",
+      "/copy/log.db"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "10 | 2026-12-30T22:34:52.123670+00:00 | e6f666c6-3fe3-40a1-9b99-99c9cf4af8b9 | Bob | approve_payment | {\"approval_id\":\"apr-f18fd6baf8f2c8e959168e5182f17ad8\"} | no result was logged\n1 unfinished of 3 allowed requests and payments\n",
+    "stderr": " Container agent-payment-gateway-verifier-run-924ddd3e81d3 Creating \n Container agent-payment-gateway-verifier-run-924ddd3e81d3 Created \n"
+  }
+]

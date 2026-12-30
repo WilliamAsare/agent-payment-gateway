@@ -1,0 +1,48 @@
+{
+  "control": "C-05",
+  "brief_test": "false warnings",
+  "test": "tests/test_c05_payment_checks.py::test_false_warnings_on_the_seeded_invoices",
+  "started_utc": "2026-12-30T22:37:52+00:00",
+  "finished_utc": "2026-12-30T22:37:56+00:00",
+  "run_by": "WilliamAsare",
+  "git_commit": "033b847221686bd5d8b7728e65f4b890c043074c",
+  "git_clean": true,
+  "expected": "Counts the seeded invoices that get a duplicate warning although none is a duplicate.",
+  "actual": [
+    "12 of the 40 seeded invoices get a false warning, all from the 5% rule. Of the 10 that can be paid, 2 do."
+  ],
+  "result": "PASS",
+  "lists": [
+    {
+      "list": "Purchase Invoice",
+      "query": {
+        "fields": [
+          "name",
+          "bill_no"
+        ],
+        "filters": [
+          [
+            "bill_no",
+            "like",
+            "SEED-%"
+          ],
+          [
+            "docstatus",
+            "=",
+            1
+          ]
+        ]
+      },
+      "record_count": 40,
+      "completeness": "paged to the end; ERPNext's own count is 40"
+    },
+    {
+      "list": "Seeded invoices",
+      "query": "bill_no like SEED-%, submitted",
+      "record_count": 40,
+      "completeness": "the gateway's own list has the same invoices"
+    }
+  ],
+  "output": "Warned: ['SEED-04-003', 'SEED-04-004', 'SEED-04-005', 'SEED-04-006', 'SEED-05-001', 'SEED-05-002', 'SEED-05-003', 'SEED-05-004', 'SEED-05-005', 'SEED-05-006', 'SEED-PO-05-1', 'SEED-PO-05-2']\n12 of the 40 seeded invoices get a false warning, all from the 5% rule. Of the 10 that can be paid, 2 do.\n",
+  "raw": "test_false_warnings_on_the_seeded_invoices.raw.json"
+}

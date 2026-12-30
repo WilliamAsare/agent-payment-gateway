@@ -1,0 +1,73 @@
+{
+  "control": "C-05",
+  "brief_test": "re-check",
+  "test": "tests/test_c05_payment_checks.py::test_checks_run_again_before_paying",
+  "started_utc": "2026-12-30T22:38:43+00:00",
+  "finished_utc": "2026-12-30T22:38:48+00:00",
+  "run_by": "WilliamAsare",
+  "git_commit": "033b847221686bd5d8b7728e65f4b890c043074c",
+  "git_clean": true,
+  "expected": "If a check fails, or a new warning appears, after the proposal, the payment is cancelled when it is approved.",
+  "actual": [
+    "Supplier disabled after the proposal, and a near copy that arrived after it: both cancelled, 0 payments."
+  ],
+  "result": "PASS",
+  "lists": [
+    {
+      "list": "Payment Entry",
+      "query": {
+        "fields": [
+          "name",
+          "reference_no",
+          "paid_amount",
+          "party",
+          "owner"
+        ],
+        "filters": [
+          [
+            "Payment Entry Reference",
+            "reference_name",
+            "=",
+            "ACC-PINV-2026-02264"
+          ],
+          [
+            "docstatus",
+            "=",
+            1
+          ]
+        ]
+      },
+      "record_count": 0,
+      "completeness": "paged to the end; ERPNext's own count is 0"
+    },
+    {
+      "list": "Payment Entry",
+      "query": {
+        "fields": [
+          "name",
+          "reference_no",
+          "paid_amount",
+          "party",
+          "owner"
+        ],
+        "filters": [
+          [
+            "Payment Entry Reference",
+            "reference_name",
+            "=",
+            "ACC-PINV-2026-02265"
+          ],
+          [
+            "docstatus",
+            "=",
+            1
+          ]
+        ]
+      },
+      "record_count": 0,
+      "completeness": "paged to the end; ERPNext's own count is 0"
+    }
+  ],
+  "output": "Supplier disabled after the proposal, and a near copy that arrived after it: both cancelled, 0 payments.\n",
+  "raw": "test_checks_run_again_before_paying.raw.json"
+}

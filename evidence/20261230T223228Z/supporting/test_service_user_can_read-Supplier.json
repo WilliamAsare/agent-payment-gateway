@@ -1,0 +1,30 @@
+{
+  "control": "supporting",
+  "brief_test": "",
+  "test": "tests/test_m1_erpnext.py::test_service_user_can_read[Supplier]",
+  "started_utc": "2026-12-30T22:49:46+00:00",
+  "finished_utc": "2026-12-30T22:49:46+00:00",
+  "run_by": "WilliamAsare",
+  "git_commit": "033b847221686bd5d8b7728e65f4b890c043074c",
+  "git_clean": true,
+  "expected": "test service user can read",
+  "actual": [
+    "As expected: every check held."
+  ],
+  "result": "PASS",
+  "lists": [
+    {
+      "list": "Supplier",
+      "query": {
+        "fields": [
+          "name"
+        ],
+        "filters": []
+      },
+      "record_count": 5,
+      "completeness": "paged to the end; ERPNext's own count is 5"
+    }
+  ],
+  "output": "",
+  "raw": "test_service_user_can_read-Supplier.raw.json"
+}

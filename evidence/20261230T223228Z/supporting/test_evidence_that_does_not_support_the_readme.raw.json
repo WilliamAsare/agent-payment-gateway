@@ -1,0 +1,667 @@
+[
+  {
+    "at": "2026-12-30T22:48:21+00:00",
+    "command": [
+      "git",
+      "-c",
+      "user.name=t",
+      "-c",
+      "user.email=t@example.com",
+      "init",
+      "-q"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T22:48:22+00:00",
+    "command": [
+      "git",
+      "-c",
+      "user.name=t",
+      "-c",
+      "user.email=t@example.com",
+      "config",
+      "core.autocrlf",
+      "false"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T22:48:22+00:00",
+    "command": [
+      "git",
+      "-c",
+      "user.name=t",
+      "-c",
+      "user.email=t@example.com",
+      "add",
+      "-A"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T22:48:22+00:00",
+    "command": [
+      "git",
+      "-c",
+      "user.name=t",
+      "-c",
+      "user.email=t@example.com",
+      "commit",
+      "-qm",
+      "x"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T22:48:22+00:00",
+    "command": [
+      "git",
+      "-c",
+      "user.name=t",
+      "-c",
+      "user.email=t@example.com",
+      "rev-parse",
+      "HEAD"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "22f9399020a9734b3a10940380dcf12bf11ada62\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T22:48:22+00:00",
+    "command": [
+      "git",
+      "-c",
+      "user.name=t",
+      "-c",
+      "user.email=t@example.com",
+      "add",
+      "-A"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T22:48:22+00:00",
+    "command": [
+      "git",
+      "-c",
+      "user.name=t",
+      "-c",
+      "user.email=t@example.com",
+      "commit",
+      "-qm",
+      "x"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T22:48:22+00:00",
+    "command": [
+      "git",
+      "-c",
+      "user.name=t",
+      "-c",
+      "user.email=t@example.com",
+      "rev-parse",
+      "HEAD"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "975264ca329cc4faf4231bd9faa1c774e7c2122c\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T22:48:22+00:00",
+    "command": [
+      "git",
+      "-c",
+      "user.name=t",
+      "-c",
+      "user.email=t@example.com",
+      "add",
+      "-A"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T22:48:22+00:00",
+    "command": [
+      "git",
+      "-c",
+      "user.name=t",
+      "-c",
+      "user.email=t@example.com",
+      "commit",
+      "-qm",
+      "x"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T22:48:22+00:00",
+    "command": [
+      "git",
+      "-c",
+      "user.name=t",
+      "-c",
+      "user.email=t@example.com",
+      "reset",
+      "-q",
+      "--hard",
+      "975264ca329cc4faf4231bd9faa1c774e7c2122c"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T22:48:22+00:00",
+    "command": [
+      "git",
+      "-c",
+      "user.name=t",
+      "-c",
+      "user.email=t@example.com",
+      "add",
+      "-A"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T22:48:22+00:00",
+    "command": [
+      "git",
+      "-c",
+      "user.name=t",
+      "-c",
+      "user.email=t@example.com",
+      "commit",
+      "-qm",
+      "x"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T22:48:22+00:00",
+    "command": [
+      "git",
+      "ls-files",
+      "--others",
+      "--",
+      "evidence/20270101T000000Z"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T22:48:22+00:00",
+    "command": [
+      "git",
+      "merge-base",
+      "--is-ancestor",
+      "975264ca329cc4faf4231bd9faa1c774e7c2122c",
+      "HEAD"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T22:48:22+00:00",
+    "command": [
+      "git",
+      "diff",
+      "--name-only",
+      "--no-renames",
+      "-z",
+      "975264ca329cc4faf4231bd9faa1c774e7c2122c"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "README.md\u0000",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T22:48:22+00:00",
+    "command": [
+      "git",
+      "ls-files",
+      "--others",
+      "--exclude-standard",
+      "-z"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T22:48:22+00:00",
+    "command": [
+      "git",
+      "-c",
+      "user.name=t",
+      "-c",
+      "user.email=t@example.com",
+      "reset",
+      "-q",
+      "--hard",
+      "975264ca329cc4faf4231bd9faa1c774e7c2122c"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T22:48:22+00:00",
+    "command": [
+      "git",
+      "-c",
+      "user.name=t",
+      "-c",
+      "user.email=t@example.com",
+      "add",
+      "-A"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T22:48:22+00:00",
+    "command": [
+      "git",
+      "-c",
+      "user.name=t",
+      "-c",
+      "user.email=t@example.com",
+      "commit",
+      "-qm",
+      "x"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T22:48:23+00:00",
+    "command": [
+      "git",
+      "ls-files",
+      "--others",
+      "--",
+      "evidence/20270101T000000Z"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T22:48:23+00:00",
+    "command": [
+      "git",
+      "merge-base",
+      "--is-ancestor",
+      "22f9399020a9734b3a10940380dcf12bf11ada62",
+      "HEAD"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T22:48:23+00:00",
+    "command": [
+      "git",
+      "diff",
+      "--name-only",
+      "--no-renames",
+      "-z",
+      "22f9399020a9734b3a10940380dcf12bf11ada62"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "README.md\u0000evidence/20270101T000000Z/MANIFEST.sha256\u0000evidence/20270101T000000Z/SUMMARY.md\u0000",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T22:48:23+00:00",
+    "command": [
+      "git",
+      "ls-files",
+      "--others",
+      "--exclude-standard",
+      "-z"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T22:48:23+00:00",
+    "command": [
+      "git",
+      "-c",
+      "user.name=t",
+      "-c",
+      "user.email=t@example.com",
+      "reset",
+      "-q",
+      "--hard",
+      "975264ca329cc4faf4231bd9faa1c774e7c2122c"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T22:48:23+00:00",
+    "command": [
+      "git",
+      "-c",
+      "user.name=t",
+      "-c",
+      "user.email=t@example.com",
+      "add",
+      "-A"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T22:48:23+00:00",
+    "command": [
+      "git",
+      "-c",
+      "user.name=t",
+      "-c",
+      "user.email=t@example.com",
+      "commit",
+      "-qm",
+      "x"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T22:48:23+00:00",
+    "command": [
+      "git",
+      "ls-files",
+      "--others",
+      "--",
+      "evidence/20270101T000000Z"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T22:48:23+00:00",
+    "command": [
+      "git",
+      "merge-base",
+      "--is-ancestor",
+      "22f9399020a9734b3a10940380dcf12bf11ada62",
+      "HEAD"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T22:48:23+00:00",
+    "command": [
+      "git",
+      "diff",
+      "--name-only",
+      "--no-renames",
+      "-z",
+      "22f9399020a9734b3a10940380dcf12bf11ada62"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "README.md\u0000evidence/20270101T000000Z/MANIFEST.sha256\u0000evidence/20270101T000000Z/SUMMARY.md\u0000evidence/20270101T000000Z/extra.json\u0000",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T22:48:23+00:00",
+    "command": [
+      "git",
+      "ls-files",
+      "--others",
+      "--exclude-standard",
+      "-z"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T22:48:23+00:00",
+    "command": [
+      "git",
+      "-c",
+      "user.name=t",
+      "-c",
+      "user.email=t@example.com",
+      "reset",
+      "-q",
+      "--hard",
+      "975264ca329cc4faf4231bd9faa1c774e7c2122c"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T22:48:23+00:00",
+    "command": [
+      "git",
+      "-c",
+      "user.name=t",
+      "-c",
+      "user.email=t@example.com",
+      "add",
+      "-A"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T22:48:23+00:00",
+    "command": [
+      "git",
+      "-c",
+      "user.name=t",
+      "-c",
+      "user.email=t@example.com",
+      "commit",
+      "-qm",
+      "x"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T22:48:23+00:00",
+    "command": [
+      "git",
+      "-c",
+      "user.name=t",
+      "-c",
+      "user.email=t@example.com",
+      "reset",
+      "-q",
+      "--hard",
+      "975264ca329cc4faf4231bd9faa1c774e7c2122c"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T22:48:23+00:00",
+    "command": [
+      "git",
+      "-c",
+      "user.name=t",
+      "-c",
+      "user.email=t@example.com",
+      "rm",
+      "-rq",
+      "--cached",
+      "evidence/20270101T000000Z"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T22:48:23+00:00",
+    "command": [
+      "git",
+      "-c",
+      "user.name=t",
+      "-c",
+      "user.email=t@example.com",
+      "add",
+      "-A"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T22:48:23+00:00",
+    "command": [
+      "git",
+      "-c",
+      "user.name=t",
+      "-c",
+      "user.email=t@example.com",
+      "commit",
+      "-qm",
+      "x"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T22:48:24+00:00",
+    "command": [
+      "git",
+      "ls-files",
+      "--others",
+      "--",
+      "evidence/20270101T000000Z"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "evidence/20270101T000000Z/MANIFEST.sha256\nevidence/20270101T000000Z/SUMMARY.md\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T22:48:24+00:00",
+    "command": [
+      "git",
+      "merge-base",
+      "--is-ancestor",
+      "22f9399020a9734b3a10940380dcf12bf11ada62",
+      "HEAD"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T22:48:24+00:00",
+    "command": [
+      "git",
+      "diff",
+      "--name-only",
+      "--no-renames",
+      "-z",
+      "22f9399020a9734b3a10940380dcf12bf11ada62"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": ".gitignore\u0000README.md\u0000",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T22:48:24+00:00",
+    "command": [
+      "git",
+      "ls-files",
+      "--others",
+      "--exclude-standard",
+      "-z"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  }
+]

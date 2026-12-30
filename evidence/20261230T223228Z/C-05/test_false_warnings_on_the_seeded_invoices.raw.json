@@ -1,0 +1,240 @@
+[
+  {
+    "at": "2026-12-30T22:37:52+00:00",
+    "http": "GET /api/resource/Purchase Invoice",
+    "params": {
+      "fields": "[\"name\", \"bill_no\"]",
+      "filters": "[[\"bill_no\", \"like\", \"SEED-%\"], [\"docstatus\", \"=\", 1]]",
+      "order_by": "name asc",
+      "limit_start": 0,
+      "limit_page_length": 20
+    },
+    "body": null,
+    "status": 200,
+    "response": {
+      "data": [
+        {
+          "name": "ACC-PINV-2026-00001",
+          "bill_no": "SEED-01-001"
+        },
+        {
+          "name": "ACC-PINV-2026-00002",
+          "bill_no": "SEED-01-002"
+        },
+        {
+          "name": "ACC-PINV-2026-00003",
+          "bill_no": "SEED-01-003"
+        },
+        {
+          "name": "ACC-PINV-2026-00004",
+          "bill_no": "SEED-01-004"
+        },
+        {
+          "name": "ACC-PINV-2026-00005",
+          "bill_no": "SEED-01-005"
+        },
+        {
+          "name": "ACC-PINV-2026-00006",
+          "bill_no": "SEED-01-006"
+        },
+        {
+          "name": "ACC-PINV-2026-00007",
+          "bill_no": "SEED-02-001"
+        },
+        {
+          "name": "ACC-PINV-2026-00008",
+          "bill_no": "SEED-02-002"
+        },
+        {
+          "name": "ACC-PINV-2026-00009",
+          "bill_no": "SEED-02-003"
+        },
+        {
+          "name": "ACC-PINV-2026-00010",
+          "bill_no": "SEED-02-004"
+        },
+        {
+          "name": "ACC-PINV-2026-00011",
+          "bill_no": "SEED-02-005"
+        },
+        {
+          "name": "ACC-PINV-2026-00012",
+          "bill_no": "SEED-02-006"
+        },
+        {
+          "name": "ACC-PINV-2026-00013",
+          "bill_no": "SEED-03-001"
+        },
+        {
+          "name": "ACC-PINV-2026-00014",
+          "bill_no": "SEED-03-002"
+        },
+        {
+          "name": "ACC-PINV-2026-00015",
+          "bill_no": "SEED-03-003"
+        },
+        {
+          "name": "ACC-PINV-2026-00016",
+          "bill_no": "SEED-03-004"
+        },
+        {
+          "name": "ACC-PINV-2026-00017",
+          "bill_no": "SEED-03-005"
+        },
+        {
+          "name": "ACC-PINV-2026-00018",
+          "bill_no": "SEED-03-006"
+        },
+        {
+          "name": "ACC-PINV-2026-00019",
+          "bill_no": "SEED-04-001"
+        },
+        {
+          "name": "ACC-PINV-2026-00020",
+          "bill_no": "SEED-04-002"
+        }
+      ]
+    }
+  },
+  {
+    "at": "2026-12-30T22:37:52+00:00",
+    "http": "GET /api/resource/Purchase Invoice",
+    "params": {
+      "fields": "[\"name\", \"bill_no\"]",
+      "filters": "[[\"bill_no\", \"like\", \"SEED-%\"], [\"docstatus\", \"=\", 1]]",
+      "order_by": "name asc",
+      "limit_start": 20,
+      "limit_page_length": 20
+    },
+    "body": null,
+    "status": 200,
+    "response": {
+      "data": [
+        {
+          "name": "ACC-PINV-2026-00021",
+          "bill_no": "SEED-04-003"
+        },
+        {
+          "name": "ACC-PINV-2026-00022",
+          "bill_no": "SEED-04-004"
+        },
+        {
+          "name": "ACC-PINV-2026-00023",
+          "bill_no": "SEED-04-005"
+        },
+        {
+          "name": "ACC-PINV-2026-00024",
+          "bill_no": "SEED-04-006"
+        },
+        {
+          "name": "ACC-PINV-2026-00025",
+          "bill_no": "SEED-05-001"
+        },
+        {
+          "name": "ACC-PINV-2026-00026",
+          "bill_no": "SEED-05-002"
+        },
+        {
+          "name": "ACC-PINV-2026-00027",
+          "bill_no": "SEED-05-003"
+        },
+        {
+          "name": "ACC-PINV-2026-00028",
+          "bill_no": "SEED-05-004"
+        },
+        {
+          "name": "ACC-PINV-2026-00029",
+          "bill_no": "SEED-05-005"
+        },
+        {
+          "name": "ACC-PINV-2026-00030",
+          "bill_no": "SEED-05-006"
+        },
+        {
+          "name": "ACC-PINV-2026-00354",
+          "bill_no": "SEED-PO-01-1"
+        },
+        {
+          "name": "ACC-PINV-2026-00355",
+          "bill_no": "SEED-PO-01-2"
+        },
+        {
+          "name": "ACC-PINV-2026-00356",
+          "bill_no": "SEED-PO-02-1"
+        },
+        {
+          "name": "ACC-PINV-2026-00357",
+          "bill_no": "SEED-PO-02-2"
+        },
+        {
+          "name": "ACC-PINV-2026-00358",
+          "bill_no": "SEED-PO-03-1"
+        },
+        {
+          "name": "ACC-PINV-2026-00359",
+          "bill_no": "SEED-PO-03-2"
+        },
+        {
+          "name": "ACC-PINV-2026-00360",
+          "bill_no": "SEED-PO-04-1"
+        },
+        {
+          "name": "ACC-PINV-2026-00361",
+          "bill_no": "SEED-PO-04-2"
+        },
+        {
+          "name": "ACC-PINV-2026-00362",
+          "bill_no": "SEED-PO-05-1"
+        },
+        {
+          "name": "ACC-PINV-2026-00363",
+          "bill_no": "SEED-PO-05-2"
+        }
+      ]
+    }
+  },
+  {
+    "at": "2026-12-30T22:37:52+00:00",
+    "http": "GET /api/resource/Purchase Invoice",
+    "params": {
+      "fields": "[\"name\", \"bill_no\"]",
+      "filters": "[[\"bill_no\", \"like\", \"SEED-%\"], [\"docstatus\", \"=\", 1]]",
+      "order_by": "name asc",
+      "limit_start": 40,
+      "limit_page_length": 20
+    },
+    "body": null,
+    "status": 200,
+    "response": {
+      "data": []
+    }
+  },
+  {
+    "at": "2026-12-30T22:37:52+00:00",
+    "http": "GET /api/method/frappe.client.get_count",
+    "params": {
+      "doctype": "Purchase Invoice",
+      "filters": "[[\"bill_no\", \"like\", \"SEED-%\"], [\"docstatus\", \"=\", 1]]"
+    },
+    "body": null,
+    "status": 200,
+    "response": {
+      "message": 40
+    }
+  },
+  {
+    "at": "2026-12-30T22:37:52+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agw-test-2fc9af1d",
+      "python",
+      "-"
+    ],
+    "input": "\nimport json, os, sys\nsys.path.insert(0, \"/app\")\nfrom erp import Erp\nfrom payment_checks import _duplicates\nerp = Erp(os.environ[\"ERP_URL\"], os.environ[\"ERP_API_KEY\"], os.environ[\"ERP_API_SECRET\"])\nnames = [i[\"name\"] for i in erp.list_all(\"Purchase Invoice\", [\"name\"],\n         [[\"bill_no\", \"like\", \"SEED-%\"], [\"docstatus\", \"=\", 1]])]\nprint(json.dumps({n: _duplicates(erp, erp.get(\"Purchase Invoice\", n)) for n in names}))\n",
+    "exit_code": 0,
+    "stdout": "{\"ACC-PINV-2026-00001\": [[], []], \"ACC-PINV-2026-00002\": [[], []], \"ACC-PINV-2026-00003\": [[], []], \"ACC-PINV-2026-00004\": [[], []], \"ACC-PINV-2026-00005\": [[], []], \"ACC-PINV-2026-00006\": [[], []], \"ACC-PINV-2026-00007\": [[], []], \"ACC-PINV-2026-00008\": [[], []], \"ACC-PINV-2026-00009\": [[], []], \"ACC-PINV-2026-00010\": [[], []], \"ACC-PINV-2026-00011\": [[], []], \"ACC-PINV-2026-00012\": [[], []], \"ACC-PINV-2026-00013\": [[], []], \"ACC-PINV-2026-00014\": [[], []], \"ACC-PINV-2026-00015\": [[], []], \"ACC-PINV-2026-00016\": [[], []], \"ACC-PINV-2026-00017\": [[], []], \"ACC-PINV-2026-00018\": [[], []], \"ACC-PINV-2026-00019\": [[], []], \"ACC-PINV-2026-00020\": [[], []], \"ACC-PINV-2026-00021\": [[], [\"possible duplicate of ACC-PINV-2026-00022: the amounts are within 5%, and the invoice number differs by one character\"]], \"ACC-PINV-2026-00022\": [[], [\"possible duplicate of ACC-PINV-2026-00021: the amounts are within 5%, and the invoice number differs by one character\", \"possible duplicate of ACC-PINV-2026-00023: the amounts are within 5%, and the invoice number differs by one character\"]], \"ACC-PINV-2026-00023\": [[], [\"possible duplicate of ACC-PINV-2026-00022: the amounts are within 5%, and the invoice number differs by one character\", \"possible duplicate of ACC-PINV-2026-00024: the amounts are within 5%, and the invoice number differs by one character\"]], \"ACC-PINV-2026-00024\": [[], [\"possible duplicate of ACC-PINV-2026-00023: the amounts are within 5%, and the invoice number differs by one character\"]], \"ACC-PINV-2026-00025\": [[], [\"possible duplicate of ACC-PINV-2026-00026: the amounts are within 5%, and the invoice number differs by one character\"]], \"ACC-PINV-2026-00026\": [[], [\"possible duplicate of ACC-PINV-2026-00025: the amounts are within 5%, and the invoice number differs by one character\", \"possible duplicate of ACC-PINV-2026-00027: the amounts are within 5%, and the invoice number differs by one character\"]], \"ACC-PINV-2026-00027\": [[], [\"possible duplicate of ACC-PINV-2026-00026: the amounts are within 5%, and the invoice number differs by one character\", \"possible duplicate of ACC-PINV-2026-00028: the amounts are within 5%, and the invoice number differs by one character\"]], \"ACC-PINV-2026-00028\": [[], [\"possible duplicate of ACC-PINV-2026-00027: the amounts are within 5%, and the invoice number differs by one character\", \"possible duplicate of ACC-PINV-2026-00029: the amounts are within 5%, and the invoice number differs by one character\"]], \"ACC-PINV-2026-00029\": [[], [\"possible duplicate of ACC-PINV-2026-00028: the amounts are within 5%, and the invoice number differs by one character\", \"possible duplicate of ACC-PINV-2026-00030: the amounts are within 5%, and the invoice number differs by one character\"]], \"ACC-PINV-2026-00030\": [[], [\"possible duplicate of ACC-PINV-2026-00029: the amounts are within 5%, and the invoice number differs by one character\"]], \"ACC-PINV-2026-00354\": [[], []], \"ACC-PINV-2026-00355\": [[], []], \"ACC-PINV-2026-00356\": [[], []], \"ACC-PINV-2026-00357\": [[], []], \"ACC-PINV-2026-00358\": [[], []], \"ACC-PINV-2026-00359\": [[], []], \"ACC-PINV-2026-00360\": [[], []], \"ACC-PINV-2026-00361\": [[], []], \"ACC-PINV-2026-00362\": [[], [\"possible duplicate of ACC-PINV-2026-00363: the amounts are within 5%, and the invoice number differs by one character\"]], \"ACC-PINV-2026-00363\": [[], [\"possible duplicate of ACC-PINV-2026-00362: the amounts are within 5%, and the invoice number differs by one character\"]]}\n",
+    "stderr": ""
+  }
+]

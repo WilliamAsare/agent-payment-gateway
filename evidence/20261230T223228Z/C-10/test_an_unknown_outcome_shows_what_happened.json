@@ -1,0 +1,18 @@
+{
+  "control": "C-10",
+  "brief_test": "other results",
+  "test": "tests/test_c10_reconciliation.py::test_an_unknown_outcome_shows_what_happened",
+  "started_utc": "2026-12-30T22:48:00+00:00",
+  "finished_utc": "2026-12-30T22:48:07+00:00",
+  "run_by": "WilliamAsare",
+  "git_commit": "033b847221686bd5d8b7728e65f4b890c043074c",
+  "git_clean": true,
+  "expected": "A payment without an outcome in the log is reported, with what ERPNext shows.",
+  "actual": [
+    "Two payments with no outcome in the log: one reported as made, the other as not in ERPNext."
+  ],
+  "result": "PASS",
+  "lists": [],
+  "output": "Two payments with no outcome in the log: one reported as made, the other as not in ERPNext.\n",
+  "raw": "test_an_unknown_outcome_shows_what_happened.raw.json"
+}

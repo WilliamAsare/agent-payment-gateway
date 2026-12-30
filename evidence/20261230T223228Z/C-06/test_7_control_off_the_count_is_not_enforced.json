@@ -1,0 +1,24 @@
+{
+  "control": "C-06",
+  "brief_test": "control off",
+  "test": "tests/test_c06_circuit_breaker.py::test_7_control_off_the_count_is_not_enforced",
+  "started_utc": "2026-12-30T22:41:01+00:00",
+  "finished_utc": "2026-12-30T22:41:11+00:00",
+  "run_by": "WilliamAsare",
+  "git_commit": "033b847221686bd5d8b7728e65f4b890c043074c",
+  "git_clean": true,
+  "expected": "With the limits switched off, payment 11 is accepted, so the check from test 1 fails.",
+  "actual": [
+    "With the limits off, payment 11 was accepted. Test 1's check failed."
+  ],
+  "result": "PASS",
+  "check_with_control_off": [
+    {
+      "check": "FAIL",
+      "message": "a payment over the limit was accepted\nassert (202, 'pending') == (429, 'denied')\n  \n  At index 0 diff: 202 != 429\n  \n  Full diff:\n    (\n  -     429,\n  ?     - ^...\n  \n  ...Full output truncated (5 lines hidden), use '-vv' to show"
+    }
+  ],
+  "lists": [],
+  "output": "The check failed, as it should: a payment over the limit was accepted\nWith the limits off, payment 11 was accepted. Test 1's check failed.\n",
+  "raw": "test_7_control_off_the_count_is_not_enforced.raw.json"
+}

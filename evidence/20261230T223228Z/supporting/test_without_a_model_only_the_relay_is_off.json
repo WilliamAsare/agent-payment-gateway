@@ -1,0 +1,18 @@
+{
+  "control": "supporting",
+  "brief_test": "",
+  "test": "tests/test_m5_agents.py::test_without_a_model_only_the_relay_is_off",
+  "started_utc": "2026-12-30T22:50:26+00:00",
+  "finished_utc": "2026-12-30T22:50:29+00:00",
+  "run_by": "WilliamAsare",
+  "git_commit": "033b847221686bd5d8b7728e65f4b890c043074c",
+  "git_clean": true,
+  "expected": "test without a model only the relay is off",
+  "actual": [
+    "As expected: every check held."
+  ],
+  "result": "PASS",
+  "lists": [],
+  "output": "",
+  "raw": "test_without_a_model_only_the_relay_is_off.raw.json"
+}

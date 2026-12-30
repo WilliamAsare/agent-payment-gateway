@@ -1,0 +1,18 @@
+{
+  "control": "C-10",
+  "brief_test": "independence",
+  "test": "tests/test_c10_reconciliation.py::test_the_reconciler_is_separate_and_only_reads",
+  "started_utc": "2026-12-30T22:48:08+00:00",
+  "finished_utc": "2026-12-30T22:48:09+00:00",
+  "run_by": "WilliamAsare",
+  "git_commit": "033b847221686bd5d8b7728e65f4b890c043074c",
+  "git_clean": true,
+  "expected": "The reconciler shares no code with the gateway, isn't on the agent's network, and can't write to the log or the anchors.",
+  "actual": [
+    "On ERPNext's network only. Can write to neither the log nor the anchors. Its code is its own plus the independent verifier, with no file from the gateway."
+  ],
+  "result": "PASS",
+  "lists": [],
+  "output": "On ERPNext's network only. Can write to neither the log nor the anchors. Its code is its own plus the independent verifier, with no file from the gateway.\n",
+  "raw": "test_the_reconciler_is_separate_and_only_reads.raw.json"
+}

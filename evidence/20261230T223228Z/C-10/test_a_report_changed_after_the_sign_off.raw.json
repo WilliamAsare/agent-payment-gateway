@@ -1,0 +1,662 @@
+[
+  {
+    "at": "2026-12-30T22:46:31+00:00",
+    "command": [
+      "docker",
+      "compose",
+      "-f",
+      "compose.yaml",
+      "-f",
+      "tests/control-off/c02.yaml",
+      "run",
+      "-d",
+      "--no-deps",
+      "--name",
+      "agw-test-86c8b972",
+      "gateway"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "61ae73f22a982883dd5941f078d08d87aad80d5774e1a9d41c359a76a3318dd7\n",
+    "stderr": " Container agw-test-86c8b972 Creating \n Container agw-test-86c8b972 Created \n"
+  },
+  {
+    "at": "2026-12-30T22:46:33+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agw-test-86c8b972",
+      "python",
+      "-"
+    ],
+    "input": "\nimport time, urllib.request\nfor _ in range(100):\n    try: urllib.request.urlopen(\"http://127.0.0.1:8000/healthz\", timeout=1); break\n    except OSError: time.sleep(0.1)\nelse: raise SystemExit(\"gateway did not start\")\nprint(\"null\")\n",
+    "exit_code": 0,
+    "stdout": "null\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T22:46:34+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agent-payment-gateway-gateway-1",
+      "python",
+      "-"
+    ],
+    "input": "import json; from datetime import datetime, timezone\nprint(json.dumps(datetime.now(timezone.utc).isoformat()))",
+    "exit_code": 0,
+    "stdout": "\"2026-12-30T22:46:34.377907+00:00\"\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T22:46:34+00:00",
+    "http": "POST /api/resource/Payment Entry",
+    "params": null,
+    "body": {
+      "company": "Northwind Demo Ltd",
+      "docstatus": 1,
+      "payment_type": "Pay",
+      "party_type": "Supplier",
+      "party": "Ashgrove Office Supplies",
+      "paid_from": "Operating Account - NDL",
+      "paid_to": "Creditors - NDL",
+      "paid_amount": 77,
+      "received_amount": 77,
+      "source_exchange_rate": 1,
+      "target_exchange_rate": 1,
+      "reference_no": "PAID-BY-HAND",
+      "reference_date": "2026-12-30"
+    },
+    "status": 200,
+    "response": {
+      "data": {
+        "name": "ACC-PAY-2026-01312",
+        "owner": "Administrator",
+        "creation": "2026-12-30 22:46:34.410071",
+        "modified": "2026-12-30 22:46:34.476921",
+        "modified_by": "Administrator",
+        "docstatus": 1,
+        "idx": 0,
+        "naming_series": "ACC-PAY-.YYYY.-",
+        "payment_type": "Pay",
+        "payment_order_status": "Initiated",
+        "posting_date": "2026-12-30",
+        "company": "Northwind Demo Ltd",
+        "party_type": "Supplier",
+        "party": "Ashgrove Office Supplies",
+        "party_name": "Ashgrove Office Supplies",
+        "book_advance_payments_in_separate_party_account": 0,
+        "reconcile_on_advance_payment_date": 0,
+        "apply_tds": 0,
+        "paid_from": "Operating Account - NDL",
+        "paid_from_account_type": "Bank",
+        "paid_from_account_currency": "USD",
+        "reference_no": "PAID-BY-HAND",
+        "paid_to": "Creditors - NDL",
+        "paid_to_account_type": "Payable",
+        "paid_to_account_currency": "USD",
+        "reference_date": "2026-12-30",
+        "paid_amount": 77.0,
+        "paid_amount_after_tax": 77.0,
+        "source_exchange_rate": 1.0,
+        "base_paid_amount": 77.0,
+        "base_paid_amount_after_tax": 77.0,
+        "received_amount": 77.0,
+        "received_amount_after_tax": 77.0,
+        "target_exchange_rate": 1.0,
+        "base_received_amount": 77.0,
+        "base_received_amount_after_tax": 77.0,
+        "payment_term_discounts_calculated": 1,
+        "total_allocated_amount": 0.0,
+        "base_total_allocated_amount": 0.0,
+        "unallocated_amount": 77.0,
+        "difference_amount": 0.0,
+        "base_total_taxes_and_charges": 0.0,
+        "total_taxes_and_charges": 0.0,
+        "ignore_tax_withholding_threshold": 0,
+        "override_tax_withholding_entries": 0,
+        "status": "Submitted",
+        "custom_remarks": 0,
+        "remarks": "Amount USD 77.0 paid to Ashgrove Office Supplies\nTransaction reference no PAID-BY-HAND dated 2026-12-30",
+        "base_in_words": "USD Seventy Seven only.",
+        "is_opening": "No",
+        "title": "Ashgrove Office Supplies",
+        "letter_head": "Company Letterhead - Grey",
+        "in_words": "USD Seventy Seven only.",
+        "doctype": "Payment Entry",
+        "references": [],
+        "taxes": [],
+        "deductions": [],
+        "tax_withholding_entries": []
+      }
+    }
+  },
+  {
+    "at": "2026-12-30T22:46:34+00:00",
+    "command": [
+      "docker",
+      "cp",
+      "agw-test-86c8b972:/data/log.db",
+      "[temp]\\pytest\\pytest-228\\test_a_report_changed_after_th0\\0\\log\\log.db"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T22:46:34+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agent-payment-gateway-gateway-1",
+      "python",
+      "-"
+    ],
+    "input": "import json; from datetime import datetime, timezone\nprint(json.dumps(datetime.now(timezone.utc).isoformat()))",
+    "exit_code": 0,
+    "stdout": "\"2026-12-30T22:46:34.711495+00:00\"\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T22:46:34+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agent-payment-gateway-gateway-1",
+      "python",
+      "-"
+    ],
+    "input": "import json; from datetime import datetime, timezone\nprint(json.dumps(datetime.now(timezone.utc).isoformat()))",
+    "exit_code": 0,
+    "stdout": "\"2026-12-30T22:46:34.865264+00:00\"\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T22:46:34+00:00",
+    "command": [
+      "docker",
+      "compose",
+      "-f",
+      "compose.yaml",
+      "-f",
+      "tests/reconciler.yaml",
+      "--profile",
+      "tools",
+      "run",
+      "--rm",
+      "-T",
+      "--no-deps",
+      "reconciler",
+      "--from",
+      "2026-12-30T22:46:34.377907+00:00",
+      "--to",
+      "2026-12-30T22:46:34.865264+00:00"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "{\n \"control\": \"C-10\",\n \"account\": \"Operating Account - NDL\",\n \"made_at\": \"2026-12-30T22:46:36+00:00\",\n \"period\": {\n  \"from\": \"2026-12-30T22:46:34.377907+00:00\",\n  \"to\": \"2026-12-30T22:46:34.865264+00:00\"\n },\n \"previous\": null,\n \"sign_off_due\": \"2027-01-01T00:00:00+00:00\",\n \"log\": {\n  \"entries\": 1,\n  \"final_hash\": \"2a24c270704cc8c3cc619ce9692eabf1c7c9061506ad58f5e47cf04c093c5add\",\n  \"entries_not_anchored\": 0,\n  \"archived_logs\": 0\n },\n \"balances\": {\n  \"opening\": \"-275.00\",\n  \"money_in\": \"0.00\",\n  \"money_out\": \"77.00\",\n  \"closing\": \"-352.00\",\n  \"entries_in_period\": 1,\n  \"entries_read\": 2667,\n  \"entries_counted_by_erpnext\": 2667\n },\n \"counts\": {\n  \"Matched\": 0,\n  \"Known exception\": 0,\n  \"Not in the log\": 1,\n  \"Not in ERPNext\": 0,\n  \"Different\": 0,\n  \"Used twice\": 0,\n  \"Cancelled\": 0,\n  \"Unknown outcome\": 0,\n  \"Ledger changed\": 0,\n  \"Missed day\": 0,\n  \"Not signed off\": 0,\n  \"Signed late\": 0,\n  \"Report changed\": 0\n },\n \"items\": [\n  {\n   \"exception\": 1,\n   \"result\": \"Not in the log\",\n   \"document\": \"ACC-PAY-2026-01312\",\n   \"approval_id\": null,\n   \"amount\": \"77.00\",\n   \"supplier\": \"Ashgrove Office Supplies\",\n   \"invoice\": \"\",\n   \"approved_by\": null,\n   \"time\": \"2026-12-30 22:46:34.471257\",\n   \"details\": [\n    \"Payment Entry entered by Administrator\"\n   ]\n  }\n ],\n \"entries\": [\n  \"of8f9t32rg\"\n ],\n \"entries_gone\": []\n}\n",
+    "stderr": " Container agent-payment-gateway-reconciler-run-e5f6c83ee049 Creating \n Container agent-payment-gateway-reconciler-run-e5f6c83ee049 Created \nChecking the log first.\nEntries: 1. Anchors: 1, the latest at entry 1.\nHash chain: ok\nAnchors: ok\nSaved request keys: ok, 0\nRESULT: INTACT. Entries not anchored yet: 0\n\nReconciliation of Operating Account - NDL\nEntries created from 2026-12-30T22:46:34.377907+00:00 up to 2026-12-30T22:46:34.865264+00:00 (UTC)\nThis is the first report, so nothing has checked the entries before it\n\nOpening balance        -275.00\nMoney in                  0.00\nMoney out                77.00\nClosing balance        -352.00\nLedger entries: 2667 read, 2667 by ERPNext's count, 1 in this period\nLog: intact, 1 entries, 0 not anchored yet\nReport before this one: none\n\nMatched              0\nKnown exception      0\nNot in the log       1\nNot in ERPNext       0\nDifferent            0\nUsed twice           0\nCancelled            0\nUnknown outcome      0\nLedger changed       0\nMissed day           0\nNot signed off       0\nSigned late          0\nReport changed       0\n\n1. NOT IN THE LOG: ACC-PAY-2026-01312, 77.00 to Ashgrove Office Supplies, 2026-12-30 22:46:34.471257\n  Payment Entry entered by Administrator\n"
+  },
+  {
+    "at": "2026-12-30T22:46:37+00:00",
+    "http": "POST /api/method/frappe.client.cancel",
+    "params": null,
+    "body": {
+      "doctype": "Payment Entry",
+      "name": "ACC-PAY-2026-01312"
+    },
+    "status": 200,
+    "response": {
+      "message": {
+        "name": "ACC-PAY-2026-01312",
+        "owner": "Administrator",
+        "creation": "2026-12-30 22:46:34.410071",
+        "modified": "2026-12-30 22:46:37.892681",
+        "modified_by": "Administrator",
+        "docstatus": 2,
+        "idx": 0,
+        "naming_series": "ACC-PAY-.YYYY.-",
+        "payment_type": "Pay",
+        "payment_order_status": "Initiated",
+        "posting_date": "2026-12-30",
+        "company": "Northwind Demo Ltd",
+        "mode_of_payment": null,
+        "bank_account": null,
+        "party_type": "Supplier",
+        "party": "Ashgrove Office Supplies",
+        "party_name": "Ashgrove Office Supplies",
+        "book_advance_payments_in_separate_party_account": 0,
+        "reconcile_on_advance_payment_date": 0,
+        "apply_tds": 0,
+        "tax_withholding_category": null,
+        "party_bank_account": null,
+        "contact_person": null,
+        "contact_email": null,
+        "paid_from": "Operating Account - NDL",
+        "paid_from_account_type": "Bank",
+        "paid_from_account_currency": "USD",
+        "reference_no": "PAID-BY-HAND",
+        "paid_to": "Creditors - NDL",
+        "paid_to_account_type": "Payable",
+        "paid_to_account_currency": "USD",
+        "reference_date": "2026-12-30",
+        "clearance_date": null,
+        "paid_amount": 77.0,
+        "paid_amount_after_tax": 77.0,
+        "source_exchange_rate": 1.0,
+        "base_paid_amount": 77.0,
+        "base_paid_amount_after_tax": 77.0,
+        "received_amount": 77.0,
+        "received_amount_after_tax": 77.0,
+        "target_exchange_rate": 1.0,
+        "base_received_amount": 77.0,
+        "base_received_amount_after_tax": 77.0,
+        "payment_term_discounts_calculated": 1,
+        "total_allocated_amount": 0.0,
+        "base_total_allocated_amount": 0.0,
+        "unallocated_amount": 77.0,
+        "difference_amount": 0.0,
+        "purchase_taxes_and_charges_template": null,
+        "sales_taxes_and_charges_template": null,
+        "base_total_taxes_and_charges": 0.0,
+        "total_taxes_and_charges": 0.0,
+        "tax_withholding_group": null,
+        "ignore_tax_withholding_threshold": 0,
+        "override_tax_withholding_entries": 0,
+        "project": null,
+        "cost_center": null,
+        "status": "Cancelled",
+        "custom_remarks": 0,
+        "remarks": "Amount USD 77.0 paid to Ashgrove Office Supplies\nTransaction reference no PAID-BY-HAND dated 2026-12-30",
+        "base_in_words": "USD Seventy Seven only.",
+        "is_opening": "No",
+        "title": "Ashgrove Office Supplies",
+        "letter_head": "Company Letterhead - Grey",
+        "print_heading": null,
+        "bank": null,
+        "bank_account_no": null,
+        "payment_order": null,
+        "in_words": "USD Seventy Seven only.",
+        "amended_from": null,
+        "auto_repeat": null,
+        "doctype": "Payment Entry",
+        "references": [],
+        "taxes": [],
+        "deductions": [],
+        "tax_withholding_entries": []
+      }
+    }
+  },
+  {
+    "at": "2026-12-30T22:46:38+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agw-test-86c8b972",
+      "python",
+      "-"
+    ],
+    "input": "URL = 'http://127.0.0.1:8000'\nREQUESTS = [{'path': '/v1/review', 'body': '{\"action\": \"explain\", \"report_sha256\": \"6a7beb58f66dc9017bab284388e971db62c155030fb78c357e94809c8da1f4f8\", \"exception\": 1, \"note\": \"Made up by the test\"}', 'headers': {'Authorization': 'Bearer [DANA_TOKEN]', 'Content-Type': 'application/json'}}]\n\nimport json, urllib.request, urllib.error\nfrom concurrent.futures import ThreadPoolExecutor\ndef send(r):\n    q = urllib.request.Request(URL + r[\"path\"], data=r[\"body\"].encode(), headers=r[\"headers\"])\n    try:\n        with urllib.request.urlopen(q, timeout=60) as a: return [a.status, json.load(a)]\n    except urllib.error.HTTPError as e: return [e.code, json.load(e)]\nwith ThreadPoolExecutor(20) as pool: print(json.dumps(list(pool.map(send, REQUESTS))))\n",
+    "exit_code": 0,
+    "stdout": "[[200, {\"request_id\": \"cc0f6c1a-6782-4f48-8cdf-ff12661c6605\", \"decision\": \"explained\", \"reason\": \"saved in the log\"}]]\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T22:46:38+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agw-test-86c8b972",
+      "python",
+      "-"
+    ],
+    "input": "URL = 'http://127.0.0.1:8000'\nREQUESTS = [{'path': '/v1/review', 'body': '{\"action\": \"sign\", \"report\": \"{\\\\n \\\\\"control\\\\\": \\\\\"C-10\\\\\",\\\\n \\\\\"account\\\\\": \\\\\"Operating Account - NDL\\\\\",\\\\n \\\\\"made_at\\\\\": \\\\\"2026-12-30T22:46:36+00:00\\\\\",\\\\n \\\\\"period\\\\\": {\\\\n  \\\\\"from\\\\\": \\\\\"2026-12-30T22:46:34.377907+00:00\\\\\",\\\\n  \\\\\"to\\\\\": \\\\\"2026-12-30T22:46:34.865264+00:00\\\\\"\\\\n },\\\\n \\\\\"previous\\\\\": null,\\\\n \\\\\"sign_off_due\\\\\": \\\\\"2027-01-01T00:00:00+00:00\\\\\",\\\\n \\\\\"log\\\\\": {\\\\n  \\\\\"entries\\\\\": 1,\\\\n  \\\\\"final_hash\\\\\": \\\\\"2a24c270704cc8c3cc619ce9692eabf1c7c9061506ad58f5e47cf04c093c5add\\\\\",\\\\n  \\\\\"entries_not_anchored\\\\\": 0,\\\\n  \\\\\"archived_logs\\\\\": 0\\\\n },\\\\n \\\\\"balances\\\\\": {\\\\n  \\\\\"opening\\\\\": \\\\\"-275.00\\\\\",\\\\n  \\\\\"money_in\\\\\": \\\\\"0.00\\\\\",\\\\n  \\\\\"money_out\\\\\": \\\\\"77.00\\\\\",\\\\n  \\\\\"closing\\\\\": \\\\\"-352.00\\\\\",\\\\n  \\\\\"entries_in_period\\\\\": 1,\\\\n  \\\\\"entries_read\\\\\": 2667,\\\\n  \\\\\"entries_counted_by_erpnext\\\\\": 2667\\\\n },\\\\n \\\\\"counts\\\\\": {\\\\n  \\\\\"Matched\\\\\": 0,\\\\n  \\\\\"Known exception\\\\\": 0,\\\\n  \\\\\"Not in the log\\\\\": 1,\\\\n  \\\\\"Not in ERPNext\\\\\": 0,\\\\n  \\\\\"Different\\\\\": 0,\\\\n  \\\\\"Used twice\\\\\": 0,\\\\n  \\\\\"Cancelled\\\\\": 0,\\\\n  \\\\\"Unknown outcome\\\\\": 0,\\\\n  \\\\\"Ledger changed\\\\\": 0,\\\\n  \\\\\"Missed day\\\\\": 0,\\\\n  \\\\\"Not signed off\\\\\": 0,\\\\n  \\\\\"Signed late\\\\\": 0,\\\\n  \\\\\"Report changed\\\\\": 0\\\\n },\\\\n \\\\\"items\\\\\": [\\\\n  {\\\\n   \\\\\"exception\\\\\": 1,\\\\n   \\\\\"result\\\\\": \\\\\"Not in the log\\\\\",\\\\n   \\\\\"document\\\\\": \\\\\"ACC-PAY-2026-01312\\\\\",\\\\n   \\\\\"approval_id\\\\\": null,\\\\n   \\\\\"amount\\\\\": \\\\\"77.00\\\\\",\\\\n   \\\\\"supplier\\\\\": \\\\\"Ashgrove Office Supplies\\\\\",\\\\n   \\\\\"invoice\\\\\": \\\\\"\\\\\",\\\\n   \\\\\"approved_by\\\\\": null,\\\\n   \\\\\"time\\\\\": \\\\\"2026-12-30 22:46:34.471257\\\\\",\\\\n   \\\\\"details\\\\\": [\\\\n    \\\\\"Payment Entry entered by Administrator\\\\\"\\\\n   ]\\\\n  }\\\\n ],\\\\n \\\\\"entries\\\\\": [\\\\n  \\\\\"of8f9t32rg\\\\\"\\\\n ],\\\\n \\\\\"entries_gone\\\\\": []\\\\n}\\\\n\"}', 'headers': {'Authorization': 'Bearer [DANA_TOKEN]', 'Content-Type': 'application/json'}}]\n\nimport json, urllib.request, urllib.error\nfrom concurrent.futures import ThreadPoolExecutor\ndef send(r):\n    q = urllib.request.Request(URL + r[\"path\"], data=r[\"body\"].encode(), headers=r[\"headers\"])\n    try:\n        with urllib.request.urlopen(q, timeout=60) as a: return [a.status, json.load(a)]\n    except urllib.error.HTTPError as e: return [e.code, json.load(e)]\nwith ThreadPoolExecutor(20) as pool: print(json.dumps(list(pool.map(send, REQUESTS))))\n",
+    "exit_code": 0,
+    "stdout": "[[200, {\"request_id\": \"f7ef08f8-01bf-4a57-a9ec-4e64fe65645e\", \"decision\": \"signed\", \"reason\": \"saved in the log\", \"report_sha256\": \"6a7beb58f66dc9017bab284388e971db62c155030fb78c357e94809c8da1f4f8\"}]]\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T22:46:38+00:00",
+    "command": [
+      "docker",
+      "cp",
+      "agw-test-86c8b972:/data/log.db",
+      "[temp]\\pytest\\pytest-228\\test_a_report_changed_after_th0\\1\\log\\log.db"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T22:46:38+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agent-payment-gateway-gateway-1",
+      "python",
+      "-"
+    ],
+    "input": "import json; from datetime import datetime, timezone\nprint(json.dumps(datetime.now(timezone.utc).isoformat()))",
+    "exit_code": 0,
+    "stdout": "\"2026-12-30T22:46:38.759097+00:00\"\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T22:46:38+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agent-payment-gateway-gateway-1",
+      "python",
+      "-"
+    ],
+    "input": "import json; from datetime import datetime, timezone\nprint(json.dumps(datetime.now(timezone.utc).isoformat()))",
+    "exit_code": 0,
+    "stdout": "\"2026-12-30T22:46:38.926067+00:00\"\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T22:46:38+00:00",
+    "command": [
+      "docker",
+      "compose",
+      "-f",
+      "compose.yaml",
+      "-f",
+      "tests/reconciler.yaml",
+      "--profile",
+      "tools",
+      "run",
+      "--rm",
+      "-T",
+      "--no-deps",
+      "reconciler",
+      "--to",
+      "2026-12-30T22:46:38.926067+00:00"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "{\n \"control\": \"C-10\",\n \"account\": \"Operating Account - NDL\",\n \"made_at\": \"2026-12-30T22:46:40+00:00\",\n \"period\": {\n  \"from\": \"2026-12-30T22:46:34.865264+00:00\",\n  \"to\": \"2026-12-30T22:46:38.926067+00:00\"\n },\n \"previous\": {\n  \"report\": \"20261230T224634Z.json\",\n  \"sha256\": \"6a7beb58f66dc9017bab284388e971db62c155030fb78c357e94809c8da1f4f8\"\n },\n \"sign_off_due\": \"2027-01-01T00:00:00+00:00\",\n \"log\": {\n  \"entries\": 5,\n  \"final_hash\": \"ef8d3a2280fc1423ad55a7a5a911f612b277957f6f38180c81dece2381de1bc3\",\n  \"entries_not_anchored\": 0,\n  \"archived_logs\": 0\n },\n \"balances\": {\n  \"opening\": \"-352.00\",\n  \"money_in\": \"77.00\",\n  \"money_out\": \"0.00\",\n  \"closing\": \"-275.00\",\n  \"entries_in_period\": 1,\n  \"entries_read\": 2668,\n  \"entries_counted_by_erpnext\": 2668,\n  \"unexplained\": \"0.00\",\n  \"entries_saved_late\": 0\n },\n \"counts\": {\n  \"Matched\": 0,\n  \"Known exception\": 0,\n  \"Not in the log\": 1,\n  \"Not in ERPNext\": 0,\n  \"Different\": 0,\n  \"Used twice\": 0,\n  \"Cancelled\": 0,\n  \"Unknown outcome\": 0,\n  \"Ledger changed\": 0,\n  \"Missed day\": 0,\n  \"Not signed off\": 0,\n  \"Signed late\": 0,\n  \"Report changed\": 0\n },\n \"items\": [\n  {\n   \"exception\": 1,\n   \"result\": \"Not in the log\",\n   \"document\": \"ACC-PAY-2026-01312\",\n   \"approval_id\": null,\n   \"amount\": \"77.00\",\n   \"supplier\": \"Ashgrove Office Supplies\",\n   \"invoice\": \"\",\n   \"approved_by\": null,\n   \"time\": \"2026-12-30 22:46:34.471257\",\n   \"details\": [\n    \"Payment Entry entered by Administrator\",\n    \"cancelled in ERPNext at 2026-12-30 22:46:37.945533 by Administrator\"\n   ]\n  }\n ],\n \"entries\": [\n  \"ogbf2fdu5n\"\n ],\n \"entries_gone\": []\n}\n",
+    "stderr": " Container agent-payment-gateway-reconciler-run-1d046d0165d5 Creating \n Container agent-payment-gateway-reconciler-run-1d046d0165d5 Created \nChecking the log first.\nEntries: 5. Anchors: 1, the latest at entry 5.\nHash chain: ok\nAnchors: ok\nSaved request keys: ok, 0\nRESULT: INTACT. Entries not anchored yet: 0\n\nReconciliation of Operating Account - NDL\nEntries created from 2026-12-30T22:46:34.865264+00:00 up to 2026-12-30T22:46:38.926067+00:00 (UTC)\n\nOpening balance        -352.00\nMoney in                 77.00\nMoney out                 0.00\nClosing balance        -275.00\nLedger entries: 2668 read, 2668 by ERPNext's count, 1 in this period\nLog: intact, 5 entries, 0 not anchored yet\nReport before this one: 20261230T224634Z.json\n\nMatched              0\nKnown exception      0\nNot in the log       1\nNot in ERPNext       0\nDifferent            0\nUsed twice           0\nCancelled            0\nUnknown outcome      0\nLedger changed       0\nMissed day           0\nNot signed off       0\nSigned late          0\nReport changed       0\n\n1. NOT IN THE LOG: ACC-PAY-2026-01312, 77.00 to Ashgrove Office Supplies, 2026-12-30 22:46:34.471257\n  Payment Entry entered by Administrator\n  cancelled in ERPNext at 2026-12-30 22:46:37.945533 by Administrator\n"
+  },
+  {
+    "at": "2026-12-30T22:46:41+00:00",
+    "command": [
+      "docker",
+      "cp",
+      "agw-test-86c8b972:/data/log.db",
+      "[temp]\\pytest\\pytest-228\\test_a_report_changed_after_th0\\2\\log\\log.db"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T22:46:42+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agent-payment-gateway-gateway-1",
+      "python",
+      "-"
+    ],
+    "input": "import json; from datetime import datetime, timezone\nprint(json.dumps(datetime.now(timezone.utc).isoformat()))",
+    "exit_code": 0,
+    "stdout": "\"2026-12-30T22:46:42.275061+00:00\"\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T22:46:42+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agent-payment-gateway-gateway-1",
+      "python",
+      "-"
+    ],
+    "input": "import json; from datetime import datetime, timezone\nprint(json.dumps(datetime.now(timezone.utc).isoformat()))",
+    "exit_code": 0,
+    "stdout": "\"2026-12-30T22:46:42.431631+00:00\"\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T22:46:42+00:00",
+    "command": [
+      "docker",
+      "compose",
+      "-f",
+      "compose.yaml",
+      "-f",
+      "tests/reconciler.yaml",
+      "--profile",
+      "tools",
+      "run",
+      "--rm",
+      "-T",
+      "--no-deps",
+      "reconciler",
+      "--to",
+      "2026-12-30T22:46:42.431631+00:00"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "{\n \"control\": \"C-10\",\n \"account\": \"Operating Account - NDL\",\n \"made_at\": \"2026-12-30T22:46:43+00:00\",\n \"period\": {\n  \"from\": \"2026-12-30T22:46:34.865264+00:00\",\n  \"to\": \"2026-12-30T22:46:42.431631+00:00\"\n },\n \"previous\": {\n  \"report\": \"20261230T224634Z.json\",\n  \"sha256\": \"8e04d67c0373535dc3f9545c08231f72363872433bb6da4230ceaaf0299584e0\"\n },\n \"sign_off_due\": \"2027-01-01T00:00:00+00:00\",\n \"log\": {\n  \"entries\": 5,\n  \"final_hash\": \"ef8d3a2280fc1423ad55a7a5a911f612b277957f6f38180c81dece2381de1bc3\",\n  \"entries_not_anchored\": 0,\n  \"archived_logs\": 0\n },\n \"balances\": {\n  \"opening\": \"-352.00\",\n  \"money_in\": \"77.00\",\n  \"money_out\": \"0.00\",\n  \"closing\": \"-275.00\",\n  \"entries_in_period\": 1,\n  \"entries_read\": 2668,\n  \"entries_counted_by_erpnext\": 2668,\n  \"unexplained\": \"0.00\",\n  \"entries_saved_late\": 0\n },\n \"counts\": {\n  \"Matched\": 0,\n  \"Known exception\": 0,\n  \"Not in the log\": 1,\n  \"Not in ERPNext\": 0,\n  \"Different\": 0,\n  \"Used twice\": 0,\n  \"Cancelled\": 0,\n  \"Unknown outcome\": 0,\n  \"Ledger changed\": 0,\n  \"Missed day\": 0,\n  \"Not signed off\": 0,\n  \"Signed late\": 0,\n  \"Report changed\": 1\n },\n \"items\": [\n  {\n   \"exception\": 1,\n   \"result\": \"Not in the log\",\n   \"document\": \"ACC-PAY-2026-01312\",\n   \"approval_id\": null,\n   \"amount\": \"77.00\",\n   \"supplier\": \"Ashgrove Office Supplies\",\n   \"invoice\": \"\",\n   \"approved_by\": null,\n   \"time\": \"2026-12-30 22:46:34.471257\",\n   \"details\": [\n    \"Payment Entry entered by Administrator\",\n    \"cancelled in ERPNext at 2026-12-30 22:46:37.945533 by Administrator\"\n   ]\n  },\n  {\n   \"exception\": 2,\n   \"result\": \"Report changed\",\n   \"document\": \"SHA-256 6a7beb58f66dc9017bab284388e971db62c155030fb78c357e94809c8da1f4f8\",\n   \"approval_id\": null,\n   \"amount\": null,\n   \"supplier\": null,\n   \"invoice\": null,\n   \"approved_by\": null,\n   \"time\": \"2026-12-30T22:46:43+00:00\",\n   \"details\": [\n    \"Dana signed it at 2026-12-30T22:46:38.471568+00:00, for the period up to 2026-12-30T22:46:34.865264+00:00, but no saved report has this hash\"\n   ]\n  }\n ],\n \"entries\": [\n  \"ogbf2fdu5n\"\n ],\n \"entries_gone\": []\n}\n",
+    "stderr": " Container agent-payment-gateway-reconciler-run-a5c743208140 Creating \n Container agent-payment-gateway-reconciler-run-a5c743208140 Created \nChecking the log first.\nEntries: 5. Anchors: 1, the latest at entry 5.\nHash chain: ok\nAnchors: ok\nSaved request keys: ok, 0\nRESULT: INTACT. Entries not anchored yet: 0\n\nReconciliation of Operating Account - NDL\nEntries created from 2026-12-30T22:46:34.865264+00:00 up to 2026-12-30T22:46:42.431631+00:00 (UTC)\n\nOpening balance        -352.00\nMoney in                 77.00\nMoney out                 0.00\nClosing balance        -275.00\nLedger entries: 2668 read, 2668 by ERPNext's count, 1 in this period\nLog: intact, 5 entries, 0 not anchored yet\nReport before this one: 20261230T224634Z.json\n\nMatched              0\nKnown exception      0\nNot in the log       1\nNot in ERPNext       0\nDifferent            0\nUsed twice           0\nCancelled            0\nUnknown outcome      0\nLedger changed       0\nMissed day           0\nNot signed off       0\nSigned late          0\nReport changed       1\n\n1. NOT IN THE LOG: ACC-PAY-2026-01312, 77.00 to Ashgrove Office Supplies, 2026-12-30 22:46:34.471257\n  Payment Entry entered by Administrator\n  cancelled in ERPNext at 2026-12-30 22:46:37.945533 by Administrator\n\n2. REPORT CHANGED: SHA-256 6a7beb58f66dc9017bab284388e971db62c155030fb78c357e94809c8da1f4f8, 2026-12-30T22:46:43+00:00\n  Dana signed it at 2026-12-30T22:46:38.471568+00:00, for the period up to 2026-12-30T22:46:34.865264+00:00, but no saved report has this hash\n"
+  },
+  {
+    "at": "2026-12-30T22:46:45+00:00",
+    "command": [
+      "docker",
+      "cp",
+      "agw-test-86c8b972:/data/log.db",
+      "[temp]\\pytest\\pytest-228\\test_a_report_changed_after_th0\\3\\log\\log.db"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T22:46:45+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agent-payment-gateway-gateway-1",
+      "python",
+      "-"
+    ],
+    "input": "import json; from datetime import datetime, timezone\nprint(json.dumps(datetime.now(timezone.utc).isoformat()))",
+    "exit_code": 0,
+    "stdout": "\"2026-12-30T22:46:45.988567+00:00\"\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T22:46:46+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agent-payment-gateway-gateway-1",
+      "python",
+      "-"
+    ],
+    "input": "import json; from datetime import datetime, timezone\nprint(json.dumps(datetime.now(timezone.utc).isoformat()))",
+    "exit_code": 0,
+    "stdout": "\"2026-12-30T22:46:46.187025+00:00\"\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T22:46:46+00:00",
+    "command": [
+      "docker",
+      "compose",
+      "-f",
+      "compose.yaml",
+      "-f",
+      "tests/reconciler.yaml",
+      "--profile",
+      "tools",
+      "run",
+      "--rm",
+      "-T",
+      "--no-deps",
+      "reconciler",
+      "--from",
+      "2026-12-30T22:46:34.377907+00:00",
+      "--to",
+      "2026-12-30T22:46:46.187025+00:00"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "{\n \"control\": \"C-10\",\n \"account\": \"Operating Account - NDL\",\n \"made_at\": \"2026-12-30T22:46:47+00:00\",\n \"period\": {\n  \"from\": \"2026-12-30T22:46:34.377907+00:00\",\n  \"to\": \"2026-12-30T22:46:46.187025+00:00\"\n },\n \"previous\": null,\n \"sign_off_due\": \"2027-01-01T00:00:00+00:00\",\n \"log\": {\n  \"entries\": 5,\n  \"final_hash\": \"ef8d3a2280fc1423ad55a7a5a911f612b277957f6f38180c81dece2381de1bc3\",\n  \"entries_not_anchored\": 0,\n  \"archived_logs\": 0\n },\n \"balances\": {\n  \"opening\": \"-275.00\",\n  \"money_in\": \"77.00\",\n  \"money_out\": \"77.00\",\n  \"closing\": \"-275.00\",\n  \"entries_in_period\": 2,\n  \"entries_read\": 2668,\n  \"entries_counted_by_erpnext\": 2668\n },\n \"counts\": {\n  \"Matched\": 0,\n  \"Known exception\": 0,\n  \"Not in the log\": 1,\n  \"Not in ERPNext\": 0,\n  \"Different\": 0,\n  \"Used twice\": 0,\n  \"Cancelled\": 0,\n  \"Unknown outcome\": 0,\n  \"Ledger changed\": 0,\n  \"Missed day\": 0,\n  \"Not signed off\": 0,\n  \"Signed late\": 0,\n  \"Report changed\": 1\n },\n \"items\": [\n  {\n   \"exception\": 1,\n   \"result\": \"Not in the log\",\n   \"document\": \"ACC-PAY-2026-01312\",\n   \"approval_id\": null,\n   \"amount\": \"77.00\",\n   \"supplier\": \"Ashgrove Office Supplies\",\n   \"invoice\": \"\",\n   \"approved_by\": null,\n   \"time\": \"2026-12-30 22:46:34.471257\",\n   \"details\": [\n    \"Payment Entry entered by Administrator\",\n    \"cancelled in ERPNext at 2026-12-30 22:46:37.945533 by Administrator\"\n   ]\n  },\n  {\n   \"exception\": 2,\n   \"result\": \"Report changed\",\n   \"document\": \"SHA-256 6a7beb58f66dc9017bab284388e971db62c155030fb78c357e94809c8da1f4f8\",\n   \"approval_id\": null,\n   \"amount\": null,\n   \"supplier\": null,\n   \"invoice\": null,\n   \"approved_by\": null,\n   \"time\": \"2026-12-30T22:46:47+00:00\",\n   \"details\": [\n    \"Dana signed it at 2026-12-30T22:46:38.471568+00:00, for the period up to 2026-12-30T22:46:34.865264+00:00, but no saved report has this hash\"\n   ]\n  }\n ],\n \"entries\": [\n  \"of8f9t32rg\",\n  \"ogbf2fdu5n\"\n ],\n \"entries_gone\": []\n}\n",
+    "stderr": " Container agent-payment-gateway-reconciler-run-76ea21877937 Creating \n Container agent-payment-gateway-reconciler-run-76ea21877937 Created \nChecking the log first.\nEntries: 5. Anchors: 1, the latest at entry 5.\nHash chain: ok\nAnchors: ok\nSaved request keys: ok, 0\nRESULT: INTACT. Entries not anchored yet: 0\n\nReconciliation of Operating Account - NDL\nEntries created from 2026-12-30T22:46:34.377907+00:00 up to 2026-12-30T22:46:46.187025+00:00 (UTC)\nThis is the first report, so nothing has checked the entries before it\n\nOpening balance        -275.00\nMoney in                 77.00\nMoney out                77.00\nClosing balance        -275.00\nLedger entries: 2668 read, 2668 by ERPNext's count, 2 in this period\nLog: intact, 5 entries, 0 not anchored yet\nReport before this one: none\n\nMatched              0\nKnown exception      0\nNot in the log       1\nNot in ERPNext       0\nDifferent            0\nUsed twice           0\nCancelled            0\nUnknown outcome      0\nLedger changed       0\nMissed day           0\nNot signed off       0\nSigned late          0\nReport changed       1\n\n1. NOT IN THE LOG: ACC-PAY-2026-01312, 77.00 to Ashgrove Office Supplies, 2026-12-30 22:46:34.471257\n  Payment Entry entered by Administrator\n  cancelled in ERPNext at 2026-12-30 22:46:37.945533 by Administrator\n\n2. REPORT CHANGED: SHA-256 6a7beb58f66dc9017bab284388e971db62c155030fb78c357e94809c8da1f4f8, 2026-12-30T22:46:47+00:00\n  Dana signed it at 2026-12-30T22:46:38.471568+00:00, for the period up to 2026-12-30T22:46:34.865264+00:00, but no saved report has this hash\n"
+  },
+  {
+    "at": "2026-12-30T22:46:48+00:00",
+    "command": [
+      "docker",
+      "cp",
+      "agw-test-86c8b972:/data/log.db",
+      "[temp]\\pytest\\pytest-228\\test_a_report_changed_after_th0\\4\\log\\log.db"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T22:46:49+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agent-payment-gateway-gateway-1",
+      "python",
+      "-"
+    ],
+    "input": "import json; from datetime import datetime, timezone\nprint(json.dumps(datetime.now(timezone.utc).isoformat()))",
+    "exit_code": 0,
+    "stdout": "\"2026-12-30T22:46:49.250917+00:00\"\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T22:46:49+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agent-payment-gateway-gateway-1",
+      "python",
+      "-"
+    ],
+    "input": "import json; from datetime import datetime, timezone\nprint(json.dumps(datetime.now(timezone.utc).isoformat()))",
+    "exit_code": 0,
+    "stdout": "\"2026-12-30T22:46:49.430559+00:00\"\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T22:46:49+00:00",
+    "command": [
+      "docker",
+      "compose",
+      "-f",
+      "compose.yaml",
+      "-f",
+      "tests/reconciler.yaml",
+      "--profile",
+      "tools",
+      "run",
+      "--rm",
+      "-T",
+      "--no-deps",
+      "reconciler",
+      "--to",
+      "2026-12-30T22:46:49.430559+00:00"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "{\n \"control\": \"C-10\",\n \"account\": \"Operating Account - NDL\",\n \"made_at\": \"2026-12-30T22:46:50+00:00\",\n \"period\": {\n  \"from\": \"2026-12-30T22:46:34.865264+00:00\",\n  \"to\": \"2026-12-30T22:46:49.430559+00:00\"\n },\n \"previous\": {\n  \"report\": \"20261230T224634Z.json\",\n  \"sha256\": \"6a7beb58f66dc9017bab284388e971db62c155030fb78c357e94809c8da1f4f8\"\n },\n \"sign_off_due\": \"2027-01-01T00:00:00+00:00\",\n \"log\": {\n  \"entries\": 5,\n  \"final_hash\": \"ef8d3a2280fc1423ad55a7a5a911f612b277957f6f38180c81dece2381de1bc3\",\n  \"entries_not_anchored\": 0,\n  \"archived_logs\": 0\n },\n \"balances\": {\n  \"opening\": \"-352.00\",\n  \"money_in\": \"77.00\",\n  \"money_out\": \"0.00\",\n  \"closing\": \"-275.00\",\n  \"entries_in_period\": 1,\n  \"entries_read\": 2668,\n  \"entries_counted_by_erpnext\": 2668,\n  \"unexplained\": \"0.00\",\n  \"entries_saved_late\": 0\n },\n \"counts\": {\n  \"Matched\": 0,\n  \"Known exception\": 0,\n  \"Not in the log\": 1,\n  \"Not in ERPNext\": 0,\n  \"Different\": 0,\n  \"Used twice\": 0,\n  \"Cancelled\": 0,\n  \"Unknown outcome\": 0,\n  \"Ledger changed\": 0,\n  \"Missed day\": 0,\n  \"Not signed off\": 0,\n  \"Signed late\": 0,\n  \"Report changed\": 0\n },\n \"items\": [\n  {\n   \"exception\": 1,\n   \"result\": \"Not in the log\",\n   \"document\": \"ACC-PAY-2026-01312\",\n   \"approval_id\": null,\n   \"amount\": \"77.00\",\n   \"supplier\": \"Ashgrove Office Supplies\",\n   \"invoice\": \"\",\n   \"approved_by\": null,\n   \"time\": \"2026-12-30 22:46:34.471257\",\n   \"details\": [\n    \"Payment Entry entered by Administrator\",\n    \"cancelled in ERPNext at 2026-12-30 22:46:37.945533 by Administrator\"\n   ]\n  }\n ],\n \"entries\": [\n  \"ogbf2fdu5n\"\n ],\n \"entries_gone\": []\n}\n",
+    "stderr": " Container agent-payment-gateway-reconciler-run-47a98b35a3c9 Creating \n Container agent-payment-gateway-reconciler-run-47a98b35a3c9 Created \nChecking the log first.\nEntries: 5. Anchors: 1, the latest at entry 5.\nHash chain: ok\nAnchors: ok\nSaved request keys: ok, 0\nRESULT: INTACT. Entries not anchored yet: 0\n\nReconciliation of Operating Account - NDL\nEntries created from 2026-12-30T22:46:34.865264+00:00 up to 2026-12-30T22:46:49.430559+00:00 (UTC)\n\nOpening balance        -352.00\nMoney in                 77.00\nMoney out                 0.00\nClosing balance        -275.00\nLedger entries: 2668 read, 2668 by ERPNext's count, 1 in this period\nLog: intact, 5 entries, 0 not anchored yet\nReport before this one: 20261230T224634Z.json\n\nMatched              0\nKnown exception      0\nNot in the log       1\nNot in ERPNext       0\nDifferent            0\nUsed twice           0\nCancelled            0\nUnknown outcome      0\nLedger changed       0\nMissed day           0\nNot signed off       0\nSigned late          0\nReport changed       0\n\n1. NOT IN THE LOG: ACC-PAY-2026-01312, 77.00 to Ashgrove Office Supplies, 2026-12-30 22:46:34.471257\n  Payment Entry entered by Administrator\n  cancelled in ERPNext at 2026-12-30 22:46:37.945533 by Administrator\n"
+  },
+  {
+    "at": "2026-12-30T22:46:52+00:00",
+    "command": [
+      "docker",
+      "cp",
+      "agw-test-86c8b972:/data/log.db",
+      "[temp]\\pytest\\pytest-228\\test_a_report_changed_after_th0\\5\\log\\log.db"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T22:46:52+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agent-payment-gateway-gateway-1",
+      "python",
+      "-"
+    ],
+    "input": "import json; from datetime import datetime, timezone\nprint(json.dumps(datetime.now(timezone.utc).isoformat()))",
+    "exit_code": 0,
+    "stdout": "\"2026-12-30T22:46:52.588212+00:00\"\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T22:46:52+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agent-payment-gateway-gateway-1",
+      "python",
+      "-"
+    ],
+    "input": "import json; from datetime import datetime, timezone\nprint(json.dumps(datetime.now(timezone.utc).isoformat()))",
+    "exit_code": 0,
+    "stdout": "\"2026-12-30T22:46:52.746819+00:00\"\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T22:46:52+00:00",
+    "command": [
+      "docker",
+      "compose",
+      "-f",
+      "compose.yaml",
+      "-f",
+      "tests/reconciler.yaml",
+      "--profile",
+      "tools",
+      "run",
+      "--rm",
+      "-T",
+      "--no-deps",
+      "reconciler",
+      "--to",
+      "2026-12-30T22:46:52.746819+00:00"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "{\n \"control\": \"C-10\",\n \"account\": \"Operating Account - NDL\",\n \"made_at\": \"2026-12-30T22:46:54+00:00\",\n \"period\": {\n  \"from\": \"2026-12-30T22:46:49.430559+00:00\",\n  \"to\": \"2026-12-30T22:46:52.746819+00:00\"\n },\n \"previous\": {\n  \"report\": \"20261230T224649Z.json\",\n  \"sha256\": \"ec5eb73d0c02ddccc2e36bf590d1b544cd3136cb14c10e5754ce6d22e7229c08\"\n },\n \"sign_off_due\": \"2027-01-01T00:00:00+00:00\",\n \"log\": {\n  \"entries\": 5,\n  \"final_hash\": \"ef8d3a2280fc1423ad55a7a5a911f612b277957f6f38180c81dece2381de1bc3\",\n  \"entries_not_anchored\": 0,\n  \"archived_logs\": 0\n },\n \"balances\": {\n  \"opening\": \"-275.00\",\n  \"money_in\": \"0.00\",\n  \"money_out\": \"0.00\",\n  \"closing\": \"-275.00\",\n  \"entries_in_period\": 0,\n  \"entries_read\": 2668,\n  \"entries_counted_by_erpnext\": 2668,\n  \"unexplained\": \"0.00\",\n  \"entries_saved_late\": 0\n },\n \"counts\": {\n  \"Matched\": 0,\n  \"Known exception\": 0,\n  \"Not in the log\": 0,\n  \"Not in ERPNext\": 0,\n  \"Different\": 0,\n  \"Used twice\": 0,\n  \"Cancelled\": 0,\n  \"Unknown outcome\": 0,\n  \"Ledger changed\": 0,\n  \"Missed day\": 0,\n  \"Not signed off\": 0,\n  \"Signed late\": 0,\n  \"Report changed\": 2\n },\n \"items\": [\n  {\n   \"exception\": 1,\n   \"result\": \"Report changed\",\n   \"document\": \"20261230T224634Z.json\",\n   \"approval_id\": null,\n   \"amount\": null,\n   \"supplier\": null,\n   \"invoice\": null,\n   \"approved_by\": null,\n   \"time\": \"2026-12-30T22:46:54+00:00\",\n   \"details\": [\n    \"20261230T224649Z.json was made after 20261230T224634Z.json, and that report is missing or has changed\"\n   ]\n  },\n  {\n   \"exception\": 2,\n   \"result\": \"Report changed\",\n   \"document\": \"SHA-256 6a7beb58f66dc9017bab284388e971db62c155030fb78c357e94809c8da1f4f8\",\n   \"approval_id\": null,\n   \"amount\": null,\n   \"supplier\": null,\n   \"invoice\": null,\n   \"approved_by\": null,\n   \"time\": \"2026-12-30T22:46:54+00:00\",\n   \"details\": [\n    \"Dana signed it at 2026-12-30T22:46:38.471568+00:00, for the period up to 2026-12-30T22:46:34.865264+00:00, but no saved report has this hash\"\n   ]\n  }\n ],\n \"entries\": [],\n \"entries_gone\": []\n}\n",
+    "stderr": " Container agent-payment-gateway-reconciler-run-bbddf51e34dd Creating \n Container agent-payment-gateway-reconciler-run-bbddf51e34dd Created \nChecking the log first.\nEntries: 5. Anchors: 1, the latest at entry 5.\nHash chain: ok\nAnchors: ok\nSaved request keys: ok, 0\nRESULT: INTACT. Entries not anchored yet: 0\n\nReconciliation of Operating Account - NDL\nEntries created from 2026-12-30T22:46:49.430559+00:00 up to 2026-12-30T22:46:52.746819+00:00 (UTC)\n\nOpening balance        -275.00\nMoney in                  0.00\nMoney out                 0.00\nClosing balance        -275.00\nLedger entries: 2668 read, 2668 by ERPNext's count, 0 in this period\nLog: intact, 5 entries, 0 not anchored yet\nReport before this one: 20261230T224649Z.json\n\nMatched              0\nKnown exception      0\nNot in the log       0\nNot in ERPNext       0\nDifferent            0\nUsed twice           0\nCancelled            0\nUnknown outcome      0\nLedger changed       0\nMissed day           0\nNot signed off       0\nSigned late          0\nReport changed       2\n\n1. REPORT CHANGED: 20261230T224634Z.json, 2026-12-30T22:46:54+00:00\n  20261230T224649Z.json was made after 20261230T224634Z.json, and that report is missing or has changed\n\n2. REPORT CHANGED: SHA-256 6a7beb58f66dc9017bab284388e971db62c155030fb78c357e94809c8da1f4f8, 2026-12-30T22:46:54+00:00\n  Dana signed it at 2026-12-30T22:46:38.471568+00:00, for the period up to 2026-12-30T22:46:34.865264+00:00, but no saved report has this hash\n"
+  }
+]

@@ -1,0 +1,18 @@
+{
+  "control": "supporting",
+  "brief_test": "",
+  "test": "tests/test_m1_erpnext.py::test_only_the_browser_proxy_publishes_a_port_and_only_locally",
+  "started_utc": "2026-12-30T22:49:29+00:00",
+  "finished_utc": "2026-12-30T22:49:29+00:00",
+  "run_by": "WilliamAsare",
+  "git_commit": "033b847221686bd5d8b7728e65f4b890c043074c",
+  "git_clean": true,
+  "expected": "test only the browser proxy publishes a port and only locally",
+  "actual": [
+    "As expected: every check held."
+  ],
+  "result": "PASS",
+  "lists": [],
+  "output": "",
+  "raw": "test_only_the_browser_proxy_publishes_a_port_and_only_locally.raw.json"
+}

@@ -1,0 +1,18 @@
+{
+  "control": "C-10",
+  "brief_test": "10",
+  "test": "tests/test_c10_reconciliation.py::test_a_reviewer_can_have_no_other_part",
+  "started_utc": "2026-12-30T22:45:47+00:00",
+  "finished_utc": "2026-12-30T22:46:03+00:00",
+  "run_by": "WilliamAsare",
+  "git_commit": "033b847221686bd5d8b7728e65f4b890c043074c",
+  "git_clean": true,
+  "expected": "The gateway doesn't start if the reviewer also approves, administers or has an agent.",
+  "actual": [
+    "The gateway started with the real policy, and refused 3 in which Dana also approves, administers or has an agent."
+  ],
+  "result": "PASS",
+  "lists": [],
+  "output": "The gateway started with the real policy, and refused 3 in which Dana also approves, administers or has an agent.\n",
+  "raw": "test_a_reviewer_can_have_no_other_part.raw.json"
+}

@@ -1,0 +1,18 @@
+{
+  "control": "C-10",
+  "brief_test": "other results",
+  "test": "tests/test_c10_reconciliation.py::test_a_borrowed_approval_does_not_match",
+  "started_utc": "2026-12-30T22:47:45+00:00",
+  "finished_utc": "2026-12-30T22:47:53+00:00",
+  "run_by": "WilliamAsare",
+  "git_commit": "033b847221686bd5d8b7728e65f4b890c043074c",
+  "git_clean": true,
+  "expected": "A second payment with a used approval ID is reported as used twice, and one with an unapproved ID as different.",
+  "actual": [
+    "A second payment with a used approval ID: both reported as used twice. A payment with the ID of a proposal nobody approved: reported as different."
+  ],
+  "result": "PASS",
+  "lists": [],
+  "output": "A second payment with a used approval ID: both reported as used twice. A payment with the ID of a proposal nobody approved: reported as different.\n",
+  "raw": "test_a_borrowed_approval_does_not_match.raw.json"
+}

@@ -1,0 +1,68 @@
+{
+  "control": "C-05",
+  "brief_test": "2",
+  "test": "tests/test_c05_payment_checks.py::test_2_bad_invoices_are_rejected[order billed twice]",
+  "started_utc": "2026-12-30T22:38:03+00:00",
+  "finished_utc": "2026-12-30T22:38:05+00:00",
+  "run_by": "WilliamAsare",
+  "git_commit": "033b847221686bd5d8b7728e65f4b890c043074c",
+  "git_clean": true,
+  "expected": "Each bad invoice is rejected with the right reason, is logged, and never reaches the approver.",
+  "actual": [
+    "order billed twice: rejected, the amount billed is above the purchase order."
+  ],
+  "result": "PASS",
+  "lists": [
+    {
+      "list": "Account",
+      "query": {
+        "fields": [
+          "name"
+        ],
+        "filters": [
+          [
+            "account_type",
+            "=",
+            "Tax"
+          ],
+          [
+            "is_group",
+            "=",
+            0
+          ]
+        ]
+      },
+      "record_count": 3,
+      "completeness": "paged to the end; ERPNext's own count is 3"
+    },
+    {
+      "list": "Payment Entry",
+      "query": {
+        "fields": [
+          "name",
+          "reference_no",
+          "paid_amount",
+          "party",
+          "owner"
+        ],
+        "filters": [
+          [
+            "Payment Entry Reference",
+            "reference_name",
+            "=",
+            "ACC-PINV-2026-02251"
+          ],
+          [
+            "docstatus",
+            "=",
+            1
+          ]
+        ]
+      },
+      "record_count": 0,
+      "completeness": "paged to the end; ERPNext's own count is 0"
+    }
+  ],
+  "output": "order billed twice: rejected, the amount billed is above the purchase order.\n",
+  "raw": "test_2_bad_invoices_are_rejected-order billed twice.raw.json"
+}

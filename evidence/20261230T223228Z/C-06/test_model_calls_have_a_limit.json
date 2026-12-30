@@ -1,0 +1,18 @@
+{
+  "control": "C-06",
+  "brief_test": "model calls",
+  "test": "tests/test_c06_circuit_breaker.py::test_model_calls_have_a_limit",
+  "started_utc": "2026-12-30T22:41:11+00:00",
+  "finished_utc": "2026-12-30T22:41:17+00:00",
+  "run_by": "WilliamAsare",
+  "git_commit": "033b847221686bd5d8b7728e65f4b890c043074c",
+  "git_clean": true,
+  "expected": "The model call over the limit is denied and trips the same breaker, which also stops payments.",
+  "actual": [
+    "With a limit of 3: 3 model calls answered, the 4th denied and the breaker tripped. A payment was then denied too."
+  ],
+  "result": "PASS",
+  "lists": [],
+  "output": "With a limit of 3: 3 model calls answered, the 4th denied and the breaker tripped. A payment was then denied too.\n",
+  "raw": "test_model_calls_have_a_limit.raw.json"
+}

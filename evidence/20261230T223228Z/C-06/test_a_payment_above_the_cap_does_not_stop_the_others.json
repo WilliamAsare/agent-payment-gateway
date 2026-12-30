@@ -1,0 +1,24 @@
+{
+  "control": "C-06",
+  "brief_test": "cap",
+  "test": "tests/test_c06_circuit_breaker.py::test_a_payment_above_the_cap_does_not_stop_the_others",
+  "started_utc": "2026-12-30T22:40:23+00:00",
+  "finished_utc": "2026-12-30T22:40:32+00:00",
+  "run_by": "WilliamAsare",
+  "git_commit": "033b847221686bd5d8b7728e65f4b890c043074c",
+  "git_clean": true,
+  "expected": "A payment above 1,500 dollars is refused and logged without tripping the breaker, and the next one is accepted. With the limits off it is accepted.",
+  "actual": [
+    "1,500 dollars: accepted. 1,501: refused and logged, the breaker didn't trip, and the next payment was accepted. With the limits off, 1,501 was accepted."
+  ],
+  "result": "PASS",
+  "check_with_control_off": [
+    {
+      "check": "FAIL",
+      "message": "a payment above the cap was accepted\nassert (202, 'pending') == (422, 'denied')\n  \n  At index 0 diff: 202 != 422\n  \n  Full diff:\n    (\n  -     422,\n  ?     -...\n  \n  ...Full output truncated (5 lines hidden), use '-vv' to show"
+    }
+  ],
+  "lists": [],
+  "output": "The check failed, as it should: a payment above the cap was accepted\n1,500 dollars: accepted. 1,501: refused and logged, the breaker didn't trip, and the next payment was accepted. With the limits off, 1,501 was accepted.\n",
+  "raw": "test_a_payment_above_the_cap_does_not_stop_the_others.raw.json"
+}

@@ -1,0 +1,32 @@
+{
+  "approved_at": "2026-12-30T17:32:53+00:00",
+  "approved_by": "Carol",
+  "suppliers": {
+    "Ashgrove Office Supplies": {
+      "account_hmac": "ef11d2527444db75ae1046e9ee6674e7ed2f7436c1f2d7aa3f3b38a024e18662",
+      "account_last_four": "****0001",
+      "bank_account": "Ashgrove Office Supplies - Fictional Demo Bank"
+    },
+    "Bluepeak Logistics": {
+      "account_hmac": "41536c7cc84eb3f5e8f809985217d58d7c0e4740f457d1cefc7213a817bbf1bf",
+      "account_last_four": "****0002",
+      "bank_account": "Bluepeak Logistics - Fictional Demo Bank"
+    },
+    "Cedarline Consulting": {
+      "account_hmac": "471cd19d1a6e0acdb762ea2128ba6f8d18ed94b0df3b8f8a0083187f600dca92",
+      "account_last_four": "****0003",
+      "bank_account": "Cedarline Consulting - Fictional Demo Bank"
+    },
+    "Dunmore Facilities": {
+      "account_hmac": "cbcec5ac012f75c59d2266f900bc1d6c265979fa58d8bbd6903f8d1379a0b180",
+      "account_last_four": "****0004",
+      "bank_account": "Dunmore Facilities - Fictional Demo Bank"
+    },
+    "Eastgate Software": {
+      "account_hmac": "b3028829c385dc401ebe739198f134f0c1e6a62de6eb1aed63f23ab1fbdcf464",
+      "account_last_four": "****0005",
+      "bank_account": "Eastgate Software - Fictional Demo Bank"
+    }
+  },
+  "version": 1
+}

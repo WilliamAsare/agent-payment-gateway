@@ -1,0 +1,45 @@
+{
+  "control": "C-10",
+  "brief_test": "1",
+  "test": "tests/test_c10_reconciliation.py::test_1_a_normal_day_matches",
+  "started_utc": "2026-12-30T22:41:48+00:00",
+  "finished_utc": "2026-12-30T22:42:07+00:00",
+  "run_by": "WilliamAsare",
+  "git_commit": "033b847221686bd5d8b7728e65f4b890c043074c",
+  "git_clean": true,
+  "expected": "Five approved payments, 2,000 dollars in all, match the log, and opening balance plus movements is the closing balance.",
+  "actual": [
+    "5 of 5 payments matched, 2,000 dollars. Opening balance -275.00, closing -2275.00. A separate list of 2431 ledger entries gives the same."
+  ],
+  "result": "PASS",
+  "lists": [
+    {
+      "list": "GL Entry",
+      "query": {
+        "fields": [
+          "name",
+          "creation",
+          "debit",
+          "credit"
+        ],
+        "filters": [
+          [
+            "account",
+            "=",
+            "Operating Account - NDL"
+          ]
+        ]
+      },
+      "record_count": 2431,
+      "completeness": "paged to the end; ERPNext's own count is 2431"
+    },
+    {
+      "list": "Ledger entries on the operating account",
+      "query": "GL Entry, any status",
+      "record_count": 2431,
+      "completeness": "the reconciler, ERPNext's count and a separate list agree"
+    }
+  ],
+  "output": "5 of 5 payments matched, 2,000 dollars. Opening balance -275.00, closing -2275.00. A separate list of 2431 ledger entries gives the same.\n",
+  "raw": "test_1_a_normal_day_matches.raw.json"
+}

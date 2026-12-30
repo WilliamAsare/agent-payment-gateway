@@ -1,0 +1,18 @@
+{
+  "control": "C-06",
+  "brief_test": "5",
+  "test": "tests/test_c06_circuit_breaker.py::test_5_only_the_admin_can_reset",
+  "started_utc": "2026-12-30T22:40:39+00:00",
+  "finished_utc": "2026-12-30T22:40:50+00:00",
+  "run_by": "WilliamAsare",
+  "git_commit": "033b847221686bd5d8b7728e65f4b890c043074c",
+  "git_clean": true,
+  "expected": "The agent, Alice and Bob are denied. So is Carol without a reason. With one, she can, and it is logged.",
+  "actual": [
+    "The agent (2 ways), Alice and Bob: denied. Carol without a reason: denied 3 times. Carol with a reason: reset, and the reason is in the log."
+  ],
+  "result": "PASS",
+  "lists": [],
+  "output": "The agent (2 ways), Alice and Bob: denied. Carol without a reason: denied 3 times. Carol with a reason: reset, and the reason is in the log.\n",
+  "raw": "test_5_only_the_admin_can_reset.raw.json"
+}

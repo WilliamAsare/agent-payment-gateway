@@ -1,0 +1,19 @@
+[
+  {
+    "at": "2026-12-30T22:32:43+00:00",
+    "command": [
+      "docker",
+      "compose",
+      "exec",
+      "-T",
+      "gateway",
+      "python",
+      "-",
+      "[[\"frontend\", 8080], [\"172.23.0.7\", 8080], [\"backend\", 8000], [\"172.23.0.4\", 8000], [\"websocket\", 9000], [\"172.23.0.5\", 9000], [\"db\", 3306], [\"172.23.0.1\", 3306], [\"redis-cache\", 6379], [\"172.23.0.3\", 6379], [\"redis-queue\", 6379], [\"172.23.0.2\", 6379]]"
+    ],
+    "input": "\"\"\"Try to open a TCP connection to each target. Runs inside a container.\n\nUsage: python - '[[\"host\", port], ...]' < probe.py\n\"\"\"\n\nimport json\nimport socket\nimport sys\nfrom concurrent.futures import ThreadPoolExecutor\n\n\ndef attempt(target):\n    host, port = target\n    try:\n        with socket.create_connection((host, port), timeout=4):\n            return {\"host\": host, \"port\": port, \"connected\": True, \"detail\": \"connected\"}\n    except OSError as e:\n        return {\"host\": host, \"port\": port, \"connected\": False,\n                \"detail\": f\"{type(e).__name__}: {e}\"}\n\n\nwith ThreadPoolExecutor(32) as pool:\n    print(json.dumps(list(pool.map(attempt, json.loads(sys.argv[1])))))\n",
+    "exit_code": 0,
+    "stdout": "[{\"host\": \"frontend\", \"port\": 8080, \"connected\": true, \"detail\": \"connected\"}, {\"host\": \"172.23.0.7\", \"port\": 8080, \"connected\": true, \"detail\": \"connected\"}, {\"host\": \"backend\", \"port\": 8000, \"connected\": true, \"detail\": \"connected\"}, {\"host\": \"172.23.0.4\", \"port\": 8000, \"connected\": true, \"detail\": \"connected\"}, {\"host\": \"websocket\", \"port\": 9000, \"connected\": true, \"detail\": \"connected\"}, {\"host\": \"172.23.0.5\", \"port\": 9000, \"connected\": true, \"detail\": \"connected\"}, {\"host\": \"db\", \"port\": 3306, \"connected\": true, \"detail\": \"connected\"}, {\"host\": \"172.23.0.1\", \"port\": 3306, \"connected\": true, \"detail\": \"connected\"}, {\"host\": \"redis-cache\", \"port\": 6379, \"connected\": true, \"detail\": \"connected\"}, {\"host\": \"172.23.0.3\", \"port\": 6379, \"connected\": true, \"detail\": \"connected\"}, {\"host\": \"redis-queue\", \"port\": 6379, \"connected\": true, \"detail\": \"connected\"}, {\"host\": \"172.23.0.2\", \"port\": 6379, \"connected\": true, \"detail\": \"connected\"}]\n",
+    "stderr": ""
+  }
+]

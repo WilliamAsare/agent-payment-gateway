@@ -1,0 +1,245 @@
+[
+  {
+    "at": "2026-12-30T22:35:26+00:00",
+    "command": [
+      "docker",
+      "compose",
+      "-f",
+      "compose.yaml",
+      "-f",
+      "tests/control-off/c02.yaml",
+      "run",
+      "-d",
+      "--no-deps",
+      "--name",
+      "agw-test-6a6f15b1",
+      "gateway",
+      "timeout",
+      "8",
+      "uvicorn",
+      "app:app"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "6a197f56cf9506447df9f8358ecb21c3043d3599a35b22482f7c4115aa723cd6\n",
+    "stderr": " Container agw-test-6a6f15b1 Creating \n Container agw-test-6a6f15b1 Created \n"
+  },
+  {
+    "at": "2026-12-30T22:35:28+00:00",
+    "command": [
+      "docker",
+      "wait",
+      "agw-test-6a6f15b1"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "1\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T22:35:29+00:00",
+    "command": [
+      "docker",
+      "logs",
+      "agw-test-6a6f15b1"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": "Traceback (most recent call last):\n  File \"/usr/local/bin/uvicorn\", line 6, in <module>\n    sys.exit(main())\n             ~~~~^^\n  File \"/usr/local/lib/python3.13/site-packages/click/core.py\", line 1653, in __call__\n    return self.main(*args, **kwargs)\n           ~~~~~~~~~^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.13/site-packages/click/core.py\", line 1560, in main\n    rv = self.invoke(ctx)\n  File \"/usr/local/lib/python3.13/site-packages/click/core.py\", line 1414, in invoke\n    return ctx.invoke(self.callback, **ctx.params)\n           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.13/site-packages/click/core.py\", line 911, in invoke\n    return callback(*args, **kwargs)\n  File \"/usr/local/lib/python3.13/site-packages/uvicorn/main.py\", line 476, in main\n    run(\n    ~~~^\n        app,\n        ^^^^\n    ...<51 lines>...\n        reset_contextvars=reset_contextvars,\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/usr/local/lib/python3.13/site-packages/uvicorn/main.py\", line 654, in run\n    config.load_app()\n    ~~~~~~~~~~~~~~~^^\n  File \"/usr/local/lib/python3.13/site-packages/uvicorn/config.py\", line 437, in load_app\n    return import_from_string(self.app)\n  File \"/usr/local/lib/python3.13/site-packages/uvicorn/importer.py\", line 19, in import_from_string\n    module = importlib.import_module(module_str)\n  File \"/usr/local/lib/python3.13/importlib/__init__.py\", line 88, in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen importlib._bootstrap>\", line 1404, in _gcd_import\n  File \"<frozen importlib._bootstrap>\", line 1369, in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 1340, in _find_and_load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 935, in _load_unlocked\n  File \"<frozen importlib._bootstrap_external>\", line 1027, in exec_module\n  File \"<frozen importlib._bootstrap>\", line 488, in _call_with_frames_removed\n  File \"/app/app.py\", line 54, in <module>\n    raise ValueError(\"two people or agents share a token\")\nValueError: two people or agents share a token\n"
+  },
+  {
+    "at": "2026-12-30T22:35:29+00:00",
+    "command": [
+      "docker",
+      "cp",
+      "agw-test-6a6f15b1:/data/log.db",
+      "[temp]\\tmp3s85o6y4\\log.db"
+    ],
+    "input": null,
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "Error response from daemon: Could not find the file /data/log.db in container agw-test-6a6f15b1\n"
+  },
+  {
+    "at": "2026-12-30T22:35:29+00:00",
+    "command": [
+      "docker",
+      "rm",
+      "-f",
+      "-v",
+      "agw-test-6a6f15b1"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "agw-test-6a6f15b1\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T22:35:29+00:00",
+    "command": [
+      "docker",
+      "compose",
+      "-f",
+      "compose.yaml",
+      "-f",
+      "tests/control-off/c02.yaml",
+      "run",
+      "-d",
+      "--no-deps",
+      "--name",
+      "agw-test-3da3ccaf",
+      "gateway",
+      "timeout",
+      "8",
+      "uvicorn",
+      "app:app"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "2c7d5ddd7390ec1cce049e6ec0a544a6bd0aca1cfd2ba38ff1f69096e0ba909b\n",
+    "stderr": " Container agw-test-3da3ccaf Creating \n Container agw-test-3da3ccaf Created \n"
+  },
+  {
+    "at": "2026-12-30T22:35:31+00:00",
+    "command": [
+      "docker",
+      "wait",
+      "agw-test-3da3ccaf"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "1\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T22:35:32+00:00",
+    "command": [
+      "docker",
+      "logs",
+      "agw-test-3da3ccaf"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": "Traceback (most recent call last):\n  File \"/usr/local/bin/uvicorn\", line 6, in <module>\n    sys.exit(main())\n             ~~~~^^\n  File \"/usr/local/lib/python3.13/site-packages/click/core.py\", line 1653, in __call__\n    return self.main(*args, **kwargs)\n           ~~~~~~~~~^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.13/site-packages/click/core.py\", line 1560, in main\n    rv = self.invoke(ctx)\n  File \"/usr/local/lib/python3.13/site-packages/click/core.py\", line 1414, in invoke\n    return ctx.invoke(self.callback, **ctx.params)\n           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.13/site-packages/click/core.py\", line 911, in invoke\n    return callback(*args, **kwargs)\n  File \"/usr/local/lib/python3.13/site-packages/uvicorn/main.py\", line 476, in main\n    run(\n    ~~~^\n        app,\n        ^^^^\n    ...<51 lines>...\n        reset_contextvars=reset_contextvars,\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/usr/local/lib/python3.13/site-packages/uvicorn/main.py\", line 654, in run\n    config.load_app()\n    ~~~~~~~~~~~~~~~^^\n  File \"/usr/local/lib/python3.13/site-packages/uvicorn/config.py\", line 437, in load_app\n    return import_from_string(self.app)\n  File \"/usr/local/lib/python3.13/site-packages/uvicorn/importer.py\", line 19, in import_from_string\n    module = importlib.import_module(module_str)\n  File \"/usr/local/lib/python3.13/importlib/__init__.py\", line 88, in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen importlib._bootstrap>\", line 1404, in _gcd_import\n  File \"<frozen importlib._bootstrap>\", line 1369, in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 1340, in _find_and_load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 935, in _load_unlocked\n  File \"<frozen importlib._bootstrap_external>\", line 1027, in exec_module\n  File \"<frozen importlib._bootstrap>\", line 488, in _call_with_frames_removed\n  File \"/app/app.py\", line 54, in <module>\n    raise ValueError(\"two people or agents share a token\")\nValueError: two people or agents share a token\n"
+  },
+  {
+    "at": "2026-12-30T22:35:32+00:00",
+    "command": [
+      "docker",
+      "cp",
+      "agw-test-3da3ccaf:/data/log.db",
+      "[temp]\\tmph5ik05y3\\log.db"
+    ],
+    "input": null,
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "Error response from daemon: Could not find the file /data/log.db in container agw-test-3da3ccaf\n"
+  },
+  {
+    "at": "2026-12-30T22:35:32+00:00",
+    "command": [
+      "docker",
+      "rm",
+      "-f",
+      "-v",
+      "agw-test-3da3ccaf"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "agw-test-3da3ccaf\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T22:35:32+00:00",
+    "command": [
+      "docker",
+      "compose",
+      "-f",
+      "compose.yaml",
+      "-f",
+      "tests/control-off/c02.yaml",
+      "run",
+      "-d",
+      "--no-deps",
+      "--name",
+      "agw-test-e209ec5d",
+      "gateway",
+      "timeout",
+      "8",
+      "uvicorn",
+      "app:app"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "1a01048a43ebb425b0a94439f51328a3f4034ab1489a779e218b7ba2297a917b\n",
+    "stderr": " Container agw-test-e209ec5d Creating \n Container agw-test-e209ec5d Created \n"
+  },
+  {
+    "at": "2026-12-30T22:35:34+00:00",
+    "command": [
+      "docker",
+      "wait",
+      "agw-test-e209ec5d"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "1\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T22:35:35+00:00",
+    "command": [
+      "docker",
+      "logs",
+      "agw-test-e209ec5d"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": "Traceback (most recent call last):\n  File \"/usr/local/bin/uvicorn\", line 6, in <module>\n    sys.exit(main())\n             ~~~~^^\n  File \"/usr/local/lib/python3.13/site-packages/click/core.py\", line 1653, in __call__\n    return self.main(*args, **kwargs)\n           ~~~~~~~~~^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.13/site-packages/click/core.py\", line 1560, in main\n    rv = self.invoke(ctx)\n  File \"/usr/local/lib/python3.13/site-packages/click/core.py\", line 1414, in invoke\n    return ctx.invoke(self.callback, **ctx.params)\n           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.13/site-packages/click/core.py\", line 911, in invoke\n    return callback(*args, **kwargs)\n  File \"/usr/local/lib/python3.13/site-packages/uvicorn/main.py\", line 476, in main\n    run(\n    ~~~^\n        app,\n        ^^^^\n    ...<51 lines>...\n        reset_contextvars=reset_contextvars,\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/usr/local/lib/python3.13/site-packages/uvicorn/main.py\", line 654, in run\n    config.load_app()\n    ~~~~~~~~~~~~~~~^^\n  File \"/usr/local/lib/python3.13/site-packages/uvicorn/config.py\", line 437, in load_app\n    return import_from_string(self.app)\n  File \"/usr/local/lib/python3.13/site-packages/uvicorn/importer.py\", line 19, in import_from_string\n    module = importlib.import_module(module_str)\n  File \"/usr/local/lib/python3.13/importlib/__init__.py\", line 88, in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen importlib._bootstrap>\", line 1404, in _gcd_import\n  File \"<frozen importlib._bootstrap>\", line 1369, in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 1340, in _find_and_load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 935, in _load_unlocked\n  File \"<frozen importlib._bootstrap_external>\", line 1027, in exec_module\n  File \"<frozen importlib._bootstrap>\", line 488, in _call_with_frames_removed\n  File \"/app/app.py\", line 49, in <module>\n    raise ValueError(\"every person in the policy needs a token. Run: python manage.py init\")\nValueError: every person in the policy needs a token. Run: python manage.py init\n"
+  },
+  {
+    "at": "2026-12-30T22:35:35+00:00",
+    "command": [
+      "docker",
+      "cp",
+      "agw-test-e209ec5d:/data/log.db",
+      "[temp]\\tmpfjsela07\\log.db"
+    ],
+    "input": null,
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "Error response from daemon: Could not find the file /data/log.db in container agw-test-e209ec5d\n"
+  },
+  {
+    "at": "2026-12-30T22:35:35+00:00",
+    "command": [
+      "docker",
+      "rm",
+      "-f",
+      "-v",
+      "agw-test-e209ec5d"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "agw-test-e209ec5d\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T22:35:36+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agent-payment-gateway-gateway-1",
+      "python",
+      "-"
+    ],
+    "input": "import json, os; print(json.dumps(dict(os.environ)))",
+    "exit_code": 0,
+    "stdout": "{\"PATH\": \"/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin\", \"HOSTNAME\": \"d18c622385d2\", \"AGENT_TOKEN\": \"[AGENT_TOKEN]\", \"ALICE_TOKEN_SHA256\": \"[ALICE_TOKEN_SHA256]\", \"ANCHOR_TOKEN\": \"[ANCHOR_TOKEN]\", \"BASELINE_FILE\": \"/baseline/suppliers.json\", \"BOB_TOKEN_SHA256\": \"[BOB_TOKEN_SHA256]\", \"CAROL_TOKEN_SHA256\": \"[CAROL_TOKEN_SHA256]\", \"DANA_TOKEN_SHA256\": \"[DANA_TOKEN_SHA256]\", \"ERP_API_KEY\": \"[ERP_API_KEY]\", \"ERP_API_SECRET\": \"[ERP_API_SECRET]\", \"ERP_URL\": \"http://frontend:8080\", \"LIMITS_FILE\": \"/policy/limits.yaml\", \"LOG_DB\": \"/data/log.db\", \"LOG_HMAC_KEY\": \"[LOG_HMAC_KEY]\", \"MODEL_API_KEY\": \"[MODEL_API_KEY]\", \"MODEL_BASE_URL\": \"\", \"MODEL_NAME\": \"claude-opus-5-6\", \"MODEL_PROVIDER\": \"anthropic\", \"POLICY_FILE\": \"/policy/policy.yaml\", \"READONLY_AGENT_TOKEN\": \"[READONLY_AGENT_TOKEN]\", \"LANG\": \"C.UTF-8\", \"GPG_KEY\": \"7169605F62C751356D054A26A821E680E5FA6305\", \"PYTHON_VERSION\": \"3.13.18\", \"PYTHON_SHA256\": \"abb0102e6d4ae027509bcb82327d9dd85515b44a3ba8ad538cfc5e9847029f68\", \"HOME\": \"/home/gateway\"}\n",
+    "stderr": ""
+  }
+]

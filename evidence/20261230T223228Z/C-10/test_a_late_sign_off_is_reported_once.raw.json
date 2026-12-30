@@ -1,0 +1,316 @@
+[
+  {
+    "at": "2026-12-30T22:46:16+00:00",
+    "command": [
+      "docker",
+      "compose",
+      "-f",
+      "compose.yaml",
+      "-f",
+      "tests/control-off/c02.yaml",
+      "run",
+      "-d",
+      "--no-deps",
+      "--name",
+      "agw-test-ccd319d4",
+      "gateway"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "a12a876f1db03679eb899bced874029a6d20f45e11af449062bb0722f6121147\n",
+    "stderr": " Container agw-test-ccd319d4 Creating \n Container agw-test-ccd319d4 Created \n"
+  },
+  {
+    "at": "2026-12-30T22:46:18+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agw-test-ccd319d4",
+      "python",
+      "-"
+    ],
+    "input": "\nimport time, urllib.request\nfor _ in range(100):\n    try: urllib.request.urlopen(\"http://127.0.0.1:8000/healthz\", timeout=1); break\n    except OSError: time.sleep(0.1)\nelse: raise SystemExit(\"gateway did not start\")\nprint(\"null\")\n",
+    "exit_code": 0,
+    "stdout": "null\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T22:46:19+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agent-payment-gateway-gateway-1",
+      "python",
+      "-"
+    ],
+    "input": "import json; from datetime import datetime, timezone\nprint(json.dumps(datetime.now(timezone.utc).isoformat()))",
+    "exit_code": 0,
+    "stdout": "\"2026-12-30T22:46:19.379253+00:00\"\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T22:46:19+00:00",
+    "command": [
+      "docker",
+      "cp",
+      "agw-test-ccd319d4:/data/log.db",
+      "[temp]\\pytest\\pytest-228\\test_a_late_sign_off_is_report0\\0\\log\\log.db"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T22:46:19+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agent-payment-gateway-gateway-1",
+      "python",
+      "-"
+    ],
+    "input": "import json; from datetime import datetime, timezone\nprint(json.dumps(datetime.now(timezone.utc).isoformat()))",
+    "exit_code": 0,
+    "stdout": "\"2026-12-30T22:46:19.753749+00:00\"\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T22:46:19+00:00",
+    "command": [
+      "docker",
+      "compose",
+      "-f",
+      "compose.yaml",
+      "-f",
+      "tests/reconciler.yaml",
+      "--profile",
+      "tools",
+      "run",
+      "--rm",
+      "-T",
+      "--no-deps",
+      "reconciler",
+      "--from",
+      "2026-12-30T22:46:18.379253+00:00",
+      "--to",
+      "2026-12-30T22:46:19.379253+00:00"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "{\n \"control\": \"C-10\",\n \"account\": \"Operating Account - NDL\",\n \"made_at\": \"2026-12-30T22:46:21+00:00\",\n \"period\": {\n  \"from\": \"2026-12-30T22:46:18.379253+00:00\",\n  \"to\": \"2026-12-30T22:46:19.379253+00:00\"\n },\n \"previous\": null,\n \"sign_off_due\": \"2027-01-01T00:00:00+00:00\",\n \"log\": {\n  \"entries\": 1,\n  \"final_hash\": \"15327680c59b48498a76bab8ebe4c32e0f15e0090ae8611ec1fb36425df0ad79\",\n  \"entries_not_anchored\": 0,\n  \"archived_logs\": 0\n },\n \"balances\": {\n  \"opening\": \"-275.00\",\n  \"money_in\": \"0.00\",\n  \"money_out\": \"0.00\",\n  \"closing\": \"-275.00\",\n  \"entries_in_period\": 0,\n  \"entries_read\": 2666,\n  \"entries_counted_by_erpnext\": 2666\n },\n \"counts\": {\n  \"Matched\": 0,\n  \"Known exception\": 0,\n  \"Not in the log\": 0,\n  \"Not in ERPNext\": 0,\n  \"Different\": 0,\n  \"Used twice\": 0,\n  \"Cancelled\": 0,\n  \"Unknown outcome\": 0,\n  \"Ledger changed\": 0,\n  \"Missed day\": 0,\n  \"Not signed off\": 0,\n  \"Signed late\": 0,\n  \"Report changed\": 0\n },\n \"items\": [],\n \"entries\": [],\n \"entries_gone\": []\n}\n",
+    "stderr": " Container agent-payment-gateway-reconciler-run-0f8e19078839 Creating \n Container agent-payment-gateway-reconciler-run-0f8e19078839 Created \nChecking the log first.\nEntries: 1. Anchors: 1, the latest at entry 1.\nHash chain: ok\nAnchors: ok\nSaved request keys: ok, 0\nRESULT: INTACT. Entries not anchored yet: 0\n\nReconciliation of Operating Account - NDL\nEntries created from 2026-12-30T22:46:18.379253+00:00 up to 2026-12-30T22:46:19.379253+00:00 (UTC)\nThis is the first report, so nothing has checked the entries before it\n\nOpening balance        -275.00\nMoney in                  0.00\nMoney out                 0.00\nClosing balance        -275.00\nLedger entries: 2666 read, 2666 by ERPNext's count, 0 in this period\nLog: intact, 1 entries, 0 not anchored yet\nReport before this one: none\n\nMatched              0\nKnown exception      0\nNot in the log       0\nNot in ERPNext       0\nDifferent            0\nUsed twice           0\nCancelled            0\nUnknown outcome      0\nLedger changed       0\nMissed day           0\nNot signed off       0\nSigned late          0\nReport changed       0\n"
+  },
+  {
+    "at": "2026-12-30T22:46:22+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agent-payment-gateway-gateway-1",
+      "python",
+      "-"
+    ],
+    "input": "import json; from datetime import datetime, timezone\nprint(json.dumps(datetime.now(timezone.utc).isoformat()))",
+    "exit_code": 0,
+    "stdout": "\"2026-12-30T22:46:22.605846+00:00\"\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T22:46:22+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agw-test-ccd319d4",
+      "python",
+      "-"
+    ],
+    "input": "URL = 'http://127.0.0.1:8000'\nREQUESTS = [{'path': '/v1/review', 'body': '{\"action\": \"sign\", \"report\": \"{\\\\n \\\\\"control\\\\\": \\\\\"C-10\\\\\",\\\\n \\\\\"account\\\\\": \\\\\"Operating Account - NDL\\\\\",\\\\n \\\\\"made_at\\\\\": \\\\\"2026-12-28T22:46:22+00:00\\\\\",\\\\n \\\\\"period\\\\\": {\\\\n  \\\\\"from\\\\\": \\\\\"2026-12-30T22:46:18.379253+00:00\\\\\",\\\\n  \\\\\"to\\\\\": \\\\\"2026-12-30T22:46:19.379253+00:00\\\\\"\\\\n },\\\\n \\\\\"previous\\\\\": null,\\\\n \\\\\"sign_off_due\\\\\": \\\\\"2027-01-01T00:00:00+00:00\\\\\",\\\\n \\\\\"log\\\\\": {\\\\n  \\\\\"entries\\\\\": 1,\\\\n  \\\\\"final_hash\\\\\": \\\\\"15327680c59b48498a76bab8ebe4c32e0f15e0090ae8611ec1fb36425df0ad79\\\\\",\\\\n  \\\\\"entries_not_anchored\\\\\": 0,\\\\n  \\\\\"archived_logs\\\\\": 0\\\\n },\\\\n \\\\\"balances\\\\\": {\\\\n  \\\\\"opening\\\\\": \\\\\"-275.00\\\\\",\\\\n  \\\\\"money_in\\\\\": \\\\\"0.00\\\\\",\\\\n  \\\\\"money_out\\\\\": \\\\\"0.00\\\\\",\\\\n  \\\\\"closing\\\\\": \\\\\"-275.00\\\\\",\\\\n  \\\\\"entries_in_period\\\\\": 0,\\\\n  \\\\\"entries_read\\\\\": 2666,\\\\n  \\\\\"entries_counted_by_erpnext\\\\\": 2666\\\\n },\\\\n \\\\\"counts\\\\\": {\\\\n  \\\\\"Matched\\\\\": 0,\\\\n  \\\\\"Known exception\\\\\": 0,\\\\n  \\\\\"Not in the log\\\\\": 0,\\\\n  \\\\\"Not in ERPNext\\\\\": 0,\\\\n  \\\\\"Different\\\\\": 0,\\\\n  \\\\\"Used twice\\\\\": 0,\\\\n  \\\\\"Cancelled\\\\\": 0,\\\\n  \\\\\"Unknown outcome\\\\\": 0,\\\\n  \\\\\"Ledger changed\\\\\": 0,\\\\n  \\\\\"Missed day\\\\\": 0,\\\\n  \\\\\"Not signed off\\\\\": 0,\\\\n  \\\\\"Signed late\\\\\": 0,\\\\n  \\\\\"Report changed\\\\\": 0\\\\n },\\\\n \\\\\"items\\\\\": [],\\\\n \\\\\"entries\\\\\": [],\\\\n \\\\\"entries_gone\\\\\": []\\\\n}\\\\n\"}', 'headers': {'Authorization': 'Bearer [DANA_TOKEN]', 'Content-Type': 'application/json'}}]\n\nimport json, urllib.request, urllib.error\nfrom concurrent.futures import ThreadPoolExecutor\ndef send(r):\n    q = urllib.request.Request(URL + r[\"path\"], data=r[\"body\"].encode(), headers=r[\"headers\"])\n    try:\n        with urllib.request.urlopen(q, timeout=60) as a: return [a.status, json.load(a)]\n    except urllib.error.HTTPError as e: return [e.code, json.load(e)]\nwith ThreadPoolExecutor(20) as pool: print(json.dumps(list(pool.map(send, REQUESTS))))\n",
+    "exit_code": 0,
+    "stdout": "[[200, {\"request_id\": \"9def7f3f-5361-46d0-bf65-cb3230adb23a\", \"decision\": \"signed\", \"reason\": \"saved in the log\", \"report_sha256\": \"b4ae86e04e28bf0f24681ac9af1cd0643ce1790c518f7ca1d64f533193edc86a\"}]]\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T22:46:22+00:00",
+    "command": [
+      "docker",
+      "cp",
+      "agw-test-ccd319d4:/data/log.db",
+      "[temp]\\pytest\\pytest-228\\test_a_late_sign_off_is_report0\\1\\log\\log.db"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T22:46:23+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agent-payment-gateway-gateway-1",
+      "python",
+      "-"
+    ],
+    "input": "import json; from datetime import datetime, timezone\nprint(json.dumps(datetime.now(timezone.utc).isoformat()))",
+    "exit_code": 0,
+    "stdout": "\"2026-12-30T22:46:23.227459+00:00\"\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T22:46:23+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agent-payment-gateway-gateway-1",
+      "python",
+      "-"
+    ],
+    "input": "import json; from datetime import datetime, timezone\nprint(json.dumps(datetime.now(timezone.utc).isoformat()))",
+    "exit_code": 0,
+    "stdout": "\"2026-12-30T22:46:23.386199+00:00\"\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T22:46:23+00:00",
+    "command": [
+      "docker",
+      "compose",
+      "-f",
+      "compose.yaml",
+      "-f",
+      "tests/reconciler.yaml",
+      "--profile",
+      "tools",
+      "run",
+      "--rm",
+      "-T",
+      "--no-deps",
+      "reconciler",
+      "--to",
+      "2026-12-30T22:46:23.386199+00:00"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "{\n \"control\": \"C-10\",\n \"account\": \"Operating Account - NDL\",\n \"made_at\": \"2026-12-30T22:46:25+00:00\",\n \"period\": {\n  \"from\": \"2026-12-30T22:46:19.379253+00:00\",\n  \"to\": \"2026-12-30T22:46:23.386199+00:00\"\n },\n \"previous\": {\n  \"report\": \"20261230T224619Z.json\",\n  \"sha256\": \"b4ae86e04e28bf0f24681ac9af1cd0643ce1790c518f7ca1d64f533193edc86a\"\n },\n \"sign_off_due\": \"2027-01-01T00:00:00+00:00\",\n \"log\": {\n  \"entries\": 3,\n  \"final_hash\": \"85c13e8742a67bad98b2fe077da5b9be42fad2aee236cc17b95c7dbb2e24f411\",\n  \"entries_not_anchored\": 0,\n  \"archived_logs\": 0\n },\n \"balances\": {\n  \"opening\": \"-275.00\",\n  \"money_in\": \"0.00\",\n  \"money_out\": \"0.00\",\n  \"closing\": \"-275.00\",\n  \"entries_in_period\": 0,\n  \"entries_read\": 2666,\n  \"entries_counted_by_erpnext\": 2666,\n  \"unexplained\": \"0.00\",\n  \"entries_saved_late\": 0\n },\n \"counts\": {\n  \"Matched\": 0,\n  \"Known exception\": 0,\n  \"Not in the log\": 0,\n  \"Not in ERPNext\": 0,\n  \"Different\": 0,\n  \"Used twice\": 0,\n  \"Cancelled\": 0,\n  \"Unknown outcome\": 0,\n  \"Ledger changed\": 0,\n  \"Missed day\": 1,\n  \"Not signed off\": 0,\n  \"Signed late\": 1,\n  \"Report changed\": 0\n },\n \"items\": [\n  {\n   \"exception\": 1,\n   \"result\": \"Missed day\",\n   \"document\": \"2026-12-29\",\n   \"approval_id\": null,\n   \"amount\": null,\n   \"supplier\": null,\n   \"invoice\": null,\n   \"approved_by\": null,\n   \"time\": \"2026-12-30T22:46:25+00:00\",\n   \"details\": [\n    \"no reconciliation was made on this day. This report covers it\"\n   ]\n  },\n  {\n   \"exception\": 2,\n   \"result\": \"Signed late\",\n   \"document\": \"20261230T224619Z.json\",\n   \"approval_id\": null,\n   \"amount\": null,\n   \"supplier\": null,\n   \"invoice\": null,\n   \"approved_by\": null,\n   \"time\": \"2026-12-30T22:46:25+00:00\",\n   \"details\": [\n    \"due before 2026-12-30 00:00:00+00:00, signed at 2026-12-30 22:46:22.921024+00:00 by Dana\"\n   ]\n  }\n ],\n \"entries\": [],\n \"entries_gone\": []\n}\n",
+    "stderr": " Container agent-payment-gateway-reconciler-run-46b5ca2ddec9 Creating \n Container agent-payment-gateway-reconciler-run-46b5ca2ddec9 Created \nChecking the log first.\nEntries: 3. Anchors: 1, the latest at entry 3.\nHash chain: ok\nAnchors: ok\nSaved request keys: ok, 0\nRESULT: INTACT. Entries not anchored yet: 0\n\nReconciliation of Operating Account - NDL\nEntries created from 2026-12-30T22:46:19.379253+00:00 up to 2026-12-30T22:46:23.386199+00:00 (UTC)\n\nOpening balance        -275.00\nMoney in                  0.00\nMoney out                 0.00\nClosing balance        -275.00\nLedger entries: 2666 read, 2666 by ERPNext's count, 0 in this period\nLog: intact, 3 entries, 0 not anchored yet\nReport before this one: 20261230T224619Z.json\n\nMatched              0\nKnown exception      0\nNot in the log       0\nNot in ERPNext       0\nDifferent            0\nUsed twice           0\nCancelled            0\nUnknown outcome      0\nLedger changed       0\nMissed day           1\nNot signed off       0\nSigned late          1\nReport changed       0\n\n1. MISSED DAY: 2026-12-29, 2026-12-30T22:46:25+00:00\n  no reconciliation was made on this day. This report covers it\n\n2. SIGNED LATE: 20261230T224619Z.json, 2026-12-30T22:46:25+00:00\n  due before 2026-12-30 00:00:00+00:00, signed at 2026-12-30 22:46:22.921024+00:00 by Dana\n"
+  },
+  {
+    "at": "2026-12-30T22:46:26+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agw-test-ccd319d4",
+      "python",
+      "-"
+    ],
+    "input": "URL = 'http://127.0.0.1:8000'\nREQUESTS = [{'path': '/v1/review', 'body': '{\"action\": \"explain\", \"report_sha256\": \"44d3f58e29b54b22e1ee23977d44ccc1b81658f50f3bf6090cf23466b0fc3538\", \"exception\": 1, \"note\": \"Made up by the test\"}', 'headers': {'Authorization': 'Bearer [DANA_TOKEN]', 'Content-Type': 'application/json'}}]\n\nimport json, urllib.request, urllib.error\nfrom concurrent.futures import ThreadPoolExecutor\ndef send(r):\n    q = urllib.request.Request(URL + r[\"path\"], data=r[\"body\"].encode(), headers=r[\"headers\"])\n    try:\n        with urllib.request.urlopen(q, timeout=60) as a: return [a.status, json.load(a)]\n    except urllib.error.HTTPError as e: return [e.code, json.load(e)]\nwith ThreadPoolExecutor(20) as pool: print(json.dumps(list(pool.map(send, REQUESTS))))\n",
+    "exit_code": 0,
+    "stdout": "[[200, {\"request_id\": \"6d111936-5e99-4554-9a39-a90edde7fd41\", \"decision\": \"explained\", \"reason\": \"saved in the log\"}]]\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T22:46:26+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agw-test-ccd319d4",
+      "python",
+      "-"
+    ],
+    "input": "URL = 'http://127.0.0.1:8000'\nREQUESTS = [{'path': '/v1/review', 'body': '{\"action\": \"explain\", \"report_sha256\": \"44d3f58e29b54b22e1ee23977d44ccc1b81658f50f3bf6090cf23466b0fc3538\", \"exception\": 2, \"note\": \"Made up by the test\"}', 'headers': {'Authorization': 'Bearer [DANA_TOKEN]', 'Content-Type': 'application/json'}}]\n\nimport json, urllib.request, urllib.error\nfrom concurrent.futures import ThreadPoolExecutor\ndef send(r):\n    q = urllib.request.Request(URL + r[\"path\"], data=r[\"body\"].encode(), headers=r[\"headers\"])\n    try:\n        with urllib.request.urlopen(q, timeout=60) as a: return [a.status, json.load(a)]\n    except urllib.error.HTTPError as e: return [e.code, json.load(e)]\nwith ThreadPoolExecutor(20) as pool: print(json.dumps(list(pool.map(send, REQUESTS))))\n",
+    "exit_code": 0,
+    "stdout": "[[200, {\"request_id\": \"1fe4b086-b1b8-4e90-ada3-cb87cb79987d\", \"decision\": \"explained\", \"reason\": \"saved in the log\"}]]\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T22:46:27+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agw-test-ccd319d4",
+      "python",
+      "-"
+    ],
+    "input": "URL = 'http://127.0.0.1:8000'\nREQUESTS = [{'path': '/v1/review', 'body': '{\"action\": \"sign\", \"report\": \"{\\\\n \\\\\"control\\\\\": \\\\\"C-10\\\\\",\\\\n \\\\\"account\\\\\": \\\\\"Operating Account - NDL\\\\\",\\\\n \\\\\"made_at\\\\\": \\\\\"2026-12-30T22:46:25+00:00\\\\\",\\\\n \\\\\"period\\\\\": {\\\\n  \\\\\"from\\\\\": \\\\\"2026-12-30T22:46:19.379253+00:00\\\\\",\\\\n  \\\\\"to\\\\\": \\\\\"2026-12-30T22:46:23.386199+00:00\\\\\"\\\\n },\\\\n \\\\\"previous\\\\\": {\\\\n  \\\\\"report\\\\\": \\\\\"20261230T224619Z.json\\\\\",\\\\n  \\\\\"sha256\\\\\": \\\\\"b4ae86e04e28bf0f24681ac9af1cd0643ce1790c518f7ca1d64f533193edc86a\\\\\"\\\\n },\\\\n \\\\\"sign_off_due\\\\\": \\\\\"2027-01-01T00:00:00+00:00\\\\\",\\\\n \\\\\"log\\\\\": {\\\\n  \\\\\"entries\\\\\": 3,\\\\n  \\\\\"final_hash\\\\\": \\\\\"85c13e8742a67bad98b2fe077da5b9be42fad2aee236cc17b95c7dbb2e24f411\\\\\",\\\\n  \\\\\"entries_not_anchored\\\\\": 0,\\\\n  \\\\\"archived_logs\\\\\": 0\\\\n },\\\\n \\\\\"balances\\\\\": {\\\\n  \\\\\"opening\\\\\": \\\\\"-275.00\\\\\",\\\\n  \\\\\"money_in\\\\\": \\\\\"0.00\\\\\",\\\\n  \\\\\"money_out\\\\\": \\\\\"0.00\\\\\",\\\\n  \\\\\"closing\\\\\": \\\\\"-275.00\\\\\",\\\\n  \\\\\"entries_in_period\\\\\": 0,\\\\n  \\\\\"entries_read\\\\\": 2666,\\\\n  \\\\\"entries_counted_by_erpnext\\\\\": 2666,\\\\n  \\\\\"unexplained\\\\\": \\\\\"0.00\\\\\",\\\\n  \\\\\"entries_saved_late\\\\\": 0\\\\n },\\\\n \\\\\"counts\\\\\": {\\\\n  \\\\\"Matched\\\\\": 0,\\\\n  \\\\\"Known exception\\\\\": 0,\\\\n  \\\\\"Not in the log\\\\\": 0,\\\\n  \\\\\"Not in ERPNext\\\\\": 0,\\\\n  \\\\\"Different\\\\\": 0,\\\\n  \\\\\"Used twice\\\\\": 0,\\\\n  \\\\\"Cancelled\\\\\": 0,\\\\n  \\\\\"Unknown outcome\\\\\": 0,\\\\n  \\\\\"Ledger changed\\\\\": 0,\\\\n  \\\\\"Missed day\\\\\": 1,\\\\n  \\\\\"Not signed off\\\\\": 0,\\\\n  \\\\\"Signed late\\\\\": 1,\\\\n  \\\\\"Report changed\\\\\": 0\\\\n },\\\\n \\\\\"items\\\\\": [\\\\n  {\\\\n   \\\\\"exception\\\\\": 1,\\\\n   \\\\\"result\\\\\": \\\\\"Missed day\\\\\",\\\\n   \\\\\"document\\\\\": \\\\\"2026-12-29\\\\\",\\\\n   \\\\\"approval_id\\\\\": null,\\\\n   \\\\\"amount\\\\\": null,\\\\n   \\\\\"supplier\\\\\": null,\\\\n   \\\\\"invoice\\\\\": null,\\\\n   \\\\\"approved_by\\\\\": null,\\\\n   \\\\\"time\\\\\": \\\\\"2026-12-30T22:46:25+00:00\\\\\",\\\\n   \\\\\"details\\\\\": [\\\\n    \\\\\"no reconciliation was made on this day. This report covers it\\\\\"\\\\n   ]\\\\n  },\\\\n  {\\\\n   \\\\\"exception\\\\\": 2,\\\\n   \\\\\"result\\\\\": \\\\\"Signed late\\\\\",\\\\n   \\\\\"document\\\\\": \\\\\"20261230T224619Z.json\\\\\",\\\\n   \\\\\"approval_id\\\\\": null,\\\\n   \\\\\"amount\\\\\": null,\\\\n   \\\\\"supplier\\\\\": null,\\\\n   \\\\\"invoice\\\\\": null,\\\\n   \\\\\"approved_by\\\\\": null,\\\\n   \\\\\"time\\\\\": \\\\\"2026-12-30T22:46:25+00:00\\\\\",\\\\n   \\\\\"details\\\\\": [\\\\n    \\\\\"due before 2026-12-30 00:00:00+00:00, signed at 2026-12-30 22:46:22.921024+00:00 by Dana\\\\\"\\\\n   ]\\\\n  }\\\\n ],\\\\n \\\\\"entries\\\\\": [],\\\\n \\\\\"entries_gone\\\\\": []\\\\n}\\\\n\"}', 'headers': {'Authorization': 'Bearer [DANA_TOKEN]', 'Content-Type': 'application/json'}}]\n\nimport json, urllib.request, urllib.error\nfrom concurrent.futures import ThreadPoolExecutor\ndef send(r):\n    q = urllib.request.Request(URL + r[\"path\"], data=r[\"body\"].encode(), headers=r[\"headers\"])\n    try:\n        with urllib.request.urlopen(q, timeout=60) as a: return [a.status, json.load(a)]\n    except urllib.error.HTTPError as e: return [e.code, json.load(e)]\nwith ThreadPoolExecutor(20) as pool: print(json.dumps(list(pool.map(send, REQUESTS))))\n",
+    "exit_code": 0,
+    "stdout": "[[200, {\"request_id\": \"54818144-6e0c-4d3c-9c64-bdae36829b68\", \"decision\": \"signed\", \"reason\": \"saved in the log\", \"report_sha256\": \"44d3f58e29b54b22e1ee23977d44ccc1b81658f50f3bf6090cf23466b0fc3538\"}]]\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T22:46:27+00:00",
+    "command": [
+      "docker",
+      "cp",
+      "agw-test-ccd319d4:/data/log.db",
+      "[temp]\\pytest\\pytest-228\\test_a_late_sign_off_is_report0\\2\\log\\log.db"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T22:46:27+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agent-payment-gateway-gateway-1",
+      "python",
+      "-"
+    ],
+    "input": "import json; from datetime import datetime, timezone\nprint(json.dumps(datetime.now(timezone.utc).isoformat()))",
+    "exit_code": 0,
+    "stdout": "\"2026-12-30T22:46:27.577051+00:00\"\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T22:46:27+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agent-payment-gateway-gateway-1",
+      "python",
+      "-"
+    ],
+    "input": "import json; from datetime import datetime, timezone\nprint(json.dumps(datetime.now(timezone.utc).isoformat()))",
+    "exit_code": 0,
+    "stdout": "\"2026-12-30T22:46:27.740641+00:00\"\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T22:46:27+00:00",
+    "command": [
+      "docker",
+      "compose",
+      "-f",
+      "compose.yaml",
+      "-f",
+      "tests/reconciler.yaml",
+      "--profile",
+      "tools",
+      "run",
+      "--rm",
+      "-T",
+      "--no-deps",
+      "reconciler",
+      "--to",
+      "2026-12-30T22:46:27.740641+00:00"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "{\n \"control\": \"C-10\",\n \"account\": \"Operating Account - NDL\",\n \"made_at\": \"2026-12-30T22:46:29+00:00\",\n \"period\": {\n  \"from\": \"2026-12-30T22:46:23.386199+00:00\",\n  \"to\": \"2026-12-30T22:46:27.740641+00:00\"\n },\n \"previous\": {\n  \"report\": \"20261230T224623Z.json\",\n  \"sha256\": \"44d3f58e29b54b22e1ee23977d44ccc1b81658f50f3bf6090cf23466b0fc3538\"\n },\n \"sign_off_due\": \"2027-01-01T00:00:00+00:00\",\n \"log\": {\n  \"entries\": 9,\n  \"final_hash\": \"2f010cc084a17a8ebc67933ce8ca0d7e754c15338c477f984259a797fe71e840\",\n  \"entries_not_anchored\": 0,\n  \"archived_logs\": 0\n },\n \"balances\": {\n  \"opening\": \"-275.00\",\n  \"money_in\": \"0.00\",\n  \"money_out\": \"0.00\",\n  \"closing\": \"-275.00\",\n  \"entries_in_period\": 0,\n  \"entries_read\": 2666,\n  \"entries_counted_by_erpnext\": 2666,\n  \"unexplained\": \"0.00\",\n  \"entries_saved_late\": 0\n },\n \"counts\": {\n  \"Matched\": 0,\n  \"Known exception\": 0,\n  \"Not in the log\": 0,\n  \"Not in ERPNext\": 0,\n  \"Different\": 0,\n  \"Used twice\": 0,\n  \"Cancelled\": 0,\n  \"Unknown outcome\": 0,\n  \"Ledger changed\": 0,\n  \"Missed day\": 0,\n  \"Not signed off\": 0,\n  \"Signed late\": 0,\n  \"Report changed\": 0\n },\n \"items\": [],\n \"entries\": [],\n \"entries_gone\": []\n}\n",
+    "stderr": " Container agent-payment-gateway-reconciler-run-962591023dd3 Creating \n Container agent-payment-gateway-reconciler-run-962591023dd3 Created \nChecking the log first.\nEntries: 9. Anchors: 1, the latest at entry 9.\nHash chain: ok\nAnchors: ok\nSaved request keys: ok, 0\nRESULT: INTACT. Entries not anchored yet: 0\n\nReconciliation of Operating Account - NDL\nEntries created from 2026-12-30T22:46:23.386199+00:00 up to 2026-12-30T22:46:27.740641+00:00 (UTC)\n\nOpening balance        -275.00\nMoney in                  0.00\nMoney out                 0.00\nClosing balance        -275.00\nLedger entries: 2666 read, 2666 by ERPNext's count, 0 in this period\nLog: intact, 9 entries, 0 not anchored yet\nReport before this one: 20261230T224623Z.json\n\nMatched              0\nKnown exception      0\nNot in the log       0\nNot in ERPNext       0\nDifferent            0\nUsed twice           0\nCancelled            0\nUnknown outcome      0\nLedger changed       0\nMissed day           0\nNot signed off       0\nSigned late          0\nReport changed       0\n"
+  }
+]

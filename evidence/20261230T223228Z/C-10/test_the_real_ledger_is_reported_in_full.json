@@ -1,0 +1,44 @@
+{
+  "control": "C-10",
+  "brief_test": "completeness",
+  "test": "tests/test_c10_reconciliation.py::test_the_real_ledger_is_reported_in_full",
+  "started_utc": "2026-12-30T22:48:10+00:00",
+  "finished_utc": "2026-12-30T22:48:14+00:00",
+  "run_by": "WilliamAsare",
+  "git_commit": "033b847221686bd5d8b7728e65f4b890c043074c",
+  "git_clean": true,
+  "expected": "Every document that moved money on the real account is in the report, with nothing filtered out.",
+  "actual": [
+    "All 1336 documents are in the report: 2 known exception, 1267 not in the log, 66 different, 1 cancelled. Nearly all are test payments by throwaway gateways, whose logs aren't the real one."
+  ],
+  "result": "PASS",
+  "lists": [
+    {
+      "list": "GL Entry",
+      "query": {
+        "fields": [
+          "name",
+          "creation",
+          "voucher_no"
+        ],
+        "filters": [
+          [
+            "account",
+            "=",
+            "Operating Account - NDL"
+          ]
+        ]
+      },
+      "record_count": 2688,
+      "completeness": "paged to the end; ERPNext's own count is 2688"
+    },
+    {
+      "list": "Documents that moved money on the operating account",
+      "query": "GL Entry, any status",
+      "record_count": 1336,
+      "completeness": "a separate list has the same documents"
+    }
+  ],
+  "output": "All 1336 documents are in the report: 2 known exception, 1267 not in the log, 66 different, 1 cancelled. Nearly all are test payments by throwaway gateways, whose logs aren't the real one.\n",
+  "raw": "test_the_real_ledger_is_reported_in_full.raw.json"
+}

@@ -1,0 +1,18 @@
+{
+  "control": "C-10",
+  "brief_test": "9",
+  "test": "tests/test_c10_reconciliation.py::test_9_no_partial_report",
+  "started_utc": "2026-12-30T22:45:16+00:00",
+  "finished_utc": "2026-12-30T22:45:30+00:00",
+  "run_by": "WilliamAsare",
+  "git_commit": "033b847221686bd5d8b7728e65f4b890c043074c",
+  "git_clean": true,
+  "expected": "If ERPNext stops partway, or leaves a record out, there is no report.",
+  "actual": [
+    "Cut off after 0, 1, 24, 47 of 48 answers: no report each time. With one ledger entry left out of each page: no report."
+  ],
+  "result": "PASS",
+  "lists": [],
+  "output": "Cut off after 0, 1, 24, 47 of 48 answers: no report each time. With one ledger entry left out of each page: no report.\n",
+  "raw": "test_9_no_partial_report.raw.json"
+}

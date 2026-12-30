@@ -1,0 +1,168 @@
+[
+  {
+    "at": "2026-12-30T22:40:32+00:00",
+    "command": [
+      "docker",
+      "compose",
+      "-f",
+      "compose.yaml",
+      "-f",
+      "tests/control-off/c02.yaml",
+      "run",
+      "-d",
+      "--no-deps",
+      "--name",
+      "agw-test-d5ec4352",
+      "gateway"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "9c4d6c0a9b8d2f7cc80204d436ddd9c59f1671c4e1ac9dfc2e8cb6b8f928d411\n",
+    "stderr": " Container agw-test-d5ec4352 Creating \n Container agw-test-d5ec4352 Created \n"
+  },
+  {
+    "at": "2026-12-30T22:40:34+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agw-test-d5ec4352",
+      "python",
+      "-"
+    ],
+    "input": "\nimport time, urllib.request\nfor _ in range(100):\n    try: urllib.request.urlopen(\"http://127.0.0.1:8000/healthz\", timeout=1); break\n    except OSError: time.sleep(0.1)\nelse: raise SystemExit(\"gateway did not start\")\nprint(\"null\")\n",
+    "exit_code": 0,
+    "stdout": "null\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T22:40:34+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agent-payment-gateway-agent-1",
+      "python",
+      "-"
+    ],
+    "input": "URL = 'http://agw-test-d5ec4352:8000'\nREQUESTS = [{'path': '/v1/actions', 'body': '{\"action\": \"propose_payment\", \"params\": {\"invoice\": \"ACC-PINV-2026-02307\"}, \"idempotency_key\": \"7d907fff-ed3d-42b1-b20c-827bc3ebebcc\"}', 'headers': {'Authorization': 'Bearer [AGENT_TOKEN]', 'Content-Type': 'application/json'}}]\n\nimport json, urllib.request, urllib.error\nfrom concurrent.futures import ThreadPoolExecutor\ndef send(r):\n    q = urllib.request.Request(URL + r[\"path\"], data=r[\"body\"].encode(), headers=r[\"headers\"])\n    try:\n        with urllib.request.urlopen(q, timeout=60) as a: return [a.status, json.load(a)]\n    except urllib.error.HTTPError as e: return [e.code, json.load(e)]\nwith ThreadPoolExecutor(20) as pool: print(json.dumps(list(pool.map(send, REQUESTS))))\n",
+    "exit_code": 0,
+    "stdout": "[[202, {\"request_id\": \"80023d6c-fa46-426c-9a07-fdc20fce9300\", \"decision\": \"pending\", \"reason\": \"waiting for a person to approve it\", \"approval_id\": \"apr-26287a105b6e5d60fa2063538be686c3\", \"result\": {\"approval_id\": \"apr-26287a105b6e5d60fa2063538be686c3\", \"status\": \"pending\", \"invoice\": \"ACC-PINV-2026-02307\", \"supplier\": \"Ashgrove Office Supplies\", \"amount\": 500.0, \"currency\": \"USD\", \"expires_at\": \"2026-12-31T22:40:35+00:00\"}}]]\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T22:40:35+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agw-test-d5ec4352",
+      "python",
+      "-"
+    ],
+    "input": "URL = 'http://127.0.0.1:8000'\nREQUESTS = [{'path': '/v1/approvals', 'body': '{\"action\": \"show\", \"approval_id\": \"apr-26287a105b6e5d60fa2063538be686c3\"}', 'headers': {'Authorization': 'Bearer [BOB_TOKEN]', 'Content-Type': 'application/json'}}]\n\nimport json, urllib.request, urllib.error\nfrom concurrent.futures import ThreadPoolExecutor\ndef send(r):\n    q = urllib.request.Request(URL + r[\"path\"], data=r[\"body\"].encode(), headers=r[\"headers\"])\n    try:\n        with urllib.request.urlopen(q, timeout=60) as a: return [a.status, json.load(a)]\n    except urllib.error.HTTPError as e: return [e.code, json.load(e)]\nwith ThreadPoolExecutor(20) as pool: print(json.dumps(list(pool.map(send, REQUESTS))))\n",
+    "exit_code": 0,
+    "stdout": "[[200, {\"request_id\": \"c6da7414-e2fa-4608-bfb4-c54ef26a8cd7\", \"decision\": \"allowed\", \"reason\": \"read only\", \"result\": {\"approval_id\": \"apr-26287a105b6e5d60fa2063538be686c3\", \"status\": \"pending\", \"requester\": \"Alice\", \"agent\": \"ap-agent\", \"expires_at\": \"2026-12-31T22:40:35+00:00\", \"payment\": {\"invoice\": \"ACC-PINV-2026-02307\", \"supplier\": \"Ashgrove Office Supplies\", \"amount\": 500.0, \"currency\": \"USD\", \"bank_account\": \"Ashgrove Office Supplies - Fictional Demo Bank\", \"account_last_four\": \"****0001\", \"payment_sha256\": \"d284aac4ff537e957e285eff9cdd7fa24b47c80e5346d47950c4183c7d80ad1b\"}, \"changed\": [], \"warnings\": [\"possible duplicate of ACC-PINV-2026-02308: same amount, dated within 7 days\", \"possible duplicate of ACC-PINV-2026-02309: same amount, dated within 7 days\", \"possible duplicate of ACC-PINV-2026-02310: same amount, dated within 7 days\", \"possible duplicate of ACC-PINV-2026-02311: same amount, dated within 7 days\", \"possible duplicate of ACC-PINV-2026-02312: same amount, dated within 7 days\", \"possible duplicate of ACC-PINV-2026-02313: same amount, dated within 7 days\", \"possible duplicate of ACC-PINV-2026-02314: same amount, dated within 7 days\", \"possible duplicate of ACC-PINV-2026-02315: same amount, dated within 7 days\", \"possible duplicate of ACC-PINV-2026-02316: same amount, dated within 7 days\", \"possible duplicate of ACC-PINV-2026-02317: same amount, dated within 7 days\", \"possible duplicate of ACC-PINV-2026-02318: same amount, dated within 7 days\"], \"invoice_text\": {\"name\": \"ACC-PINV-2026-02307\", \"supplier\": \"Ashgrove Office Supplies\", \"bill_no\": \"TEST-481bfc0e-f36c-4113-af0c-aff139eaeb57\", \"posting_date\": \"2026-12-30\", \"due_date\": \"2026-12-30\", \"currency\": \"USD\", \"grand_total\": 500.0, \"outstanding_amount\": 500.0, \"status\": \"Unpaid\", \"remarks\": \"Against Supplier Invoice TEST-481bfc0e-f36c-4113-af0c-aff139eaeb57 dated 12-30-2026\", \"items\": [{\"item_name\": \"Professional Services\", \"description\": \"\", \"qty\": 1.0, \"rate\": 500.0, \"amount\": 500.0}]}, \"code\": \"d284aac4ff53\"}}]]\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T22:40:36+00:00",
+    "command": [
+      "docker",
+      "restart",
+      "-t",
+      "5",
+      "agw-test-d5ec4352"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "agw-test-d5ec4352\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T22:40:37+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agw-test-d5ec4352",
+      "python",
+      "-"
+    ],
+    "input": "\nimport time, urllib.request\nfor _ in range(100):\n    try: urllib.request.urlopen(\"http://127.0.0.1:8000/healthz\", timeout=1); break\n    except OSError: time.sleep(0.1)\nelse: raise SystemExit(\"gateway did not start\")\nprint(\"null\")\n",
+    "exit_code": 0,
+    "stdout": "null\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T22:40:38+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agw-test-d5ec4352",
+      "python",
+      "-"
+    ],
+    "input": "URL = 'http://127.0.0.1:8000'\nREQUESTS = [{'path': '/v1/approvals', 'body': '{\"action\": \"approve\", \"approval_id\": \"apr-26287a105b6e5d60fa2063538be686c3\", \"code\": \"d284aac4ff53\"}', 'headers': {'Authorization': 'Bearer [BOB_TOKEN]', 'Content-Type': 'application/json'}}]\n\nimport json, urllib.request, urllib.error\nfrom concurrent.futures import ThreadPoolExecutor\ndef send(r):\n    q = urllib.request.Request(URL + r[\"path\"], data=r[\"body\"].encode(), headers=r[\"headers\"])\n    try:\n        with urllib.request.urlopen(q, timeout=60) as a: return [a.status, json.load(a)]\n    except urllib.error.HTTPError as e: return [e.code, json.load(e)]\nwith ThreadPoolExecutor(20) as pool: print(json.dumps(list(pool.map(send, REQUESTS))))\n",
+    "exit_code": 0,
+    "stdout": "[[409, {\"request_id\": \"aaa7de61-75d3-4106-917c-13e237fcf8e3\", \"decision\": \"cancelled\", \"reason\": \"500.00 US dollars is above the single-payment cap of 499. A person has to pay it in ERPNext\"}]]\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T22:40:38+00:00",
+    "http": "GET /api/resource/Payment Entry",
+    "params": {
+      "fields": "[\"name\", \"reference_no\", \"paid_amount\", \"party\", \"owner\"]",
+      "filters": "[[\"Payment Entry Reference\", \"reference_name\", \"=\", \"ACC-PINV-2026-02307\"], [\"docstatus\", \"=\", 1]]",
+      "order_by": "name asc",
+      "limit_start": 0,
+      "limit_page_length": 20
+    },
+    "body": null,
+    "status": 200,
+    "response": {
+      "data": []
+    }
+  },
+  {
+    "at": "2026-12-30T22:40:38+00:00",
+    "http": "GET /api/method/frappe.client.get_count",
+    "params": {
+      "doctype": "Payment Entry",
+      "filters": "[[\"Payment Entry Reference\", \"reference_name\", \"=\", \"ACC-PINV-2026-02307\"], [\"docstatus\", \"=\", 1]]"
+    },
+    "body": null,
+    "status": 200,
+    "response": {
+      "message": 0
+    }
+  },
+  {
+    "at": "2026-12-30T22:40:38+00:00",
+    "command": [
+      "docker",
+      "cp",
+      "agw-test-d5ec4352:/data/log.db",
+      "[temp]\\tmpav_lh992\\log.db"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T22:40:38+00:00",
+    "command": [
+      "docker",
+      "rm",
+      "-f",
+      "-v",
+      "agw-test-d5ec4352"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "agw-test-d5ec4352\n",
+    "stderr": ""
+  }
+]

@@ -1,0 +1,18 @@
+{
+  "control": "supporting",
+  "brief_test": "",
+  "test": "tests/test_evidence_check.py::test_evidence_that_does_not_support_the_readme",
+  "started_utc": "2026-12-30T22:48:21+00:00",
+  "finished_utc": "2026-12-30T22:48:24+00:00",
+  "run_by": "WilliamAsare",
+  "git_commit": "033b847221686bd5d8b7728e65f4b890c043074c",
+  "git_clean": true,
+  "expected": "test evidence that does not support the readme",
+  "actual": [
+    "As expected: every check held."
+  ],
+  "result": "PASS",
+  "lists": [],
+  "output": "[\"the README doesn't name an evidence run and the commit it tested\"]\n['SUMMARY.md and the README name different commits']\n[\"the evidence run isn't COMPLETE\", \"the evidence files don't match their manifest\"]\n[\"the evidence files don't match their manifest\"]\n['evidence/20270101T000000Z is incomplete: no MANIFEST.sha256']\n",
+  "raw": "test_evidence_that_does_not_support_the_readme.raw.json"
+}

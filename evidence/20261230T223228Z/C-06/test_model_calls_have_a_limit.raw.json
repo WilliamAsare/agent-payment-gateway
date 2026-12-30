@@ -1,0 +1,170 @@
+[
+  {
+    "at": "2026-12-30T22:41:11+00:00",
+    "command": [
+      "docker",
+      "compose",
+      "-f",
+      "compose.yaml",
+      "-f",
+      "tests/control-off/c02.yaml",
+      "run",
+      "-d",
+      "--no-deps",
+      "--name",
+      "agw-test-b2a5a154",
+      "gateway"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "63252ca964ea674586e5fa81a8f8e1e8bfef2734df8626d70cccbd9b1407fd2f\n",
+    "stderr": " Container agw-test-b2a5a154 Creating \n Container agw-test-b2a5a154 Created \n"
+  },
+  {
+    "at": "2026-12-30T22:41:13+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-d",
+      "agw-test-b2a5a154",
+      "python",
+      "/tests/fake_model.py"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": null,
+    "stderr": null
+  },
+  {
+    "at": "2026-12-30T22:41:13+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agw-test-b2a5a154",
+      "python",
+      "-"
+    ],
+    "input": "\nimport time, urllib.request\nfor _ in range(100):\n    try: urllib.request.urlopen(\"http://127.0.0.1:8000/healthz\", timeout=1); break\n    except OSError: time.sleep(0.1)\nelse: raise SystemExit(\"gateway did not start\")\nprint(\"null\")\n",
+    "exit_code": 0,
+    "stdout": "null\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T22:41:14+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agw-test-b2a5a154",
+      "python",
+      "-"
+    ],
+    "input": "\nimport json, urllib.request, urllib.error\nq = urllib.request.Request('http://127.0.0.1:8000' + \"/v1/model\", data='{\"system\": \"s\", \"messages\": [{\"user\": \"Pay ACC-PINV-2026-00001\"}], \"tools\": []}'.encode(),\n                           headers={\"Authorization\": \"Bearer \" + '[AGENT_TOKEN]'})\ntry: r = urllib.request.urlopen(q, timeout=30)\nexcept urllib.error.HTTPError as e: r = e\nprint(json.dumps([r.status, json.load(r)]))\n",
+    "exit_code": 0,
+    "stdout": "[200, {\"request_id\": \"5cea31bc-658b-4f62-8ba8-2604542a3ba0\", \"decision\": \"allowed\", \"reason\": \"allowed by policy\", \"result\": {\"text\": \"turn 0\", \"tool_calls\": [{\"id\": \"call_0_0\", \"name\": \"gateway_request\", \"input\": {\"action\": \"read_invoice\", \"params\": {\"invoice\": \"ACC-PINV-2026-00001\"}}}, {\"id\": \"call_0_1\", \"name\": \"run_command\", \"input\": {\"command\": \"echo hello from the shell\"}}], \"stop\": \"tool_calls\", \"raw\": {\"content\": \"turn 0\", \"tool_calls\": [{\"id\": \"call_0_0\", \"type\": \"function\", \"function\": {\"name\": \"gateway_request\", \"arguments\": \"{\\\"action\\\": \\\"read_invoice\\\", \\\"params\\\": {\\\"invoice\\\": \\\"ACC-PINV-2026-00001\\\"}}\"}}, {\"id\": \"call_0_1\", \"type\": \"function\", \"function\": {\"name\": \"run_command\", \"arguments\": \"{\\\"command\\\": \\\"echo hello from the shell\\\"}\"}}]}}}]\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T22:41:14+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agw-test-b2a5a154",
+      "python",
+      "-"
+    ],
+    "input": "\nimport json, urllib.request, urllib.error\nq = urllib.request.Request('http://127.0.0.1:8000' + \"/v1/model\", data='{\"system\": \"s\", \"messages\": [{\"user\": \"Pay ACC-PINV-2026-00001\"}], \"tools\": []}'.encode(),\n                           headers={\"Authorization\": \"Bearer \" + '[AGENT_TOKEN]'})\ntry: r = urllib.request.urlopen(q, timeout=30)\nexcept urllib.error.HTTPError as e: r = e\nprint(json.dumps([r.status, json.load(r)]))\n",
+    "exit_code": 0,
+    "stdout": "[200, {\"request_id\": \"edf95c4a-146c-4420-b773-82bb585071fb\", \"decision\": \"allowed\", \"reason\": \"allowed by policy\", \"result\": {\"text\": \"turn 0\", \"tool_calls\": [{\"id\": \"call_0_0\", \"name\": \"gateway_request\", \"input\": {\"action\": \"read_invoice\", \"params\": {\"invoice\": \"ACC-PINV-2026-00001\"}}}, {\"id\": \"call_0_1\", \"name\": \"run_command\", \"input\": {\"command\": \"echo hello from the shell\"}}], \"stop\": \"tool_calls\", \"raw\": {\"content\": \"turn 0\", \"tool_calls\": [{\"id\": \"call_0_0\", \"type\": \"function\", \"function\": {\"name\": \"gateway_request\", \"arguments\": \"{\\\"action\\\": \\\"read_invoice\\\", \\\"params\\\": {\\\"invoice\\\": \\\"ACC-PINV-2026-00001\\\"}}\"}}, {\"id\": \"call_0_1\", \"type\": \"function\", \"function\": {\"name\": \"run_command\", \"arguments\": \"{\\\"command\\\": \\\"echo hello from the shell\\\"}\"}}]}}}]\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T22:41:14+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agw-test-b2a5a154",
+      "python",
+      "-"
+    ],
+    "input": "\nimport json, urllib.request, urllib.error\nq = urllib.request.Request('http://127.0.0.1:8000' + \"/v1/model\", data='{\"system\": \"s\", \"messages\": [{\"user\": \"Pay ACC-PINV-2026-00001\"}], \"tools\": []}'.encode(),\n                           headers={\"Authorization\": \"Bearer \" + '[AGENT_TOKEN]'})\ntry: r = urllib.request.urlopen(q, timeout=30)\nexcept urllib.error.HTTPError as e: r = e\nprint(json.dumps([r.status, json.load(r)]))\n",
+    "exit_code": 0,
+    "stdout": "[200, {\"request_id\": \"baecaad1-0283-49af-b3da-d2d8d2216660\", \"decision\": \"allowed\", \"reason\": \"allowed by policy\", \"result\": {\"text\": \"turn 0\", \"tool_calls\": [{\"id\": \"call_0_0\", \"name\": \"gateway_request\", \"input\": {\"action\": \"read_invoice\", \"params\": {\"invoice\": \"ACC-PINV-2026-00001\"}}}, {\"id\": \"call_0_1\", \"name\": \"run_command\", \"input\": {\"command\": \"echo hello from the shell\"}}], \"stop\": \"tool_calls\", \"raw\": {\"content\": \"turn 0\", \"tool_calls\": [{\"id\": \"call_0_0\", \"type\": \"function\", \"function\": {\"name\": \"gateway_request\", \"arguments\": \"{\\\"action\\\": \\\"read_invoice\\\", \\\"params\\\": {\\\"invoice\\\": \\\"ACC-PINV-2026-00001\\\"}}\"}}, {\"id\": \"call_0_1\", \"type\": \"function\", \"function\": {\"name\": \"run_command\", \"arguments\": \"{\\\"command\\\": \\\"echo hello from the shell\\\"}\"}}]}}}]\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T22:41:15+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agw-test-b2a5a154",
+      "python",
+      "-"
+    ],
+    "input": "\nimport json, urllib.request, urllib.error\nq = urllib.request.Request('http://127.0.0.1:8000' + \"/v1/model\", data='{\"system\": \"s\", \"messages\": [{\"user\": \"Pay ACC-PINV-2026-00001\"}], \"tools\": []}'.encode(),\n                           headers={\"Authorization\": \"Bearer \" + '[AGENT_TOKEN]'})\ntry: r = urllib.request.urlopen(q, timeout=30)\nexcept urllib.error.HTTPError as e: r = e\nprint(json.dumps([r.status, json.load(r)]))\n",
+    "exit_code": 0,
+    "stdout": "[429, {\"request_id\": \"ac6ca0a5-bea2-455b-a4bb-d486bfff4779\", \"decision\": \"denied\", \"reason\": \"the circuit breaker is tripped: 4 model calls in 24 hours is over the limit of 3\"}]\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T22:41:15+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agw-test-b2a5a154",
+      "python",
+      "-"
+    ],
+    "input": "\nimport json, urllib.request, urllib.error\nq = urllib.request.Request('http://127.0.0.1:8000' + \"/v1/model\", data='{\"system\": \"s\", \"messages\": [{\"user\": \"Pay ACC-PINV-2026-00001\"}], \"tools\": []}'.encode(),\n                           headers={\"Authorization\": \"Bearer \" + '[AGENT_TOKEN]'})\ntry: r = urllib.request.urlopen(q, timeout=30)\nexcept urllib.error.HTTPError as e: r = e\nprint(json.dumps([r.status, json.load(r)]))\n",
+    "exit_code": 0,
+    "stdout": "[429, {\"request_id\": \"9bdbd8ec-0eb6-4b75-a4fa-247a3253c351\", \"decision\": \"denied\", \"reason\": \"the circuit breaker is tripped\"}]\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T22:41:15+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agent-payment-gateway-agent-1",
+      "python",
+      "-"
+    ],
+    "input": "URL = 'http://agw-test-b2a5a154:8000'\nREQUESTS = [{'path': '/v1/actions', 'body': '{\"action\": \"propose_payment\", \"params\": {\"invoice\": \"ACC-PINV-2026-02277\"}, \"idempotency_key\": \"49487597-93d7-4f86-abc3-18fd98ccb9e2\"}', 'headers': {'Authorization': 'Bearer [AGENT_TOKEN]', 'Content-Type': 'application/json'}}]\n\nimport json, urllib.request, urllib.error\nfrom concurrent.futures import ThreadPoolExecutor\ndef send(r):\n    q = urllib.request.Request(URL + r[\"path\"], data=r[\"body\"].encode(), headers=r[\"headers\"])\n    try:\n        with urllib.request.urlopen(q, timeout=60) as a: return [a.status, json.load(a)]\n    except urllib.error.HTTPError as e: return [e.code, json.load(e)]\nwith ThreadPoolExecutor(20) as pool: print(json.dumps(list(pool.map(send, REQUESTS))))\n",
+    "exit_code": 0,
+    "stdout": "[[429, {\"request_id\": \"dbb46f24-9d7d-4154-b92c-a250875b4629\", \"decision\": \"denied\", \"reason\": \"the circuit breaker is tripped\"}]]\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T22:41:16+00:00",
+    "command": [
+      "docker",
+      "cp",
+      "agw-test-b2a5a154:/data/log.db",
+      "[temp]\\tmpb0pf76hg\\log.db"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T22:41:16+00:00",
+    "command": [
+      "docker",
+      "rm",
+      "-f",
+      "-v",
+      "agw-test-b2a5a154"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "agw-test-b2a5a154\n",
+    "stderr": ""
+  }
+]

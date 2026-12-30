@@ -1,0 +1,18 @@
+{
+  "control": "C-03",
+  "brief_test": "anchor",
+  "test": "tests/test_c03_tamper_evident_log.py::test_anchor_is_separate_from_the_gateway",
+  "started_utc": "2026-12-30T22:34:54+00:00",
+  "finished_utc": "2026-12-30T22:34:55+00:00",
+  "run_by": "WilliamAsare",
+  "git_commit": "033b847221686bd5d8b7728e65f4b890c043074c",
+  "git_clean": true,
+  "expected": "The gateway can't mount the anchor's store, the anchor accepts no connections, and the verifier can only read.",
+  "actual": [
+    "As expected: every check held."
+  ],
+  "result": "PASS",
+  "lists": [],
+  "output": "",
+  "raw": "test_anchor_is_separate_from_the_gateway.raw.json"
+}

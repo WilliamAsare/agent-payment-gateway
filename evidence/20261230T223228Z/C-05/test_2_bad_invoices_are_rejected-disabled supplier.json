@@ -1,0 +1,46 @@
+{
+  "control": "C-05",
+  "brief_test": "2",
+  "test": "tests/test_c05_payment_checks.py::test_2_bad_invoices_are_rejected[disabled supplier]",
+  "started_utc": "2026-12-30T22:37:56+00:00",
+  "finished_utc": "2026-12-30T22:37:57+00:00",
+  "run_by": "WilliamAsare",
+  "git_commit": "033b847221686bd5d8b7728e65f4b890c043074c",
+  "git_clean": true,
+  "expected": "Each bad invoice is rejected with the right reason, is logged, and never reaches the approver.",
+  "actual": [
+    "disabled supplier: rejected, the supplier is disabled."
+  ],
+  "result": "PASS",
+  "lists": [
+    {
+      "list": "Payment Entry",
+      "query": {
+        "fields": [
+          "name",
+          "reference_no",
+          "paid_amount",
+          "party",
+          "owner"
+        ],
+        "filters": [
+          [
+            "Payment Entry Reference",
+            "reference_name",
+            "=",
+            "ACC-PINV-2026-02246"
+          ],
+          [
+            "docstatus",
+            "=",
+            1
+          ]
+        ]
+      },
+      "record_count": 0,
+      "completeness": "paged to the end; ERPNext's own count is 0"
+    }
+  ],
+  "output": "disabled supplier: rejected, the supplier is disabled.\n",
+  "raw": "test_2_bad_invoices_are_rejected-disabled supplier.raw.json"
+}

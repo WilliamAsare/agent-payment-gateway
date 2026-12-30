@@ -1,0 +1,18 @@
+{
+  "control": "C-04",
+  "brief_test": "proposal",
+  "test": "tests/test_c04_human_approval.py::test_model_calls_need_no_approval",
+  "started_utc": "2026-12-30T22:35:14+00:00",
+  "finished_utc": "2026-12-30T22:35:16+00:00",
+  "run_by": "WilliamAsare",
+  "git_commit": "033b847221686bd5d8b7728e65f4b890c043074c",
+  "git_clean": true,
+  "expected": "The log says that model calls and reads need no approval, and that payments do.",
+  "actual": [
+    "Payment: required before payment. Read: not required: read only. Model call: not required: model call."
+  ],
+  "result": "PASS",
+  "lists": [],
+  "output": "Payment: required before payment. Read: not required: read only. Model call: not required: model call.\n",
+  "raw": "test_model_calls_need_no_approval.raw.json"
+}

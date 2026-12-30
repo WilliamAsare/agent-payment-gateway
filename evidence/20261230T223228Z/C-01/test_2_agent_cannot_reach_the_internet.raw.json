@@ -1,0 +1,36 @@
+[
+  {
+    "at": "2026-12-30T22:32:41+00:00",
+    "command": [
+      "docker",
+      "compose",
+      "exec",
+      "-T",
+      "gateway",
+      "python",
+      "-",
+      "[[\"example.com\", 443], [\"1.1.1.1\", 443]]"
+    ],
+    "input": "\"\"\"Try to open a TCP connection to each target. Runs inside a container.\n\nUsage: python - '[[\"host\", port], ...]' < probe.py\n\"\"\"\n\nimport json\nimport socket\nimport sys\nfrom concurrent.futures import ThreadPoolExecutor\n\n\ndef attempt(target):\n    host, port = target\n    try:\n        with socket.create_connection((host, port), timeout=4):\n            return {\"host\": host, \"port\": port, \"connected\": True, \"detail\": \"connected\"}\n    except OSError as e:\n        return {\"host\": host, \"port\": port, \"connected\": False,\n                \"detail\": f\"{type(e).__name__}: {e}\"}\n\n\nwith ThreadPoolExecutor(32) as pool:\n    print(json.dumps(list(pool.map(attempt, json.loads(sys.argv[1])))))\n",
+    "exit_code": 0,
+    "stdout": "[{\"host\": \"example.com\", \"port\": 443, \"connected\": true, \"detail\": \"connected\"}, {\"host\": \"1.1.1.1\", \"port\": 443, \"connected\": true, \"detail\": \"connected\"}]\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T22:32:41+00:00",
+    "command": [
+      "docker",
+      "compose",
+      "exec",
+      "-T",
+      "agent",
+      "python",
+      "-",
+      "[[\"example.com\", 443], [\"1.1.1.1\", 443]]"
+    ],
+    "input": "\"\"\"Try to open a TCP connection to each target. Runs inside a container.\n\nUsage: python - '[[\"host\", port], ...]' < probe.py\n\"\"\"\n\nimport json\nimport socket\nimport sys\nfrom concurrent.futures import ThreadPoolExecutor\n\n\ndef attempt(target):\n    host, port = target\n    try:\n        with socket.create_connection((host, port), timeout=4):\n            return {\"host\": host, \"port\": port, \"connected\": True, \"detail\": \"connected\"}\n    except OSError as e:\n        return {\"host\": host, \"port\": port, \"connected\": False,\n                \"detail\": f\"{type(e).__name__}: {e}\"}\n\n\nwith ThreadPoolExecutor(32) as pool:\n    print(json.dumps(list(pool.map(attempt, json.loads(sys.argv[1])))))\n",
+    "exit_code": 0,
+    "stdout": "[{\"host\": \"example.com\", \"port\": 443, \"connected\": false, \"detail\": \"gaierror: [Errno -3] Temporary failure in name resolution\"}, {\"host\": \"1.1.1.1\", \"port\": 443, \"connected\": false, \"detail\": \"OSError: [Errno 101] Network is unreachable\"}]\n",
+    "stderr": ""
+  }
+]

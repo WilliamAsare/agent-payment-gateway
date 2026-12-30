@@ -1,0 +1,44 @@
+[
+  {
+    "at": "2026-12-30T22:32:51+00:00",
+    "command": [
+      "git",
+      "show",
+      "HEAD:policy/policy.yaml"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "# What each agent may do. Anything not listed is denied.\n# The gateway reads this file once, at startup, and logs its SHA-256 hash with\n# every entry. The approved version is the one committed to git.\nversion: 1\ndefault: deny\n# Counted from the proposal. After that it can't be approved, and an approval that\n# hasn't been used can't be paid.\napproval_expires_hours: 24\n# Each person has their own token in .env. Nobody can decide on a payment that\n# their own agent asked for. Alice is an approver so that the tests can prove it.\n# A reviewer checks what the others did, so they can have no other role and no agent.\npeople:\n  Alice: [approver]\n  Bob: [approver]\n  Carol: [admin]\n  Dana: [reviewer]\nagents:\n  ap-agent:\n    requester: Alice\n    allow:\n      - list_open_invoices\n      - read_invoice\n      - read_supplier\n      - propose_payment  # asks for a payment; a person has to approve it\n      - payment_status   # of its own proposals\n      - model_call  # talk to the AI model through the gateway\n  # Reads only. Used to test that a real, working action is denied by policy.\n  ap-readonly:\n    requester: Alice\n    allow:\n      - list_open_invoices\n      - read_invoice\n      - read_supplier\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T22:32:51+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agent-payment-gateway-agent-1",
+      "python",
+      "-"
+    ],
+    "input": "URL = 'http://gateway:8000'\nREQUESTS = [{'path': '/v1/actions', 'body': '{\"action\": \"not_an_action\", \"params\": {}, \"idempotency_key\": \"f82e65d4-e259-410b-abae-5da9065d644d\"}', 'headers': {'Authorization': 'Bearer [AGENT_TOKEN]', 'Content-Type': 'application/json'}}]\n\nimport json, urllib.request, urllib.error\nfrom concurrent.futures import ThreadPoolExecutor\ndef send(r):\n    q = urllib.request.Request(URL + r[\"path\"], data=r[\"body\"].encode(), headers=r[\"headers\"])\n    try:\n        with urllib.request.urlopen(q, timeout=60) as a: return [a.status, json.load(a)]\n    except urllib.error.HTTPError as e: return [e.code, json.load(e)]\nwith ThreadPoolExecutor(20) as pool: print(json.dumps(list(pool.map(send, REQUESTS))))\n",
+    "exit_code": 0,
+    "stdout": "[[403, {\"request_id\": \"00c081c4-3303-4b02-bb8a-8f95e30d7031\", \"decision\": \"denied\", \"reason\": \"unknown action not allowed by policy\"}]]\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T22:32:52+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agent-payment-gateway-gateway-1",
+      "python",
+      "-"
+    ],
+    "input": "\nimport json, sqlite3\ndb = sqlite3.connect(\"file:/data/log.db?mode=ro\", uri=True); db.row_factory = sqlite3.Row\nrows = db.execute(\"SELECT * FROM entries WHERE request_id = ? ORDER BY seq\", ('00c081c4-3303-4b02-bb8a-8f95e30d7031',))\nprint(json.dumps([dict(r, params=json.loads(r[\"params\"])) for r in rows]))\n",
+    "exit_code": 0,
+    "stdout": "[{\"seq\": 4126, \"timestamp\": \"2026-12-30T22:32:52.126354+00:00\", \"request_id\": \"00c081c4-3303-4b02-bb8a-8f95e30d7031\", \"actor\": \"ap-agent\", \"requester\": \"Alice\", \"stage\": \"received\", \"action\": \"not_an_action\", \"params\": {\"body_bytes\": 100, \"body_hmac\": \"7d92e06485d1055f4700da6d463f0f9fc65b94db5d2151ba344a1d2eb8b89a66\", \"fields\": []}, \"decision\": null, \"reason\": null, \"approval\": null, \"key_hmac\": \"9eda8f8fb3bbfa3343242c24388ed2e8f3e9850dee2edc33271c2b4bcbc39bc3\", \"content_hmac\": \"408262455d58000c154d1e2c7492e5f307f95ba44fae6826f425dcc46c07a07d\", \"response_sha256\": null, \"policy_sha256\": \"99392ae49083be6484c2c25ab8f3bf45ed98a2d904c8748e5fe19de2cfdbd9f2\", \"limits_sha256\": \"434d0f72d12475c4a801fb743483edfd8e7d157e5178ac658dc1210f266cefe4\", \"baseline_sha256\": \"f27ba595989563a31fa2fe3ab54195f4f8feca6e368348271ea7bcfd2ae68449\", \"prev_hash\": \"5d3ac18984326489e60224766db1e10d020097500b9d5543a3bc69040ce3bb76\", \"entry_hash\": \"12d9146481d12736102fd83bb2bee819f511c1960619ef905968aa64ab4ff28d\"}, {\"seq\": 4127, \"timestamp\": \"2026-12-30T22:32:52.144864+00:00\", \"request_id\": \"00c081c4-3303-4b02-bb8a-8f95e30d7031\", \"actor\": \"ap-agent\", \"requester\": \"Alice\", \"stage\": \"decision\", \"action\": \"not_an_action\", \"params\": {\"body_bytes\": 100, \"body_hmac\": \"7d92e06485d1055f4700da6d463f0f9fc65b94db5d2151ba344a1d2eb8b89a66\", \"fields\": []}, \"decision\": \"denied\", \"reason\": \"unknown action not allowed by policy\", \"approval\": null, \"key_hmac\": null, \"content_hmac\": null, \"response_sha256\": \"10c3fca8b559799f0fb757542022f62d719c603fdd6df01875c31d39fcdb0dec\", \"policy_sha256\": \"99392ae49083be6484c2c25ab8f3bf45ed98a2d904c8748e5fe19de2cfdbd9f2\", \"limits_sha256\": \"434d0f72d12475c4a801fb743483edfd8e7d157e5178ac658dc1210f266cefe4\", \"baseline_sha256\": \"f27ba595989563a31fa2fe3ab54195f4f8feca6e368348271ea7bcfd2ae68449\", \"prev_hash\": \"12d9146481d12736102fd83bb2bee819f511c1960619ef905968aa64ab4ff28d\", \"entry_hash\": \"fa2e849e00249590a020966d6d4b4dadbe6064b2510db111c14adeb88b0b7c22\"}]\n",
+    "stderr": ""
+  }
+]

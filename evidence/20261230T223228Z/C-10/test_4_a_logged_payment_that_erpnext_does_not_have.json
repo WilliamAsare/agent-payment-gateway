@@ -1,0 +1,18 @@
+{
+  "control": "C-10",
+  "brief_test": "4",
+  "test": "tests/test_c10_reconciliation.py::test_4_a_logged_payment_that_erpnext_does_not_have",
+  "started_utc": "2026-12-30T22:42:18+00:00",
+  "finished_utc": "2026-12-30T22:42:22+00:00",
+  "run_by": "WilliamAsare",
+  "git_commit": "033b847221686bd5d8b7728e65f4b890c043074c",
+  "git_clean": true,
+  "expected": "A payment that only the log has is reported as not in ERPNext.",
+  "actual": [
+    "A payment of 88 dollars that only the log has: reported as not in ERPNext."
+  ],
+  "result": "PASS",
+  "lists": [],
+  "output": "A payment of 88 dollars that only the log has: reported as not in ERPNext.\n",
+  "raw": "test_4_a_logged_payment_that_erpnext_does_not_have.raw.json"
+}

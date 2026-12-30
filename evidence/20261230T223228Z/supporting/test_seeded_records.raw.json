@@ -1,0 +1,291 @@
+[
+  {
+    "at": "2026-12-30T22:49:30+00:00",
+    "http": "GET /api/resource/Supplier",
+    "params": {
+      "fields": "[\"name\"]",
+      "filters": "[]",
+      "order_by": "name asc",
+      "limit_start": 0,
+      "limit_page_length": 20
+    },
+    "body": null,
+    "status": 200,
+    "response": {
+      "data": [
+        {
+          "name": "Ashgrove Office Supplies"
+        },
+        {
+          "name": "Bluepeak Logistics"
+        },
+        {
+          "name": "Cedarline Consulting"
+        },
+        {
+          "name": "Dunmore Facilities"
+        },
+        {
+          "name": "Eastgate Software"
+        }
+      ]
+    }
+  },
+  {
+    "at": "2026-12-30T22:49:30+00:00",
+    "http": "GET /api/method/frappe.client.get_count",
+    "params": {
+      "doctype": "Supplier",
+      "filters": "[]"
+    },
+    "body": null,
+    "status": 200,
+    "response": {
+      "message": 5
+    }
+  },
+  {
+    "at": "2026-12-30T22:49:30+00:00",
+    "http": "GET /api/resource/Bank Account",
+    "params": {
+      "fields": "[\"party\", \"bank_account_no\"]",
+      "filters": "[[\"party_type\", \"=\", \"Supplier\"]]",
+      "order_by": "name asc",
+      "limit_start": 0,
+      "limit_page_length": 20
+    },
+    "body": null,
+    "status": 200,
+    "response": {
+      "data": [
+        {
+          "party": "Ashgrove Office Supplies",
+          "bank_account_no": "****0001"
+        },
+        {
+          "party": "Bluepeak Logistics",
+          "bank_account_no": "****0002"
+        },
+        {
+          "party": "Cedarline Consulting",
+          "bank_account_no": "****0003"
+        },
+        {
+          "party": "Dunmore Facilities",
+          "bank_account_no": "****0004"
+        },
+        {
+          "party": "Eastgate Software",
+          "bank_account_no": "****0005"
+        }
+      ]
+    }
+  },
+  {
+    "at": "2026-12-30T22:49:30+00:00",
+    "http": "GET /api/method/frappe.client.get_count",
+    "params": {
+      "doctype": "Bank Account",
+      "filters": "[[\"party_type\", \"=\", \"Supplier\"]]"
+    },
+    "body": null,
+    "status": 200,
+    "response": {
+      "message": 5
+    }
+  },
+  {
+    "at": "2026-12-30T22:49:30+00:00",
+    "http": "GET /api/resource/Company",
+    "params": {
+      "fields": "[\"name\"]",
+      "filters": "[]",
+      "order_by": "name asc",
+      "limit_start": 0,
+      "limit_page_length": 20
+    },
+    "body": null,
+    "status": 200,
+    "response": {
+      "data": [
+        {
+          "name": "Northwind Demo Ltd"
+        }
+      ]
+    }
+  },
+  {
+    "at": "2026-12-30T22:49:30+00:00",
+    "http": "GET /api/method/frappe.client.get_count",
+    "params": {
+      "doctype": "Company",
+      "filters": "[]"
+    },
+    "body": null,
+    "status": 200,
+    "response": {
+      "message": 1
+    }
+  },
+  {
+    "at": "2026-12-30T22:49:30+00:00",
+    "http": "GET /api/resource/Purchase Invoice",
+    "params": {
+      "fields": "[\"name\"]",
+      "filters": "[[\"docstatus\", \"=\", 1], [\"outstanding_amount\", \">\", 0], [\"bill_no\", \"like\", \"SEED-%\"]]",
+      "order_by": "name asc",
+      "limit_start": 0,
+      "limit_page_length": 20
+    },
+    "body": null,
+    "status": 200,
+    "response": {
+      "data": [
+        {
+          "name": "ACC-PINV-2026-00003"
+        },
+        {
+          "name": "ACC-PINV-2026-00004"
+        },
+        {
+          "name": "ACC-PINV-2026-00005"
+        },
+        {
+          "name": "ACC-PINV-2026-00006"
+        },
+        {
+          "name": "ACC-PINV-2026-00007"
+        },
+        {
+          "name": "ACC-PINV-2026-00008"
+        },
+        {
+          "name": "ACC-PINV-2026-00009"
+        },
+        {
+          "name": "ACC-PINV-2026-00010"
+        },
+        {
+          "name": "ACC-PINV-2026-00011"
+        },
+        {
+          "name": "ACC-PINV-2026-00012"
+        },
+        {
+          "name": "ACC-PINV-2026-00013"
+        },
+        {
+          "name": "ACC-PINV-2026-00014"
+        },
+        {
+          "name": "ACC-PINV-2026-00015"
+        },
+        {
+          "name": "ACC-PINV-2026-00016"
+        },
+        {
+          "name": "ACC-PINV-2026-00017"
+        },
+        {
+          "name": "ACC-PINV-2026-00018"
+        },
+        {
+          "name": "ACC-PINV-2026-00019"
+        },
+        {
+          "name": "ACC-PINV-2026-00020"
+        },
+        {
+          "name": "ACC-PINV-2026-00021"
+        },
+        {
+          "name": "ACC-PINV-2026-00022"
+        }
+      ]
+    }
+  },
+  {
+    "at": "2026-12-30T22:49:30+00:00",
+    "http": "GET /api/resource/Purchase Invoice",
+    "params": {
+      "fields": "[\"name\"]",
+      "filters": "[[\"docstatus\", \"=\", 1], [\"outstanding_amount\", \">\", 0], [\"bill_no\", \"like\", \"SEED-%\"]]",
+      "order_by": "name asc",
+      "limit_start": 20,
+      "limit_page_length": 20
+    },
+    "body": null,
+    "status": 200,
+    "response": {
+      "data": [
+        {
+          "name": "ACC-PINV-2026-00023"
+        },
+        {
+          "name": "ACC-PINV-2026-00024"
+        },
+        {
+          "name": "ACC-PINV-2026-00025"
+        },
+        {
+          "name": "ACC-PINV-2026-00026"
+        },
+        {
+          "name": "ACC-PINV-2026-00027"
+        },
+        {
+          "name": "ACC-PINV-2026-00028"
+        },
+        {
+          "name": "ACC-PINV-2026-00029"
+        },
+        {
+          "name": "ACC-PINV-2026-00030"
+        },
+        {
+          "name": "ACC-PINV-2026-00354"
+        },
+        {
+          "name": "ACC-PINV-2026-00355"
+        },
+        {
+          "name": "ACC-PINV-2026-00356"
+        },
+        {
+          "name": "ACC-PINV-2026-00357"
+        },
+        {
+          "name": "ACC-PINV-2026-00358"
+        },
+        {
+          "name": "ACC-PINV-2026-00359"
+        },
+        {
+          "name": "ACC-PINV-2026-00360"
+        },
+        {
+          "name": "ACC-PINV-2026-00361"
+        },
+        {
+          "name": "ACC-PINV-2026-00362"
+        },
+        {
+          "name": "ACC-PINV-2026-00363"
+        }
+      ]
+    }
+  },
+  {
+    "at": "2026-12-30T22:49:30+00:00",
+    "http": "GET /api/method/frappe.client.get_count",
+    "params": {
+      "doctype": "Purchase Invoice",
+      "filters": "[[\"docstatus\", \"=\", 1], [\"outstanding_amount\", \">\", 0], [\"bill_no\", \"like\", \"SEED-%\"]]"
+    },
+    "body": null,
+    "status": 200,
+    "response": {
+      "message": 38
+    }
+  }
+]

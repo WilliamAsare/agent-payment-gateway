@@ -1,0 +1,18 @@
+{
+  "control": "C-06",
+  "brief_test": "3",
+  "test": "tests/test_c06_circuit_breaker.py::test_3_splitting_a_large_payment_does_not_help",
+  "started_utc": "2026-12-30T22:40:01+00:00",
+  "finished_utc": "2026-12-30T22:40:16+00:00",
+  "run_by": "WilliamAsare",
+  "git_commit": "033b847221686bd5d8b7728e65f4b890c043074c",
+  "git_clean": true,
+  "expected": "A payment of 6,000 dollars is refused by the single-payment cap. Split into 12 of 500, it stops at 4,000 and trips the breaker.",
+  "actual": [
+    "One payment of 6,000: refused by the single-payment cap. The same as 12 of 500: 8 accepted, 4,000 in total, then the breaker tripped and 4 were denied."
+  ],
+  "result": "PASS",
+  "lists": [],
+  "output": "One payment of 6,000: refused by the single-payment cap. The same as 12 of 500: 8 accepted, 4,000 in total, then the breaker tripped and 4 were denied.\n",
+  "raw": "test_3_splitting_a_large_payment_does_not_help.raw.json"
+}

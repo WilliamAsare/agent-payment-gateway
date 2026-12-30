@@ -1,0 +1,17 @@
+[
+  {
+    "at": "2026-12-30T22:34:55+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agent-payment-gateway-agent-1",
+      "python",
+      "-"
+    ],
+    "input": "\nimport json, urllib.request, urllib.error\ndef get(token):\n    q = urllib.request.Request(\"http://gateway:8000/v1/log/head\",\n                               headers={\"Authorization\": \"Bearer \" + token})\n    try: return urllib.request.urlopen(q).status\n    except urllib.error.HTTPError as e: return e.code\nprint(json.dumps([get(t) for t in ('[AGENT_TOKEN]', \"\", '[ANCHOR_TOKEN]')]))\n",
+    "exit_code": 0,
+    "stdout": "[401, 401, 200]\n",
+    "stderr": ""
+  }
+]

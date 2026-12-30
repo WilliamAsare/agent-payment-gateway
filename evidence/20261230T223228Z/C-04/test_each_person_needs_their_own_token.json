@@ -1,0 +1,18 @@
+{
+  "control": "C-04",
+  "brief_test": "credentials",
+  "test": "tests/test_c04_human_approval.py::test_each_person_needs_their_own_token",
+  "started_utc": "2026-12-30T22:35:26+00:00",
+  "finished_utc": "2026-12-30T22:35:36+00:00",
+  "run_by": "WilliamAsare",
+  "git_commit": "033b847221686bd5d8b7728e65f4b890c043074c",
+  "git_clean": true,
+  "expected": "The gateway doesn't start if two people share a token, a person shares an agent's, or a token is missing. It holds only hashes of people's tokens.",
+  "actual": [
+    "3 of 3 bad set-ups stop the gateway. The running gateway holds the hashes of 4 people's tokens and none of the tokens."
+  ],
+  "result": "PASS",
+  "lists": [],
+  "output": "3 of 3 bad set-ups stop the gateway. The running gateway holds the hashes of 4 people's tokens and none of the tokens.\n",
+  "raw": "test_each_person_needs_their_own_token.raw.json"
+}

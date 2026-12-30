@@ -1,0 +1,18 @@
+{
+  "control": "C-03",
+  "brief_test": "2 and 3",
+  "test": "tests/test_c03_tamper_evident_log.py::test_2_and_3_tampering_is_detected",
+  "started_utc": "2026-12-30T22:34:04+00:00",
+  "finished_utc": "2026-12-30T22:34:16+00:00",
+  "run_by": "WilliamAsare",
+  "git_commit": "033b847221686bd5d8b7728e65f4b890c043074c",
+  "git_clean": true,
+  "expected": "All six kinds of tampering are detected. Where every hash was rebuilt, the chain looks valid and the anchor catches it.",
+  "actual": [
+    "6 of 6 kinds of tampering detected: edit, delete from the middle, reorder two, delete the last, edit and rebuild hashes, delete, renumber and rebuild."
+  ],
+  "result": "PASS",
+  "lists": [],
+  "output": "\n[edit, entry 4304]\nEntries: 4311. Anchors: 486, the latest at entry 4311.\nHash chain: FAILED at entry 4304: its content doesn't match its hash\nAnchors: ok\nSaved request keys: ok, 1364\nRESULT: TAMPERED. First bad entry: 4304\nArchived logs: not checked\n\n[delete from the middle, entry 4304]\nEntries: 4310. Anchors: 486, the latest at entry 4311.\nHash chain: FAILED at entry 4304: missing: the next entry in the log is 4305\nAnchors: ok\nSaved request keys: ok, 1364\nRESULT: TAMPERED. First bad entry: 4304\nArchived logs: not checked\n\n[reorder two, entry 4304]\nEntries: 4311. Anchors: 486, the latest at entry 4311.\nHash chain: FAILED at entry 4304: its content doesn't match its hash\nAnchors: ok\nSaved request keys: ok, 1364\nRESULT: TAMPERED. First bad entry: 4304\nArchived logs: not checked\n\n[delete the last, entry 4311]\nEntries: 4310. Anchors: 486, the latest at entry 4311.\nHash chain: ok\nAnchors: FAILED: anchored entry 4311 is missing from the log\nSaved request keys: FAILED: 1 with a changed response\nRESULT: TAMPERED. First bad entry: between 4307 and 4311\nArchived logs: not checked\n\n[edit and rebuild hashes, entry 4304]\nEntries: 4311. Anchors: 486, the latest at entry 4311.\nHash chain: ok\nAnchors: FAILED: anchored entry 4306 has a different hash\nSaved request keys: ok, 1364\nRESULT: TAMPERED. First bad entry: between 4302 and 4306\nArchived logs: not checked\n\n[delete, renumber and rebuild, entry 4304]\nEntries: 4310. Anchors: 486, the latest at entry 4311.\nHash chain: ok\nAnchors: FAILED: anchored entry 4306 has a different hash\nSaved request keys: ok, 1364\nRESULT: TAMPERED. First bad entry: between 4302 and 4306\nArchived logs: not checked\n6 of 6 kinds of tampering detected: edit, delete from the middle, reorder two, delete the last, edit and rebuild hashes, delete, renumber and rebuild.\n",
+  "raw": "test_2_and_3_tampering_is_detected.raw.json"
+}

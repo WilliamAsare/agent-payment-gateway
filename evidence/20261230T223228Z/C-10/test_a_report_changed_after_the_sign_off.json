@@ -1,0 +1,18 @@
+{
+  "control": "C-10",
+  "brief_test": "sign-off",
+  "test": "tests/test_c10_reconciliation.py::test_a_report_changed_after_the_sign_off",
+  "started_utc": "2026-12-30T22:46:31+00:00",
+  "finished_utc": "2026-12-30T22:46:55+00:00",
+  "run_by": "WilliamAsare",
+  "git_commit": "033b847221686bd5d8b7728e65f4b890c043074c",
+  "git_clean": true,
+  "expected": "If a signed report is changed or deleted, the sign-off no longer matches and the next report says so.",
+  "actual": [
+    "Unchanged: the sign-off holds. With one amount changed, or the file deleted: the next report says the signed report is missing or changed."
+  ],
+  "result": "PASS",
+  "lists": [],
+  "output": "Unchanged: the sign-off holds. With one amount changed, or the file deleted: the next report says the signed report is missing or changed.\n",
+  "raw": "test_a_report_changed_after_the_sign_off.raw.json"
+}

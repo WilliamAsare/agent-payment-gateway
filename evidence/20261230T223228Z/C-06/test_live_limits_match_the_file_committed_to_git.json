@@ -1,0 +1,18 @@
+{
+  "control": "C-06",
+  "brief_test": "limits file",
+  "test": "tests/test_c06_circuit_breaker.py::test_live_limits_match_the_file_committed_to_git",
+  "started_utc": "2026-12-30T22:41:17+00:00",
+  "finished_utc": "2026-12-30T22:41:18+00:00",
+  "run_by": "WilliamAsare",
+  "git_commit": "033b847221686bd5d8b7728e65f4b890c043074c",
+  "git_clean": true,
+  "expected": "The hash of the limits in force, in every log entry, equals the hash of the file committed to git.",
+  "actual": [
+    "Limits in force: 434d0f72d12475c4a801fb743483edfd8e7d157e5178ac658dc1210f266cefe4. Committed to git: 434d0f72d12475c4a801fb743483edfd8e7d157e5178ac658dc1210f266cefe4."
+  ],
+  "result": "PASS",
+  "lists": [],
+  "output": "Limits in force: 434d0f72d12475c4a801fb743483edfd8e7d157e5178ac658dc1210f266cefe4. Committed to git: 434d0f72d12475c4a801fb743483edfd8e7d157e5178ac658dc1210f266cefe4.\n",
+  "raw": "test_live_limits_match_the_file_committed_to_git.raw.json"
+}

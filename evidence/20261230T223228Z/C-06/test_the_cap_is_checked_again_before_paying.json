@@ -1,0 +1,46 @@
+{
+  "control": "C-06",
+  "brief_test": "cap",
+  "test": "tests/test_c06_circuit_breaker.py::test_the_cap_is_checked_again_before_paying",
+  "started_utc": "2026-12-30T22:40:32+00:00",
+  "finished_utc": "2026-12-30T22:40:39+00:00",
+  "run_by": "WilliamAsare",
+  "git_commit": "033b847221686bd5d8b7728e65f4b890c043074c",
+  "git_clean": true,
+  "expected": "If the cap is lowered after a proposal, the payment is cancelled instead of made.",
+  "actual": [
+    "Proposed at 500, then the cap was lowered to 499: Bob's approval was cancelled and nothing was paid."
+  ],
+  "result": "PASS",
+  "lists": [
+    {
+      "list": "Payment Entry",
+      "query": {
+        "fields": [
+          "name",
+          "reference_no",
+          "paid_amount",
+          "party",
+          "owner"
+        ],
+        "filters": [
+          [
+            "Payment Entry Reference",
+            "reference_name",
+            "=",
+            "ACC-PINV-2026-02307"
+          ],
+          [
+            "docstatus",
+            "=",
+            1
+          ]
+        ]
+      },
+      "record_count": 0,
+      "completeness": "paged to the end; ERPNext's own count is 0"
+    }
+  ],
+  "output": "Proposed at 500, then the cap was lowered to 499: Bob's approval was cancelled and nothing was paid.\n",
+  "raw": "test_the_cap_is_checked_again_before_paying.raw.json"
+}

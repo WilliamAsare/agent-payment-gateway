@@ -1,0 +1,18 @@
+{
+  "control": "C-10",
+  "brief_test": "6",
+  "test": "tests/test_c10_reconciliation.py::test_6_a_payment_dated_last_week_is_in_todays_report",
+  "started_utc": "2026-12-30T22:42:32+00:00",
+  "finished_utc": "2026-12-30T22:42:36+00:00",
+  "run_by": "WilliamAsare",
+  "git_commit": "033b847221686bd5d8b7728e65f4b890c043074c",
+  "git_clean": true,
+  "expected": "A payment entered today with last week's posting date is in today's report, with both dates.",
+  "actual": [
+    "Entered today, dated 2026-12-23: in today's report, with both dates."
+  ],
+  "result": "PASS",
+  "lists": [],
+  "output": "Entered today, dated 2026-12-23: in today's report, with both dates.\n",
+  "raw": "test_6_a_payment_dated_last_week_is_in_todays_report.raw.json"
+}

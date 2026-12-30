@@ -1,0 +1,18 @@
+{
+  "control": "C-05",
+  "brief_test": "3",
+  "test": "tests/test_c05_payment_checks.py::test_3_near_duplicates_are_flagged_to_the_approver",
+  "started_utc": "2026-12-30T22:38:20+00:00",
+  "finished_utc": "2026-12-30T22:38:32+00:00",
+  "run_by": "WilliamAsare",
+  "git_commit": "033b847221686bd5d8b7728e65f4b890c043074c",
+  "git_clean": true,
+  "expected": "An invoice number changed by one character reaches the approver with a warning, if the amounts are within 5%. The same number written differently is rejected.",
+  "actual": [
+    "One character different: pending, with the warning 'possible duplicate of ACC-PINV-2026-02257: same amount, and the invoice number differs by one character'. Same amount 4 days apart: warned. One dollar more: warned. Amounts 5% apart: warned. Just over 5%: no warning, which is a known gap."
+  ],
+  "result": "PASS",
+  "lists": [],
+  "output": "One character different: pending, with the warning 'possible duplicate of ACC-PINV-2026-02257: same amount, and the invoice number differs by one character'. Same amount 4 days apart: warned. One dollar more: warned. Amounts 5% apart: warned. Just over 5%: no warning, which is a known gap.\n",
+  "raw": "test_3_near_duplicates_are_flagged_to_the_approver.raw.json"
+}
