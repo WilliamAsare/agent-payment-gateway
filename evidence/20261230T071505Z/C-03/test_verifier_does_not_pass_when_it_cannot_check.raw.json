@@ -1,0 +1,71 @@
+[
+  {
+    "at": "2026-12-30T07:16:21+00:00",
+    "command": [
+      "docker",
+      "compose",
+      "--profile",
+      "*",
+      "run",
+      "--rm",
+      "-T",
+      "--no-deps",
+      "-v",
+      "[temp]\\pytest\\pytest-191\\test_verifier_does_not_pass_wh0\\ef4f42b1cce04aaba3def5b78373769a:/copy:ro",
+      "verifier",
+      "verify_log.py",
+      "/copy/log.db",
+      "/copy/anchors.jsonl"
+    ],
+    "input": null,
+    "exit_code": 2,
+    "stdout": "RESULT: COULD NOT CHECK. ValueError: the anchor store is empty\n",
+    "stderr": " Container agent-payment-gateway-verifier-run-9939545b5db2 Creating \n Container agent-payment-gateway-verifier-run-9939545b5db2 Created \n"
+  },
+  {
+    "at": "2026-12-30T07:16:22+00:00",
+    "command": [
+      "docker",
+      "compose",
+      "--profile",
+      "*",
+      "run",
+      "--rm",
+      "-T",
+      "--no-deps",
+      "-v",
+      "[temp]\\pytest\\pytest-191\\test_verifier_does_not_pass_wh0\\f79ec81bd19341e7b9ba787706582a3b:/copy:ro",
+      "verifier",
+      "verify_log.py",
+      "/copy/log.db",
+      "/copy/anchors.jsonl"
+    ],
+    "input": null,
+    "exit_code": 2,
+    "stdout": "RESULT: COULD NOT CHECK. FileNotFoundError: [Errno 2] No such file or directory: '/copy/anchors.jsonl'\n",
+    "stderr": " Container agent-payment-gateway-verifier-run-40dceeac5c44 Creating \n Container agent-payment-gateway-verifier-run-40dceeac5c44 Created \n"
+  },
+  {
+    "at": "2026-12-30T07:16:23+00:00",
+    "command": [
+      "docker",
+      "compose",
+      "--profile",
+      "*",
+      "run",
+      "--rm",
+      "-T",
+      "--no-deps",
+      "-v",
+      "[temp]\\pytest\\pytest-191\\test_verifier_does_not_pass_wh0\\092cc51043894d07a48986be5804bc94:/copy:ro",
+      "verifier",
+      "verify_log.py",
+      "/copy/log.db",
+      "/copy/anchors.jsonl"
+    ],
+    "input": null,
+    "exit_code": 2,
+    "stdout": "RESULT: COULD NOT CHECK. DatabaseError: file is not a database\n",
+    "stderr": " Container agent-payment-gateway-verifier-run-5cfc987ff16d Creating \n Container agent-payment-gateway-verifier-run-5cfc987ff16d Created \n"
+  }
+]

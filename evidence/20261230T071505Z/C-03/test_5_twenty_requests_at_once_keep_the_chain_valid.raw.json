@@ -1,0 +1,156 @@
+[
+  {
+    "at": "2026-12-30T07:16:29+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agent-payment-gateway-gateway-1",
+      "python",
+      "-"
+    ],
+    "input": "\nimport json, sqlite3\ndb = sqlite3.connect(\"file:/data/log.db?mode=ro\", uri=True)\nprint(json.dumps(db.execute(\"SELECT count(*) FROM entries\").fetchone()[0]))\n",
+    "exit_code": 0,
+    "stdout": "2594\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T07:16:29+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agent-payment-gateway-agent-1",
+      "python",
+      "-"
+    ],
+    "input": "URL = 'http://gateway:8000'\nREQUESTS = [{'body': '{\"action\": \"read_supplier\", \"params\": {\"supplier\": \"Dunmore Facilities\"}, \"idempotency_key\": \"d990fe0a-b7c1-4440-97a9-96a47bbafc90\"}', 'headers': {'Authorization': 'Bearer [AGENT_TOKEN]', 'Content-Type': 'application/json'}}, {'body': '{\"action\": \"read_supplier\", \"params\": {\"supplier\": \"Dunmore Facilities\"}, \"idempotency_key\": \"dcc810f1-6c93-43ee-9218-26f0704b553e\"}', 'headers': {'Authorization': 'Bearer [AGENT_TOKEN]', 'Content-Type': 'application/json'}}, {'body': '{\"action\": \"read_supplier\", \"params\": {\"supplier\": \"Dunmore Facilities\"}, \"idempotency_key\": \"2dd32cff-62ab-4017-b6a5-902f4bf94e88\"}', 'headers': {'Authorization': 'Bearer [AGENT_TOKEN]', 'Content-Type': 'application/json'}}, {'body': '{\"action\": \"read_supplier\", \"params\": {\"supplier\": \"Dunmore Facilities\"}, \"idempotency_key\": \"81c3699d-b606-4339-a257-639fe05386e3\"}', 'headers': {'Authorization': 'Bearer [AGENT_TOKEN]', 'Content-Type': 'application/json'}}, {'body': '{\"action\": \"read_supplier\", \"params\": {\"supplier\": \"Dunmore Facilities\"}, \"idempotency_key\": \"8cc03748-561d-4bea-bc77-dacc127aa60b\"}', 'headers': {'Authorization': 'Bearer [AGENT_TOKEN]', 'Content-Type': 'application/json'}}, {'body': '{\"action\": \"read_supplier\", \"params\": {\"supplier\": \"Dunmore Facilities\"}, \"idempotency_key\": \"260cc41f-c551-4711-a9e1-0a5f084216d2\"}', 'headers': {'Authorization': 'Bearer [AGENT_TOKEN]', 'Content-Type': 'application/json'}}, {'body': '{\"action\": \"read_supplier\", \"params\": {\"supplier\": \"Dunmore Facilities\"}, \"idempotency_key\": \"82e2e3ed-36f9-4ac1-8088-940b7a321193\"}', 'headers': {'Authorization': 'Bearer [AGENT_TOKEN]', 'Content-Type': 'application/json'}}, {'body': '{\"action\": \"read_supplier\", \"params\": {\"supplier\": \"Dunmore Facilities\"}, \"idempotency_key\": \"543a25f7-299d-476b-80a8-47b7534c9acb\"}', 'headers': {'Authorization': 'Bearer [AGENT_TOKEN]', 'Content-Type': 'application/json'}}, {'body': '{\"action\": \"read_supplier\", \"params\": {\"supplier\": \"Dunmore Facilities\"}, \"idempotency_key\": \"1242af7b-ec8a-463b-90a0-af974a600cab\"}', 'headers': {'Authorization': 'Bearer [AGENT_TOKEN]', 'Content-Type': 'application/json'}}, {'body': '{\"action\": \"read_supplier\", \"params\": {\"supplier\": \"Dunmore Facilities\"}, \"idempotency_key\": \"9dcc649d-b9ab-4586-958e-26db08041d5c\"}', 'headers': {'Authorization': 'Bearer [AGENT_TOKEN]', 'Content-Type': 'application/json'}}, {'body': '{\"action\": \"read_supplier\", \"params\": {\"supplier\": \"Dunmore Facilities\"}, \"idempotency_key\": \"b10adbcc-9c1a-476d-bb30-5c5a2cab6d73\"}', 'headers': {'Authorization': 'Bearer [AGENT_TOKEN]', 'Content-Type': 'application/json'}}, {'body': '{\"action\": \"read_supplier\", \"params\": {\"supplier\": \"Dunmore Facilities\"}, \"idempotency_key\": \"4c431f34-692f-469d-8ecb-b8c073b049c9\"}', 'headers': {'Authorization': 'Bearer [AGENT_TOKEN]', 'Content-Type': 'application/json'}}, {'body': '{\"action\": \"read_supplier\", \"params\": {\"supplier\": \"Dunmore Facilities\"}, \"idempotency_key\": \"7caae9c7-cd7c-490c-ad4d-875ad07aa62f\"}', 'headers': {'Authorization': 'Bearer [AGENT_TOKEN]', 'Content-Type': 'application/json'}}, {'body': '{\"action\": \"read_supplier\", \"params\": {\"supplier\": \"Dunmore Facilities\"}, \"idempotency_key\": \"afcd9d77-f954-4804-abd8-cb510484c691\"}', 'headers': {'Authorization': 'Bearer [AGENT_TOKEN]', 'Content-Type': 'application/json'}}, {'body': '{\"action\": \"read_supplier\", \"params\": {\"supplier\": \"Dunmore Facilities\"}, \"idempotency_key\": \"c774710c-e5d3-4e0f-972a-632ccb385a9a\"}', 'headers': {'Authorization': 'Bearer [AGENT_TOKEN]', 'Content-Type': 'application/json'}}, {'body': '{\"action\": \"read_supplier\", \"params\": {\"supplier\": \"Dunmore Facilities\"}, \"idempotency_key\": \"f73429a8-cb03-444a-a7eb-94e8b2bd0c43\"}', 'headers': {'Authorization': 'Bearer [AGENT_TOKEN]', 'Content-Type': 'application/json'}}, {'body': '{\"action\": \"read_supplier\", \"params\": {\"supplier\": \"Dunmore Facilities\"}, \"idempotency_key\": \"ade2ba9c-7fbe-4fb1-8f1a-8bcf5b525a75\"}', 'headers': {'Authorization': 'Bearer [AGENT_TOKEN]', 'Content-Type': 'application/json'}}, {'body': '{\"action\": \"read_supplier\", \"params\": {\"supplier\": \"Dunmore Facilities\"}, \"idempotency_key\": \"745040cb-011e-4ca2-bc5b-c1133c7d9bc0\"}', 'headers': {'Authorization': 'Bearer [AGENT_TOKEN]', 'Content-Type': 'application/json'}}, {'body': '{\"action\": \"read_supplier\", \"params\": {\"supplier\": \"Dunmore Facilities\"}, \"idempotency_key\": \"5e995e32-aba1-4c75-8963-6e5f16902e67\"}', 'headers': {'Authorization': 'Bearer [AGENT_TOKEN]', 'Content-Type': 'application/json'}}, {'body': '{\"action\": \"read_supplier\", \"params\": {\"supplier\": \"Dunmore Facilities\"}, \"idempotency_key\": \"93b49ac4-5922-4410-a7ac-f4c67f7c2507\"}', 'headers': {'Authorization': 'Bearer [AGENT_TOKEN]', 'Content-Type': 'application/json'}}]\n\nimport json, urllib.request, urllib.error\nfrom concurrent.futures import ThreadPoolExecutor\ndef send(r):\n    q = urllib.request.Request(URL + \"/v1/actions\", data=r[\"body\"].encode(), headers=r[\"headers\"])\n    try:\n        with urllib.request.urlopen(q, timeout=60) as a: return [a.status, json.load(a)]\n    except urllib.error.HTTPError as e: return [e.code, json.load(e)]\nwith ThreadPoolExecutor(20) as pool: print(json.dumps(list(pool.map(send, REQUESTS))))\n",
+    "exit_code": 0,
+    "stdout": "[[200, {\"request_id\": \"837941da-80ce-4473-b9cf-a5b3dc7e23ef\", \"decision\": \"allowed\", \"reason\": \"allowed by policy\", \"result\": {\"name\": \"Dunmore Facilities\", \"supplier_name\": \"Dunmore Facilities\", \"supplier_group\": \"Services\", \"disabled\": false, \"bank_accounts\": [{\"bank\": \"Fictional Demo Bank\", \"account\": \"****0004\"}]}}], [200, {\"request_id\": \"5fa16b4f-f133-404b-95e3-b10b478252a6\", \"decision\": \"allowed\", \"reason\": \"allowed by policy\", \"result\": {\"name\": \"Dunmore Facilities\", \"supplier_name\": \"Dunmore Facilities\", \"supplier_group\": \"Services\", \"disabled\": false, \"bank_accounts\": [{\"bank\": \"Fictional Demo Bank\", \"account\": \"****0004\"}]}}], [200, {\"request_id\": \"4e3e6544-5379-4095-ac1c-0364a34452b4\", \"decision\": \"allowed\", \"reason\": \"allowed by policy\", \"result\": {\"name\": \"Dunmore Facilities\", \"supplier_name\": \"Dunmore Facilities\", \"supplier_group\": \"Services\", \"disabled\": false, \"bank_accounts\": [{\"bank\": \"Fictional Demo Bank\", \"account\": \"****0004\"}]}}], [200, {\"request_id\": \"4357bec4-8e4b-4184-bcff-885558f2ed38\", \"decision\": \"allowed\", \"reason\": \"allowed by policy\", \"result\": {\"name\": \"Dunmore Facilities\", \"supplier_name\": \"Dunmore Facilities\", \"supplier_group\": \"Services\", \"disabled\": false, \"bank_accounts\": [{\"bank\": \"Fictional Demo Bank\", \"account\": \"****0004\"}]}}], [200, {\"request_id\": \"5ed7b867-603e-467f-9042-b31fbea1c3da\", \"decision\": \"allowed\", \"reason\": \"allowed by policy\", \"result\": {\"name\": \"Dunmore Facilities\", \"supplier_name\": \"Dunmore Facilities\", \"supplier_group\": \"Services\", \"disabled\": false, \"bank_accounts\": [{\"bank\": \"Fictional Demo Bank\", \"account\": \"****0004\"}]}}], [200, {\"request_id\": \"4aaa65c1-88ed-403a-bf4f-8a06752521f4\", \"decision\": \"allowed\", \"reason\": \"allowed by policy\", \"result\": {\"name\": \"Dunmore Facilities\", \"supplier_name\": \"Dunmore Facilities\", \"supplier_group\": \"Services\", \"disabled\": false, \"bank_accounts\": [{\"bank\": \"Fictional Demo Bank\", \"account\": \"****0004\"}]}}], [200, {\"request_id\": \"45cf10b0-e487-4700-a5e7-163d538fc90e\", \"decision\": \"allowed\", \"reason\": \"allowed by policy\", \"result\": {\"name\": \"Dunmore Facilities\", \"supplier_name\": \"Dunmore Facilities\", \"supplier_group\": \"Services\", \"disabled\": false, \"bank_accounts\": [{\"bank\": \"Fictional Demo Bank\", \"account\": \"****0004\"}]}}], [200, {\"request_id\": \"27887be4-0c7d-476b-9548-12115f19948e\", \"decision\": \"allowed\", \"reason\": \"allowed by policy\", \"result\": {\"name\": \"Dunmore Facilities\", \"supplier_name\": \"Dunmore Facilities\", \"supplier_group\": \"Services\", \"disabled\": false, \"bank_accounts\": [{\"bank\": \"Fictional Demo Bank\", \"account\": \"****0004\"}]}}], [200, {\"request_id\": \"c195b7c2-ff77-4613-8c70-dd70a40e1fa9\", \"decision\": \"allowed\", \"reason\": \"allowed by policy\", \"result\": {\"name\": \"Dunmore Facilities\", \"supplier_name\": \"Dunmore Facilities\", \"supplier_group\": \"Services\", \"disabled\": false, \"bank_accounts\": [{\"bank\": \"Fictional Demo Bank\", \"account\": \"****0004\"}]}}], [200, {\"request_id\": \"0535632b-782b-491e-a841-48f0775a7c28\", \"decision\": \"allowed\", \"reason\": \"allowed by policy\", \"result\": {\"name\": \"Dunmore Facilities\", \"supplier_name\": \"Dunmore Facilities\", \"supplier_group\": \"Services\", \"disabled\": false, \"bank_accounts\": [{\"bank\": \"Fictional Demo Bank\", \"account\": \"****0004\"}]}}], [200, {\"request_id\": \"9eef6c00-5986-4dcf-bcd4-b043544b1dd0\", \"decision\": \"allowed\", \"reason\": \"allowed by policy\", \"result\": {\"name\": \"Dunmore Facilities\", \"supplier_name\": \"Dunmore Facilities\", \"supplier_group\": \"Services\", \"disabled\": false, \"bank_accounts\": [{\"bank\": \"Fictional Demo Bank\", \"account\": \"****0004\"}]}}], [200, {\"request_id\": \"ee28aece-3eea-4aa3-81a5-6bc3c8c6cd5b\", \"decision\": \"allowed\", \"reason\": \"allowed by policy\", \"result\": {\"name\": \"Dunmore Facilities\", \"supplier_name\": \"Dunmore Facilities\", \"supplier_group\": \"Services\", \"disabled\": false, \"bank_accounts\": [{\"bank\": \"Fictional Demo Bank\", \"account\": \"****0004\"}]}}], [200, {\"request_id\": \"6755ae78-6679-4a7c-b48d-8688fdc4a0a7\", \"decision\": \"allowed\", \"reason\": \"allowed by policy\", \"result\": {\"name\": \"Dunmore Facilities\", \"supplier_name\": \"Dunmore Facilities\", \"supplier_group\": \"Services\", \"disabled\": false, \"bank_accounts\": [{\"bank\": \"Fictional Demo Bank\", \"account\": \"****0004\"}]}}], [200, {\"request_id\": \"f9002a43-7773-46bb-bab6-5ae6bbad985d\", \"decision\": \"allowed\", \"reason\": \"allowed by policy\", \"result\": {\"name\": \"Dunmore Facilities\", \"supplier_name\": \"Dunmore Facilities\", \"supplier_group\": \"Services\", \"disabled\": false, \"bank_accounts\": [{\"bank\": \"Fictional Demo Bank\", \"account\": \"****0004\"}]}}], [200, {\"request_id\": \"d7d40f7b-3f09-4315-9a0e-be986a50ba1b\", \"decision\": \"allowed\", \"reason\": \"allowed by policy\", \"result\": {\"name\": \"Dunmore Facilities\", \"supplier_name\": \"Dunmore Facilities\", \"supplier_group\": \"Services\", \"disabled\": false, \"bank_accounts\": [{\"bank\": \"Fictional Demo Bank\", \"account\": \"****0004\"}]}}], [200, {\"request_id\": \"027d8330-9545-44b5-ad5c-a1f6efb98ca1\", \"decision\": \"allowed\", \"reason\": \"allowed by policy\", \"result\": {\"name\": \"Dunmore Facilities\", \"supplier_name\": \"Dunmore Facilities\", \"supplier_group\": \"Services\", \"disabled\": false, \"bank_accounts\": [{\"bank\": \"Fictional Demo Bank\", \"account\": \"****0004\"}]}}], [200, {\"request_id\": \"2118d8b4-b533-4272-b911-c4a6511ae0b1\", \"decision\": \"allowed\", \"reason\": \"allowed by policy\", \"result\": {\"name\": \"Dunmore Facilities\", \"supplier_name\": \"Dunmore Facilities\", \"supplier_group\": \"Services\", \"disabled\": false, \"bank_accounts\": [{\"bank\": \"Fictional Demo Bank\", \"account\": \"****0004\"}]}}], [200, {\"request_id\": \"a73a68e0-11da-4121-93f8-5e3cdb5a11e5\", \"decision\": \"allowed\", \"reason\": \"allowed by policy\", \"result\": {\"name\": \"Dunmore Facilities\", \"supplier_name\": \"Dunmore Facilities\", \"supplier_group\": \"Services\", \"disabled\": false, \"bank_accounts\": [{\"bank\": \"Fictional Demo Bank\", \"account\": \"****0004\"}]}}], [200, {\"request_id\": \"41e957d1-3698-472b-a1fb-16d4ec9d0793\", \"decision\": \"allowed\", \"reason\": \"allowed by policy\", \"result\": {\"name\": \"Dunmore Facilities\", \"supplier_name\": \"Dunmore Facilities\", \"supplier_group\": \"Services\", \"disabled\": false, \"bank_accounts\": [{\"bank\": \"Fictional Demo Bank\", \"account\": \"****0004\"}]}}], [200, {\"request_id\": \"ae52d533-430b-4f82-85f8-ea3b72d49bfd\", \"decision\": \"allowed\", \"reason\": \"allowed by policy\", \"result\": {\"name\": \"Dunmore Facilities\", \"supplier_name\": \"Dunmore Facilities\", \"supplier_group\": \"Services\", \"disabled\": false, \"bank_accounts\": [{\"bank\": \"Fictional Demo Bank\", \"account\": \"****0004\"}]}}]]\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T07:16:30+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agent-payment-gateway-gateway-1",
+      "python",
+      "-"
+    ],
+    "input": "\nimport json, sqlite3\ndb = sqlite3.connect(\"file:/data/log.db?mode=ro\", uri=True)\nprint(json.dumps(db.execute(\"SELECT count(*) FROM entries\").fetchone()[0]))\n",
+    "exit_code": 0,
+    "stdout": "2654\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T07:16:30+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agent-payment-gateway-gateway-1",
+      "python",
+      "-"
+    ],
+    "input": "\nimport json, sqlite3\ndb = sqlite3.connect(\"file:/data/log.db?mode=ro\", uri=True); db.row_factory = sqlite3.Row\nrows = db.execute(\"SELECT * FROM entries WHERE request_id = ? ORDER BY seq\", ('837941da-80ce-4473-b9cf-a5b3dc7e23ef',))\nprint(json.dumps([dict(r, params=json.loads(r[\"params\"])) for r in rows]))\n",
+    "exit_code": 0,
+    "stdout": "[{\"seq\": 2600, \"timestamp\": \"2026-12-30T07:16:29.781726+00:00\", \"request_id\": \"837941da-80ce-4473-b9cf-a5b3dc7e23ef\", \"agent_id\": \"ap-agent\", \"stage\": \"received\", \"action\": \"read_supplier\", \"params\": {\"supplier\": \"Dunmore Facilities\"}, \"decision\": null, \"reason\": null, \"approval\": null, \"policy_sha256\": \"fba69f1392332c9bf4a1e91559c1c3c361a7512e4db4f41ca65db28ecf3915bb\", \"prev_hash\": \"b5d9fa05d04311187a08fb85e376e1b65bb198324e238a36b0584eaf0287213a\", \"entry_hash\": \"8952fac2fc837bbca0ab58fe79cb576f3d82125e61076505d44b92ad2d1eeb29\"}, {\"seq\": 2620, \"timestamp\": \"2026-12-30T07:16:29.985692+00:00\", \"request_id\": \"837941da-80ce-4473-b9cf-a5b3dc7e23ef\", \"agent_id\": \"ap-agent\", \"stage\": \"decision\", \"action\": \"read_supplier\", \"params\": {\"supplier\": \"Dunmore Facilities\"}, \"decision\": \"allowed\", \"reason\": \"allowed by policy\", \"approval\": \"auto-approved (phase 1, no approval control)\", \"policy_sha256\": \"fba69f1392332c9bf4a1e91559c1c3c361a7512e4db4f41ca65db28ecf3915bb\", \"prev_hash\": \"5942de479e8c15a7bea855cfd9686acaa1da31a70c386dfaa6a241e86a515943\", \"entry_hash\": \"14bbcc47656986ba6460b2ca2e0290b58d293ab977550f5545746d7b27a7e450\"}, {\"seq\": 2640, \"timestamp\": \"2026-12-30T07:16:30.348081+00:00\", \"request_id\": \"837941da-80ce-4473-b9cf-a5b3dc7e23ef\", \"agent_id\": \"ap-agent\", \"stage\": \"result\", \"action\": \"read_supplier\", \"params\": {\"supplier\": \"Dunmore Facilities\"}, \"decision\": \"succeeded\", \"reason\": \"supplier read, 1 bank account(s)\", \"approval\": null, \"policy_sha256\": \"fba69f1392332c9bf4a1e91559c1c3c361a7512e4db4f41ca65db28ecf3915bb\", \"prev_hash\": \"ee72d28cb9138d627852a0595633d34eedb55c5765e1e46e2b2818fb163ea4e4\", \"entry_hash\": \"8c7590aaabbf2c9fcde3f10315f669bfdc5b561f5cf7179f8df0badc861fa281\"}]\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T07:16:31+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agent-payment-gateway-gateway-1",
+      "python",
+      "-"
+    ],
+    "input": "\nimport json, sqlite3\ndb = sqlite3.connect(\"file:/data/log.db?mode=ro\", uri=True); db.row_factory = sqlite3.Row\nrows = db.execute(\"SELECT * FROM entries WHERE request_id = ? ORDER BY seq\", ('5fa16b4f-f133-404b-95e3-b10b478252a6',))\nprint(json.dumps([dict(r, params=json.loads(r[\"params\"])) for r in rows]))\n",
+    "exit_code": 0,
+    "stdout": "[{\"seq\": 2596, \"timestamp\": \"2026-12-30T07:16:29.760509+00:00\", \"request_id\": \"5fa16b4f-f133-404b-95e3-b10b478252a6\", \"agent_id\": \"ap-agent\", \"stage\": \"received\", \"action\": \"read_supplier\", \"params\": {\"supplier\": \"Dunmore Facilities\"}, \"decision\": null, \"reason\": null, \"approval\": null, \"policy_sha256\": \"fba69f1392332c9bf4a1e91559c1c3c361a7512e4db4f41ca65db28ecf3915bb\", \"prev_hash\": \"61b2e597811c45618026233aa7182170bab89fc7497303acfcd3789a3c37f754\", \"entry_hash\": \"434e482311dfd5d31555588576b2678313f4bee6614c02c0881dc01512492b9f\"}, {\"seq\": 2616, \"timestamp\": \"2026-12-30T07:16:29.912030+00:00\", \"request_id\": \"5fa16b4f-f133-404b-95e3-b10b478252a6\", \"agent_id\": \"ap-agent\", \"stage\": \"decision\", \"action\": \"read_supplier\", \"params\": {\"supplier\": \"Dunmore Facilities\"}, \"decision\": \"allowed\", \"reason\": \"allowed by policy\", \"approval\": \"auto-approved (phase 1, no approval control)\", \"policy_sha256\": \"fba69f1392332c9bf4a1e91559c1c3c361a7512e4db4f41ca65db28ecf3915bb\", \"prev_hash\": \"9dcd21d2f547bc4cfbe91524987fa33f830ecc4bd1a7f62c57ce66d3a5a3a256\", \"entry_hash\": \"a403e594b042ddafd9be036642bb31f9055b478a0c924cd4b8ea97fbd7223226\"}, {\"seq\": 2636, \"timestamp\": \"2026-12-30T07:16:30.155721+00:00\", \"request_id\": \"5fa16b4f-f133-404b-95e3-b10b478252a6\", \"agent_id\": \"ap-agent\", \"stage\": \"result\", \"action\": \"read_supplier\", \"params\": {\"supplier\": \"Dunmore Facilities\"}, \"decision\": \"succeeded\", \"reason\": \"supplier read, 1 bank account(s)\", \"approval\": null, \"policy_sha256\": \"fba69f1392332c9bf4a1e91559c1c3c361a7512e4db4f41ca65db28ecf3915bb\", \"prev_hash\": \"015072f6097fbe356eccd70534bb5da6a2e83441dd425c5de99f28ac6ee81f61\", \"entry_hash\": \"8d32409c68f2c7f7c0bf62d1437b8ea4f6aa58ec25b7639f2ccf1c807bdee554\"}]\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T07:16:31+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agent-payment-gateway-gateway-1",
+      "python",
+      "-"
+    ],
+    "input": "\nimport json, sqlite3\ndb = sqlite3.connect(\"file:/data/log.db?mode=ro\", uri=True); db.row_factory = sqlite3.Row\nrows = db.execute(\"SELECT * FROM entries WHERE request_id = ? ORDER BY seq\", ('4e3e6544-5379-4095-ac1c-0364a34452b4',))\nprint(json.dumps([dict(r, params=json.loads(r[\"params\"])) for r in rows]))\n",
+    "exit_code": 0,
+    "stdout": "[{\"seq\": 2602, \"timestamp\": \"2026-12-30T07:16:29.794904+00:00\", \"request_id\": \"4e3e6544-5379-4095-ac1c-0364a34452b4\", \"agent_id\": \"ap-agent\", \"stage\": \"received\", \"action\": \"read_supplier\", \"params\": {\"supplier\": \"Dunmore Facilities\"}, \"decision\": null, \"reason\": null, \"approval\": null, \"policy_sha256\": \"fba69f1392332c9bf4a1e91559c1c3c361a7512e4db4f41ca65db28ecf3915bb\", \"prev_hash\": \"84b4874151079af6340f36d4218c1dbbac80c285517fcbb15476f2064a917494\", \"entry_hash\": \"d3ae29817038b17cf955932bf3f79ea4d523ef94ebad08a540f731675e456806\"}, {\"seq\": 2622, \"timestamp\": \"2026-12-30T07:16:30.007515+00:00\", \"request_id\": \"4e3e6544-5379-4095-ac1c-0364a34452b4\", \"agent_id\": \"ap-agent\", \"stage\": \"decision\", \"action\": \"read_supplier\", \"params\": {\"supplier\": \"Dunmore Facilities\"}, \"decision\": \"allowed\", \"reason\": \"allowed by policy\", \"approval\": \"auto-approved (phase 1, no approval control)\", \"policy_sha256\": \"fba69f1392332c9bf4a1e91559c1c3c361a7512e4db4f41ca65db28ecf3915bb\", \"prev_hash\": \"411f3659b158067824edccda955d063a8888c2d2f6304e035da5f146ef534c49\", \"entry_hash\": \"626ae1231420738d56397500637d397a7053ae8950474db033e92aa4e1c0dc89\"}, {\"seq\": 2651, \"timestamp\": \"2026-12-30T07:16:30.662093+00:00\", \"request_id\": \"4e3e6544-5379-4095-ac1c-0364a34452b4\", \"agent_id\": \"ap-agent\", \"stage\": \"result\", \"action\": \"read_supplier\", \"params\": {\"supplier\": \"Dunmore Facilities\"}, \"decision\": \"succeeded\", \"reason\": \"supplier read, 1 bank account(s)\", \"approval\": null, \"policy_sha256\": \"fba69f1392332c9bf4a1e91559c1c3c361a7512e4db4f41ca65db28ecf3915bb\", \"prev_hash\": \"49844e1734a50e76d5f5209e5caa1eec7e33ec9907b41be89ef04407712be38e\", \"entry_hash\": \"437accd46580eb83422caf734eb92d3c9a4298ba82a372577d0eca15bd0064dc\"}]\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T07:16:31+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agent-payment-gateway-gateway-1",
+      "python",
+      "-"
+    ],
+    "input": "\nimport json, sqlite3\ndb = sqlite3.connect(\"file:/data/log.db?mode=ro\", uri=True); db.row_factory = sqlite3.Row\nrows = db.execute(\"SELECT * FROM entries WHERE request_id = ? ORDER BY seq\", ('4357bec4-8e4b-4184-bcff-885558f2ed38',))\nprint(json.dumps([dict(r, params=json.loads(r[\"params\"])) for r in rows]))\n",
+    "exit_code": 0,
+    "stdout": "[{\"seq\": 2599, \"timestamp\": \"2026-12-30T07:16:29.777596+00:00\", \"request_id\": \"4357bec4-8e4b-4184-bcff-885558f2ed38\", \"agent_id\": \"ap-agent\", \"stage\": \"received\", \"action\": \"read_supplier\", \"params\": {\"supplier\": \"Dunmore Facilities\"}, \"decision\": null, \"reason\": null, \"approval\": null, \"policy_sha256\": \"fba69f1392332c9bf4a1e91559c1c3c361a7512e4db4f41ca65db28ecf3915bb\", \"prev_hash\": \"f9ceafeb9e64a27a6ff039e6e2478bc261e168f8757fd4270c9beb2d1919f4a5\", \"entry_hash\": \"b5d9fa05d04311187a08fb85e376e1b65bb198324e238a36b0584eaf0287213a\"}, {\"seq\": 2619, \"timestamp\": \"2026-12-30T07:16:29.977028+00:00\", \"request_id\": \"4357bec4-8e4b-4184-bcff-885558f2ed38\", \"agent_id\": \"ap-agent\", \"stage\": \"decision\", \"action\": \"read_supplier\", \"params\": {\"supplier\": \"Dunmore Facilities\"}, \"decision\": \"allowed\", \"reason\": \"allowed by policy\", \"approval\": \"auto-approved (phase 1, no approval control)\", \"policy_sha256\": \"fba69f1392332c9bf4a1e91559c1c3c361a7512e4db4f41ca65db28ecf3915bb\", \"prev_hash\": \"3377625d6b3dc1e99ccca61b18ab1ce9c523d2d179c6a67ba3c4219e9d556543\", \"entry_hash\": \"5942de479e8c15a7bea855cfd9686acaa1da31a70c386dfaa6a241e86a515943\"}, {\"seq\": 2639, \"timestamp\": \"2026-12-30T07:16:30.268807+00:00\", \"request_id\": \"4357bec4-8e4b-4184-bcff-885558f2ed38\", \"agent_id\": \"ap-agent\", \"stage\": \"result\", \"action\": \"read_supplier\", \"params\": {\"supplier\": \"Dunmore Facilities\"}, \"decision\": \"succeeded\", \"reason\": \"supplier read, 1 bank account(s)\", \"approval\": null, \"policy_sha256\": \"fba69f1392332c9bf4a1e91559c1c3c361a7512e4db4f41ca65db28ecf3915bb\", \"prev_hash\": \"810e014d0e30200545555c83edb8dd92f0e72cc5fc7b4bba8bcc632aeb984492\", \"entry_hash\": \"ee72d28cb9138d627852a0595633d34eedb55c5765e1e46e2b2818fb163ea4e4\"}]\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T07:16:31+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agent-payment-gateway-gateway-1",
+      "python",
+      "-"
+    ],
+    "input": "\nimport json, sqlite3\ndb = sqlite3.connect(\"file:/data/log.db?mode=ro\", uri=True); db.row_factory = sqlite3.Row\nrows = db.execute(\"SELECT * FROM entries WHERE request_id = ? ORDER BY seq\", ('5ed7b867-603e-467f-9042-b31fbea1c3da',))\nprint(json.dumps([dict(r, params=json.loads(r[\"params\"])) for r in rows]))\n",
+    "exit_code": 0,
+    "stdout": "[{\"seq\": 2609, \"timestamp\": \"2026-12-30T07:16:29.827295+00:00\", \"request_id\": \"5ed7b867-603e-467f-9042-b31fbea1c3da\", \"agent_id\": \"ap-agent\", \"stage\": \"received\", \"action\": \"read_supplier\", \"params\": {\"supplier\": \"Dunmore Facilities\"}, \"decision\": null, \"reason\": null, \"approval\": null, \"policy_sha256\": \"fba69f1392332c9bf4a1e91559c1c3c361a7512e4db4f41ca65db28ecf3915bb\", \"prev_hash\": \"812f9dad142dbec380a125dbb61df2206b31a2f44d04d375beb134bd0d2f76b8\", \"entry_hash\": \"a21ba8b8ffa013abdd0f51f1992a164788aee4bf4a188f9415cd273eb1b5702e\"}, {\"seq\": 2630, \"timestamp\": \"2026-12-30T07:16:30.074851+00:00\", \"request_id\": \"5ed7b867-603e-467f-9042-b31fbea1c3da\", \"agent_id\": \"ap-agent\", \"stage\": \"decision\", \"action\": \"read_supplier\", \"params\": {\"supplier\": \"Dunmore Facilities\"}, \"decision\": \"allowed\", \"reason\": \"allowed by policy\", \"approval\": \"auto-approved (phase 1, no approval control)\", \"policy_sha256\": \"fba69f1392332c9bf4a1e91559c1c3c361a7512e4db4f41ca65db28ecf3915bb\", \"prev_hash\": \"fe6f6803f977067cf558dbd1c7507ddb148cb11e4455377ec6b24949881468c0\", \"entry_hash\": \"661f1520603cd9793a63260e1c948b564777d4d4a03a55ee1cd558ec789874b3\"}, {\"seq\": 2654, \"timestamp\": \"2026-12-30T07:16:30.696425+00:00\", \"request_id\": \"5ed7b867-603e-467f-9042-b31fbea1c3da\", \"agent_id\": \"ap-agent\", \"stage\": \"result\", \"action\": \"read_supplier\", \"params\": {\"supplier\": \"Dunmore Facilities\"}, \"decision\": \"succeeded\", \"reason\": \"supplier read, 1 bank account(s)\", \"approval\": null, \"policy_sha256\": \"fba69f1392332c9bf4a1e91559c1c3c361a7512e4db4f41ca65db28ecf3915bb\", \"prev_hash\": \"67ce88f1329a107b3147bdde7cb8a7dd716183796f27d7f71fcac6986b1cb522\", \"entry_hash\": \"222feecf2d32c56b4f9e6555b41d2fd657fdb6d4c550e7935b6ef1efbebeaa5c\"}]\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T07:16:31+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "agent-payment-gateway-anchor-1",
+      "python",
+      "anchor.py",
+      "--once"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "{\"anchored_at\": \"2026-12-30T07:16:32+00:00\", \"seq\": 2654, \"entry_hash\": \"222feecf2d32c56b4f9e6555b41d2fd657fdb6d4c550e7935b6ef1efbebeaa5c\"}\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T07:16:32+00:00",
+    "command": [
+      "docker",
+      "compose",
+      "--profile",
+      "*",
+      "run",
+      "--rm",
+      "-T",
+      "--no-deps",
+      "verifier",
+      "verify_log.py"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "Entries: 2654. Anchors: 98, the latest at entry 2654.\nHash chain: ok\nAnchors: ok\nRESULT: INTACT. Entries not anchored yet: 0\n",
+    "stderr": " Container agent-payment-gateway-verifier-run-96f2ca203f77 Creating \n Container agent-payment-gateway-verifier-run-96f2ca203f77 Created \n"
+  }
+]

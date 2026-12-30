@@ -1,0 +1,18 @@
+{
+  "control": "C-03",
+  "brief_test": "2",
+  "test": "tests/test_c03_tamper_evident_log.py::test_verifier_does_not_pass_when_it_cannot_check",
+  "started_utc": "2026-12-30T07:16:21+00:00",
+  "finished_utc": "2026-12-30T07:16:24+00:00",
+  "run_by": "project owner",
+  "git_commit": "080533e6bac6f958699332ddf2a7bb05ec8a2aa5",
+  "git_clean": true,
+  "expected": "With missing or unreadable files the verifier reports that it could not check.",
+  "actual": [
+    "As expected: every check held."
+  ],
+  "result": "PASS",
+  "lists": [],
+  "output": "",
+  "raw": "test_verifier_does_not_pass_when_it_cannot_check.raw.json"
+}

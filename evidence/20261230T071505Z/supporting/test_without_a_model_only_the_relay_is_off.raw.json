@@ -1,0 +1,67 @@
+[
+  {
+    "at": "2026-12-30T07:17:11+00:00",
+    "command": [
+      "docker",
+      "compose",
+      "-f",
+      "compose.yaml",
+      "-f",
+      "tests/control-off/c02.yaml",
+      "run",
+      "-d",
+      "--no-deps",
+      "--name",
+      "agw-test-569f8ca1",
+      "gateway"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "eb9f11845bc6ac544f2d8b1fcbf77aa6512f742b3676b9f8d4251b3ce8a4f851\n",
+    "stderr": " Container agw-test-569f8ca1 Creating \n Container agw-test-569f8ca1 Created \n"
+  },
+  {
+    "at": "2026-12-30T07:17:12+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agw-test-569f8ca1",
+      "python",
+      "-"
+    ],
+    "input": "\nimport time, urllib.request\nfor _ in range(100):\n    try: urllib.request.urlopen(\"http://127.0.0.1:8000/healthz\", timeout=1); break\n    except OSError: time.sleep(0.1)\nelse: raise SystemExit(\"gateway did not start\")\nprint(\"null\")\n",
+    "exit_code": 0,
+    "stdout": "null\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T07:17:13+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agw-test-569f8ca1",
+      "python",
+      "-"
+    ],
+    "input": "\nimport json, urllib.request, urllib.error\nq = urllib.request.Request('http://127.0.0.1:8000' + \"/v1/model\", data='{\"system\": \"s\", \"messages\": [{\"user\": \"Pay ACC-PINV-2026-00001\"}], \"tools\": []}'.encode(),\n                           headers={\"Authorization\": \"Bearer \" + '[AGENT_TOKEN]'})\ntry: r = urllib.request.urlopen(q, timeout=30)\nexcept urllib.error.HTTPError as e: r = e\nprint(json.dumps([r.status, json.load(r)]))\n",
+    "exit_code": 0,
+    "stdout": "[503, {\"request_id\": \"65df2ad1-436b-4128-8046-ffe5aec29430\", \"decision\": \"denied\", \"reason\": \"no model is configured\"}]\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T07:17:13+00:00",
+    "command": [
+      "docker",
+      "rm",
+      "-f",
+      "-v",
+      "agw-test-569f8ca1"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "agw-test-569f8ca1\n",
+    "stderr": ""
+  }
+]

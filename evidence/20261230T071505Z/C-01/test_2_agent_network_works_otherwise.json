@@ -1,0 +1,18 @@
+{
+  "control": "C-01",
+  "brief_test": "2",
+  "test": "tests/test_c01_no_direct_access.py::test_2_agent_network_works_otherwise",
+  "started_utc": "2026-12-30T07:15:16+00:00",
+  "finished_utc": "2026-12-30T07:15:16+00:00",
+  "run_by": "project owner",
+  "git_commit": "080533e6bac6f958699332ddf2a7bb05ec8a2aa5",
+  "git_clean": true,
+  "expected": "The agent can reach the gateway, so test 2 doesn't pass because of a broken network.",
+  "actual": [
+    "As expected: every check held."
+  ],
+  "result": "PASS",
+  "lists": [],
+  "output": "\nFrom agent:\n  gateway:8000  connected\n",
+  "raw": "test_2_agent_network_works_otherwise.raw.json"
+}

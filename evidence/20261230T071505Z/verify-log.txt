@@ -1,0 +1,5 @@
+exit code 0
+Entries: 2810. Anchors: 101, the latest at entry 2788.
+Hash chain: ok
+Anchors: ok
+RESULT: INTACT. Entries not anchored yet: 22

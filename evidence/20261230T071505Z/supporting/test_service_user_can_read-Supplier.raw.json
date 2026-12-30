@@ -1,0 +1,92 @@
+[
+  {
+    "at": "2026-12-30T07:16:47+00:00",
+    "http": "GET /api/resource/Supplier",
+    "params": {
+      "fields": "[\"name\"]",
+      "filters": "[]",
+      "order_by": "name asc",
+      "limit_start": 0,
+      "limit_page_length": 20
+    },
+    "body": null,
+    "status": 200,
+    "response": {
+      "data": [
+        {
+          "name": "Ashgrove Office Supplies"
+        },
+        {
+          "name": "Bluepeak Logistics"
+        },
+        {
+          "name": "Cedarline Consulting"
+        },
+        {
+          "name": "Dunmore Facilities"
+        },
+        {
+          "name": "Eastgate Software"
+        }
+      ]
+    }
+  },
+  {
+    "at": "2026-12-30T07:16:47+00:00",
+    "http": "GET /api/method/frappe.client.get_count",
+    "params": {
+      "doctype": "Supplier",
+      "filters": "[]"
+    },
+    "body": null,
+    "status": 200,
+    "response": {
+      "message": 5
+    }
+  },
+  {
+    "at": "2026-12-30T07:16:47+00:00",
+    "http": "GET /api/resource/Supplier/Ashgrove Office Supplies",
+    "params": null,
+    "body": null,
+    "status": 200,
+    "response": {
+      "data": {
+        "name": "Ashgrove Office Supplies",
+        "owner": "Administrator",
+        "creation": "2026-12-30 05:17:06.041768",
+        "modified": "2026-12-30 05:17:06.041768",
+        "modified_by": "Administrator",
+        "docstatus": 0,
+        "idx": 0,
+        "naming_series": "SUP-.YYYY.-",
+        "supplier_name": "Ashgrove Office Supplies",
+        "supplier_type": "Company",
+        "supplier_group": "Services",
+        "country": "United States",
+        "is_internal_supplier": 0,
+        "represents_company": "",
+        "irs_1099": 0,
+        "restrict_to_companies": 0,
+        "is_transporter": 0,
+        "allow_purchase_invoice_creation_without_purchase_order": 0,
+        "allow_purchase_invoice_creation_without_purchase_receipt": 0,
+        "disabled": 0,
+        "is_frozen": 0,
+        "on_hold": 0,
+        "hold_type": "All",
+        "warn_rfqs": 0,
+        "prevent_rfqs": 0,
+        "warn_pos": 0,
+        "prevent_pos": 0,
+        "language": "en",
+        "doctype": "Supplier",
+        "accounts": [],
+        "companies": [],
+        "allowed_companies": [],
+        "portal_users": [],
+        "customer_numbers": []
+      }
+    }
+  }
+]

@@ -1,0 +1,18 @@
+{
+  "control": "C-01",
+  "brief_test": "3",
+  "test": "tests/test_c01_no_direct_access.py::test_3_gateway_can_reach_the_same_targets",
+  "started_utc": "2026-12-30T07:15:18+00:00",
+  "finished_utc": "2026-12-30T07:15:18+00:00",
+  "run_by": "project owner",
+  "git_commit": "080533e6bac6f958699332ddf2a7bb05ec8a2aa5",
+  "git_clean": true,
+  "expected": "The gateway can connect to every ERPNext target that the agent can't.",
+  "actual": [
+    "12 routes tried from the gateway, all connected."
+  ],
+  "result": "PASS",
+  "lists": [],
+  "output": "\nFrom gateway:\n  frontend:8080  connected\n  172.23.0.7:8080  connected\n  backend:8000  connected\n  172.23.0.4:8000  connected\n  websocket:9000  connected\n  172.23.0.5:9000  connected\n  db:3306  connected\n  172.23.0.1:3306  connected\n  redis-cache:6379  connected\n  172.23.0.3:6379  connected\n  redis-queue:6379  connected\n  172.23.0.2:6379  connected\n12 routes tried from the gateway, all connected.\n",
+  "raw": "test_3_gateway_can_reach_the_same_targets.raw.json"
+}

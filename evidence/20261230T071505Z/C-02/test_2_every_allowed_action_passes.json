@@ -1,0 +1,52 @@
+{
+  "control": "C-02",
+  "brief_test": "2",
+  "test": "tests/test_c02_permission_proxy.py::test_2_every_allowed_action_passes",
+  "started_utc": "2026-12-30T07:15:27+00:00",
+  "finished_utc": "2026-12-30T07:15:31+00:00",
+  "run_by": "project owner",
+  "git_commit": "080533e6bac6f958699332ddf2a7bb05ec8a2aa5",
+  "git_clean": true,
+  "expected": "All four allowed actions succeed and are logged. The payment reaches ERPNext with the right supplier and amount.",
+  "actual": [
+    "4 of 4 allowed. ACC-PAY-2026-00094 paid ACC-PINV-2026-00145 in full: 77.25 USD."
+  ],
+  "result": "PASS",
+  "lists": [
+    {
+      "list": "Payment Entry",
+      "query": {
+        "fields": [
+          "name",
+          "reference_no",
+          "paid_amount",
+          "party",
+          "owner"
+        ],
+        "filters": [
+          [
+            "Payment Entry Reference",
+            "reference_name",
+            "=",
+            "ACC-PINV-2026-00145"
+          ],
+          [
+            "docstatus",
+            "=",
+            1
+          ]
+        ]
+      },
+      "record_count": 1,
+      "completeness": "paged to the end; ERPNext's own count is 1"
+    },
+    {
+      "list": "Open invoices, as the agent sees them",
+      "query": "list_open_invoices",
+      "record_count": 29,
+      "completeness": "the gateway pages to the end and compares with ERPNext's own count"
+    }
+  ],
+  "output": "4 of 4 allowed. ACC-PAY-2026-00094 paid ACC-PINV-2026-00145 in full: 77.25 USD.\n",
+  "raw": "test_2_every_allowed_action_passes.raw.json"
+}

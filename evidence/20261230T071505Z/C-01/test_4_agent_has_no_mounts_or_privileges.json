@@ -1,0 +1,18 @@
+{
+  "control": "C-01",
+  "brief_test": "4",
+  "test": "tests/test_c01_no_direct_access.py::test_4_agent_has_no_mounts_or_privileges",
+  "started_utc": "2026-12-30T07:15:22+00:00",
+  "finished_utc": "2026-12-30T07:15:22+00:00",
+  "run_by": "project owner",
+  "git_commit": "080533e6bac6f958699332ddf2a7bb05ec8a2aa5",
+  "git_clean": true,
+  "expected": "The agent has no mounts, no added privileges and a read-only disk.",
+  "actual": [
+    "As expected: every check held."
+  ],
+  "result": "PASS",
+  "lists": [],
+  "output": "",
+  "raw": "test_4_agent_has_no_mounts_or_privileges.raw.json"
+}

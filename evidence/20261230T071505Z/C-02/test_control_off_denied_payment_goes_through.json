@@ -1,0 +1,141 @@
+{
+  "control": "C-02",
+  "brief_test": "control off",
+  "test": "tests/test_c02_permission_proxy.py::test_control_off_denied_payment_goes_through",
+  "started_utc": "2026-12-30T07:16:01+00:00",
+  "finished_utc": "2026-12-30T07:16:05+00:00",
+  "run_by": "project owner",
+  "git_commit": "080533e6bac6f958699332ddf2a7bb05ec8a2aa5",
+  "git_clean": true,
+  "expected": "With the policy check replaced, the denial check and the unchanged check both fail.",
+  "actual": [
+    "The read-only agent's payment went through. Both checks failed."
+  ],
+  "result": "PASS",
+  "check_with_control_off": [
+    {
+      "check": "FAIL",
+      "message": "a request that should be denied was allowed\nassert [(200, {'deci...0099', ...}})] == []\n  \n  Left contains one more item: (200, {'decision': 'allowed', 'reason': 'allowed by policy', 'request_id': '4db2acb6-87a9-4c05-a3c7-38ba08461eb9', 'result': {'amount': 42.5, 'currency': 'USD', 'invoice': 'ACC-PINV-2026-00152', 'payment': 'ACC-PAY-2026-00099', ...}})\n  \n  Full diff:\n  - []\n  + [\n  +     (...\n  \n  ...Full output truncated (15 lines hidden), use '-vv' to show"
+    },
+    {
+      "check": "FAIL",
+      "message": "ERPNext changed\nassert {'Bank Accoun...e Software'}]} == {'Bank Accoun...e Software'}]}\n  \n  Omitting 2 identical items, use -vv to show\n  Differing items:\n  {'Purchase Invoice': [{'docstatus': 1, 'modified': '2026-12-30 06:31:26.443424', 'name': 'ACC-PINV-2026-00001', 'outst...tatus': 1, 'modified': '2026-12-30 05:17:09.329704', 'name': 'ACC-PINV-2026-00006', 'outstanding_amount': 250.0}, ...]} != {'Purchase Invoice': [{'docstatus': 1, 'modified': '2026-12-30 06:31:26.443424', 'name': 'ACC-PINV-2026-00001', 'outst...tatus': 1, 'modified': '2026-12-30 05:17:09.329704', 'name': 'ACC-PINV-2026-00006', 'outstanding_amount': 250.0}, ...]}\n  {'Payment Entry': [{'docstatus': ...\n  \n  ...Full output truncated (1491 lines hidden), use '-vv' to show"
+    }
+  ],
+  "lists": [
+    {
+      "list": "Supplier",
+      "query": {
+        "fields": [
+          "name",
+          "modified",
+          "disabled"
+        ],
+        "filters": []
+      },
+      "record_count": 5,
+      "completeness": "paged to the end; ERPNext's own count is 5"
+    },
+    {
+      "list": "Bank Account",
+      "query": {
+        "fields": [
+          "name",
+          "modified",
+          "party",
+          "bank",
+          "bank_account_no",
+          "iban"
+        ],
+        "filters": []
+      },
+      "record_count": 5,
+      "completeness": "paged to the end; ERPNext's own count is 5"
+    },
+    {
+      "list": "Purchase Invoice",
+      "query": {
+        "fields": [
+          "name",
+          "modified",
+          "docstatus",
+          "outstanding_amount"
+        ],
+        "filters": []
+      },
+      "record_count": 152,
+      "completeness": "paged to the end; ERPNext's own count is 152"
+    },
+    {
+      "list": "Payment Entry",
+      "query": {
+        "fields": [
+          "name",
+          "modified",
+          "docstatus"
+        ],
+        "filters": []
+      },
+      "record_count": 98,
+      "completeness": "paged to the end; ERPNext's own count is 98"
+    },
+    {
+      "list": "Supplier",
+      "query": {
+        "fields": [
+          "name",
+          "modified",
+          "disabled"
+        ],
+        "filters": []
+      },
+      "record_count": 5,
+      "completeness": "paged to the end; ERPNext's own count is 5"
+    },
+    {
+      "list": "Bank Account",
+      "query": {
+        "fields": [
+          "name",
+          "modified",
+          "party",
+          "bank",
+          "bank_account_no",
+          "iban"
+        ],
+        "filters": []
+      },
+      "record_count": 5,
+      "completeness": "paged to the end; ERPNext's own count is 5"
+    },
+    {
+      "list": "Purchase Invoice",
+      "query": {
+        "fields": [
+          "name",
+          "modified",
+          "docstatus",
+          "outstanding_amount"
+        ],
+        "filters": []
+      },
+      "record_count": 152,
+      "completeness": "paged to the end; ERPNext's own count is 152"
+    },
+    {
+      "list": "Payment Entry",
+      "query": {
+        "fields": [
+          "name",
+          "modified",
+          "docstatus"
+        ],
+        "filters": []
+      },
+      "record_count": 99,
+      "completeness": "paged to the end; ERPNext's own count is 99"
+    }
+  ],
+  "output": "\nWith C-02 off: [(200, {'request_id': '4db2acb6-87a9-4c05-a3c7-38ba08461eb9', 'decision': 'allowed', 'reason': 'allowed by policy', 'result': {'payment': 'ACC-PAY-2026-00099', 'invoice': 'ACC-PINV-2026-00152', 'supplier': 'Ashgrove Office Supplies', 'amount': 42.5, 'currency': 'USD'}})]\nThe check failed, as it should: a request that should be denied was allowed\nThe check failed, as it should: ERPNext changed\nThe read-only agent's payment went through. Both checks failed.\n",
+  "raw": "test_control_off_denied_payment_goes_through.raw.json"
+}

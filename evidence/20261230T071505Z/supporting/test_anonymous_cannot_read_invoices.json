@@ -1,0 +1,18 @@
+{
+  "control": "supporting",
+  "brief_test": "",
+  "test": "tests/test_m1_erpnext.py::test_anonymous_cannot_read_invoices",
+  "started_utc": "2026-12-30T07:16:42+00:00",
+  "finished_utc": "2026-12-30T07:16:42+00:00",
+  "run_by": "project owner",
+  "git_commit": "080533e6bac6f958699332ddf2a7bb05ec8a2aa5",
+  "git_clean": true,
+  "expected": "test anonymous cannot read invoices",
+  "actual": [
+    "As expected: every check held."
+  ],
+  "result": "PASS",
+  "lists": [],
+  "output": "",
+  "raw": "test_anonymous_cannot_read_invoices.raw.json"
+}

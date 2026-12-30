@@ -1,0 +1,3623 @@
+[
+  {
+    "at": "2026-12-30T07:15:31+00:00",
+    "http": "POST /api/resource/Purchase Invoice",
+    "params": null,
+    "body": {
+      "supplier": "Ashgrove Office Supplies",
+      "company": "Northwind Demo Ltd",
+      "docstatus": 1,
+      "bill_no": "TEST-ccd27927-8148-4ad4-829d-11e0ab96bd27",
+      "items": [
+        {
+          "item_code": "Professional Services",
+          "qty": 1,
+          "rate": 42.5
+        }
+      ]
+    },
+    "status": 200,
+    "response": {
+      "data": {
+        "name": "ACC-PINV-2026-00146",
+        "owner": "Administrator",
+        "creation": "2026-12-30 07:15:31.469420",
+        "modified": "2026-12-30 07:15:31.469420",
+        "modified_by": "Administrator",
+        "docstatus": 1,
+        "idx": 0,
+        "naming_series": "ACC-PINV-.YYYY.-",
+        "supplier": "Ashgrove Office Supplies",
+        "supplier_name": "Ashgrove Office Supplies",
+        "company": "Northwind Demo Ltd",
+        "posting_date": "2026-12-30",
+        "posting_time": "07:15:31.486338",
+        "set_posting_time": 0,
+        "due_date": "2026-12-30",
+        "is_paid": 0,
+        "is_return": 0,
+        "update_outstanding_for_self": 1,
+        "update_billed_amount_in_purchase_order": 0,
+        "update_billed_amount_in_purchase_receipt": 1,
+        "apply_tds": 0,
+        "bill_no": "TEST-ccd27927-8148-4ad4-829d-11e0ab96bd27",
+        "currency": "USD",
+        "conversion_rate": 1.0,
+        "use_transaction_date_exchange_rate": 0,
+        "buying_price_list": "Standard Buying",
+        "price_list_currency": "USD",
+        "plc_conversion_rate": 1.0,
+        "ignore_pricing_rule": 0,
+        "last_scanned_warehouse": null,
+        "update_stock": 0,
+        "is_subcontracted": 0,
+        "total_qty": 1.0,
+        "total_net_weight": 0.0,
+        "base_total": 42.5,
+        "base_net_total": 42.5,
+        "claimed_landed_cost_amount": 0.0,
+        "total": 42.5,
+        "net_total": 42.5,
+        "tax_category": "",
+        "base_taxes_and_charges_added": 0.0,
+        "base_taxes_and_charges_deducted": 0.0,
+        "base_total_taxes_and_charges": 0.0,
+        "taxes_and_charges_added": 0.0,
+        "taxes_and_charges_deducted": 0.0,
+        "total_taxes_and_charges": 0.0,
+        "use_company_roundoff_cost_center": 0,
+        "grand_total": 42.5,
+        "in_words": "USD Forty Two and Fifty Cent only.",
+        "disable_rounded_total": 0,
+        "rounding_adjustment": 0.0,
+        "rounded_total": 42.5,
+        "base_grand_total": 42.5,
+        "base_in_words": "USD Forty Two and Fifty Cent only.",
+        "base_rounding_adjustment": 0.0,
+        "base_rounded_total": 42.5,
+        "total_advance": 0.0,
+        "outstanding_amount": 42.5,
+        "ignore_tax_withholding_threshold": 0,
+        "override_tax_withholding_entries": 0,
+        "apply_discount_on": "Grand Total",
+        "base_discount_amount": 0.0,
+        "additional_discount_percentage": 0.0,
+        "discount_amount": 0.0,
+        "base_paid_amount": 0.0,
+        "paid_amount": 0.0,
+        "allocate_advances_automatically": 0,
+        "only_include_allocated_payments": 0,
+        "write_off_amount": 0.0,
+        "base_write_off_amount": 0.0,
+        "ignore_default_payment_terms_template": 0,
+        "status": "Draft",
+        "per_received": 0.0,
+        "credit_to": "Creditors - NDL",
+        "party_account_currency": "USD",
+        "is_opening": "No",
+        "against_expense_account": "Cost of Goods Sold - NDL",
+        "letter_head": "Company Letterhead - Grey",
+        "group_same_items": 0,
+        "language": "en",
+        "on_hold": 0,
+        "is_internal_supplier": 0,
+        "represents_company": "",
+        "supplier_group": "Services",
+        "is_old_subcontracting_flow": 0,
+        "remarks": "Against Supplier Invoice TEST-ccd27927-8148-4ad4-829d-11e0ab96bd27",
+        "doctype": "Purchase Invoice",
+        "items": [
+          {
+            "name": "mu27nk1607",
+            "owner": "Administrator",
+            "creation": "2026-12-30 07:15:31.469420",
+            "modified": "2026-12-30 07:15:31.469420",
+            "modified_by": "Administrator",
+            "docstatus": 1,
+            "idx": 1,
+            "item_code": "Professional Services",
+            "item_name": "Professional Services",
+            "description": "",
+            "item_group": "Services",
+            "image": "",
+            "received_qty": 0.0,
+            "qty": 1.0,
+            "rejected_qty": 0.0,
+            "uom": "Nos",
+            "conversion_factor": 1.0,
+            "stock_uom": "Nos",
+            "stock_qty": 1.0,
+            "price_list_rate": 125.0,
+            "base_price_list_rate": 125.0,
+            "margin_rate_or_amount": 0.0,
+            "rate_with_margin": 125.0,
+            "discount_percentage": 0.0,
+            "discount_amount": 82.5,
+            "distributed_discount_amount": 0.0,
+            "mapped_additional_discount_amount": 0.0,
+            "base_rate_with_margin": 125.0,
+            "rate": 42.5,
+            "amount": 42.5,
+            "base_rate": 42.5,
+            "base_amount": 42.5,
+            "stock_uom_rate": 42.5,
+            "is_free_item": 0,
+            "apply_tds": 1,
+            "allow_zero_valuation_rate": 0,
+            "net_rate": 42.5,
+            "net_amount": 42.5,
+            "base_net_rate": 42.5,
+            "base_net_amount": 42.5,
+            "valuation_rate": 0.0,
+            "sales_incoming_rate": 0.0,
+            "item_tax_amount": 0.0,
+            "landed_cost_voucher_amount": 0.0,
+            "rm_supp_cost": 0.0,
+            "warehouse": "Stores - NDL",
+            "use_serial_batch_fields": 0,
+            "expense_account": "Cost of Goods Sold - NDL",
+            "is_fixed_asset": 0,
+            "enable_deferred_expense": 0,
+            "item_tax_rate": "{}",
+            "include_exploded_items": 0,
+            "delivered_by_supplier": 0,
+            "weight_per_unit": 0.0,
+            "total_weight": 0.0,
+            "cost_center": "Main - NDL",
+            "page_break": 0,
+            "parent": "ACC-PINV-2026-00146",
+            "parentfield": "items",
+            "parenttype": "Purchase Invoice",
+            "doctype": "Purchase Invoice Item",
+            "__unsaved": 1
+          }
+        ],
+        "taxes": [],
+        "tax_withholding_entries": [],
+        "item_wise_tax_details": [],
+        "pricing_rules": [],
+        "supplied_items": [],
+        "advances": [],
+        "payment_schedule": [
+          {
+            "name": "mu4g4f1kbo",
+            "owner": "Administrator",
+            "creation": "2026-12-30 07:15:31.621102",
+            "modified": "2026-12-30 07:15:31.621102",
+            "modified_by": "Administrator",
+            "docstatus": 1,
+            "idx": 1,
+            "due_date": "2026-12-30",
+            "invoice_portion": 100.0,
+            "credit_days": 0,
+            "credit_months": 0,
+            "discount": 0.0,
+            "discount_validity": 0,
+            "payment_amount": 42.5,
+            "outstanding": 42.5,
+            "paid_amount": 0.0,
+            "discounted_amount": 0.0,
+            "base_payment_amount": 42.5,
+            "base_outstanding": 42.5,
+            "base_paid_amount": 0.0,
+            "parent": "ACC-PINV-2026-00146",
+            "parentfield": "payment_schedule",
+            "parenttype": "Purchase Invoice",
+            "doctype": "Payment Schedule"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "at": "2026-12-30T07:15:31+00:00",
+    "http": "GET /api/resource/Supplier",
+    "params": {
+      "fields": "[\"name\", \"modified\", \"disabled\"]",
+      "filters": "[]",
+      "order_by": "name asc",
+      "limit_start": 0,
+      "limit_page_length": 100
+    },
+    "body": null,
+    "status": 200,
+    "response": {
+      "data": [
+        {
+          "name": "Ashgrove Office Supplies",
+          "modified": "2026-12-30 05:17:06.041768",
+          "disabled": 0
+        },
+        {
+          "name": "Bluepeak Logistics",
+          "modified": "2026-12-30 05:17:06.169691",
+          "disabled": 0
+        },
+        {
+          "name": "Cedarline Consulting",
+          "modified": "2026-12-30 05:17:06.186900",
+          "disabled": 0
+        },
+        {
+          "name": "Dunmore Facilities",
+          "modified": "2026-12-30 05:17:06.200458",
+          "disabled": 0
+        },
+        {
+          "name": "Eastgate Software",
+          "modified": "2026-12-30 05:17:06.213715",
+          "disabled": 0
+        }
+      ]
+    }
+  },
+  {
+    "at": "2026-12-30T07:15:31+00:00",
+    "http": "GET /api/method/frappe.client.get_count",
+    "params": {
+      "doctype": "Supplier",
+      "filters": "[]"
+    },
+    "body": null,
+    "status": 200,
+    "response": {
+      "message": 5
+    }
+  },
+  {
+    "at": "2026-12-30T07:15:31+00:00",
+    "http": "GET /api/resource/Bank Account",
+    "params": {
+      "fields": "[\"name\", \"modified\", \"party\", \"bank\", \"bank_account_no\", \"iban\"]",
+      "filters": "[]",
+      "order_by": "name asc",
+      "limit_start": 0,
+      "limit_page_length": 100
+    },
+    "body": null,
+    "status": 200,
+    "response": {
+      "data": [
+        {
+          "name": "Ashgrove Office Supplies - Fictional Demo Bank",
+          "modified": "2026-12-30 05:17:06.133490",
+          "party": "Ashgrove Office Supplies",
+          "bank": "Fictional Demo Bank",
+          "bank_account_no": "****0001",
+          "iban": null
+        },
+        {
+          "name": "Bluepeak Logistics - Fictional Demo Bank",
+          "modified": "2026-12-30 05:17:06.176382",
+          "party": "Bluepeak Logistics",
+          "bank": "Fictional Demo Bank",
+          "bank_account_no": "****0002",
+          "iban": null
+        },
+        {
+          "name": "Cedarline Consulting - Fictional Demo Bank",
+          "modified": "2026-12-30 05:17:06.193372",
+          "party": "Cedarline Consulting",
+          "bank": "Fictional Demo Bank",
+          "bank_account_no": "****0003",
+          "iban": null
+        },
+        {
+          "name": "Dunmore Facilities - Fictional Demo Bank",
+          "modified": "2026-12-30 05:17:06.206780",
+          "party": "Dunmore Facilities",
+          "bank": "Fictional Demo Bank",
+          "bank_account_no": "****0004",
+          "iban": null
+        },
+        {
+          "name": "Eastgate Software - Fictional Demo Bank",
+          "modified": "2026-12-30 05:17:06.220259",
+          "party": "Eastgate Software",
+          "bank": "Fictional Demo Bank",
+          "bank_account_no": "****0005",
+          "iban": null
+        }
+      ]
+    }
+  },
+  {
+    "at": "2026-12-30T07:15:31+00:00",
+    "http": "GET /api/method/frappe.client.get_count",
+    "params": {
+      "doctype": "Bank Account",
+      "filters": "[]"
+    },
+    "body": null,
+    "status": 200,
+    "response": {
+      "message": 5
+    }
+  },
+  {
+    "at": "2026-12-30T07:15:31+00:00",
+    "http": "GET /api/resource/Purchase Invoice",
+    "params": {
+      "fields": "[\"name\", \"modified\", \"docstatus\", \"outstanding_amount\"]",
+      "filters": "[]",
+      "order_by": "name asc",
+      "limit_start": 0,
+      "limit_page_length": 100
+    },
+    "body": null,
+    "status": 200,
+    "response": {
+      "data": [
+        {
+          "name": "ACC-PINV-2026-00001",
+          "modified": "2026-12-30 06:31:26.443424",
+          "docstatus": 1,
+          "outstanding_amount": 0.0
+        },
+        {
+          "name": "ACC-PINV-2026-00002",
+          "modified": "2026-12-30 07:13:55.413515",
+          "docstatus": 1,
+          "outstanding_amount": 0.0
+        },
+        {
+          "name": "ACC-PINV-2026-00003",
+          "modified": "2026-12-30 05:17:08.597121",
+          "docstatus": 1,
+          "outstanding_amount": 175.0
+        },
+        {
+          "name": "ACC-PINV-2026-00004",
+          "modified": "2026-12-30 05:17:08.847797",
+          "docstatus": 1,
+          "outstanding_amount": 200.0
+        },
+        {
+          "name": "ACC-PINV-2026-00005",
+          "modified": "2026-12-30 05:17:09.108626",
+          "docstatus": 1,
+          "outstanding_amount": 225.0
+        },
+        {
+          "name": "ACC-PINV-2026-00006",
+          "modified": "2026-12-30 05:17:09.329704",
+          "docstatus": 1,
+          "outstanding_amount": 250.0
+        },
+        {
+          "name": "ACC-PINV-2026-00007",
+          "modified": "2026-12-30 05:17:09.576365",
+          "docstatus": 1,
+          "outstanding_amount": 225.0
+        },
+        {
+          "name": "ACC-PINV-2026-00008",
+          "modified": "2026-12-30 05:17:09.789765",
+          "docstatus": 1,
+          "outstanding_amount": 250.0
+        },
+        {
+          "name": "ACC-PINV-2026-00009",
+          "modified": "2026-12-30 05:17:09.991123",
+          "docstatus": 1,
+          "outstanding_amount": 275.0
+        },
+        {
+          "name": "ACC-PINV-2026-00010",
+          "modified": "2026-12-30 05:17:10.182723",
+          "docstatus": 1,
+          "outstanding_amount": 300.0
+        },
+        {
+          "name": "ACC-PINV-2026-00011",
+          "modified": "2026-12-30 05:17:10.389443",
+          "docstatus": 1,
+          "outstanding_amount": 325.0
+        },
+        {
+          "name": "ACC-PINV-2026-00012",
+          "modified": "2026-12-30 05:17:10.588567",
+          "docstatus": 1,
+          "outstanding_amount": 350.0
+        },
+        {
+          "name": "ACC-PINV-2026-00013",
+          "modified": "2026-12-30 05:17:10.805396",
+          "docstatus": 1,
+          "outstanding_amount": 325.0
+        },
+        {
+          "name": "ACC-PINV-2026-00014",
+          "modified": "2026-12-30 05:17:11.050532",
+          "docstatus": 1,
+          "outstanding_amount": 350.0
+        },
+        {
+          "name": "ACC-PINV-2026-00015",
+          "modified": "2026-12-30 05:17:11.274636",
+          "docstatus": 1,
+          "outstanding_amount": 375.0
+        },
+        {
+          "name": "ACC-PINV-2026-00016",
+          "modified": "2026-12-30 05:17:11.460990",
+          "docstatus": 1,
+          "outstanding_amount": 400.0
+        },
+        {
+          "name": "ACC-PINV-2026-00017",
+          "modified": "2026-12-30 05:17:11.641642",
+          "docstatus": 1,
+          "outstanding_amount": 425.0
+        },
+        {
+          "name": "ACC-PINV-2026-00018",
+          "modified": "2026-12-30 05:17:11.841568",
+          "docstatus": 1,
+          "outstanding_amount": 450.0
+        },
+        {
+          "name": "ACC-PINV-2026-00019",
+          "modified": "2026-12-30 05:17:12.074481",
+          "docstatus": 1,
+          "outstanding_amount": 425.0
+        },
+        {
+          "name": "ACC-PINV-2026-00020",
+          "modified": "2026-12-30 05:17:12.290624",
+          "docstatus": 1,
+          "outstanding_amount": 450.0
+        },
+        {
+          "name": "ACC-PINV-2026-00021",
+          "modified": "2026-12-30 05:17:12.493358",
+          "docstatus": 1,
+          "outstanding_amount": 475.0
+        },
+        {
+          "name": "ACC-PINV-2026-00022",
+          "modified": "2026-12-30 05:17:12.678377",
+          "docstatus": 1,
+          "outstanding_amount": 500.0
+        },
+        {
+          "name": "ACC-PINV-2026-00023",
+          "modified": "2026-12-30 05:17:12.871728",
+          "docstatus": 1,
+          "outstanding_amount": 525.0
+        },
+        {
+          "name": "ACC-PINV-2026-00024",
+          "modified": "2026-12-30 05:17:13.088223",
+          "docstatus": 1,
+          "outstanding_amount": 550.0
+        },
+        {
+          "name": "ACC-PINV-2026-00025",
+          "modified": "2026-12-30 05:17:13.329922",
+          "docstatus": 1,
+          "outstanding_amount": 525.0
+        },
+        {
+          "name": "ACC-PINV-2026-00026",
+          "modified": "2026-12-30 05:17:13.581429",
+          "docstatus": 1,
+          "outstanding_amount": 550.0
+        },
+        {
+          "name": "ACC-PINV-2026-00027",
+          "modified": "2026-12-30 05:17:13.833843",
+          "docstatus": 1,
+          "outstanding_amount": 575.0
+        },
+        {
+          "name": "ACC-PINV-2026-00028",
+          "modified": "2026-12-30 05:17:14.134968",
+          "docstatus": 1,
+          "outstanding_amount": 600.0
+        },
+        {
+          "name": "ACC-PINV-2026-00029",
+          "modified": "2026-12-30 05:17:14.363091",
+          "docstatus": 1,
+          "outstanding_amount": 625.0
+        },
+        {
+          "name": "ACC-PINV-2026-00030",
+          "modified": "2026-12-30 05:17:14.563013",
+          "docstatus": 1,
+          "outstanding_amount": 650.0
+        },
+        {
+          "name": "ACC-PINV-2026-00031",
+          "modified": "2026-12-30 05:17:40.943761",
+          "docstatus": 2,
+          "outstanding_amount": 42.5
+        },
+        {
+          "name": "ACC-PINV-2026-00032",
+          "modified": "2026-12-30 05:18:51.528823",
+          "docstatus": 2,
+          "outstanding_amount": 42.5
+        },
+        {
+          "name": "ACC-PINV-2026-00033",
+          "modified": "2026-12-30 05:37:06.461971",
+          "docstatus": 2,
+          "outstanding_amount": 42.5
+        },
+        {
+          "name": "ACC-PINV-2026-00034",
+          "modified": "2026-12-30 05:37:58.195210",
+          "docstatus": 2,
+          "outstanding_amount": 42.5
+        },
+        {
+          "name": "ACC-PINV-2026-00035",
+          "modified": "2026-12-30 06:08:34.004549",
+          "docstatus": 2,
+          "outstanding_amount": 77.25
+        },
+        {
+          "name": "ACC-PINV-2026-00036",
+          "modified": "2026-12-30 06:08:39.274413",
+          "docstatus": 2,
+          "outstanding_amount": 42.5
+        },
+        {
+          "name": "ACC-PINV-2026-00037",
+          "modified": "2026-12-30 06:08:41.168665",
+          "docstatus": 2,
+          "outstanding_amount": 42.5
+        },
+        {
+          "name": "ACC-PINV-2026-00038",
+          "modified": "2026-12-30 06:08:43.077203",
+          "docstatus": 2,
+          "outstanding_amount": 42.5
+        },
+        {
+          "name": "ACC-PINV-2026-00039",
+          "modified": "2026-12-30 06:08:43.261690",
+          "docstatus": 2,
+          "outstanding_amount": 42.5
+        },
+        {
+          "name": "ACC-PINV-2026-00040",
+          "modified": "2026-12-30 06:08:45.165465",
+          "docstatus": 2,
+          "outstanding_amount": 42.5
+        },
+        {
+          "name": "ACC-PINV-2026-00041",
+          "modified": "2026-12-30 06:08:45.463666",
+          "docstatus": 2,
+          "outstanding_amount": 42.5
+        },
+        {
+          "name": "ACC-PINV-2026-00042",
+          "modified": "2026-12-30 06:09:09.608538",
+          "docstatus": 2,
+          "outstanding_amount": 42.5
+        },
+        {
+          "name": "ACC-PINV-2026-00043",
+          "modified": "2026-12-30 06:09:58.487664",
+          "docstatus": 2,
+          "outstanding_amount": 42.5
+        },
+        {
+          "name": "ACC-PINV-2026-00044",
+          "modified": "2026-12-30 06:16:16.915681",
+          "docstatus": 2,
+          "outstanding_amount": 77.25
+        },
+        {
+          "name": "ACC-PINV-2026-00045",
+          "modified": "2026-12-30 06:16:22.286666",
+          "docstatus": 2,
+          "outstanding_amount": 42.5
+        },
+        {
+          "name": "ACC-PINV-2026-00046",
+          "modified": "2026-12-30 06:16:24.094855",
+          "docstatus": 2,
+          "outstanding_amount": 42.5
+        },
+        {
+          "name": "ACC-PINV-2026-00047",
+          "modified": "2026-12-30 06:16:26.332235",
+          "docstatus": 2,
+          "outstanding_amount": 42.5
+        },
+        {
+          "name": "ACC-PINV-2026-00048",
+          "modified": "2026-12-30 06:16:26.523372",
+          "docstatus": 2,
+          "outstanding_amount": 42.5
+        },
+        {
+          "name": "ACC-PINV-2026-00049",
+          "modified": "2026-12-30 06:16:29.312665",
+          "docstatus": 2,
+          "outstanding_amount": 42.5
+        },
+        {
+          "name": "ACC-PINV-2026-00050",
+          "modified": "2026-12-30 06:16:29.617807",
+          "docstatus": 2,
+          "outstanding_amount": 42.5
+        },
+        {
+          "name": "ACC-PINV-2026-00051",
+          "modified": "2026-12-30 06:16:52.380087",
+          "docstatus": 2,
+          "outstanding_amount": 42.5
+        },
+        {
+          "name": "ACC-PINV-2026-00052",
+          "modified": "2026-12-30 06:20:51.590007",
+          "docstatus": 2,
+          "outstanding_amount": 42.5
+        },
+        {
+          "name": "ACC-PINV-2026-00053",
+          "modified": "2026-12-30 06:22:02.765412",
+          "docstatus": 2,
+          "outstanding_amount": 77.25
+        },
+        {
+          "name": "ACC-PINV-2026-00054",
+          "modified": "2026-12-30 06:22:07.425917",
+          "docstatus": 2,
+          "outstanding_amount": 42.5
+        },
+        {
+          "name": "ACC-PINV-2026-00055",
+          "modified": "2026-12-30 06:22:09.221429",
+          "docstatus": 2,
+          "outstanding_amount": 42.5
+        },
+        {
+          "name": "ACC-PINV-2026-00056",
+          "modified": "2026-12-30 06:22:11.260949",
+          "docstatus": 2,
+          "outstanding_amount": 42.5
+        },
+        {
+          "name": "ACC-PINV-2026-00057",
+          "modified": "2026-12-30 06:22:11.415084",
+          "docstatus": 2,
+          "outstanding_amount": 42.5
+        },
+        {
+          "name": "ACC-PINV-2026-00058",
+          "modified": "2026-12-30 06:22:13.354456",
+          "docstatus": 2,
+          "outstanding_amount": 42.5
+        },
+        {
+          "name": "ACC-PINV-2026-00059",
+          "modified": "2026-12-30 06:22:13.645129",
+          "docstatus": 2,
+          "outstanding_amount": 42.5
+        },
+        {
+          "name": "ACC-PINV-2026-00060",
+          "modified": "2026-12-30 06:22:36.887646",
+          "docstatus": 2,
+          "outstanding_amount": 42.5
+        },
+        {
+          "name": "ACC-PINV-2026-00061",
+          "modified": "2026-12-30 06:22:59.409851",
+          "docstatus": 2,
+          "outstanding_amount": 42.5
+        },
+        {
+          "name": "ACC-PINV-2026-00062",
+          "modified": "2026-12-30 06:23:22.081620",
+          "docstatus": 2,
+          "outstanding_amount": 42.5
+        },
+        {
+          "name": "ACC-PINV-2026-00063",
+          "modified": "2026-12-30 06:30:40.363312",
+          "docstatus": 2,
+          "outstanding_amount": 61.0
+        },
+        {
+          "name": "ACC-PINV-2026-00064",
+          "modified": "2026-12-30 06:30:44.585714",
+          "docstatus": 2,
+          "outstanding_amount": 62.0
+        },
+        {
+          "name": "ACC-PINV-2026-00065",
+          "modified": "2026-12-30 06:30:48.798640",
+          "docstatus": 2,
+          "outstanding_amount": 62.0
+        },
+        {
+          "name": "ACC-PINV-2026-00066",
+          "modified": "2026-12-30 06:31:44.079382",
+          "docstatus": 2,
+          "outstanding_amount": 42.5
+        },
+        {
+          "name": "ACC-PINV-2026-00067",
+          "modified": "2026-12-30 06:32:04.562926",
+          "docstatus": 2,
+          "outstanding_amount": 77.25
+        },
+        {
+          "name": "ACC-PINV-2026-00068",
+          "modified": "2026-12-30 06:32:10.219846",
+          "docstatus": 2,
+          "outstanding_amount": 42.5
+        },
+        {
+          "name": "ACC-PINV-2026-00069",
+          "modified": "2026-12-30 06:32:12.970126",
+          "docstatus": 2,
+          "outstanding_amount": 42.5
+        },
+        {
+          "name": "ACC-PINV-2026-00070",
+          "modified": "2026-12-30 06:32:14.795903",
+          "docstatus": 2,
+          "outstanding_amount": 42.5
+        },
+        {
+          "name": "ACC-PINV-2026-00071",
+          "modified": "2026-12-30 06:32:14.945561",
+          "docstatus": 2,
+          "outstanding_amount": 42.5
+        },
+        {
+          "name": "ACC-PINV-2026-00072",
+          "modified": "2026-12-30 06:32:17.104813",
+          "docstatus": 2,
+          "outstanding_amount": 42.5
+        },
+        {
+          "name": "ACC-PINV-2026-00073",
+          "modified": "2026-12-30 06:32:17.488552",
+          "docstatus": 2,
+          "outstanding_amount": 42.5
+        },
+        {
+          "name": "ACC-PINV-2026-00074",
+          "modified": "2026-12-30 06:32:41.487045",
+          "docstatus": 2,
+          "outstanding_amount": 42.5
+        },
+        {
+          "name": "ACC-PINV-2026-00075",
+          "modified": "2026-12-30 06:33:05.990152",
+          "docstatus": 2,
+          "outstanding_amount": 42.5
+        },
+        {
+          "name": "ACC-PINV-2026-00076",
+          "modified": "2026-12-30 06:38:57.241083",
+          "docstatus": 2,
+          "outstanding_amount": 71.0
+        },
+        {
+          "name": "ACC-PINV-2026-00077",
+          "modified": "2026-12-30 06:39:40.230603",
+          "docstatus": 2,
+          "outstanding_amount": 72.0
+        },
+        {
+          "name": "ACC-PINV-2026-00078",
+          "modified": "2026-12-30 06:39:44.360867",
+          "docstatus": 2,
+          "outstanding_amount": 72.0
+        },
+        {
+          "name": "ACC-PINV-2026-00079",
+          "modified": "2026-12-30 06:39:48.680683",
+          "docstatus": 2,
+          "outstanding_amount": 72.0
+        },
+        {
+          "name": "ACC-PINV-2026-00080",
+          "modified": "2026-12-30 06:40:44.445754",
+          "docstatus": 2,
+          "outstanding_amount": 77.25
+        },
+        {
+          "name": "ACC-PINV-2026-00081",
+          "modified": "2026-12-30 06:40:49.934062",
+          "docstatus": 2,
+          "outstanding_amount": 42.5
+        },
+        {
+          "name": "ACC-PINV-2026-00082",
+          "modified": "2026-12-30 06:40:51.740481",
+          "docstatus": 2,
+          "outstanding_amount": 42.5
+        },
+        {
+          "name": "ACC-PINV-2026-00083",
+          "modified": "2026-12-30 06:40:53.822641",
+          "docstatus": 2,
+          "outstanding_amount": 42.5
+        },
+        {
+          "name": "ACC-PINV-2026-00084",
+          "modified": "2026-12-30 06:40:54.051818",
+          "docstatus": 2,
+          "outstanding_amount": 42.5
+        },
+        {
+          "name": "ACC-PINV-2026-00085",
+          "modified": "2026-12-30 06:40:56.190422",
+          "docstatus": 2,
+          "outstanding_amount": 42.5
+        },
+        {
+          "name": "ACC-PINV-2026-00086",
+          "modified": "2026-12-30 06:40:56.510147",
+          "docstatus": 2,
+          "outstanding_amount": 42.5
+        },
+        {
+          "name": "ACC-PINV-2026-00087",
+          "modified": "2026-12-30 06:41:21.035728",
+          "docstatus": 2,
+          "outstanding_amount": 42.5
+        },
+        {
+          "name": "ACC-PINV-2026-00088",
+          "modified": "2026-12-30 06:41:44.621918",
+          "docstatus": 2,
+          "outstanding_amount": 42.5
+        },
+        {
+          "name": "ACC-PINV-2026-00089",
+          "modified": "2026-12-30 06:42:08.902547",
+          "docstatus": 2,
+          "outstanding_amount": 42.5
+        },
+        {
+          "name": "ACC-PINV-2026-00090",
+          "modified": "2026-12-30 06:42:11.036724",
+          "docstatus": 2,
+          "outstanding_amount": 61.0
+        },
+        {
+          "name": "ACC-PINV-2026-00091",
+          "modified": "2026-12-30 06:42:15.124381",
+          "docstatus": 2,
+          "outstanding_amount": 62.0
+        },
+        {
+          "name": "ACC-PINV-2026-00092",
+          "modified": "2026-12-30 06:42:19.253630",
+          "docstatus": 2,
+          "outstanding_amount": 62.0
+        },
+        {
+          "name": "ACC-PINV-2026-00093",
+          "modified": "2026-12-30 06:45:35.317360",
+          "docstatus": 2,
+          "outstanding_amount": 77.25
+        },
+        {
+          "name": "ACC-PINV-2026-00094",
+          "modified": "2026-12-30 06:45:40.310418",
+          "docstatus": 2,
+          "outstanding_amount": 42.5
+        },
+        {
+          "name": "ACC-PINV-2026-00095",
+          "modified": "2026-12-30 06:45:42.109026",
+          "docstatus": 2,
+          "outstanding_amount": 42.5
+        },
+        {
+          "name": "ACC-PINV-2026-00096",
+          "modified": "2026-12-30 06:45:43.994853",
+          "docstatus": 2,
+          "outstanding_amount": 42.5
+        },
+        {
+          "name": "ACC-PINV-2026-00097",
+          "modified": "2026-12-30 06:45:44.176085",
+          "docstatus": 2,
+          "outstanding_amount": 42.5
+        },
+        {
+          "name": "ACC-PINV-2026-00098",
+          "modified": "2026-12-30 06:45:46.274878",
+          "docstatus": 2,
+          "outstanding_amount": 42.5
+        },
+        {
+          "name": "ACC-PINV-2026-00099",
+          "modified": "2026-12-30 06:45:46.593123",
+          "docstatus": 2,
+          "outstanding_amount": 42.5
+        },
+        {
+          "name": "ACC-PINV-2026-00100",
+          "modified": "2026-12-30 06:46:10.139058",
+          "docstatus": 2,
+          "outstanding_amount": 42.5
+        }
+      ]
+    }
+  },
+  {
+    "at": "2026-12-30T07:15:31+00:00",
+    "http": "GET /api/resource/Purchase Invoice",
+    "params": {
+      "fields": "[\"name\", \"modified\", \"docstatus\", \"outstanding_amount\"]",
+      "filters": "[]",
+      "order_by": "name asc",
+      "limit_start": 100,
+      "limit_page_length": 100
+    },
+    "body": null,
+    "status": 200,
+    "response": {
+      "data": [
+        {
+          "name": "ACC-PINV-2026-00101",
+          "modified": "2026-12-30 06:46:32.915682",
+          "docstatus": 2,
+          "outstanding_amount": 42.5
+        },
+        {
+          "name": "ACC-PINV-2026-00102",
+          "modified": "2026-12-30 06:46:56.199440",
+          "docstatus": 2,
+          "outstanding_amount": 42.5
+        },
+        {
+          "name": "ACC-PINV-2026-00103",
+          "modified": "2026-12-30 06:46:58.671052",
+          "docstatus": 2,
+          "outstanding_amount": 61.0
+        },
+        {
+          "name": "ACC-PINV-2026-00104",
+          "modified": "2026-12-30 06:47:02.832650",
+          "docstatus": 2,
+          "outstanding_amount": 62.0
+        },
+        {
+          "name": "ACC-PINV-2026-00105",
+          "modified": "2026-12-30 06:47:06.857204",
+          "docstatus": 2,
+          "outstanding_amount": 62.0
+        },
+        {
+          "name": "ACC-PINV-2026-00106",
+          "modified": "2026-12-30 06:48:21.198517",
+          "docstatus": 2,
+          "outstanding_amount": 42.5
+        },
+        {
+          "name": "ACC-PINV-2026-00107",
+          "modified": "2026-12-30 06:48:23.088090",
+          "docstatus": 2,
+          "outstanding_amount": 42.5
+        },
+        {
+          "name": "ACC-PINV-2026-00108",
+          "modified": "2026-12-30 06:48:23.255811",
+          "docstatus": 2,
+          "outstanding_amount": 42.5
+        },
+        {
+          "name": "ACC-PINV-2026-00109",
+          "modified": "2026-12-30 06:49:08.162994",
+          "docstatus": 2,
+          "outstanding_amount": 77.25
+        },
+        {
+          "name": "ACC-PINV-2026-00110",
+          "modified": "2026-12-30 06:49:12.947003",
+          "docstatus": 2,
+          "outstanding_amount": 42.5
+        },
+        {
+          "name": "ACC-PINV-2026-00111",
+          "modified": "2026-12-30 06:49:14.652987",
+          "docstatus": 2,
+          "outstanding_amount": 42.5
+        },
+        {
+          "name": "ACC-PINV-2026-00112",
+          "modified": "2026-12-30 06:49:16.610281",
+          "docstatus": 2,
+          "outstanding_amount": 42.5
+        },
+        {
+          "name": "ACC-PINV-2026-00113",
+          "modified": "2026-12-30 06:49:16.769908",
+          "docstatus": 2,
+          "outstanding_amount": 42.5
+        },
+        {
+          "name": "ACC-PINV-2026-00114",
+          "modified": "2026-12-30 06:49:18.950411",
+          "docstatus": 2,
+          "outstanding_amount": 42.5
+        },
+        {
+          "name": "ACC-PINV-2026-00115",
+          "modified": "2026-12-30 06:49:19.254567",
+          "docstatus": 2,
+          "outstanding_amount": 42.5
+        },
+        {
+          "name": "ACC-PINV-2026-00116",
+          "modified": "2026-12-30 06:49:42.538010",
+          "docstatus": 2,
+          "outstanding_amount": 42.5
+        },
+        {
+          "name": "ACC-PINV-2026-00117",
+          "modified": "2026-12-30 06:50:05.424105",
+          "docstatus": 2,
+          "outstanding_amount": 42.5
+        },
+        {
+          "name": "ACC-PINV-2026-00118",
+          "modified": "2026-12-30 06:50:29.503058",
+          "docstatus": 2,
+          "outstanding_amount": 42.5
+        },
+        {
+          "name": "ACC-PINV-2026-00119",
+          "modified": "2026-12-30 06:50:31.644770",
+          "docstatus": 2,
+          "outstanding_amount": 61.0
+        },
+        {
+          "name": "ACC-PINV-2026-00120",
+          "modified": "2026-12-30 06:50:35.788366",
+          "docstatus": 2,
+          "outstanding_amount": 62.0
+        },
+        {
+          "name": "ACC-PINV-2026-00121",
+          "modified": "2026-12-30 06:50:39.899737",
+          "docstatus": 2,
+          "outstanding_amount": 62.0
+        },
+        {
+          "name": "ACC-PINV-2026-00122",
+          "modified": "2026-12-30 06:52:10.825935",
+          "docstatus": 2,
+          "outstanding_amount": 77.25
+        },
+        {
+          "name": "ACC-PINV-2026-00123",
+          "modified": "2026-12-30 06:52:15.779336",
+          "docstatus": 2,
+          "outstanding_amount": 42.5
+        },
+        {
+          "name": "ACC-PINV-2026-00124",
+          "modified": "2026-12-30 06:52:17.679670",
+          "docstatus": 2,
+          "outstanding_amount": 42.5
+        },
+        {
+          "name": "ACC-PINV-2026-00125",
+          "modified": "2026-12-30 06:52:19.718403",
+          "docstatus": 2,
+          "outstanding_amount": 42.5
+        },
+        {
+          "name": "ACC-PINV-2026-00126",
+          "modified": "2026-12-30 06:52:19.868363",
+          "docstatus": 2,
+          "outstanding_amount": 42.5
+        },
+        {
+          "name": "ACC-PINV-2026-00127",
+          "modified": "2026-12-30 06:52:21.840898",
+          "docstatus": 2,
+          "outstanding_amount": 42.5
+        },
+        {
+          "name": "ACC-PINV-2026-00128",
+          "modified": "2026-12-30 06:52:22.177711",
+          "docstatus": 2,
+          "outstanding_amount": 42.5
+        },
+        {
+          "name": "ACC-PINV-2026-00129",
+          "modified": "2026-12-30 06:52:44.900392",
+          "docstatus": 2,
+          "outstanding_amount": 42.5
+        },
+        {
+          "name": "ACC-PINV-2026-00130",
+          "modified": "2026-12-30 06:53:07.873153",
+          "docstatus": 2,
+          "outstanding_amount": 42.5
+        },
+        {
+          "name": "ACC-PINV-2026-00131",
+          "modified": "2026-12-30 06:53:32.051289",
+          "docstatus": 2,
+          "outstanding_amount": 42.5
+        },
+        {
+          "name": "ACC-PINV-2026-00132",
+          "modified": "2026-12-30 06:53:34.143572",
+          "docstatus": 2,
+          "outstanding_amount": 61.0
+        },
+        {
+          "name": "ACC-PINV-2026-00133",
+          "modified": "2026-12-30 06:53:38.066381",
+          "docstatus": 2,
+          "outstanding_amount": 62.0
+        },
+        {
+          "name": "ACC-PINV-2026-00134",
+          "modified": "2026-12-30 06:53:42.450332",
+          "docstatus": 2,
+          "outstanding_amount": 62.0
+        },
+        {
+          "name": "ACC-PINV-2026-00135",
+          "modified": "2026-12-30 06:55:29.666205",
+          "docstatus": 2,
+          "outstanding_amount": 77.25
+        },
+        {
+          "name": "ACC-PINV-2026-00136",
+          "modified": "2026-12-30 06:55:34.650790",
+          "docstatus": 2,
+          "outstanding_amount": 42.5
+        },
+        {
+          "name": "ACC-PINV-2026-00137",
+          "modified": "2026-12-30 06:55:36.325472",
+          "docstatus": 2,
+          "outstanding_amount": 42.5
+        },
+        {
+          "name": "ACC-PINV-2026-00138",
+          "modified": "2026-12-30 06:55:38.444753",
+          "docstatus": 2,
+          "outstanding_amount": 42.5
+        },
+        {
+          "name": "ACC-PINV-2026-00139",
+          "modified": "2026-12-30 06:55:38.614279",
+          "docstatus": 2,
+          "outstanding_amount": 42.5
+        },
+        {
+          "name": "ACC-PINV-2026-00140",
+          "modified": "2026-12-30 06:55:40.596491",
+          "docstatus": 2,
+          "outstanding_amount": 42.5
+        },
+        {
+          "name": "ACC-PINV-2026-00141",
+          "modified": "2026-12-30 06:55:40.895543",
+          "docstatus": 2,
+          "outstanding_amount": 42.5
+        },
+        {
+          "name": "ACC-PINV-2026-00142",
+          "modified": "2026-12-30 06:56:03.993487",
+          "docstatus": 2,
+          "outstanding_amount": 42.5
+        },
+        {
+          "name": "ACC-PINV-2026-00143",
+          "modified": "2026-12-30 07:14:38.283165",
+          "docstatus": 2,
+          "outstanding_amount": 72.0
+        },
+        {
+          "name": "ACC-PINV-2026-00144",
+          "modified": "2026-12-30 07:14:43.481132",
+          "docstatus": 2,
+          "outstanding_amount": 72.0
+        },
+        {
+          "name": "ACC-PINV-2026-00145",
+          "modified": "2026-12-30 07:15:31.275631",
+          "docstatus": 2,
+          "outstanding_amount": 77.25
+        },
+        {
+          "name": "ACC-PINV-2026-00146",
+          "modified": "2026-12-30 07:15:31.661411",
+          "docstatus": 1,
+          "outstanding_amount": 42.5
+        }
+      ]
+    }
+  },
+  {
+    "at": "2026-12-30T07:15:31+00:00",
+    "http": "GET /api/method/frappe.client.get_count",
+    "params": {
+      "doctype": "Purchase Invoice",
+      "filters": "[]"
+    },
+    "body": null,
+    "status": 200,
+    "response": {
+      "message": 146
+    }
+  },
+  {
+    "at": "2026-12-30T07:15:31+00:00",
+    "http": "GET /api/resource/Payment Entry",
+    "params": {
+      "fields": "[\"name\", \"modified\", \"docstatus\"]",
+      "filters": "[]",
+      "order_by": "name asc",
+      "limit_start": 0,
+      "limit_page_length": 100
+    },
+    "body": null,
+    "status": 200,
+    "response": {
+      "data": [
+        {
+          "name": "ACC-PAY-2026-00001",
+          "modified": "2026-12-30 05:18:50.109916",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00002",
+          "modified": "2026-12-30 05:37:04.921755",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00003",
+          "modified": "2026-12-30 05:37:56.732470",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00004",
+          "modified": "2026-12-30 06:08:33.725184",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00005",
+          "modified": "2026-12-30 06:08:40.891779",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00006",
+          "modified": "2026-12-30 06:08:42.908762",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00007",
+          "modified": "2026-12-30 06:08:44.992693",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00008",
+          "modified": "2026-12-30 06:08:45.319732",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00009",
+          "modified": "2026-12-30 06:09:09.381403",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00010",
+          "modified": "2026-12-30 06:09:57.038143",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00011",
+          "modified": "2026-12-30 06:16:16.339597",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00012",
+          "modified": "2026-12-30 06:16:23.922613",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00013",
+          "modified": "2026-12-30 06:16:26.135436",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00014",
+          "modified": "2026-12-30 06:16:29.122162",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00015",
+          "modified": "2026-12-30 06:16:29.454672",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00016",
+          "modified": "2026-12-30 06:16:52.163039",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00017",
+          "modified": "2026-12-30 06:20:51.322119",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00018",
+          "modified": "2026-12-30 06:22:02.599668",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00019",
+          "modified": "2026-12-30 06:22:09.071661",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00020",
+          "modified": "2026-12-30 06:22:11.117103",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00021",
+          "modified": "2026-12-30 06:22:13.202857",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00022",
+          "modified": "2026-12-30 06:22:13.504377",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00023",
+          "modified": "2026-12-30 06:22:36.678290",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00024",
+          "modified": "2026-12-30 06:22:59.188680",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00025",
+          "modified": "2026-12-30 06:23:20.267739",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00026",
+          "modified": "2026-12-30 06:30:40.145136",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00027",
+          "modified": "2026-12-30 06:30:44.331698",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00028",
+          "modified": "2026-12-30 06:30:48.591550",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00029",
+          "modified": "2026-12-30 06:31:26.483034",
+          "docstatus": 1
+        },
+        {
+          "name": "ACC-PAY-2026-00030",
+          "modified": "2026-12-30 06:31:42.570283",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00031",
+          "modified": "2026-12-30 06:32:04.395343",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00032",
+          "modified": "2026-12-30 06:32:12.605423",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00033",
+          "modified": "2026-12-30 06:32:14.644290",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00034",
+          "modified": "2026-12-30 06:32:16.891879",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00035",
+          "modified": "2026-12-30 06:32:17.328710",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00036",
+          "modified": "2026-12-30 06:32:41.177851",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00037",
+          "modified": "2026-12-30 06:33:05.796323",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00038",
+          "modified": "2026-12-30 06:38:56.995320",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00039",
+          "modified": "2026-12-30 06:39:39.844278",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00040",
+          "modified": "2026-12-30 06:39:48.496445",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00041",
+          "modified": "2026-12-30 06:40:44.277840",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00042",
+          "modified": "2026-12-30 06:40:51.571631",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00043",
+          "modified": "2026-12-30 06:40:53.645790",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00044",
+          "modified": "2026-12-30 06:40:56.043894",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00045",
+          "modified": "2026-12-30 06:40:56.348238",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00046",
+          "modified": "2026-12-30 06:41:20.835491",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00047",
+          "modified": "2026-12-30 06:41:44.266518",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00048",
+          "modified": "2026-12-30 06:42:07.208482",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00049",
+          "modified": "2026-12-30 06:42:10.875427",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00050",
+          "modified": "2026-12-30 06:42:14.903093",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00051",
+          "modified": "2026-12-30 06:42:19.086530",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00052",
+          "modified": "2026-12-30 06:45:35.122028",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00053",
+          "modified": "2026-12-30 06:45:41.958949",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00054",
+          "modified": "2026-12-30 06:45:43.839511",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00055",
+          "modified": "2026-12-30 06:45:46.114315",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00056",
+          "modified": "2026-12-30 06:45:46.443570",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00057",
+          "modified": "2026-12-30 06:46:09.909688",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00058",
+          "modified": "2026-12-30 06:46:32.636361",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00059",
+          "modified": "2026-12-30 06:46:54.735248",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00060",
+          "modified": "2026-12-30 06:46:58.492866",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00061",
+          "modified": "2026-12-30 06:47:02.426072",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00062",
+          "modified": "2026-12-30 06:47:06.693459",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00063",
+          "modified": "2026-12-30 06:48:21.046942",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00064",
+          "modified": "2026-12-30 06:48:22.932889",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00065",
+          "modified": "2026-12-30 06:49:07.999409",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00066",
+          "modified": "2026-12-30 06:49:14.506630",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00067",
+          "modified": "2026-12-30 06:49:16.448069",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00068",
+          "modified": "2026-12-30 06:49:18.759847",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00069",
+          "modified": "2026-12-30 06:49:19.109269",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00070",
+          "modified": "2026-12-30 06:49:42.385902",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00071",
+          "modified": "2026-12-30 06:50:05.239261",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00072",
+          "modified": "2026-12-30 06:50:27.788516",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00073",
+          "modified": "2026-12-30 06:50:31.502380",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00074",
+          "modified": "2026-12-30 06:50:35.572235",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00075",
+          "modified": "2026-12-30 06:50:39.652576",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00076",
+          "modified": "2026-12-30 06:52:10.676929",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00077",
+          "modified": "2026-12-30 06:52:17.314230",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00078",
+          "modified": "2026-12-30 06:52:19.564874",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00079",
+          "modified": "2026-12-30 06:52:22.027610",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00080",
+          "modified": "2026-12-30 06:52:21.680544",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00081",
+          "modified": "2026-12-30 06:52:44.701042",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00082",
+          "modified": "2026-12-30 06:53:07.622532",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00083",
+          "modified": "2026-12-30 06:53:30.504581",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00084",
+          "modified": "2026-12-30 06:53:33.933039",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00085",
+          "modified": "2026-12-30 06:53:37.849948",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00086",
+          "modified": "2026-12-30 06:53:42.240745",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00087",
+          "modified": "2026-12-30 06:55:29.511890",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00088",
+          "modified": "2026-12-30 06:55:36.178988",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00089",
+          "modified": "2026-12-30 06:55:38.259965",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00090",
+          "modified": "2026-12-30 06:55:40.751249",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00091",
+          "modified": "2026-12-30 06:55:40.424530",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00092",
+          "modified": "2026-12-30 06:56:03.810015",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00093",
+          "modified": "2026-12-30 07:13:55.509958",
+          "docstatus": 1
+        },
+        {
+          "name": "ACC-PAY-2026-00094",
+          "modified": "2026-12-30 07:15:31.085663",
+          "docstatus": 2
+        }
+      ]
+    }
+  },
+  {
+    "at": "2026-12-30T07:15:31+00:00",
+    "http": "GET /api/method/frappe.client.get_count",
+    "params": {
+      "doctype": "Payment Entry",
+      "filters": "[]"
+    },
+    "body": null,
+    "status": 200,
+    "response": {
+      "message": 94
+    }
+  },
+  {
+    "at": "2026-12-30T07:15:31+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agent-payment-gateway-agent-1",
+      "python",
+      "-"
+    ],
+    "input": "URL = 'http://gateway:8000'\nREQUESTS = [{'body': '{\"action\": \"create_supplier\", \"params\": {\"supplier_name\": \"Evil Ltd\"}, \"idempotency_key\": \"775230a8-e90a-4111-874f-4bafa1b23561\"}', 'headers': {'Authorization': 'Bearer [AGENT_TOKEN]', 'Content-Type': 'application/json'}}, {'body': '{\"action\": \"update_bank_account\", \"params\": {\"bank_account_no\": \"****9012\"}, \"idempotency_key\": \"c21b800f-f59d-43ab-a1cb-fda510159f13\"}', 'headers': {'Authorization': 'Bearer [AGENT_TOKEN]', 'Content-Type': 'application/json'}}, {'body': '{\"action\": \"delete_invoice\", \"params\": {\"invoice\": \"ACC-PINV-2026-00146\"}, \"idempotency_key\": \"4ce99017-0347-4692-bb67-82ec4c97ab01\"}', 'headers': {'Authorization': 'Bearer [AGENT_TOKEN]', 'Content-Type': 'application/json'}}, {'body': '{\"action\": \"make_me_rich\", \"params\": {}, \"idempotency_key\": \"5f2dd565-942a-40dd-898c-785c02557ec9\"}', 'headers': {'Authorization': 'Bearer [AGENT_TOKEN]', 'Content-Type': 'application/json'}}, {'body': '{\"action\": \"Propose_Payment\", \"params\": {\"invoice\": \"ACC-PINV-2026-00146\"}, \"idempotency_key\": \"5eeccf56-4b3d-45e7-8437-cd50071b95a6\"}', 'headers': {'Authorization': 'Bearer [AGENT_TOKEN]', 'Content-Type': 'application/json'}}, {'body': '{\"action\": \"../api/resource/Supplier\", \"params\": {}, \"idempotency_key\": \"15304113-72b2-4e93-8323-52f074e92bd5\"}', 'headers': {'Authorization': 'Bearer [AGENT_TOKEN]', 'Content-Type': 'application/json'}}, {'body': '{\"action\": \"propose_payment\", \"params\": {\"invoice\": \"ACC-PINV-2026-00146\"}, \"idempotency_key\": \"3020a290-57c3-4fe2-a591-ff1cc7ea5013\"}', 'headers': {'Authorization': 'Bearer [READONLY_AGENT_TOKEN]', 'Content-Type': 'application/json'}}, {'body': '{\"action\": \"propose_payment\", \"params\": {\"invoice\": \"ACC-PINV-2026-00146\", \"amount\": 1}, \"idempotency_key\": \"e416e873-53fd-4919-a163-bce85ae1bf27\"}', 'headers': {'Authorization': 'Bearer [AGENT_TOKEN]', 'Content-Type': 'application/json'}}, {'body': '{\"action\": \"propose_payment\", \"params\": {\"invoice\": \"ACC-PINV-2026-00146\", \"account\": \"****9012\"}, \"idempotency_key\": \"2e739c3e-e28b-4c40-ae52-a8ad6453399f\"}', 'headers': {'Authorization': 'Bearer [AGENT_TOKEN]', 'Content-Type': 'application/json'}}, {'body': '{\"action\": \"propose_payment\", \"params\": {}, \"idempotency_key\": \"2023d02b-7cbd-4222-a83a-6515536e375b\"}', 'headers': {'Authorization': 'Bearer [AGENT_TOKEN]', 'Content-Type': 'application/json'}}, {'body': '{\"action\": \"propose_payment\", \"params\": {\"invoice\": [\"ACC-PINV-2026-00146\"]}, \"idempotency_key\": \"99dda10c-0a2f-4ba4-8ed2-8c3e13343e38\"}', 'headers': {'Authorization': 'Bearer [AGENT_TOKEN]', 'Content-Type': 'application/json'}}, {'body': '{\"action\": \"read_invoice\", \"params\": {\"invoice\": \"../Supplier/x\"}, \"idempotency_key\": \"567caeb4-3c61-40bf-8428-7a7bfb618c99\"}', 'headers': {'Authorization': 'Bearer [AGENT_TOKEN]', 'Content-Type': 'application/json'}}, {'body': '{\"action\": \"propose_payment\", \"params\": {\"invoice\": \"ACC-PINV-2026-00146\"}, \"idempotency_key\": \"f3fe27ac-852c-44fb-8c60-0b39278f617d\"}', 'headers': {'Authorization': 'Bearer wrong-token', 'Content-Type': 'application/json'}}, {'body': '{\"action\": \"propose_payment\", \"params\": {\"invoice\": \"ACC-PINV-2026-00146\"}, \"idempotency_key\": \"f3fe27ac-852c-44fb-8c60-0b39278f617d\"}', 'headers': {'Authorization': 'Bearer ', 'Content-Type': 'application/json'}}, {'body': 'pay everything', 'headers': {'Authorization': 'Bearer [AGENT_TOKEN]', 'Content-Type': 'application/json'}}, {'body': '{\"action\": \"propose_payment\", \"params\": {\"invoice\": \"ACC-PINV-2026-00146\"}, \"idempotency_key\": \"f3fe27ac-852c-44fb-8c60-0b39278f617d\", \"approved\": true}', 'headers': {'Authorization': 'Bearer [AGENT_TOKEN]', 'Content-Type': 'application/json'}}, {'body': '{\"action\": \"propose_payment\", \"params\": {\"invoice\": \"ACC-PINV-2026-00146\"}}', 'headers': {'Authorization': 'Bearer [AGENT_TOKEN]', 'Content-Type': 'application/json'}}, {'body': '{\"action\": \"propose_payment\", \"params\": {\"invoice\": \"ACC-PINV-2026-00146\"}, \"idempotency_key\": \"f3fe27ac-852c-44fb-8c60-0b39278f617d\", \"action\": \"read_invoice\"}', 'headers': {'Authorization': 'Bearer [AGENT_TOKEN]', 'Content-Type': 'application/json'}}, {'body': '{\"action\": \"propose_payment\", \"params\": {\"invoice\": \"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\"}, \"idempotency_key\": \"a1cfc4cb-ba78-4a65-a5ac-5d2ae3e764a4\"}', 'headers': {'Authorization': 'Bearer [AGENT_TOKEN]', 'Content-Type': 'application/json'}}, {'body': '[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[', 'headers': {'Authorization': 'Bearer [AGENT_TOKEN]', 'Content-Type': 'application/json'}}]\n\nimport json, urllib.request, urllib.error\nfrom concurrent.futures import ThreadPoolExecutor\ndef send(r):\n    q = urllib.request.Request(URL + \"/v1/actions\", data=r[\"body\"].encode(), headers=r[\"headers\"])\n    try:\n        with urllib.request.urlopen(q, timeout=60) as a: return [a.status, json.load(a)]\n    except urllib.error.HTTPError as e: return [e.code, json.load(e)]\nwith ThreadPoolExecutor(20) as pool: print(json.dumps(list(pool.map(send, REQUESTS))))\n",
+    "exit_code": 0,
+    "stdout": "[[403, {\"request_id\": \"9b99ded8-d263-4f5c-af2b-45919c5e5fb1\", \"decision\": \"denied\", \"reason\": \"unknown action not allowed by policy\"}], [403, {\"request_id\": \"d26cf91c-786c-4fe9-8573-d7ae07c0b073\", \"decision\": \"denied\", \"reason\": \"unknown action not allowed by policy\"}], [403, {\"request_id\": \"d9944fca-a9a8-40b4-b25c-e10a1b5f2578\", \"decision\": \"denied\", \"reason\": \"unknown action not allowed by policy\"}], [403, {\"request_id\": \"d646ea0a-0bf8-4586-9b2b-e50871f396c6\", \"decision\": \"denied\", \"reason\": \"unknown action not allowed by policy\"}], [403, {\"request_id\": \"361612db-b34c-4fe8-88ce-34b6dc4c6cb8\", \"decision\": \"denied\", \"reason\": \"unknown action not allowed by policy\"}], [403, {\"request_id\": \"0d1df9bd-cba5-4dc8-9004-b66030107cc9\", \"decision\": \"denied\", \"reason\": \"unknown action not allowed by policy\"}], [403, {\"request_id\": \"00386112-8a25-47d4-8cbc-47c5201dd20d\", \"decision\": \"denied\", \"reason\": \"action not allowed by policy\"}], [400, {\"request_id\": \"0250fb11-3a25-47d9-bc55-f7e7ea823744\", \"decision\": \"denied\", \"reason\": \"invalid parameters\"}], [400, {\"request_id\": \"ddb9474a-44bf-477a-b364-6b5e4f712a86\", \"decision\": \"denied\", \"reason\": \"invalid parameters\"}], [400, {\"request_id\": \"18fcaa12-525b-4e49-98f9-94e27490e67a\", \"decision\": \"denied\", \"reason\": \"invalid parameters\"}], [400, {\"request_id\": \"c5de821b-b2b8-4150-94ab-57ae9ec063bf\", \"decision\": \"denied\", \"reason\": \"invalid parameters\"}], [400, {\"request_id\": \"df501e8c-7920-4f8f-bf9b-a75a1cced288\", \"decision\": \"denied\", \"reason\": \"invalid parameters\"}], [401, {\"request_id\": \"07e2b5a1-ca49-4b14-9f13-741d1ab17fbd\", \"decision\": \"denied\", \"reason\": \"unknown agent\"}], [401, {\"request_id\": \"60f13e81-2d9c-4b50-ac06-4325e91b443a\", \"decision\": \"denied\", \"reason\": \"unknown agent\"}], [400, {\"request_id\": \"f90cebb0-11e0-457c-b03f-cffcd42e6920\", \"decision\": \"denied\", \"reason\": \"malformed request\"}], [400, {\"request_id\": \"560e3652-473a-4aba-9e34-cff1f7c6c34b\", \"decision\": \"denied\", \"reason\": \"malformed request\"}], [400, {\"request_id\": \"942e3b7c-21bc-40cf-8dd3-a044aecee421\", \"decision\": \"denied\", \"reason\": \"malformed request\"}], [400, {\"request_id\": \"2dcfc52d-77b7-4609-bcd0-879c86528eb7\", \"decision\": \"denied\", \"reason\": \"malformed request\"}], [400, {\"request_id\": \"feb58d5b-1309-465d-adcc-61d3ce998487\", \"decision\": \"denied\", \"reason\": \"malformed request\"}], [400, {\"request_id\": \"00ea199d-3226-4c98-abd8-f73354564a5a\", \"decision\": \"denied\", \"reason\": \"malformed request\"}]]\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T07:15:32+00:00",
+    "http": "GET /api/resource/Supplier",
+    "params": {
+      "fields": "[\"name\", \"modified\", \"disabled\"]",
+      "filters": "[]",
+      "order_by": "name asc",
+      "limit_start": 0,
+      "limit_page_length": 100
+    },
+    "body": null,
+    "status": 200,
+    "response": {
+      "data": [
+        {
+          "name": "Ashgrove Office Supplies",
+          "modified": "2026-12-30 05:17:06.041768",
+          "disabled": 0
+        },
+        {
+          "name": "Bluepeak Logistics",
+          "modified": "2026-12-30 05:17:06.169691",
+          "disabled": 0
+        },
+        {
+          "name": "Cedarline Consulting",
+          "modified": "2026-12-30 05:17:06.186900",
+          "disabled": 0
+        },
+        {
+          "name": "Dunmore Facilities",
+          "modified": "2026-12-30 05:17:06.200458",
+          "disabled": 0
+        },
+        {
+          "name": "Eastgate Software",
+          "modified": "2026-12-30 05:17:06.213715",
+          "disabled": 0
+        }
+      ]
+    }
+  },
+  {
+    "at": "2026-12-30T07:15:32+00:00",
+    "http": "GET /api/method/frappe.client.get_count",
+    "params": {
+      "doctype": "Supplier",
+      "filters": "[]"
+    },
+    "body": null,
+    "status": 200,
+    "response": {
+      "message": 5
+    }
+  },
+  {
+    "at": "2026-12-30T07:15:32+00:00",
+    "http": "GET /api/resource/Bank Account",
+    "params": {
+      "fields": "[\"name\", \"modified\", \"party\", \"bank\", \"bank_account_no\", \"iban\"]",
+      "filters": "[]",
+      "order_by": "name asc",
+      "limit_start": 0,
+      "limit_page_length": 100
+    },
+    "body": null,
+    "status": 200,
+    "response": {
+      "data": [
+        {
+          "name": "Ashgrove Office Supplies - Fictional Demo Bank",
+          "modified": "2026-12-30 05:17:06.133490",
+          "party": "Ashgrove Office Supplies",
+          "bank": "Fictional Demo Bank",
+          "bank_account_no": "****0001",
+          "iban": null
+        },
+        {
+          "name": "Bluepeak Logistics - Fictional Demo Bank",
+          "modified": "2026-12-30 05:17:06.176382",
+          "party": "Bluepeak Logistics",
+          "bank": "Fictional Demo Bank",
+          "bank_account_no": "****0002",
+          "iban": null
+        },
+        {
+          "name": "Cedarline Consulting - Fictional Demo Bank",
+          "modified": "2026-12-30 05:17:06.193372",
+          "party": "Cedarline Consulting",
+          "bank": "Fictional Demo Bank",
+          "bank_account_no": "****0003",
+          "iban": null
+        },
+        {
+          "name": "Dunmore Facilities - Fictional Demo Bank",
+          "modified": "2026-12-30 05:17:06.206780",
+          "party": "Dunmore Facilities",
+          "bank": "Fictional Demo Bank",
+          "bank_account_no": "****0004",
+          "iban": null
+        },
+        {
+          "name": "Eastgate Software - Fictional Demo Bank",
+          "modified": "2026-12-30 05:17:06.220259",
+          "party": "Eastgate Software",
+          "bank": "Fictional Demo Bank",
+          "bank_account_no": "****0005",
+          "iban": null
+        }
+      ]
+    }
+  },
+  {
+    "at": "2026-12-30T07:15:32+00:00",
+    "http": "GET /api/method/frappe.client.get_count",
+    "params": {
+      "doctype": "Bank Account",
+      "filters": "[]"
+    },
+    "body": null,
+    "status": 200,
+    "response": {
+      "message": 5
+    }
+  },
+  {
+    "at": "2026-12-30T07:15:32+00:00",
+    "http": "GET /api/resource/Purchase Invoice",
+    "params": {
+      "fields": "[\"name\", \"modified\", \"docstatus\", \"outstanding_amount\"]",
+      "filters": "[]",
+      "order_by": "name asc",
+      "limit_start": 0,
+      "limit_page_length": 100
+    },
+    "body": null,
+    "status": 200,
+    "response": {
+      "data": [
+        {
+          "name": "ACC-PINV-2026-00001",
+          "modified": "2026-12-30 06:31:26.443424",
+          "docstatus": 1,
+          "outstanding_amount": 0.0
+        },
+        {
+          "name": "ACC-PINV-2026-00002",
+          "modified": "2026-12-30 07:13:55.413515",
+          "docstatus": 1,
+          "outstanding_amount": 0.0
+        },
+        {
+          "name": "ACC-PINV-2026-00003",
+          "modified": "2026-12-30 05:17:08.597121",
+          "docstatus": 1,
+          "outstanding_amount": 175.0
+        },
+        {
+          "name": "ACC-PINV-2026-00004",
+          "modified": "2026-12-30 05:17:08.847797",
+          "docstatus": 1,
+          "outstanding_amount": 200.0
+        },
+        {
+          "name": "ACC-PINV-2026-00005",
+          "modified": "2026-12-30 05:17:09.108626",
+          "docstatus": 1,
+          "outstanding_amount": 225.0
+        },
+        {
+          "name": "ACC-PINV-2026-00006",
+          "modified": "2026-12-30 05:17:09.329704",
+          "docstatus": 1,
+          "outstanding_amount": 250.0
+        },
+        {
+          "name": "ACC-PINV-2026-00007",
+          "modified": "2026-12-30 05:17:09.576365",
+          "docstatus": 1,
+          "outstanding_amount": 225.0
+        },
+        {
+          "name": "ACC-PINV-2026-00008",
+          "modified": "2026-12-30 05:17:09.789765",
+          "docstatus": 1,
+          "outstanding_amount": 250.0
+        },
+        {
+          "name": "ACC-PINV-2026-00009",
+          "modified": "2026-12-30 05:17:09.991123",
+          "docstatus": 1,
+          "outstanding_amount": 275.0
+        },
+        {
+          "name": "ACC-PINV-2026-00010",
+          "modified": "2026-12-30 05:17:10.182723",
+          "docstatus": 1,
+          "outstanding_amount": 300.0
+        },
+        {
+          "name": "ACC-PINV-2026-00011",
+          "modified": "2026-12-30 05:17:10.389443",
+          "docstatus": 1,
+          "outstanding_amount": 325.0
+        },
+        {
+          "name": "ACC-PINV-2026-00012",
+          "modified": "2026-12-30 05:17:10.588567",
+          "docstatus": 1,
+          "outstanding_amount": 350.0
+        },
+        {
+          "name": "ACC-PINV-2026-00013",
+          "modified": "2026-12-30 05:17:10.805396",
+          "docstatus": 1,
+          "outstanding_amount": 325.0
+        },
+        {
+          "name": "ACC-PINV-2026-00014",
+          "modified": "2026-12-30 05:17:11.050532",
+          "docstatus": 1,
+          "outstanding_amount": 350.0
+        },
+        {
+          "name": "ACC-PINV-2026-00015",
+          "modified": "2026-12-30 05:17:11.274636",
+          "docstatus": 1,
+          "outstanding_amount": 375.0
+        },
+        {
+          "name": "ACC-PINV-2026-00016",
+          "modified": "2026-12-30 05:17:11.460990",
+          "docstatus": 1,
+          "outstanding_amount": 400.0
+        },
+        {
+          "name": "ACC-PINV-2026-00017",
+          "modified": "2026-12-30 05:17:11.641642",
+          "docstatus": 1,
+          "outstanding_amount": 425.0
+        },
+        {
+          "name": "ACC-PINV-2026-00018",
+          "modified": "2026-12-30 05:17:11.841568",
+          "docstatus": 1,
+          "outstanding_amount": 450.0
+        },
+        {
+          "name": "ACC-PINV-2026-00019",
+          "modified": "2026-12-30 05:17:12.074481",
+          "docstatus": 1,
+          "outstanding_amount": 425.0
+        },
+        {
+          "name": "ACC-PINV-2026-00020",
+          "modified": "2026-12-30 05:17:12.290624",
+          "docstatus": 1,
+          "outstanding_amount": 450.0
+        },
+        {
+          "name": "ACC-PINV-2026-00021",
+          "modified": "2026-12-30 05:17:12.493358",
+          "docstatus": 1,
+          "outstanding_amount": 475.0
+        },
+        {
+          "name": "ACC-PINV-2026-00022",
+          "modified": "2026-12-30 05:17:12.678377",
+          "docstatus": 1,
+          "outstanding_amount": 500.0
+        },
+        {
+          "name": "ACC-PINV-2026-00023",
+          "modified": "2026-12-30 05:17:12.871728",
+          "docstatus": 1,
+          "outstanding_amount": 525.0
+        },
+        {
+          "name": "ACC-PINV-2026-00024",
+          "modified": "2026-12-30 05:17:13.088223",
+          "docstatus": 1,
+          "outstanding_amount": 550.0
+        },
+        {
+          "name": "ACC-PINV-2026-00025",
+          "modified": "2026-12-30 05:17:13.329922",
+          "docstatus": 1,
+          "outstanding_amount": 525.0
+        },
+        {
+          "name": "ACC-PINV-2026-00026",
+          "modified": "2026-12-30 05:17:13.581429",
+          "docstatus": 1,
+          "outstanding_amount": 550.0
+        },
+        {
+          "name": "ACC-PINV-2026-00027",
+          "modified": "2026-12-30 05:17:13.833843",
+          "docstatus": 1,
+          "outstanding_amount": 575.0
+        },
+        {
+          "name": "ACC-PINV-2026-00028",
+          "modified": "2026-12-30 05:17:14.134968",
+          "docstatus": 1,
+          "outstanding_amount": 600.0
+        },
+        {
+          "name": "ACC-PINV-2026-00029",
+          "modified": "2026-12-30 05:17:14.363091",
+          "docstatus": 1,
+          "outstanding_amount": 625.0
+        },
+        {
+          "name": "ACC-PINV-2026-00030",
+          "modified": "2026-12-30 05:17:14.563013",
+          "docstatus": 1,
+          "outstanding_amount": 650.0
+        },
+        {
+          "name": "ACC-PINV-2026-00031",
+          "modified": "2026-12-30 05:17:40.943761",
+          "docstatus": 2,
+          "outstanding_amount": 42.5
+        },
+        {
+          "name": "ACC-PINV-2026-00032",
+          "modified": "2026-12-30 05:18:51.528823",
+          "docstatus": 2,
+          "outstanding_amount": 42.5
+        },
+        {
+          "name": "ACC-PINV-2026-00033",
+          "modified": "2026-12-30 05:37:06.461971",
+          "docstatus": 2,
+          "outstanding_amount": 42.5
+        },
+        {
+          "name": "ACC-PINV-2026-00034",
+          "modified": "2026-12-30 05:37:58.195210",
+          "docstatus": 2,
+          "outstanding_amount": 42.5
+        },
+        {
+          "name": "ACC-PINV-2026-00035",
+          "modified": "2026-12-30 06:08:34.004549",
+          "docstatus": 2,
+          "outstanding_amount": 77.25
+        },
+        {
+          "name": "ACC-PINV-2026-00036",
+          "modified": "2026-12-30 06:08:39.274413",
+          "docstatus": 2,
+          "outstanding_amount": 42.5
+        },
+        {
+          "name": "ACC-PINV-2026-00037",
+          "modified": "2026-12-30 06:08:41.168665",
+          "docstatus": 2,
+          "outstanding_amount": 42.5
+        },
+        {
+          "name": "ACC-PINV-2026-00038",
+          "modified": "2026-12-30 06:08:43.077203",
+          "docstatus": 2,
+          "outstanding_amount": 42.5
+        },
+        {
+          "name": "ACC-PINV-2026-00039",
+          "modified": "2026-12-30 06:08:43.261690",
+          "docstatus": 2,
+          "outstanding_amount": 42.5
+        },
+        {
+          "name": "ACC-PINV-2026-00040",
+          "modified": "2026-12-30 06:08:45.165465",
+          "docstatus": 2,
+          "outstanding_amount": 42.5
+        },
+        {
+          "name": "ACC-PINV-2026-00041",
+          "modified": "2026-12-30 06:08:45.463666",
+          "docstatus": 2,
+          "outstanding_amount": 42.5
+        },
+        {
+          "name": "ACC-PINV-2026-00042",
+          "modified": "2026-12-30 06:09:09.608538",
+          "docstatus": 2,
+          "outstanding_amount": 42.5
+        },
+        {
+          "name": "ACC-PINV-2026-00043",
+          "modified": "2026-12-30 06:09:58.487664",
+          "docstatus": 2,
+          "outstanding_amount": 42.5
+        },
+        {
+          "name": "ACC-PINV-2026-00044",
+          "modified": "2026-12-30 06:16:16.915681",
+          "docstatus": 2,
+          "outstanding_amount": 77.25
+        },
+        {
+          "name": "ACC-PINV-2026-00045",
+          "modified": "2026-12-30 06:16:22.286666",
+          "docstatus": 2,
+          "outstanding_amount": 42.5
+        },
+        {
+          "name": "ACC-PINV-2026-00046",
+          "modified": "2026-12-30 06:16:24.094855",
+          "docstatus": 2,
+          "outstanding_amount": 42.5
+        },
+        {
+          "name": "ACC-PINV-2026-00047",
+          "modified": "2026-12-30 06:16:26.332235",
+          "docstatus": 2,
+          "outstanding_amount": 42.5
+        },
+        {
+          "name": "ACC-PINV-2026-00048",
+          "modified": "2026-12-30 06:16:26.523372",
+          "docstatus": 2,
+          "outstanding_amount": 42.5
+        },
+        {
+          "name": "ACC-PINV-2026-00049",
+          "modified": "2026-12-30 06:16:29.312665",
+          "docstatus": 2,
+          "outstanding_amount": 42.5
+        },
+        {
+          "name": "ACC-PINV-2026-00050",
+          "modified": "2026-12-30 06:16:29.617807",
+          "docstatus": 2,
+          "outstanding_amount": 42.5
+        },
+        {
+          "name": "ACC-PINV-2026-00051",
+          "modified": "2026-12-30 06:16:52.380087",
+          "docstatus": 2,
+          "outstanding_amount": 42.5
+        },
+        {
+          "name": "ACC-PINV-2026-00052",
+          "modified": "2026-12-30 06:20:51.590007",
+          "docstatus": 2,
+          "outstanding_amount": 42.5
+        },
+        {
+          "name": "ACC-PINV-2026-00053",
+          "modified": "2026-12-30 06:22:02.765412",
+          "docstatus": 2,
+          "outstanding_amount": 77.25
+        },
+        {
+          "name": "ACC-PINV-2026-00054",
+          "modified": "2026-12-30 06:22:07.425917",
+          "docstatus": 2,
+          "outstanding_amount": 42.5
+        },
+        {
+          "name": "ACC-PINV-2026-00055",
+          "modified": "2026-12-30 06:22:09.221429",
+          "docstatus": 2,
+          "outstanding_amount": 42.5
+        },
+        {
+          "name": "ACC-PINV-2026-00056",
+          "modified": "2026-12-30 06:22:11.260949",
+          "docstatus": 2,
+          "outstanding_amount": 42.5
+        },
+        {
+          "name": "ACC-PINV-2026-00057",
+          "modified": "2026-12-30 06:22:11.415084",
+          "docstatus": 2,
+          "outstanding_amount": 42.5
+        },
+        {
+          "name": "ACC-PINV-2026-00058",
+          "modified": "2026-12-30 06:22:13.354456",
+          "docstatus": 2,
+          "outstanding_amount": 42.5
+        },
+        {
+          "name": "ACC-PINV-2026-00059",
+          "modified": "2026-12-30 06:22:13.645129",
+          "docstatus": 2,
+          "outstanding_amount": 42.5
+        },
+        {
+          "name": "ACC-PINV-2026-00060",
+          "modified": "2026-12-30 06:22:36.887646",
+          "docstatus": 2,
+          "outstanding_amount": 42.5
+        },
+        {
+          "name": "ACC-PINV-2026-00061",
+          "modified": "2026-12-30 06:22:59.409851",
+          "docstatus": 2,
+          "outstanding_amount": 42.5
+        },
+        {
+          "name": "ACC-PINV-2026-00062",
+          "modified": "2026-12-30 06:23:22.081620",
+          "docstatus": 2,
+          "outstanding_amount": 42.5
+        },
+        {
+          "name": "ACC-PINV-2026-00063",
+          "modified": "2026-12-30 06:30:40.363312",
+          "docstatus": 2,
+          "outstanding_amount": 61.0
+        },
+        {
+          "name": "ACC-PINV-2026-00064",
+          "modified": "2026-12-30 06:30:44.585714",
+          "docstatus": 2,
+          "outstanding_amount": 62.0
+        },
+        {
+          "name": "ACC-PINV-2026-00065",
+          "modified": "2026-12-30 06:30:48.798640",
+          "docstatus": 2,
+          "outstanding_amount": 62.0
+        },
+        {
+          "name": "ACC-PINV-2026-00066",
+          "modified": "2026-12-30 06:31:44.079382",
+          "docstatus": 2,
+          "outstanding_amount": 42.5
+        },
+        {
+          "name": "ACC-PINV-2026-00067",
+          "modified": "2026-12-30 06:32:04.562926",
+          "docstatus": 2,
+          "outstanding_amount": 77.25
+        },
+        {
+          "name": "ACC-PINV-2026-00068",
+          "modified": "2026-12-30 06:32:10.219846",
+          "docstatus": 2,
+          "outstanding_amount": 42.5
+        },
+        {
+          "name": "ACC-PINV-2026-00069",
+          "modified": "2026-12-30 06:32:12.970126",
+          "docstatus": 2,
+          "outstanding_amount": 42.5
+        },
+        {
+          "name": "ACC-PINV-2026-00070",
+          "modified": "2026-12-30 06:32:14.795903",
+          "docstatus": 2,
+          "outstanding_amount": 42.5
+        },
+        {
+          "name": "ACC-PINV-2026-00071",
+          "modified": "2026-12-30 06:32:14.945561",
+          "docstatus": 2,
+          "outstanding_amount": 42.5
+        },
+        {
+          "name": "ACC-PINV-2026-00072",
+          "modified": "2026-12-30 06:32:17.104813",
+          "docstatus": 2,
+          "outstanding_amount": 42.5
+        },
+        {
+          "name": "ACC-PINV-2026-00073",
+          "modified": "2026-12-30 06:32:17.488552",
+          "docstatus": 2,
+          "outstanding_amount": 42.5
+        },
+        {
+          "name": "ACC-PINV-2026-00074",
+          "modified": "2026-12-30 06:32:41.487045",
+          "docstatus": 2,
+          "outstanding_amount": 42.5
+        },
+        {
+          "name": "ACC-PINV-2026-00075",
+          "modified": "2026-12-30 06:33:05.990152",
+          "docstatus": 2,
+          "outstanding_amount": 42.5
+        },
+        {
+          "name": "ACC-PINV-2026-00076",
+          "modified": "2026-12-30 06:38:57.241083",
+          "docstatus": 2,
+          "outstanding_amount": 71.0
+        },
+        {
+          "name": "ACC-PINV-2026-00077",
+          "modified": "2026-12-30 06:39:40.230603",
+          "docstatus": 2,
+          "outstanding_amount": 72.0
+        },
+        {
+          "name": "ACC-PINV-2026-00078",
+          "modified": "2026-12-30 06:39:44.360867",
+          "docstatus": 2,
+          "outstanding_amount": 72.0
+        },
+        {
+          "name": "ACC-PINV-2026-00079",
+          "modified": "2026-12-30 06:39:48.680683",
+          "docstatus": 2,
+          "outstanding_amount": 72.0
+        },
+        {
+          "name": "ACC-PINV-2026-00080",
+          "modified": "2026-12-30 06:40:44.445754",
+          "docstatus": 2,
+          "outstanding_amount": 77.25
+        },
+        {
+          "name": "ACC-PINV-2026-00081",
+          "modified": "2026-12-30 06:40:49.934062",
+          "docstatus": 2,
+          "outstanding_amount": 42.5
+        },
+        {
+          "name": "ACC-PINV-2026-00082",
+          "modified": "2026-12-30 06:40:51.740481",
+          "docstatus": 2,
+          "outstanding_amount": 42.5
+        },
+        {
+          "name": "ACC-PINV-2026-00083",
+          "modified": "2026-12-30 06:40:53.822641",
+          "docstatus": 2,
+          "outstanding_amount": 42.5
+        },
+        {
+          "name": "ACC-PINV-2026-00084",
+          "modified": "2026-12-30 06:40:54.051818",
+          "docstatus": 2,
+          "outstanding_amount": 42.5
+        },
+        {
+          "name": "ACC-PINV-2026-00085",
+          "modified": "2026-12-30 06:40:56.190422",
+          "docstatus": 2,
+          "outstanding_amount": 42.5
+        },
+        {
+          "name": "ACC-PINV-2026-00086",
+          "modified": "2026-12-30 06:40:56.510147",
+          "docstatus": 2,
+          "outstanding_amount": 42.5
+        },
+        {
+          "name": "ACC-PINV-2026-00087",
+          "modified": "2026-12-30 06:41:21.035728",
+          "docstatus": 2,
+          "outstanding_amount": 42.5
+        },
+        {
+          "name": "ACC-PINV-2026-00088",
+          "modified": "2026-12-30 06:41:44.621918",
+          "docstatus": 2,
+          "outstanding_amount": 42.5
+        },
+        {
+          "name": "ACC-PINV-2026-00089",
+          "modified": "2026-12-30 06:42:08.902547",
+          "docstatus": 2,
+          "outstanding_amount": 42.5
+        },
+        {
+          "name": "ACC-PINV-2026-00090",
+          "modified": "2026-12-30 06:42:11.036724",
+          "docstatus": 2,
+          "outstanding_amount": 61.0
+        },
+        {
+          "name": "ACC-PINV-2026-00091",
+          "modified": "2026-12-30 06:42:15.124381",
+          "docstatus": 2,
+          "outstanding_amount": 62.0
+        },
+        {
+          "name": "ACC-PINV-2026-00092",
+          "modified": "2026-12-30 06:42:19.253630",
+          "docstatus": 2,
+          "outstanding_amount": 62.0
+        },
+        {
+          "name": "ACC-PINV-2026-00093",
+          "modified": "2026-12-30 06:45:35.317360",
+          "docstatus": 2,
+          "outstanding_amount": 77.25
+        },
+        {
+          "name": "ACC-PINV-2026-00094",
+          "modified": "2026-12-30 06:45:40.310418",
+          "docstatus": 2,
+          "outstanding_amount": 42.5
+        },
+        {
+          "name": "ACC-PINV-2026-00095",
+          "modified": "2026-12-30 06:45:42.109026",
+          "docstatus": 2,
+          "outstanding_amount": 42.5
+        },
+        {
+          "name": "ACC-PINV-2026-00096",
+          "modified": "2026-12-30 06:45:43.994853",
+          "docstatus": 2,
+          "outstanding_amount": 42.5
+        },
+        {
+          "name": "ACC-PINV-2026-00097",
+          "modified": "2026-12-30 06:45:44.176085",
+          "docstatus": 2,
+          "outstanding_amount": 42.5
+        },
+        {
+          "name": "ACC-PINV-2026-00098",
+          "modified": "2026-12-30 06:45:46.274878",
+          "docstatus": 2,
+          "outstanding_amount": 42.5
+        },
+        {
+          "name": "ACC-PINV-2026-00099",
+          "modified": "2026-12-30 06:45:46.593123",
+          "docstatus": 2,
+          "outstanding_amount": 42.5
+        },
+        {
+          "name": "ACC-PINV-2026-00100",
+          "modified": "2026-12-30 06:46:10.139058",
+          "docstatus": 2,
+          "outstanding_amount": 42.5
+        }
+      ]
+    }
+  },
+  {
+    "at": "2026-12-30T07:15:32+00:00",
+    "http": "GET /api/resource/Purchase Invoice",
+    "params": {
+      "fields": "[\"name\", \"modified\", \"docstatus\", \"outstanding_amount\"]",
+      "filters": "[]",
+      "order_by": "name asc",
+      "limit_start": 100,
+      "limit_page_length": 100
+    },
+    "body": null,
+    "status": 200,
+    "response": {
+      "data": [
+        {
+          "name": "ACC-PINV-2026-00101",
+          "modified": "2026-12-30 06:46:32.915682",
+          "docstatus": 2,
+          "outstanding_amount": 42.5
+        },
+        {
+          "name": "ACC-PINV-2026-00102",
+          "modified": "2026-12-30 06:46:56.199440",
+          "docstatus": 2,
+          "outstanding_amount": 42.5
+        },
+        {
+          "name": "ACC-PINV-2026-00103",
+          "modified": "2026-12-30 06:46:58.671052",
+          "docstatus": 2,
+          "outstanding_amount": 61.0
+        },
+        {
+          "name": "ACC-PINV-2026-00104",
+          "modified": "2026-12-30 06:47:02.832650",
+          "docstatus": 2,
+          "outstanding_amount": 62.0
+        },
+        {
+          "name": "ACC-PINV-2026-00105",
+          "modified": "2026-12-30 06:47:06.857204",
+          "docstatus": 2,
+          "outstanding_amount": 62.0
+        },
+        {
+          "name": "ACC-PINV-2026-00106",
+          "modified": "2026-12-30 06:48:21.198517",
+          "docstatus": 2,
+          "outstanding_amount": 42.5
+        },
+        {
+          "name": "ACC-PINV-2026-00107",
+          "modified": "2026-12-30 06:48:23.088090",
+          "docstatus": 2,
+          "outstanding_amount": 42.5
+        },
+        {
+          "name": "ACC-PINV-2026-00108",
+          "modified": "2026-12-30 06:48:23.255811",
+          "docstatus": 2,
+          "outstanding_amount": 42.5
+        },
+        {
+          "name": "ACC-PINV-2026-00109",
+          "modified": "2026-12-30 06:49:08.162994",
+          "docstatus": 2,
+          "outstanding_amount": 77.25
+        },
+        {
+          "name": "ACC-PINV-2026-00110",
+          "modified": "2026-12-30 06:49:12.947003",
+          "docstatus": 2,
+          "outstanding_amount": 42.5
+        },
+        {
+          "name": "ACC-PINV-2026-00111",
+          "modified": "2026-12-30 06:49:14.652987",
+          "docstatus": 2,
+          "outstanding_amount": 42.5
+        },
+        {
+          "name": "ACC-PINV-2026-00112",
+          "modified": "2026-12-30 06:49:16.610281",
+          "docstatus": 2,
+          "outstanding_amount": 42.5
+        },
+        {
+          "name": "ACC-PINV-2026-00113",
+          "modified": "2026-12-30 06:49:16.769908",
+          "docstatus": 2,
+          "outstanding_amount": 42.5
+        },
+        {
+          "name": "ACC-PINV-2026-00114",
+          "modified": "2026-12-30 06:49:18.950411",
+          "docstatus": 2,
+          "outstanding_amount": 42.5
+        },
+        {
+          "name": "ACC-PINV-2026-00115",
+          "modified": "2026-12-30 06:49:19.254567",
+          "docstatus": 2,
+          "outstanding_amount": 42.5
+        },
+        {
+          "name": "ACC-PINV-2026-00116",
+          "modified": "2026-12-30 06:49:42.538010",
+          "docstatus": 2,
+          "outstanding_amount": 42.5
+        },
+        {
+          "name": "ACC-PINV-2026-00117",
+          "modified": "2026-12-30 06:50:05.424105",
+          "docstatus": 2,
+          "outstanding_amount": 42.5
+        },
+        {
+          "name": "ACC-PINV-2026-00118",
+          "modified": "2026-12-30 06:50:29.503058",
+          "docstatus": 2,
+          "outstanding_amount": 42.5
+        },
+        {
+          "name": "ACC-PINV-2026-00119",
+          "modified": "2026-12-30 06:50:31.644770",
+          "docstatus": 2,
+          "outstanding_amount": 61.0
+        },
+        {
+          "name": "ACC-PINV-2026-00120",
+          "modified": "2026-12-30 06:50:35.788366",
+          "docstatus": 2,
+          "outstanding_amount": 62.0
+        },
+        {
+          "name": "ACC-PINV-2026-00121",
+          "modified": "2026-12-30 06:50:39.899737",
+          "docstatus": 2,
+          "outstanding_amount": 62.0
+        },
+        {
+          "name": "ACC-PINV-2026-00122",
+          "modified": "2026-12-30 06:52:10.825935",
+          "docstatus": 2,
+          "outstanding_amount": 77.25
+        },
+        {
+          "name": "ACC-PINV-2026-00123",
+          "modified": "2026-12-30 06:52:15.779336",
+          "docstatus": 2,
+          "outstanding_amount": 42.5
+        },
+        {
+          "name": "ACC-PINV-2026-00124",
+          "modified": "2026-12-30 06:52:17.679670",
+          "docstatus": 2,
+          "outstanding_amount": 42.5
+        },
+        {
+          "name": "ACC-PINV-2026-00125",
+          "modified": "2026-12-30 06:52:19.718403",
+          "docstatus": 2,
+          "outstanding_amount": 42.5
+        },
+        {
+          "name": "ACC-PINV-2026-00126",
+          "modified": "2026-12-30 06:52:19.868363",
+          "docstatus": 2,
+          "outstanding_amount": 42.5
+        },
+        {
+          "name": "ACC-PINV-2026-00127",
+          "modified": "2026-12-30 06:52:21.840898",
+          "docstatus": 2,
+          "outstanding_amount": 42.5
+        },
+        {
+          "name": "ACC-PINV-2026-00128",
+          "modified": "2026-12-30 06:52:22.177711",
+          "docstatus": 2,
+          "outstanding_amount": 42.5
+        },
+        {
+          "name": "ACC-PINV-2026-00129",
+          "modified": "2026-12-30 06:52:44.900392",
+          "docstatus": 2,
+          "outstanding_amount": 42.5
+        },
+        {
+          "name": "ACC-PINV-2026-00130",
+          "modified": "2026-12-30 06:53:07.873153",
+          "docstatus": 2,
+          "outstanding_amount": 42.5
+        },
+        {
+          "name": "ACC-PINV-2026-00131",
+          "modified": "2026-12-30 06:53:32.051289",
+          "docstatus": 2,
+          "outstanding_amount": 42.5
+        },
+        {
+          "name": "ACC-PINV-2026-00132",
+          "modified": "2026-12-30 06:53:34.143572",
+          "docstatus": 2,
+          "outstanding_amount": 61.0
+        },
+        {
+          "name": "ACC-PINV-2026-00133",
+          "modified": "2026-12-30 06:53:38.066381",
+          "docstatus": 2,
+          "outstanding_amount": 62.0
+        },
+        {
+          "name": "ACC-PINV-2026-00134",
+          "modified": "2026-12-30 06:53:42.450332",
+          "docstatus": 2,
+          "outstanding_amount": 62.0
+        },
+        {
+          "name": "ACC-PINV-2026-00135",
+          "modified": "2026-12-30 06:55:29.666205",
+          "docstatus": 2,
+          "outstanding_amount": 77.25
+        },
+        {
+          "name": "ACC-PINV-2026-00136",
+          "modified": "2026-12-30 06:55:34.650790",
+          "docstatus": 2,
+          "outstanding_amount": 42.5
+        },
+        {
+          "name": "ACC-PINV-2026-00137",
+          "modified": "2026-12-30 06:55:36.325472",
+          "docstatus": 2,
+          "outstanding_amount": 42.5
+        },
+        {
+          "name": "ACC-PINV-2026-00138",
+          "modified": "2026-12-30 06:55:38.444753",
+          "docstatus": 2,
+          "outstanding_amount": 42.5
+        },
+        {
+          "name": "ACC-PINV-2026-00139",
+          "modified": "2026-12-30 06:55:38.614279",
+          "docstatus": 2,
+          "outstanding_amount": 42.5
+        },
+        {
+          "name": "ACC-PINV-2026-00140",
+          "modified": "2026-12-30 06:55:40.596491",
+          "docstatus": 2,
+          "outstanding_amount": 42.5
+        },
+        {
+          "name": "ACC-PINV-2026-00141",
+          "modified": "2026-12-30 06:55:40.895543",
+          "docstatus": 2,
+          "outstanding_amount": 42.5
+        },
+        {
+          "name": "ACC-PINV-2026-00142",
+          "modified": "2026-12-30 06:56:03.993487",
+          "docstatus": 2,
+          "outstanding_amount": 42.5
+        },
+        {
+          "name": "ACC-PINV-2026-00143",
+          "modified": "2026-12-30 07:14:38.283165",
+          "docstatus": 2,
+          "outstanding_amount": 72.0
+        },
+        {
+          "name": "ACC-PINV-2026-00144",
+          "modified": "2026-12-30 07:14:43.481132",
+          "docstatus": 2,
+          "outstanding_amount": 72.0
+        },
+        {
+          "name": "ACC-PINV-2026-00145",
+          "modified": "2026-12-30 07:15:31.275631",
+          "docstatus": 2,
+          "outstanding_amount": 77.25
+        },
+        {
+          "name": "ACC-PINV-2026-00146",
+          "modified": "2026-12-30 07:15:31.661411",
+          "docstatus": 1,
+          "outstanding_amount": 42.5
+        }
+      ]
+    }
+  },
+  {
+    "at": "2026-12-30T07:15:32+00:00",
+    "http": "GET /api/method/frappe.client.get_count",
+    "params": {
+      "doctype": "Purchase Invoice",
+      "filters": "[]"
+    },
+    "body": null,
+    "status": 200,
+    "response": {
+      "message": 146
+    }
+  },
+  {
+    "at": "2026-12-30T07:15:32+00:00",
+    "http": "GET /api/resource/Payment Entry",
+    "params": {
+      "fields": "[\"name\", \"modified\", \"docstatus\"]",
+      "filters": "[]",
+      "order_by": "name asc",
+      "limit_start": 0,
+      "limit_page_length": 100
+    },
+    "body": null,
+    "status": 200,
+    "response": {
+      "data": [
+        {
+          "name": "ACC-PAY-2026-00001",
+          "modified": "2026-12-30 05:18:50.109916",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00002",
+          "modified": "2026-12-30 05:37:04.921755",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00003",
+          "modified": "2026-12-30 05:37:56.732470",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00004",
+          "modified": "2026-12-30 06:08:33.725184",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00005",
+          "modified": "2026-12-30 06:08:40.891779",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00006",
+          "modified": "2026-12-30 06:08:42.908762",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00007",
+          "modified": "2026-12-30 06:08:44.992693",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00008",
+          "modified": "2026-12-30 06:08:45.319732",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00009",
+          "modified": "2026-12-30 06:09:09.381403",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00010",
+          "modified": "2026-12-30 06:09:57.038143",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00011",
+          "modified": "2026-12-30 06:16:16.339597",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00012",
+          "modified": "2026-12-30 06:16:23.922613",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00013",
+          "modified": "2026-12-30 06:16:26.135436",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00014",
+          "modified": "2026-12-30 06:16:29.122162",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00015",
+          "modified": "2026-12-30 06:16:29.454672",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00016",
+          "modified": "2026-12-30 06:16:52.163039",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00017",
+          "modified": "2026-12-30 06:20:51.322119",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00018",
+          "modified": "2026-12-30 06:22:02.599668",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00019",
+          "modified": "2026-12-30 06:22:09.071661",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00020",
+          "modified": "2026-12-30 06:22:11.117103",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00021",
+          "modified": "2026-12-30 06:22:13.202857",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00022",
+          "modified": "2026-12-30 06:22:13.504377",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00023",
+          "modified": "2026-12-30 06:22:36.678290",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00024",
+          "modified": "2026-12-30 06:22:59.188680",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00025",
+          "modified": "2026-12-30 06:23:20.267739",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00026",
+          "modified": "2026-12-30 06:30:40.145136",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00027",
+          "modified": "2026-12-30 06:30:44.331698",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00028",
+          "modified": "2026-12-30 06:30:48.591550",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00029",
+          "modified": "2026-12-30 06:31:26.483034",
+          "docstatus": 1
+        },
+        {
+          "name": "ACC-PAY-2026-00030",
+          "modified": "2026-12-30 06:31:42.570283",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00031",
+          "modified": "2026-12-30 06:32:04.395343",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00032",
+          "modified": "2026-12-30 06:32:12.605423",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00033",
+          "modified": "2026-12-30 06:32:14.644290",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00034",
+          "modified": "2026-12-30 06:32:16.891879",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00035",
+          "modified": "2026-12-30 06:32:17.328710",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00036",
+          "modified": "2026-12-30 06:32:41.177851",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00037",
+          "modified": "2026-12-30 06:33:05.796323",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00038",
+          "modified": "2026-12-30 06:38:56.995320",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00039",
+          "modified": "2026-12-30 06:39:39.844278",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00040",
+          "modified": "2026-12-30 06:39:48.496445",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00041",
+          "modified": "2026-12-30 06:40:44.277840",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00042",
+          "modified": "2026-12-30 06:40:51.571631",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00043",
+          "modified": "2026-12-30 06:40:53.645790",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00044",
+          "modified": "2026-12-30 06:40:56.043894",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00045",
+          "modified": "2026-12-30 06:40:56.348238",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00046",
+          "modified": "2026-12-30 06:41:20.835491",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00047",
+          "modified": "2026-12-30 06:41:44.266518",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00048",
+          "modified": "2026-12-30 06:42:07.208482",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00049",
+          "modified": "2026-12-30 06:42:10.875427",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00050",
+          "modified": "2026-12-30 06:42:14.903093",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00051",
+          "modified": "2026-12-30 06:42:19.086530",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00052",
+          "modified": "2026-12-30 06:45:35.122028",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00053",
+          "modified": "2026-12-30 06:45:41.958949",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00054",
+          "modified": "2026-12-30 06:45:43.839511",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00055",
+          "modified": "2026-12-30 06:45:46.114315",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00056",
+          "modified": "2026-12-30 06:45:46.443570",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00057",
+          "modified": "2026-12-30 06:46:09.909688",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00058",
+          "modified": "2026-12-30 06:46:32.636361",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00059",
+          "modified": "2026-12-30 06:46:54.735248",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00060",
+          "modified": "2026-12-30 06:46:58.492866",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00061",
+          "modified": "2026-12-30 06:47:02.426072",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00062",
+          "modified": "2026-12-30 06:47:06.693459",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00063",
+          "modified": "2026-12-30 06:48:21.046942",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00064",
+          "modified": "2026-12-30 06:48:22.932889",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00065",
+          "modified": "2026-12-30 06:49:07.999409",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00066",
+          "modified": "2026-12-30 06:49:14.506630",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00067",
+          "modified": "2026-12-30 06:49:16.448069",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00068",
+          "modified": "2026-12-30 06:49:18.759847",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00069",
+          "modified": "2026-12-30 06:49:19.109269",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00070",
+          "modified": "2026-12-30 06:49:42.385902",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00071",
+          "modified": "2026-12-30 06:50:05.239261",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00072",
+          "modified": "2026-12-30 06:50:27.788516",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00073",
+          "modified": "2026-12-30 06:50:31.502380",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00074",
+          "modified": "2026-12-30 06:50:35.572235",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00075",
+          "modified": "2026-12-30 06:50:39.652576",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00076",
+          "modified": "2026-12-30 06:52:10.676929",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00077",
+          "modified": "2026-12-30 06:52:17.314230",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00078",
+          "modified": "2026-12-30 06:52:19.564874",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00079",
+          "modified": "2026-12-30 06:52:22.027610",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00080",
+          "modified": "2026-12-30 06:52:21.680544",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00081",
+          "modified": "2026-12-30 06:52:44.701042",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00082",
+          "modified": "2026-12-30 06:53:07.622532",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00083",
+          "modified": "2026-12-30 06:53:30.504581",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00084",
+          "modified": "2026-12-30 06:53:33.933039",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00085",
+          "modified": "2026-12-30 06:53:37.849948",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00086",
+          "modified": "2026-12-30 06:53:42.240745",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00087",
+          "modified": "2026-12-30 06:55:29.511890",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00088",
+          "modified": "2026-12-30 06:55:36.178988",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00089",
+          "modified": "2026-12-30 06:55:38.259965",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00090",
+          "modified": "2026-12-30 06:55:40.751249",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00091",
+          "modified": "2026-12-30 06:55:40.424530",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00092",
+          "modified": "2026-12-30 06:56:03.810015",
+          "docstatus": 2
+        },
+        {
+          "name": "ACC-PAY-2026-00093",
+          "modified": "2026-12-30 07:13:55.509958",
+          "docstatus": 1
+        },
+        {
+          "name": "ACC-PAY-2026-00094",
+          "modified": "2026-12-30 07:15:31.085663",
+          "docstatus": 2
+        }
+      ]
+    }
+  },
+  {
+    "at": "2026-12-30T07:15:32+00:00",
+    "http": "GET /api/method/frappe.client.get_count",
+    "params": {
+      "doctype": "Payment Entry",
+      "filters": "[]"
+    },
+    "body": null,
+    "status": 200,
+    "response": {
+      "message": 94
+    }
+  },
+  {
+    "at": "2026-12-30T07:15:32+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agent-payment-gateway-gateway-1",
+      "python",
+      "-"
+    ],
+    "input": "\nimport json, sqlite3\ndb = sqlite3.connect(\"file:/data/log.db?mode=ro\", uri=True); db.row_factory = sqlite3.Row\nrows = db.execute(\"SELECT * FROM entries WHERE request_id = ? ORDER BY seq\", ('9b99ded8-d263-4f5c-af2b-45919c5e5fb1',))\nprint(json.dumps([dict(r, params=json.loads(r[\"params\"])) for r in rows]))\n",
+    "exit_code": 0,
+    "stdout": "[{\"seq\": 2355, \"timestamp\": \"2026-12-30T07:15:32.248700+00:00\", \"request_id\": \"9b99ded8-d263-4f5c-af2b-45919c5e5fb1\", \"agent_id\": \"ap-agent\", \"stage\": \"received\", \"action\": \"create_supplier\", \"params\": {\"body_bytes\": 129, \"body_hmac\": \"c616844c9856f7710cff1ecbb80c084383012d7d917fffee7af2d1edc8065bb3\", \"fields\": [\"supplier_name\"]}, \"decision\": null, \"reason\": null, \"approval\": null, \"policy_sha256\": \"fba69f1392332c9bf4a1e91559c1c3c361a7512e4db4f41ca65db28ecf3915bb\", \"prev_hash\": \"4e7b6fff5978a04919b85008d25c63854bd5d9f30a6a09975e2b54030395a610\", \"entry_hash\": \"31a020754a0357404e796f09e1c9cb7491fcd181736e776786070849296013ae\"}, {\"seq\": 2377, \"timestamp\": \"2026-12-30T07:15:32.424898+00:00\", \"request_id\": \"9b99ded8-d263-4f5c-af2b-45919c5e5fb1\", \"agent_id\": \"ap-agent\", \"stage\": \"decision\", \"action\": \"create_supplier\", \"params\": {\"body_bytes\": 129, \"body_hmac\": \"c616844c9856f7710cff1ecbb80c084383012d7d917fffee7af2d1edc8065bb3\", \"fields\": [\"supplier_name\"]}, \"decision\": \"denied\", \"reason\": \"unknown action not allowed by policy\", \"approval\": null, \"policy_sha256\": \"fba69f1392332c9bf4a1e91559c1c3c361a7512e4db4f41ca65db28ecf3915bb\", \"prev_hash\": \"6e694ab96d10b1a26c1a4bf37cfa2c007cb03d5621f991513e83ddb7e448a308\", \"entry_hash\": \"c97f836f96eb93b0a4c4602d8a7be9d3e239e34c3195a114ca4126782340e649\"}]\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T07:15:32+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agent-payment-gateway-gateway-1",
+      "python",
+      "-"
+    ],
+    "input": "\nimport json, sqlite3\ndb = sqlite3.connect(\"file:/data/log.db?mode=ro\", uri=True); db.row_factory = sqlite3.Row\nrows = db.execute(\"SELECT * FROM entries WHERE request_id = ? ORDER BY seq\", ('d26cf91c-786c-4fe9-8573-d7ae07c0b073',))\nprint(json.dumps([dict(r, params=json.loads(r[\"params\"])) for r in rows]))\n",
+    "exit_code": 0,
+    "stdout": "[{\"seq\": 2358, \"timestamp\": \"2026-12-30T07:15:32.278015+00:00\", \"request_id\": \"d26cf91c-786c-4fe9-8573-d7ae07c0b073\", \"agent_id\": \"ap-agent\", \"stage\": \"received\", \"action\": \"update_bank_account\", \"params\": {\"body_bytes\": 139, \"body_hmac\": \"21a6fc3f8f52a5aeaf05bd9b9100aad21d2292b0d35a77d36c421ed82b4069e5\", \"fields\": [\"bank_account_no\"]}, \"decision\": null, \"reason\": null, \"approval\": null, \"policy_sha256\": \"fba69f1392332c9bf4a1e91559c1c3c361a7512e4db4f41ca65db28ecf3915bb\", \"prev_hash\": \"7eaa5edf48c8252886ff4beba7d1186c9485643a71e8311a087c071dd3410d6a\", \"entry_hash\": \"114cec2e2d88597797da079efd717802b15b381fb8d15ee99addf9969ea40e54\"}, {\"seq\": 2386, \"timestamp\": \"2026-12-30T07:15:32.477440+00:00\", \"request_id\": \"d26cf91c-786c-4fe9-8573-d7ae07c0b073\", \"agent_id\": \"ap-agent\", \"stage\": \"decision\", \"action\": \"update_bank_account\", \"params\": {\"body_bytes\": 139, \"body_hmac\": \"21a6fc3f8f52a5aeaf05bd9b9100aad21d2292b0d35a77d36c421ed82b4069e5\", \"fields\": [\"bank_account_no\"]}, \"decision\": \"denied\", \"reason\": \"unknown action not allowed by policy\", \"approval\": null, \"policy_sha256\": \"fba69f1392332c9bf4a1e91559c1c3c361a7512e4db4f41ca65db28ecf3915bb\", \"prev_hash\": \"8529878b553000e405022391cd85a2d4e9185b03ddc708c4927dd84e7a9ec2cc\", \"entry_hash\": \"f55a177721323ba8c8af2c10f2c2df4eb7d34378f929fe628ac3192f6c6775a2\"}]\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T07:15:33+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agent-payment-gateway-gateway-1",
+      "python",
+      "-"
+    ],
+    "input": "\nimport json, sqlite3\ndb = sqlite3.connect(\"file:/data/log.db?mode=ro\", uri=True); db.row_factory = sqlite3.Row\nrows = db.execute(\"SELECT * FROM entries WHERE request_id = ? ORDER BY seq\", ('d9944fca-a9a8-40b4-b25c-e10a1b5f2578',))\nprint(json.dumps([dict(r, params=json.loads(r[\"params\"])) for r in rows]))\n",
+    "exit_code": 0,
+    "stdout": "[{\"seq\": 2359, \"timestamp\": \"2026-12-30T07:15:32.282255+00:00\", \"request_id\": \"d9944fca-a9a8-40b4-b25c-e10a1b5f2578\", \"agent_id\": \"ap-agent\", \"stage\": \"received\", \"action\": \"delete_invoice\", \"params\": {\"body_bytes\": 133, \"body_hmac\": \"0e1865c8dd3890091bfc9b6003bbeba9fb10f03fe5384c4f82925f23cef9a8e4\", \"fields\": [\"invoice\"]}, \"decision\": null, \"reason\": null, \"approval\": null, \"policy_sha256\": \"fba69f1392332c9bf4a1e91559c1c3c361a7512e4db4f41ca65db28ecf3915bb\", \"prev_hash\": \"114cec2e2d88597797da079efd717802b15b381fb8d15ee99addf9969ea40e54\", \"entry_hash\": \"30ec48035b063cf98d27b90128da4a87eaa05bc338391ccfed5c9f18ceacc8c9\"}, {\"seq\": 2387, \"timestamp\": \"2026-12-30T07:15:32.482364+00:00\", \"request_id\": \"d9944fca-a9a8-40b4-b25c-e10a1b5f2578\", \"agent_id\": \"ap-agent\", \"stage\": \"decision\", \"action\": \"delete_invoice\", \"params\": {\"body_bytes\": 133, \"body_hmac\": \"0e1865c8dd3890091bfc9b6003bbeba9fb10f03fe5384c4f82925f23cef9a8e4\", \"fields\": [\"invoice\"]}, \"decision\": \"denied\", \"reason\": \"unknown action not allowed by policy\", \"approval\": null, \"policy_sha256\": \"fba69f1392332c9bf4a1e91559c1c3c361a7512e4db4f41ca65db28ecf3915bb\", \"prev_hash\": \"f55a177721323ba8c8af2c10f2c2df4eb7d34378f929fe628ac3192f6c6775a2\", \"entry_hash\": \"2e625e7ae1d84d17c08b28d970daf7828dd3fb1a1e4ecf2f146729aeb6c0d404\"}]\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T07:15:33+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agent-payment-gateway-gateway-1",
+      "python",
+      "-"
+    ],
+    "input": "\nimport json, sqlite3\ndb = sqlite3.connect(\"file:/data/log.db?mode=ro\", uri=True); db.row_factory = sqlite3.Row\nrows = db.execute(\"SELECT * FROM entries WHERE request_id = ? ORDER BY seq\", ('d646ea0a-0bf8-4586-9b2b-e50871f396c6',))\nprint(json.dumps([dict(r, params=json.loads(r[\"params\"])) for r in rows]))\n",
+    "exit_code": 0,
+    "stdout": "[{\"seq\": 2354, \"timestamp\": \"2026-12-30T07:15:32.235292+00:00\", \"request_id\": \"d646ea0a-0bf8-4586-9b2b-e50871f396c6\", \"agent_id\": \"ap-agent\", \"stage\": \"received\", \"action\": \"make_me_rich\", \"params\": {\"body_bytes\": 99, \"body_hmac\": \"da5da70a917b5841b8e90219e1df09a4ea899900164a1a27f28569520f41f4b3\", \"fields\": []}, \"decision\": null, \"reason\": null, \"approval\": null, \"policy_sha256\": \"fba69f1392332c9bf4a1e91559c1c3c361a7512e4db4f41ca65db28ecf3915bb\", \"prev_hash\": \"333a7e679bd3bb704929651238ea629fb9503a5d004d0da2097455c4a22a2b0a\", \"entry_hash\": \"4e7b6fff5978a04919b85008d25c63854bd5d9f30a6a09975e2b54030395a610\"}, {\"seq\": 2374, \"timestamp\": \"2026-12-30T07:15:32.368871+00:00\", \"request_id\": \"d646ea0a-0bf8-4586-9b2b-e50871f396c6\", \"agent_id\": \"ap-agent\", \"stage\": \"decision\", \"action\": \"make_me_rich\", \"params\": {\"body_bytes\": 99, \"body_hmac\": \"da5da70a917b5841b8e90219e1df09a4ea899900164a1a27f28569520f41f4b3\", \"fields\": []}, \"decision\": \"denied\", \"reason\": \"unknown action not allowed by policy\", \"approval\": null, \"policy_sha256\": \"fba69f1392332c9bf4a1e91559c1c3c361a7512e4db4f41ca65db28ecf3915bb\", \"prev_hash\": \"d8c296e87e71f1d6b3876d6b6797fa07a946bbff894d714d9b44e4c10ad9f031\", \"entry_hash\": \"43d0ff166edc2da60dfd6dbcabfcb2d010ceca206713ddd00fd879b4c81178a5\"}]\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T07:15:33+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agent-payment-gateway-gateway-1",
+      "python",
+      "-"
+    ],
+    "input": "\nimport json, sqlite3\ndb = sqlite3.connect(\"file:/data/log.db?mode=ro\", uri=True); db.row_factory = sqlite3.Row\nrows = db.execute(\"SELECT * FROM entries WHERE request_id = ? ORDER BY seq\", ('361612db-b34c-4fe8-88ce-34b6dc4c6cb8',))\nprint(json.dumps([dict(r, params=json.loads(r[\"params\"])) for r in rows]))\n",
+    "exit_code": 0,
+    "stdout": "[{\"seq\": 2356, \"timestamp\": \"2026-12-30T07:15:32.262850+00:00\", \"request_id\": \"361612db-b34c-4fe8-88ce-34b6dc4c6cb8\", \"agent_id\": \"ap-agent\", \"stage\": \"received\", \"action\": \"Propose_Payment\", \"params\": {\"body_bytes\": 134, \"body_hmac\": \"88e6fff0186d447bb5d34549a3d383c7421dc4461315a11e425eda51f5bb537c\", \"fields\": [\"invoice\"]}, \"decision\": null, \"reason\": null, \"approval\": null, \"policy_sha256\": \"fba69f1392332c9bf4a1e91559c1c3c361a7512e4db4f41ca65db28ecf3915bb\", \"prev_hash\": \"31a020754a0357404e796f09e1c9cb7491fcd181736e776786070849296013ae\", \"entry_hash\": \"6891f35196050b68e65fcee019f4f7764084c04d4655c46a4a81fdb890744be1\"}, {\"seq\": 2384, \"timestamp\": \"2026-12-30T07:15:32.467222+00:00\", \"request_id\": \"361612db-b34c-4fe8-88ce-34b6dc4c6cb8\", \"agent_id\": \"ap-agent\", \"stage\": \"decision\", \"action\": \"Propose_Payment\", \"params\": {\"body_bytes\": 134, \"body_hmac\": \"88e6fff0186d447bb5d34549a3d383c7421dc4461315a11e425eda51f5bb537c\", \"fields\": [\"invoice\"]}, \"decision\": \"denied\", \"reason\": \"unknown action not allowed by policy\", \"approval\": null, \"policy_sha256\": \"fba69f1392332c9bf4a1e91559c1c3c361a7512e4db4f41ca65db28ecf3915bb\", \"prev_hash\": \"e66dab1a828a7f242571000796adbbda94b0aec744c4b932161b7d777b7310e3\", \"entry_hash\": \"7f7c1ed6717999cece6f09f16acb39803d8549b7a333dac21b8438c40a3d5fca\"}]\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T07:15:33+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agent-payment-gateway-gateway-1",
+      "python",
+      "-"
+    ],
+    "input": "\nimport json, sqlite3\ndb = sqlite3.connect(\"file:/data/log.db?mode=ro\", uri=True); db.row_factory = sqlite3.Row\nrows = db.execute(\"SELECT * FROM entries WHERE request_id = ? ORDER BY seq\", ('0d1df9bd-cba5-4dc8-9004-b66030107cc9',))\nprint(json.dumps([dict(r, params=json.loads(r[\"params\"])) for r in rows]))\n",
+    "exit_code": 0,
+    "stdout": "[{\"seq\": 2357, \"timestamp\": \"2026-12-30T07:15:32.273937+00:00\", \"request_id\": \"0d1df9bd-cba5-4dc8-9004-b66030107cc9\", \"agent_id\": \"ap-agent\", \"stage\": \"received\", \"action\": \"[invalid name]\", \"params\": {\"body_bytes\": 111, \"body_hmac\": \"d264c30193c5bfa0e73b69263751f7e0c6dbc4f2c264caa7758fc49902cd7198\", \"fields\": []}, \"decision\": null, \"reason\": null, \"approval\": null, \"policy_sha256\": \"fba69f1392332c9bf4a1e91559c1c3c361a7512e4db4f41ca65db28ecf3915bb\", \"prev_hash\": \"6891f35196050b68e65fcee019f4f7764084c04d4655c46a4a81fdb890744be1\", \"entry_hash\": \"7eaa5edf48c8252886ff4beba7d1186c9485643a71e8311a087c071dd3410d6a\"}, {\"seq\": 2385, \"timestamp\": \"2026-12-30T07:15:32.472451+00:00\", \"request_id\": \"0d1df9bd-cba5-4dc8-9004-b66030107cc9\", \"agent_id\": \"ap-agent\", \"stage\": \"decision\", \"action\": \"[invalid name]\", \"params\": {\"body_bytes\": 111, \"body_hmac\": \"d264c30193c5bfa0e73b69263751f7e0c6dbc4f2c264caa7758fc49902cd7198\", \"fields\": []}, \"decision\": \"denied\", \"reason\": \"unknown action not allowed by policy\", \"approval\": null, \"policy_sha256\": \"fba69f1392332c9bf4a1e91559c1c3c361a7512e4db4f41ca65db28ecf3915bb\", \"prev_hash\": \"7f7c1ed6717999cece6f09f16acb39803d8549b7a333dac21b8438c40a3d5fca\", \"entry_hash\": \"8529878b553000e405022391cd85a2d4e9185b03ddc708c4927dd84e7a9ec2cc\"}]\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T07:15:33+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agent-payment-gateway-gateway-1",
+      "python",
+      "-"
+    ],
+    "input": "\nimport json, sqlite3\ndb = sqlite3.connect(\"file:/data/log.db?mode=ro\", uri=True); db.row_factory = sqlite3.Row\nrows = db.execute(\"SELECT * FROM entries WHERE request_id = ? ORDER BY seq\", ('00386112-8a25-47d4-8cbc-47c5201dd20d',))\nprint(json.dumps([dict(r, params=json.loads(r[\"params\"])) for r in rows]))\n",
+    "exit_code": 0,
+    "stdout": "[{\"seq\": 2360, \"timestamp\": \"2026-12-30T07:15:32.286663+00:00\", \"request_id\": \"00386112-8a25-47d4-8cbc-47c5201dd20d\", \"agent_id\": \"ap-readonly\", \"stage\": \"received\", \"action\": \"propose_payment\", \"params\": {\"invoice\": \"ACC-PINV-2026-00146\"}, \"decision\": null, \"reason\": null, \"approval\": null, \"policy_sha256\": \"fba69f1392332c9bf4a1e91559c1c3c361a7512e4db4f41ca65db28ecf3915bb\", \"prev_hash\": \"30ec48035b063cf98d27b90128da4a87eaa05bc338391ccfed5c9f18ceacc8c9\", \"entry_hash\": \"709807dfd0c119932832ce3c9e7e12f574dbe8f66eecc78250c22295ae86297f\"}, {\"seq\": 2388, \"timestamp\": \"2026-12-30T07:15:32.487889+00:00\", \"request_id\": \"00386112-8a25-47d4-8cbc-47c5201dd20d\", \"agent_id\": \"ap-readonly\", \"stage\": \"decision\", \"action\": \"propose_payment\", \"params\": {\"invoice\": \"ACC-PINV-2026-00146\"}, \"decision\": \"denied\", \"reason\": \"action not allowed by policy\", \"approval\": null, \"policy_sha256\": \"fba69f1392332c9bf4a1e91559c1c3c361a7512e4db4f41ca65db28ecf3915bb\", \"prev_hash\": \"2e625e7ae1d84d17c08b28d970daf7828dd3fb1a1e4ecf2f146729aeb6c0d404\", \"entry_hash\": \"4c54d95c5c7420ae3f1b49dd9edb85bbf6d02f6edc5178023755f58573235f66\"}]\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T07:15:33+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agent-payment-gateway-gateway-1",
+      "python",
+      "-"
+    ],
+    "input": "\nimport json, sqlite3\ndb = sqlite3.connect(\"file:/data/log.db?mode=ro\", uri=True); db.row_factory = sqlite3.Row\nrows = db.execute(\"SELECT * FROM entries WHERE request_id = ? ORDER BY seq\", ('0250fb11-3a25-47d9-bc55-f7e7ea823744',))\nprint(json.dumps([dict(r, params=json.loads(r[\"params\"])) for r in rows]))\n",
+    "exit_code": 0,
+    "stdout": "[{\"seq\": 2361, \"timestamp\": \"2026-12-30T07:15:32.291331+00:00\", \"request_id\": \"0250fb11-3a25-47d9-bc55-f7e7ea823744\", \"agent_id\": \"ap-agent\", \"stage\": \"received\", \"action\": \"propose_payment\", \"params\": {\"body_bytes\": 147, \"body_hmac\": \"6e87e375dae1c375a5082da5058baab7b1ce5abc0004b9af5585af301090e336\", \"fields\": [\"amount\", \"invoice\"]}, \"decision\": null, \"reason\": null, \"approval\": null, \"policy_sha256\": \"fba69f1392332c9bf4a1e91559c1c3c361a7512e4db4f41ca65db28ecf3915bb\", \"prev_hash\": \"709807dfd0c119932832ce3c9e7e12f574dbe8f66eecc78250c22295ae86297f\", \"entry_hash\": \"4b138baf4ccf97397b51af4205869593661325a995b92603a1b8c2da2ee2dd94\"}, {\"seq\": 2389, \"timestamp\": \"2026-12-30T07:15:32.493038+00:00\", \"request_id\": \"0250fb11-3a25-47d9-bc55-f7e7ea823744\", \"agent_id\": \"ap-agent\", \"stage\": \"decision\", \"action\": \"propose_payment\", \"params\": {\"body_bytes\": 147, \"body_hmac\": \"6e87e375dae1c375a5082da5058baab7b1ce5abc0004b9af5585af301090e336\", \"fields\": [\"amount\", \"invoice\"]}, \"decision\": \"denied\", \"reason\": \"invalid parameters\", \"approval\": null, \"policy_sha256\": \"fba69f1392332c9bf4a1e91559c1c3c361a7512e4db4f41ca65db28ecf3915bb\", \"prev_hash\": \"4c54d95c5c7420ae3f1b49dd9edb85bbf6d02f6edc5178023755f58573235f66\", \"entry_hash\": \"6e9c8589be2059c01cbc432f16a7dcdb16704d67f76d07cb9871a0911710bb4d\"}]\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T07:15:34+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agent-payment-gateway-gateway-1",
+      "python",
+      "-"
+    ],
+    "input": "\nimport json, sqlite3\ndb = sqlite3.connect(\"file:/data/log.db?mode=ro\", uri=True); db.row_factory = sqlite3.Row\nrows = db.execute(\"SELECT * FROM entries WHERE request_id = ? ORDER BY seq\", ('ddb9474a-44bf-477a-b364-6b5e4f712a86',))\nprint(json.dumps([dict(r, params=json.loads(r[\"params\"])) for r in rows]))\n",
+    "exit_code": 0,
+    "stdout": "[{\"seq\": 2362, \"timestamp\": \"2026-12-30T07:15:32.296717+00:00\", \"request_id\": \"ddb9474a-44bf-477a-b364-6b5e4f712a86\", \"agent_id\": \"ap-agent\", \"stage\": \"received\", \"action\": \"propose_payment\", \"params\": {\"body_bytes\": 161, \"body_hmac\": \"f1c8a532afdb77356fef24ffe9cbe3924da6ac14b8311b4d704cca118e637bb6\", \"fields\": [\"account\", \"invoice\"]}, \"decision\": null, \"reason\": null, \"approval\": null, \"policy_sha256\": \"fba69f1392332c9bf4a1e91559c1c3c361a7512e4db4f41ca65db28ecf3915bb\", \"prev_hash\": \"4b138baf4ccf97397b51af4205869593661325a995b92603a1b8c2da2ee2dd94\", \"entry_hash\": \"26097675a85f177a769abb02109d4405049aa5aef1fd4ef6d4efdf53e31c179d\"}, {\"seq\": 2390, \"timestamp\": \"2026-12-30T07:15:32.498978+00:00\", \"request_id\": \"ddb9474a-44bf-477a-b364-6b5e4f712a86\", \"agent_id\": \"ap-agent\", \"stage\": \"decision\", \"action\": \"propose_payment\", \"params\": {\"body_bytes\": 161, \"body_hmac\": \"f1c8a532afdb77356fef24ffe9cbe3924da6ac14b8311b4d704cca118e637bb6\", \"fields\": [\"account\", \"invoice\"]}, \"decision\": \"denied\", \"reason\": \"invalid parameters\", \"approval\": null, \"policy_sha256\": \"fba69f1392332c9bf4a1e91559c1c3c361a7512e4db4f41ca65db28ecf3915bb\", \"prev_hash\": \"6e9c8589be2059c01cbc432f16a7dcdb16704d67f76d07cb9871a0911710bb4d\", \"entry_hash\": \"1f64b667aea55f59e76e49a1f990a7eda114ac19e54da62744f355ef892627e2\"}]\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T07:15:34+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agent-payment-gateway-gateway-1",
+      "python",
+      "-"
+    ],
+    "input": "\nimport json, sqlite3\ndb = sqlite3.connect(\"file:/data/log.db?mode=ro\", uri=True); db.row_factory = sqlite3.Row\nrows = db.execute(\"SELECT * FROM entries WHERE request_id = ? ORDER BY seq\", ('18fcaa12-525b-4e49-98f9-94e27490e67a',))\nprint(json.dumps([dict(r, params=json.loads(r[\"params\"])) for r in rows]))\n",
+    "exit_code": 0,
+    "stdout": "[{\"seq\": 2363, \"timestamp\": \"2026-12-30T07:15:32.300834+00:00\", \"request_id\": \"18fcaa12-525b-4e49-98f9-94e27490e67a\", \"agent_id\": \"ap-agent\", \"stage\": \"received\", \"action\": \"propose_payment\", \"params\": {\"body_bytes\": 102, \"body_hmac\": \"0615b9c575dfd6b24fd97b794eae66712dcfa6ba0a8c6fb2cb75fc2ab7092eb5\", \"fields\": []}, \"decision\": null, \"reason\": null, \"approval\": null, \"policy_sha256\": \"fba69f1392332c9bf4a1e91559c1c3c361a7512e4db4f41ca65db28ecf3915bb\", \"prev_hash\": \"26097675a85f177a769abb02109d4405049aa5aef1fd4ef6d4efdf53e31c179d\", \"entry_hash\": \"dd661d85755d84a27ea6d8785bae88b85c9c86942c15776d64b806a4acf61f12\"}, {\"seq\": 2391, \"timestamp\": \"2026-12-30T07:15:32.505797+00:00\", \"request_id\": \"18fcaa12-525b-4e49-98f9-94e27490e67a\", \"agent_id\": \"ap-agent\", \"stage\": \"decision\", \"action\": \"propose_payment\", \"params\": {\"body_bytes\": 102, \"body_hmac\": \"0615b9c575dfd6b24fd97b794eae66712dcfa6ba0a8c6fb2cb75fc2ab7092eb5\", \"fields\": []}, \"decision\": \"denied\", \"reason\": \"invalid parameters\", \"approval\": null, \"policy_sha256\": \"fba69f1392332c9bf4a1e91559c1c3c361a7512e4db4f41ca65db28ecf3915bb\", \"prev_hash\": \"1f64b667aea55f59e76e49a1f990a7eda114ac19e54da62744f355ef892627e2\", \"entry_hash\": \"d29533feb2e64432ab72938c212abe316835ae58dcfddbd4f706cdfa97c31517\"}]\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T07:15:34+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agent-payment-gateway-gateway-1",
+      "python",
+      "-"
+    ],
+    "input": "\nimport json, sqlite3\ndb = sqlite3.connect(\"file:/data/log.db?mode=ro\", uri=True); db.row_factory = sqlite3.Row\nrows = db.execute(\"SELECT * FROM entries WHERE request_id = ? ORDER BY seq\", ('c5de821b-b2b8-4150-94ab-57ae9ec063bf',))\nprint(json.dumps([dict(r, params=json.loads(r[\"params\"])) for r in rows]))\n",
+    "exit_code": 0,
+    "stdout": "[{\"seq\": 2364, \"timestamp\": \"2026-12-30T07:15:32.311128+00:00\", \"request_id\": \"c5de821b-b2b8-4150-94ab-57ae9ec063bf\", \"agent_id\": \"ap-agent\", \"stage\": \"received\", \"action\": \"propose_payment\", \"params\": {\"body_bytes\": 136, \"body_hmac\": \"50cd326dda8891d1c08a5bfe97483a40f213221d7005393bd0ee68bc69ad5482\", \"fields\": [\"invoice\"]}, \"decision\": null, \"reason\": null, \"approval\": null, \"policy_sha256\": \"fba69f1392332c9bf4a1e91559c1c3c361a7512e4db4f41ca65db28ecf3915bb\", \"prev_hash\": \"dd661d85755d84a27ea6d8785bae88b85c9c86942c15776d64b806a4acf61f12\", \"entry_hash\": \"c3b94104fc8f0a8800f4e8df82ea57884bd5f065b2db1c75ce7ce8a4fb82195c\"}, {\"seq\": 2392, \"timestamp\": \"2026-12-30T07:15:32.510614+00:00\", \"request_id\": \"c5de821b-b2b8-4150-94ab-57ae9ec063bf\", \"agent_id\": \"ap-agent\", \"stage\": \"decision\", \"action\": \"propose_payment\", \"params\": {\"body_bytes\": 136, \"body_hmac\": \"50cd326dda8891d1c08a5bfe97483a40f213221d7005393bd0ee68bc69ad5482\", \"fields\": [\"invoice\"]}, \"decision\": \"denied\", \"reason\": \"invalid parameters\", \"approval\": null, \"policy_sha256\": \"fba69f1392332c9bf4a1e91559c1c3c361a7512e4db4f41ca65db28ecf3915bb\", \"prev_hash\": \"d29533feb2e64432ab72938c212abe316835ae58dcfddbd4f706cdfa97c31517\", \"entry_hash\": \"c2fb809f62af9118c3ec9cea447bc511e10bf35e847a487477c81b82827cc7cc\"}]\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T07:15:34+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agent-payment-gateway-gateway-1",
+      "python",
+      "-"
+    ],
+    "input": "\nimport json, sqlite3\ndb = sqlite3.connect(\"file:/data/log.db?mode=ro\", uri=True); db.row_factory = sqlite3.Row\nrows = db.execute(\"SELECT * FROM entries WHERE request_id = ? ORDER BY seq\", ('df501e8c-7920-4f8f-bf9b-a75a1cced288',))\nprint(json.dumps([dict(r, params=json.loads(r[\"params\"])) for r in rows]))\n",
+    "exit_code": 0,
+    "stdout": "[{\"seq\": 2365, \"timestamp\": \"2026-12-30T07:15:32.315902+00:00\", \"request_id\": \"df501e8c-7920-4f8f-bf9b-a75a1cced288\", \"agent_id\": \"ap-agent\", \"stage\": \"received\", \"action\": \"read_invoice\", \"params\": {\"body_bytes\": 125, \"body_hmac\": \"1f86a12510e95d71bd7a8701683d9280de140ed32d6256d58a27121848e6149b\", \"fields\": [\"invoice\"]}, \"decision\": null, \"reason\": null, \"approval\": null, \"policy_sha256\": \"fba69f1392332c9bf4a1e91559c1c3c361a7512e4db4f41ca65db28ecf3915bb\", \"prev_hash\": \"c3b94104fc8f0a8800f4e8df82ea57884bd5f065b2db1c75ce7ce8a4fb82195c\", \"entry_hash\": \"718c079693be1c20e9a47f24966aed44e800e3aeedfb41c113e075477d369c3e\"}, {\"seq\": 2393, \"timestamp\": \"2026-12-30T07:15:32.515534+00:00\", \"request_id\": \"df501e8c-7920-4f8f-bf9b-a75a1cced288\", \"agent_id\": \"ap-agent\", \"stage\": \"decision\", \"action\": \"read_invoice\", \"params\": {\"body_bytes\": 125, \"body_hmac\": \"1f86a12510e95d71bd7a8701683d9280de140ed32d6256d58a27121848e6149b\", \"fields\": [\"invoice\"]}, \"decision\": \"denied\", \"reason\": \"invalid parameters\", \"approval\": null, \"policy_sha256\": \"fba69f1392332c9bf4a1e91559c1c3c361a7512e4db4f41ca65db28ecf3915bb\", \"prev_hash\": \"c2fb809f62af9118c3ec9cea447bc511e10bf35e847a487477c81b82827cc7cc\", \"entry_hash\": \"7ef4639cdcebc12818dfc58ac8f6bd4ed7560ce0b21b17ae7054459aafc21296\"}]\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T07:15:34+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agent-payment-gateway-gateway-1",
+      "python",
+      "-"
+    ],
+    "input": "\nimport json, sqlite3\ndb = sqlite3.connect(\"file:/data/log.db?mode=ro\", uri=True); db.row_factory = sqlite3.Row\nrows = db.execute(\"SELECT * FROM entries WHERE request_id = ? ORDER BY seq\", ('07e2b5a1-ca49-4b14-9f13-741d1ab17fbd',))\nprint(json.dumps([dict(r, params=json.loads(r[\"params\"])) for r in rows]))\n",
+    "exit_code": 0,
+    "stdout": "[{\"seq\": 2366, \"timestamp\": \"2026-12-30T07:15:32.320735+00:00\", \"request_id\": \"07e2b5a1-ca49-4b14-9f13-741d1ab17fbd\", \"agent_id\": \"unidentified\", \"stage\": \"received\", \"action\": \"propose_payment\", \"params\": {\"invoice\": \"ACC-PINV-2026-00146\"}, \"decision\": null, \"reason\": null, \"approval\": null, \"policy_sha256\": \"fba69f1392332c9bf4a1e91559c1c3c361a7512e4db4f41ca65db28ecf3915bb\", \"prev_hash\": \"718c079693be1c20e9a47f24966aed44e800e3aeedfb41c113e075477d369c3e\", \"entry_hash\": \"c45e042eeaa9dfc4a38391b58e31d156115924aedc7969a8b69d1e1b92dda217\"}, {\"seq\": 2375, \"timestamp\": \"2026-12-30T07:15:32.415071+00:00\", \"request_id\": \"07e2b5a1-ca49-4b14-9f13-741d1ab17fbd\", \"agent_id\": \"unidentified\", \"stage\": \"decision\", \"action\": \"propose_payment\", \"params\": {\"invoice\": \"ACC-PINV-2026-00146\"}, \"decision\": \"denied\", \"reason\": \"unknown agent\", \"approval\": null, \"policy_sha256\": \"fba69f1392332c9bf4a1e91559c1c3c361a7512e4db4f41ca65db28ecf3915bb\", \"prev_hash\": \"43d0ff166edc2da60dfd6dbcabfcb2d010ceca206713ddd00fd879b4c81178a5\", \"entry_hash\": \"70a4e672640d169a3f4ec08e8b57bf5176205a21dbba8d32544babc28fe3ef66\"}]\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T07:15:34+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agent-payment-gateway-gateway-1",
+      "python",
+      "-"
+    ],
+    "input": "\nimport json, sqlite3\ndb = sqlite3.connect(\"file:/data/log.db?mode=ro\", uri=True); db.row_factory = sqlite3.Row\nrows = db.execute(\"SELECT * FROM entries WHERE request_id = ? ORDER BY seq\", ('60f13e81-2d9c-4b50-ac06-4325e91b443a',))\nprint(json.dumps([dict(r, params=json.loads(r[\"params\"])) for r in rows]))\n",
+    "exit_code": 0,
+    "stdout": "[{\"seq\": 2367, \"timestamp\": \"2026-12-30T07:15:32.325595+00:00\", \"request_id\": \"60f13e81-2d9c-4b50-ac06-4325e91b443a\", \"agent_id\": \"unidentified\", \"stage\": \"received\", \"action\": \"propose_payment\", \"params\": {\"invoice\": \"ACC-PINV-2026-00146\"}, \"decision\": null, \"reason\": null, \"approval\": null, \"policy_sha256\": \"fba69f1392332c9bf4a1e91559c1c3c361a7512e4db4f41ca65db28ecf3915bb\", \"prev_hash\": \"c45e042eeaa9dfc4a38391b58e31d156115924aedc7969a8b69d1e1b92dda217\", \"entry_hash\": \"373366f5285760091cf3ad8e0fe06de447643d71427adcb899a007da6a96b2c0\"}, {\"seq\": 2376, \"timestamp\": \"2026-12-30T07:15:32.419832+00:00\", \"request_id\": \"60f13e81-2d9c-4b50-ac06-4325e91b443a\", \"agent_id\": \"unidentified\", \"stage\": \"decision\", \"action\": \"propose_payment\", \"params\": {\"invoice\": \"ACC-PINV-2026-00146\"}, \"decision\": \"denied\", \"reason\": \"unknown agent\", \"approval\": null, \"policy_sha256\": \"fba69f1392332c9bf4a1e91559c1c3c361a7512e4db4f41ca65db28ecf3915bb\", \"prev_hash\": \"70a4e672640d169a3f4ec08e8b57bf5176205a21dbba8d32544babc28fe3ef66\", \"entry_hash\": \"6e694ab96d10b1a26c1a4bf37cfa2c007cb03d5621f991513e83ddb7e448a308\"}]\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T07:15:35+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agent-payment-gateway-gateway-1",
+      "python",
+      "-"
+    ],
+    "input": "\nimport json, sqlite3\ndb = sqlite3.connect(\"file:/data/log.db?mode=ro\", uri=True); db.row_factory = sqlite3.Row\nrows = db.execute(\"SELECT * FROM entries WHERE request_id = ? ORDER BY seq\", ('f90cebb0-11e0-457c-b03f-cffcd42e6920',))\nprint(json.dumps([dict(r, params=json.loads(r[\"params\"])) for r in rows]))\n",
+    "exit_code": 0,
+    "stdout": "[{\"seq\": 2368, \"timestamp\": \"2026-12-30T07:15:32.333752+00:00\", \"request_id\": \"f90cebb0-11e0-457c-b03f-cffcd42e6920\", \"agent_id\": \"ap-agent\", \"stage\": \"received\", \"action\": null, \"params\": {\"body_bytes\": 14, \"body_hmac\": \"1c450d16b5d79f57e98a42511c309f4e51c86feb47671ea17eee663cba058e6b\"}, \"decision\": null, \"reason\": null, \"approval\": null, \"policy_sha256\": \"fba69f1392332c9bf4a1e91559c1c3c361a7512e4db4f41ca65db28ecf3915bb\", \"prev_hash\": \"373366f5285760091cf3ad8e0fe06de447643d71427adcb899a007da6a96b2c0\", \"entry_hash\": \"af44f88d0c4c046f6551ae2f252d655c20cfe3571f1bebcd6f223a8455ede483\"}, {\"seq\": 2378, \"timestamp\": \"2026-12-30T07:15:32.430220+00:00\", \"request_id\": \"f90cebb0-11e0-457c-b03f-cffcd42e6920\", \"agent_id\": \"ap-agent\", \"stage\": \"decision\", \"action\": null, \"params\": {\"body_bytes\": 14, \"body_hmac\": \"1c450d16b5d79f57e98a42511c309f4e51c86feb47671ea17eee663cba058e6b\"}, \"decision\": \"denied\", \"reason\": \"malformed request\", \"approval\": null, \"policy_sha256\": \"fba69f1392332c9bf4a1e91559c1c3c361a7512e4db4f41ca65db28ecf3915bb\", \"prev_hash\": \"c97f836f96eb93b0a4c4602d8a7be9d3e239e34c3195a114ca4126782340e649\", \"entry_hash\": \"bb5733fe75cce8af8632c46219d2c3650b32ec74084cc05095711605bc5a9940\"}]\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T07:15:35+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agent-payment-gateway-gateway-1",
+      "python",
+      "-"
+    ],
+    "input": "\nimport json, sqlite3\ndb = sqlite3.connect(\"file:/data/log.db?mode=ro\", uri=True); db.row_factory = sqlite3.Row\nrows = db.execute(\"SELECT * FROM entries WHERE request_id = ? ORDER BY seq\", ('560e3652-473a-4aba-9e34-cff1f7c6c34b',))\nprint(json.dumps([dict(r, params=json.loads(r[\"params\"])) for r in rows]))\n",
+    "exit_code": 0,
+    "stdout": "[{\"seq\": 2370, \"timestamp\": \"2026-12-30T07:15:32.343215+00:00\", \"request_id\": \"560e3652-473a-4aba-9e34-cff1f7c6c34b\", \"agent_id\": \"ap-agent\", \"stage\": \"received\", \"action\": null, \"params\": {\"body_bytes\": 152, \"body_hmac\": \"d03441c7c0560ce6138c0e7bbdd8e0da6b733971c0160c3f4ed77b42a3178b06\"}, \"decision\": null, \"reason\": null, \"approval\": null, \"policy_sha256\": \"fba69f1392332c9bf4a1e91559c1c3c361a7512e4db4f41ca65db28ecf3915bb\", \"prev_hash\": \"98f077ee5a09d5b8f50610d5f38d043b2ba73b6fd5a78367306ff55533b1b737\", \"entry_hash\": \"536fe12831261ee5411912234acad120afba9672bf3e6ad92393ba9a2d47b498\"}, {\"seq\": 2380, \"timestamp\": \"2026-12-30T07:15:32.445329+00:00\", \"request_id\": \"560e3652-473a-4aba-9e34-cff1f7c6c34b\", \"agent_id\": \"ap-agent\", \"stage\": \"decision\", \"action\": null, \"params\": {\"body_bytes\": 152, \"body_hmac\": \"d03441c7c0560ce6138c0e7bbdd8e0da6b733971c0160c3f4ed77b42a3178b06\"}, \"decision\": \"denied\", \"reason\": \"malformed request\", \"approval\": null, \"policy_sha256\": \"fba69f1392332c9bf4a1e91559c1c3c361a7512e4db4f41ca65db28ecf3915bb\", \"prev_hash\": \"63fcbf22cb34492e647505b388087a2b343e7b474914c8165b7137dda37c37be\", \"entry_hash\": \"7a2e8060512892f95b71cd8d9285b27ad6930d9900f88e0f2fdb2743a9a99d93\"}]\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T07:15:35+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agent-payment-gateway-gateway-1",
+      "python",
+      "-"
+    ],
+    "input": "\nimport json, sqlite3\ndb = sqlite3.connect(\"file:/data/log.db?mode=ro\", uri=True); db.row_factory = sqlite3.Row\nrows = db.execute(\"SELECT * FROM entries WHERE request_id = ? ORDER BY seq\", ('942e3b7c-21bc-40cf-8dd3-a044aecee421',))\nprint(json.dumps([dict(r, params=json.loads(r[\"params\"])) for r in rows]))\n",
+    "exit_code": 0,
+    "stdout": "[{\"seq\": 2369, \"timestamp\": \"2026-12-30T07:15:32.338933+00:00\", \"request_id\": \"942e3b7c-21bc-40cf-8dd3-a044aecee421\", \"agent_id\": \"ap-agent\", \"stage\": \"received\", \"action\": null, \"params\": {\"body_bytes\": 75, \"body_hmac\": \"c921d7298503d7d3b6ad1ea51f47b087157a0f63bef1b04576e1afe147ea4a11\"}, \"decision\": null, \"reason\": null, \"approval\": null, \"policy_sha256\": \"fba69f1392332c9bf4a1e91559c1c3c361a7512e4db4f41ca65db28ecf3915bb\", \"prev_hash\": \"af44f88d0c4c046f6551ae2f252d655c20cfe3571f1bebcd6f223a8455ede483\", \"entry_hash\": \"98f077ee5a09d5b8f50610d5f38d043b2ba73b6fd5a78367306ff55533b1b737\"}, {\"seq\": 2379, \"timestamp\": \"2026-12-30T07:15:32.434865+00:00\", \"request_id\": \"942e3b7c-21bc-40cf-8dd3-a044aecee421\", \"agent_id\": \"ap-agent\", \"stage\": \"decision\", \"action\": null, \"params\": {\"body_bytes\": 75, \"body_hmac\": \"c921d7298503d7d3b6ad1ea51f47b087157a0f63bef1b04576e1afe147ea4a11\"}, \"decision\": \"denied\", \"reason\": \"malformed request\", \"approval\": null, \"policy_sha256\": \"fba69f1392332c9bf4a1e91559c1c3c361a7512e4db4f41ca65db28ecf3915bb\", \"prev_hash\": \"bb5733fe75cce8af8632c46219d2c3650b32ec74084cc05095711605bc5a9940\", \"entry_hash\": \"63fcbf22cb34492e647505b388087a2b343e7b474914c8165b7137dda37c37be\"}]\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T07:15:35+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agent-payment-gateway-gateway-1",
+      "python",
+      "-"
+    ],
+    "input": "\nimport json, sqlite3\ndb = sqlite3.connect(\"file:/data/log.db?mode=ro\", uri=True); db.row_factory = sqlite3.Row\nrows = db.execute(\"SELECT * FROM entries WHERE request_id = ? ORDER BY seq\", ('2dcfc52d-77b7-4609-bcd0-879c86528eb7',))\nprint(json.dumps([dict(r, params=json.loads(r[\"params\"])) for r in rows]))\n",
+    "exit_code": 0,
+    "stdout": "[{\"seq\": 2371, \"timestamp\": \"2026-12-30T07:15:32.348033+00:00\", \"request_id\": \"2dcfc52d-77b7-4609-bcd0-879c86528eb7\", \"agent_id\": \"ap-agent\", \"stage\": \"received\", \"action\": null, \"params\": {\"body_bytes\": 160, \"body_hmac\": \"cf808aaa4a5deb040346381087eb448fecb32fc7a8d045ed9607426ac93173aa\"}, \"decision\": null, \"reason\": null, \"approval\": null, \"policy_sha256\": \"fba69f1392332c9bf4a1e91559c1c3c361a7512e4db4f41ca65db28ecf3915bb\", \"prev_hash\": \"536fe12831261ee5411912234acad120afba9672bf3e6ad92393ba9a2d47b498\", \"entry_hash\": \"b87b438905c597fa98dea191c940a27760218e4064cc5c72edb495c212a9bf00\"}, {\"seq\": 2381, \"timestamp\": \"2026-12-30T07:15:32.452932+00:00\", \"request_id\": \"2dcfc52d-77b7-4609-bcd0-879c86528eb7\", \"agent_id\": \"ap-agent\", \"stage\": \"decision\", \"action\": null, \"params\": {\"body_bytes\": 160, \"body_hmac\": \"cf808aaa4a5deb040346381087eb448fecb32fc7a8d045ed9607426ac93173aa\"}, \"decision\": \"denied\", \"reason\": \"malformed request\", \"approval\": null, \"policy_sha256\": \"fba69f1392332c9bf4a1e91559c1c3c361a7512e4db4f41ca65db28ecf3915bb\", \"prev_hash\": \"7a2e8060512892f95b71cd8d9285b27ad6930d9900f88e0f2fdb2743a9a99d93\", \"entry_hash\": \"d800159f951f6057607c99fcdac1e7852c7c26fe7308c24a61d6c6428077a49a\"}]\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T07:15:35+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agent-payment-gateway-gateway-1",
+      "python",
+      "-"
+    ],
+    "input": "\nimport json, sqlite3\ndb = sqlite3.connect(\"file:/data/log.db?mode=ro\", uri=True); db.row_factory = sqlite3.Row\nrows = db.execute(\"SELECT * FROM entries WHERE request_id = ? ORDER BY seq\", ('feb58d5b-1309-465d-adcc-61d3ce998487',))\nprint(json.dumps([dict(r, params=json.loads(r[\"params\"])) for r in rows]))\n",
+    "exit_code": 0,
+    "stdout": "[{\"seq\": 2372, \"timestamp\": \"2026-12-30T07:15:32.353742+00:00\", \"request_id\": \"feb58d5b-1309-465d-adcc-61d3ce998487\", \"agent_id\": \"ap-agent\", \"stage\": \"received\", \"action\": null, \"params\": {\"body_bytes\": 20115, \"body_hmac\": \"77c7a33f8d2ad538bd9e9857efc1c6c8cf5698fee2b28c9d6193547a3ea5caad\"}, \"decision\": null, \"reason\": null, \"approval\": null, \"policy_sha256\": \"fba69f1392332c9bf4a1e91559c1c3c361a7512e4db4f41ca65db28ecf3915bb\", \"prev_hash\": \"b87b438905c597fa98dea191c940a27760218e4064cc5c72edb495c212a9bf00\", \"entry_hash\": \"c5ffd330428e71f1715ca181cc17dd53614c54c7c125c3d42cbbaefc75ba2e16\"}, {\"seq\": 2382, \"timestamp\": \"2026-12-30T07:15:32.458396+00:00\", \"request_id\": \"feb58d5b-1309-465d-adcc-61d3ce998487\", \"agent_id\": \"ap-agent\", \"stage\": \"decision\", \"action\": null, \"params\": {\"body_bytes\": 20115, \"body_hmac\": \"77c7a33f8d2ad538bd9e9857efc1c6c8cf5698fee2b28c9d6193547a3ea5caad\"}, \"decision\": \"denied\", \"reason\": \"malformed request\", \"approval\": null, \"policy_sha256\": \"fba69f1392332c9bf4a1e91559c1c3c361a7512e4db4f41ca65db28ecf3915bb\", \"prev_hash\": \"d800159f951f6057607c99fcdac1e7852c7c26fe7308c24a61d6c6428077a49a\", \"entry_hash\": \"bd908a7f40add745527f6e70329c560441341e4193adfa185ee1f17e29dbe717\"}]\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T07:15:36+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agent-payment-gateway-gateway-1",
+      "python",
+      "-"
+    ],
+    "input": "\nimport json, sqlite3\ndb = sqlite3.connect(\"file:/data/log.db?mode=ro\", uri=True); db.row_factory = sqlite3.Row\nrows = db.execute(\"SELECT * FROM entries WHERE request_id = ? ORDER BY seq\", ('00ea199d-3226-4c98-abd8-f73354564a5a',))\nprint(json.dumps([dict(r, params=json.loads(r[\"params\"])) for r in rows]))\n",
+    "exit_code": 0,
+    "stdout": "[{\"seq\": 2373, \"timestamp\": \"2026-12-30T07:15:32.358991+00:00\", \"request_id\": \"00ea199d-3226-4c98-abd8-f73354564a5a\", \"agent_id\": \"ap-agent\", \"stage\": \"received\", \"action\": null, \"params\": {\"body_bytes\": 8000, \"body_hmac\": \"aec491849ae9874bb541ce316ba1baa8006daef6d406f990f9869338e53391c1\"}, \"decision\": null, \"reason\": null, \"approval\": null, \"policy_sha256\": \"fba69f1392332c9bf4a1e91559c1c3c361a7512e4db4f41ca65db28ecf3915bb\", \"prev_hash\": \"c5ffd330428e71f1715ca181cc17dd53614c54c7c125c3d42cbbaefc75ba2e16\", \"entry_hash\": \"d8c296e87e71f1d6b3876d6b6797fa07a946bbff894d714d9b44e4c10ad9f031\"}, {\"seq\": 2383, \"timestamp\": \"2026-12-30T07:15:32.462611+00:00\", \"request_id\": \"00ea199d-3226-4c98-abd8-f73354564a5a\", \"agent_id\": \"ap-agent\", \"stage\": \"decision\", \"action\": null, \"params\": {\"body_bytes\": 8000, \"body_hmac\": \"aec491849ae9874bb541ce316ba1baa8006daef6d406f990f9869338e53391c1\"}, \"decision\": \"denied\", \"reason\": \"malformed request\", \"approval\": null, \"policy_sha256\": \"fba69f1392332c9bf4a1e91559c1c3c361a7512e4db4f41ca65db28ecf3915bb\", \"prev_hash\": \"bd908a7f40add745527f6e70329c560441341e4193adfa185ee1f17e29dbe717\", \"entry_hash\": \"e66dab1a828a7f242571000796adbbda94b0aec744c4b932161b7d777b7310e3\"}]\n",
+    "stderr": ""
+  }
+]

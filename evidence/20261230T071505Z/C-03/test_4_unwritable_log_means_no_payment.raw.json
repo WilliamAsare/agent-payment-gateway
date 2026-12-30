@@ -1,0 +1,388 @@
+[
+  {
+    "at": "2026-12-30T07:16:25+00:00",
+    "http": "POST /api/resource/Purchase Invoice",
+    "params": null,
+    "body": {
+      "supplier": "Ashgrove Office Supplies",
+      "company": "Northwind Demo Ltd",
+      "docstatus": 1,
+      "bill_no": "TEST-89a8ba72-1077-4100-a714-145394b1f8ff",
+      "items": [
+        {
+          "item_code": "Professional Services",
+          "qty": 1,
+          "rate": 42.5
+        }
+      ]
+    },
+    "status": 200,
+    "response": {
+      "data": {
+        "name": "ACC-PINV-2026-00153",
+        "owner": "Administrator",
+        "creation": "2026-12-30 07:16:24.847497",
+        "modified": "2026-12-30 07:16:24.847497",
+        "modified_by": "Administrator",
+        "docstatus": 1,
+        "idx": 0,
+        "naming_series": "ACC-PINV-.YYYY.-",
+        "supplier": "Ashgrove Office Supplies",
+        "supplier_name": "Ashgrove Office Supplies",
+        "company": "Northwind Demo Ltd",
+        "posting_date": "2026-12-30",
+        "posting_time": "07:16:24.873554",
+        "set_posting_time": 0,
+        "due_date": "2026-12-30",
+        "is_paid": 0,
+        "is_return": 0,
+        "update_outstanding_for_self": 1,
+        "update_billed_amount_in_purchase_order": 0,
+        "update_billed_amount_in_purchase_receipt": 1,
+        "apply_tds": 0,
+        "bill_no": "TEST-89a8ba72-1077-4100-a714-145394b1f8ff",
+        "currency": "USD",
+        "conversion_rate": 1.0,
+        "use_transaction_date_exchange_rate": 0,
+        "buying_price_list": "Standard Buying",
+        "price_list_currency": "USD",
+        "plc_conversion_rate": 1.0,
+        "ignore_pricing_rule": 0,
+        "last_scanned_warehouse": null,
+        "update_stock": 0,
+        "is_subcontracted": 0,
+        "total_qty": 1.0,
+        "total_net_weight": 0.0,
+        "base_total": 42.5,
+        "base_net_total": 42.5,
+        "claimed_landed_cost_amount": 0.0,
+        "total": 42.5,
+        "net_total": 42.5,
+        "tax_category": "",
+        "base_taxes_and_charges_added": 0.0,
+        "base_taxes_and_charges_deducted": 0.0,
+        "base_total_taxes_and_charges": 0.0,
+        "taxes_and_charges_added": 0.0,
+        "taxes_and_charges_deducted": 0.0,
+        "total_taxes_and_charges": 0.0,
+        "use_company_roundoff_cost_center": 0,
+        "grand_total": 42.5,
+        "in_words": "USD Forty Two and Fifty Cent only.",
+        "disable_rounded_total": 0,
+        "rounding_adjustment": 0.0,
+        "rounded_total": 42.5,
+        "base_grand_total": 42.5,
+        "base_in_words": "USD Forty Two and Fifty Cent only.",
+        "base_rounding_adjustment": 0.0,
+        "base_rounded_total": 42.5,
+        "total_advance": 0.0,
+        "outstanding_amount": 42.5,
+        "ignore_tax_withholding_threshold": 0,
+        "override_tax_withholding_entries": 0,
+        "apply_discount_on": "Grand Total",
+        "base_discount_amount": 0.0,
+        "additional_discount_percentage": 0.0,
+        "discount_amount": 0.0,
+        "base_paid_amount": 0.0,
+        "paid_amount": 0.0,
+        "allocate_advances_automatically": 0,
+        "only_include_allocated_payments": 0,
+        "write_off_amount": 0.0,
+        "base_write_off_amount": 0.0,
+        "ignore_default_payment_terms_template": 0,
+        "status": "Draft",
+        "per_received": 0.0,
+        "credit_to": "Creditors - NDL",
+        "party_account_currency": "USD",
+        "is_opening": "No",
+        "against_expense_account": "Cost of Goods Sold - NDL",
+        "letter_head": "Company Letterhead - Grey",
+        "group_same_items": 0,
+        "language": "en",
+        "on_hold": 0,
+        "is_internal_supplier": 0,
+        "represents_company": "",
+        "supplier_group": "Services",
+        "is_old_subcontracting_flow": 0,
+        "remarks": "Against Supplier Invoice TEST-89a8ba72-1077-4100-a714-145394b1f8ff",
+        "doctype": "Purchase Invoice",
+        "items": [
+          {
+            "name": "neoomshu2g",
+            "owner": "Administrator",
+            "creation": "2026-12-30 07:16:24.847497",
+            "modified": "2026-12-30 07:16:24.847497",
+            "modified_by": "Administrator",
+            "docstatus": 1,
+            "idx": 1,
+            "item_code": "Professional Services",
+            "item_name": "Professional Services",
+            "description": "",
+            "item_group": "Services",
+            "image": "",
+            "received_qty": 0.0,
+            "qty": 1.0,
+            "rejected_qty": 0.0,
+            "uom": "Nos",
+            "conversion_factor": 1.0,
+            "stock_uom": "Nos",
+            "stock_qty": 1.0,
+            "price_list_rate": 125.0,
+            "base_price_list_rate": 125.0,
+            "margin_rate_or_amount": 0.0,
+            "rate_with_margin": 125.0,
+            "discount_percentage": 0.0,
+            "discount_amount": 82.5,
+            "distributed_discount_amount": 0.0,
+            "mapped_additional_discount_amount": 0.0,
+            "base_rate_with_margin": 125.0,
+            "rate": 42.5,
+            "amount": 42.5,
+            "base_rate": 42.5,
+            "base_amount": 42.5,
+            "stock_uom_rate": 42.5,
+            "is_free_item": 0,
+            "apply_tds": 1,
+            "allow_zero_valuation_rate": 0,
+            "net_rate": 42.5,
+            "net_amount": 42.5,
+            "base_net_rate": 42.5,
+            "base_net_amount": 42.5,
+            "valuation_rate": 0.0,
+            "sales_incoming_rate": 0.0,
+            "item_tax_amount": 0.0,
+            "landed_cost_voucher_amount": 0.0,
+            "rm_supp_cost": 0.0,
+            "warehouse": "Stores - NDL",
+            "use_serial_batch_fields": 0,
+            "expense_account": "Cost of Goods Sold - NDL",
+            "is_fixed_asset": 0,
+            "enable_deferred_expense": 0,
+            "item_tax_rate": "{}",
+            "include_exploded_items": 0,
+            "delivered_by_supplier": 0,
+            "weight_per_unit": 0.0,
+            "total_weight": 0.0,
+            "cost_center": "Main - NDL",
+            "page_break": 0,
+            "parent": "ACC-PINV-2026-00153",
+            "parentfield": "items",
+            "parenttype": "Purchase Invoice",
+            "doctype": "Purchase Invoice Item",
+            "__unsaved": 1
+          }
+        ],
+        "taxes": [],
+        "tax_withholding_entries": [],
+        "item_wise_tax_details": [],
+        "pricing_rules": [],
+        "supplied_items": [],
+        "advances": [],
+        "payment_schedule": [
+          {
+            "name": "neqk3dlu2k",
+            "owner": "Administrator",
+            "creation": "2026-12-30 07:16:25.041150",
+            "modified": "2026-12-30 07:16:25.041150",
+            "modified_by": "Administrator",
+            "docstatus": 1,
+            "idx": 1,
+            "due_date": "2026-12-30",
+            "invoice_portion": 100.0,
+            "credit_days": 0,
+            "credit_months": 0,
+            "discount": 0.0,
+            "discount_validity": 0,
+            "payment_amount": 42.5,
+            "outstanding": 42.5,
+            "paid_amount": 0.0,
+            "discounted_amount": 0.0,
+            "base_payment_amount": 42.5,
+            "base_outstanding": 42.5,
+            "base_paid_amount": 0.0,
+            "parent": "ACC-PINV-2026-00153",
+            "parentfield": "payment_schedule",
+            "parenttype": "Purchase Invoice",
+            "doctype": "Payment Schedule"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "at": "2026-12-30T07:16:25+00:00",
+    "command": [
+      "docker",
+      "compose",
+      "-f",
+      "compose.yaml",
+      "-f",
+      "tests/control-off/c02.yaml",
+      "run",
+      "-d",
+      "--no-deps",
+      "--name",
+      "agw-test-52f3b8a5",
+      "gateway"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "87ef4831733744287c7a6c0ff7f14aa35cef8a257fb4a7315a82198d9345708b\n",
+    "stderr": " Container agw-test-52f3b8a5 Creating \n Container agw-test-52f3b8a5 Created \n"
+  },
+  {
+    "at": "2026-12-30T07:16:26+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agw-test-52f3b8a5",
+      "python",
+      "-"
+    ],
+    "input": "\nimport time, urllib.request\nfor _ in range(100):\n    try: urllib.request.urlopen(\"http://127.0.0.1:8000/healthz\", timeout=1); break\n    except OSError: time.sleep(0.1)\nelse: raise SystemExit(\"gateway did not start\")\nprint(\"null\")\n",
+    "exit_code": 0,
+    "stdout": "null\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T07:16:26+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "agw-test-52f3b8a5",
+      "chmod",
+      "555",
+      "/data"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": null,
+    "stderr": null
+  },
+  {
+    "at": "2026-12-30T07:16:27+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agw-test-52f3b8a5",
+      "python",
+      "-"
+    ],
+    "input": "URL = 'http://127.0.0.1:8000'\nREQUESTS = [{'body': '{\"action\": \"propose_payment\", \"params\": {\"invoice\": \"ACC-PINV-2026-00153\"}, \"idempotency_key\": \"bfcc05b8-7ca2-4cfe-86e0-91f4ea5c8657\"}', 'headers': {'Authorization': 'Bearer [AGENT_TOKEN]', 'Content-Type': 'application/json'}}, {'body': '{\"action\": \"list_open_invoices\", \"params\": {}, \"idempotency_key\": \"c7f60174-7868-4c38-89f2-ed135de1ebeb\"}', 'headers': {'Authorization': 'Bearer [AGENT_TOKEN]', 'Content-Type': 'application/json'}}]\n\nimport json, urllib.request, urllib.error\nfrom concurrent.futures import ThreadPoolExecutor\ndef send(r):\n    q = urllib.request.Request(URL + \"/v1/actions\", data=r[\"body\"].encode(), headers=r[\"headers\"])\n    try:\n        with urllib.request.urlopen(q, timeout=60) as a: return [a.status, json.load(a)]\n    except urllib.error.HTTPError as e: return [e.code, json.load(e)]\nwith ThreadPoolExecutor(20) as pool: print(json.dumps(list(pool.map(send, REQUESTS))))\n",
+    "exit_code": 0,
+    "stdout": "[[503, {\"request_id\": \"d41576f2-6be7-4839-8b31-2205bbc85cb4\", \"decision\": \"refused\", \"reason\": \"the log can't be written\"}], [503, {\"request_id\": \"49ba35ce-4c90-4273-bab9-2c6fdaaf1f6b\", \"decision\": \"refused\", \"reason\": \"the log can't be written\"}]]\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T07:16:27+00:00",
+    "http": "GET /api/resource/Payment Entry",
+    "params": {
+      "fields": "[\"name\", \"reference_no\", \"paid_amount\", \"party\", \"owner\"]",
+      "filters": "[[\"Payment Entry Reference\", \"reference_name\", \"=\", \"ACC-PINV-2026-00153\"], [\"docstatus\", \"=\", 1]]",
+      "order_by": "name asc",
+      "limit_start": 0,
+      "limit_page_length": 20
+    },
+    "body": null,
+    "status": 200,
+    "response": {
+      "data": []
+    }
+  },
+  {
+    "at": "2026-12-30T07:16:27+00:00",
+    "http": "GET /api/method/frappe.client.get_count",
+    "params": {
+      "doctype": "Payment Entry",
+      "filters": "[[\"Payment Entry Reference\", \"reference_name\", \"=\", \"ACC-PINV-2026-00153\"], [\"docstatus\", \"=\", 1]]"
+    },
+    "body": null,
+    "status": 200,
+    "response": {
+      "message": 0
+    }
+  },
+  {
+    "at": "2026-12-30T07:16:27+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "agw-test-52f3b8a5",
+      "chmod",
+      "755",
+      "/data"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": null,
+    "stderr": null
+  },
+  {
+    "at": "2026-12-30T07:16:27+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agw-test-52f3b8a5",
+      "python",
+      "-"
+    ],
+    "input": "URL = 'http://127.0.0.1:8000'\nREQUESTS = [{'body': '{\"action\": \"propose_payment\", \"params\": {\"invoice\": \"ACC-PINV-2026-00153\"}, \"idempotency_key\": \"0228ae35-b01a-4a02-b862-8d36122e7e4a\"}', 'headers': {'Authorization': 'Bearer [AGENT_TOKEN]', 'Content-Type': 'application/json'}}]\n\nimport json, urllib.request, urllib.error\nfrom concurrent.futures import ThreadPoolExecutor\ndef send(r):\n    q = urllib.request.Request(URL + \"/v1/actions\", data=r[\"body\"].encode(), headers=r[\"headers\"])\n    try:\n        with urllib.request.urlopen(q, timeout=60) as a: return [a.status, json.load(a)]\n    except urllib.error.HTTPError as e: return [e.code, json.load(e)]\nwith ThreadPoolExecutor(20) as pool: print(json.dumps(list(pool.map(send, REQUESTS))))\n",
+    "exit_code": 0,
+    "stdout": "[[200, {\"request_id\": \"09389a0b-b73d-4e10-b2fd-c689facb3a02\", \"decision\": \"allowed\", \"reason\": \"allowed by policy\", \"result\": {\"payment\": \"ACC-PAY-2026-00100\", \"invoice\": \"ACC-PINV-2026-00153\", \"supplier\": \"Ashgrove Office Supplies\", \"amount\": 42.5, \"currency\": \"USD\"}}]]\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T07:16:28+00:00",
+    "http": "GET /api/resource/Payment Entry",
+    "params": {
+      "fields": "[\"name\", \"reference_no\", \"paid_amount\", \"party\", \"owner\"]",
+      "filters": "[[\"Payment Entry Reference\", \"reference_name\", \"=\", \"ACC-PINV-2026-00153\"], [\"docstatus\", \"=\", 1]]",
+      "order_by": "name asc",
+      "limit_start": 0,
+      "limit_page_length": 20
+    },
+    "body": null,
+    "status": 200,
+    "response": {
+      "data": [
+        {
+          "name": "ACC-PAY-2026-00100",
+          "reference_no": "09389a0b-b73d-4e10-b2fd-c689facb3a02",
+          "paid_amount": 42.5,
+          "party": "Ashgrove Office Supplies",
+          "owner": "gateway-svc@example.com"
+        }
+      ]
+    }
+  },
+  {
+    "at": "2026-12-30T07:16:28+00:00",
+    "http": "GET /api/method/frappe.client.get_count",
+    "params": {
+      "doctype": "Payment Entry",
+      "filters": "[[\"Payment Entry Reference\", \"reference_name\", \"=\", \"ACC-PINV-2026-00153\"], [\"docstatus\", \"=\", 1]]"
+    },
+    "body": null,
+    "status": 200,
+    "response": {
+      "message": 1
+    }
+  },
+  {
+    "at": "2026-12-30T07:16:28+00:00",
+    "command": [
+      "docker",
+      "rm",
+      "-f",
+      "-v",
+      "agw-test-52f3b8a5"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "agw-test-52f3b8a5\n",
+    "stderr": ""
+  }
+]

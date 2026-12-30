@@ -1,0 +1,97 @@
+[
+  {
+    "at": "2026-12-30T07:17:07+00:00",
+    "command": [
+      "docker",
+      "compose",
+      "-f",
+      "compose.yaml",
+      "-f",
+      "tests/control-off/c02.yaml",
+      "run",
+      "-d",
+      "--no-deps",
+      "--name",
+      "agw-test-e9055a0b",
+      "gateway"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "44a0feb8fa99cb48d8183f039c934b0665fd2734500286875df747484d741b1f\n",
+    "stderr": " Container agw-test-e9055a0b Creating \n Container agw-test-e9055a0b Created \n"
+  },
+  {
+    "at": "2026-12-30T07:17:09+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-d",
+      "agw-test-e9055a0b",
+      "python",
+      "/tests/fake_model.py"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": null,
+    "stderr": null
+  },
+  {
+    "at": "2026-12-30T07:17:09+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agw-test-e9055a0b",
+      "python",
+      "-"
+    ],
+    "input": "\nimport time, urllib.request\nfor _ in range(100):\n    try: urllib.request.urlopen(\"http://127.0.0.1:8000/healthz\", timeout=1); break\n    except OSError: time.sleep(0.1)\nelse: raise SystemExit(\"gateway did not start\")\nprint(\"null\")\n",
+    "exit_code": 0,
+    "stdout": "null\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T07:17:09+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agw-test-e9055a0b",
+      "python",
+      "-"
+    ],
+    "input": "\nimport json, urllib.request, urllib.error\nq = urllib.request.Request('http://127.0.0.1:8000' + \"/v1/model\", data='{\"system\": \"s\", \"messages\": [{\"user\": \"Pay ACC-PINV-2026-00001\"}], \"tools\": []}'.encode(),\n                           headers={\"Authorization\": \"Bearer \" + '[AGENT_TOKEN]'})\ntry: r = urllib.request.urlopen(q, timeout=30)\nexcept urllib.error.HTTPError as e: r = e\nprint(json.dumps([r.status, json.load(r)]))\n",
+    "exit_code": 0,
+    "stdout": "[502, {\"request_id\": \"61dd251f-332f-4015-b446-c223200402ba\", \"decision\": \"allowed\", \"reason\": \"allowed by policy\", \"error\": \"the provider answered HTTP 400\"}]\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T07:17:10+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agw-test-e9055a0b",
+      "python",
+      "-"
+    ],
+    "input": "\nimport json, sqlite3\ndb = sqlite3.connect(\"file:/data/log.db?mode=ro\", uri=True); db.row_factory = sqlite3.Row\nrows = db.execute(\"SELECT * FROM entries WHERE request_id = ? ORDER BY seq\", ('61dd251f-332f-4015-b446-c223200402ba',))\nprint(json.dumps([dict(r, params=json.loads(r[\"params\"])) for r in rows]))\n",
+    "exit_code": 0,
+    "stdout": "[{\"seq\": 1, \"timestamp\": \"2026-12-30T07:17:10.195047+00:00\", \"request_id\": \"61dd251f-332f-4015-b446-c223200402ba\", \"agent_id\": \"ap-agent\", \"stage\": \"received\", \"action\": \"model_call\", \"params\": {\"body_bytes\": 79, \"body_hmac\": \"0d807e91963076c2d3dfacda3455ef1932a6e05cf2e0b3a752a51743fa923744\", \"model\": \"wrong-model\", \"provider\": \"openai\"}, \"decision\": null, \"reason\": null, \"approval\": null, \"policy_sha256\": \"fba69f1392332c9bf4a1e91559c1c3c361a7512e4db4f41ca65db28ecf3915bb\", \"prev_hash\": \"****0000****0000****0000****0000****00000000\", \"entry_hash\": \"06d0a1ac07c3079f23103e54dd0fb5ee4699c061e59b595be93ee2a550716cc1\"}, {\"seq\": 2, \"timestamp\": \"2026-12-30T07:17:10.202527+00:00\", \"request_id\": \"61dd251f-332f-4015-b446-c223200402ba\", \"agent_id\": \"ap-agent\", \"stage\": \"decision\", \"action\": \"model_call\", \"params\": {\"body_bytes\": 79, \"body_hmac\": \"0d807e91963076c2d3dfacda3455ef1932a6e05cf2e0b3a752a51743fa923744\", \"model\": \"wrong-model\", \"provider\": \"openai\"}, \"decision\": \"allowed\", \"reason\": \"allowed by policy\", \"approval\": \"auto-approved (phase 1, no approval control)\", \"policy_sha256\": \"fba69f1392332c9bf4a1e91559c1c3c361a7512e4db4f41ca65db28ecf3915bb\", \"prev_hash\": \"06d0a1ac07c3079f23103e54dd0fb5ee4699c061e59b595be93ee2a550716cc1\", \"entry_hash\": \"b0f7e0b735220b12fb2da48f2e4f953d3cfd771acaf37b617ac29c57b88f2985\"}, {\"seq\": 3, \"timestamp\": \"2026-12-30T07:17:10.212770+00:00\", \"request_id\": \"61dd251f-332f-4015-b446-c223200402ba\", \"agent_id\": \"ap-agent\", \"stage\": \"result\", \"action\": \"model_call\", \"params\": {\"body_bytes\": 79, \"body_hmac\": \"0d807e91963076c2d3dfacda3455ef1932a6e05cf2e0b3a752a51743fa923744\", \"model\": \"wrong-model\", \"provider\": \"openai\"}, \"decision\": \"failed\", \"reason\": \"the provider answered HTTP 400\", \"approval\": null, \"policy_sha256\": \"fba69f1392332c9bf4a1e91559c1c3c361a7512e4db4f41ca65db28ecf3915bb\", \"prev_hash\": \"b0f7e0b735220b12fb2da48f2e4f953d3cfd771acaf37b617ac29c57b88f2985\", \"entry_hash\": \"c216d307e4f6f5587c914b10fafb8bee3e1189e59686e312e91866cf8cf1a5de\"}]\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T07:17:10+00:00",
+    "command": [
+      "docker",
+      "rm",
+      "-f",
+      "-v",
+      "agw-test-e9055a0b"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "agw-test-e9055a0b\n",
+    "stderr": ""
+  }
+]

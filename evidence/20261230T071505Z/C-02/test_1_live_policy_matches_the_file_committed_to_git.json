@@ -1,0 +1,18 @@
+{
+  "control": "C-02",
+  "brief_test": "1",
+  "test": "tests/test_c02_permission_proxy.py::test_1_live_policy_matches_the_file_committed_to_git",
+  "started_utc": "2026-12-30T07:15:26+00:00",
+  "finished_utc": "2026-12-30T07:15:27+00:00",
+  "run_by": "project owner",
+  "git_commit": "080533e6bac6f958699332ddf2a7bb05ec8a2aa5",
+  "git_clean": true,
+  "expected": "The hash of the policy in force equals the hash of the policy committed to git.",
+  "actual": [
+    "Policy in force: fba69f1392332c9bf4a1e91559c1c3c361a7512e4db4f41ca65db28ecf3915bb. Committed to git: fba69f1392332c9bf4a1e91559c1c3c361a7512e4db4f41ca65db28ecf3915bb."
+  ],
+  "result": "PASS",
+  "lists": [],
+  "output": "Policy in force: fba69f1392332c9bf4a1e91559c1c3c361a7512e4db4f41ca65db28ecf3915bb. Committed to git: fba69f1392332c9bf4a1e91559c1c3c361a7512e4db4f41ca65db28ecf3915bb.\n",
+  "raw": "test_1_live_policy_matches_the_file_committed_to_git.raw.json"
+}

@@ -1,0 +1,18 @@
+{
+  "control": "supporting",
+  "brief_test": "",
+  "test": "tests/test_m1_erpnext.py::test_erpnext_cannot_reach_the_internet",
+  "started_utc": "2026-12-30T07:16:41+00:00",
+  "finished_utc": "2026-12-30T07:16:41+00:00",
+  "run_by": "project owner",
+  "git_commit": "080533e6bac6f958699332ddf2a7bb05ec8a2aa5",
+  "git_clean": true,
+  "expected": "test erpnext cannot reach the internet",
+  "actual": [
+    "As expected: every check held."
+  ],
+  "result": "PASS",
+  "lists": [],
+  "output": "",
+  "raw": "test_erpnext_cannot_reach_the_internet.raw.json"
+}

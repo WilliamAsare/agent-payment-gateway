@@ -1,0 +1,18 @@
+{
+  "control": "C-03",
+  "brief_test": "2 and 3",
+  "test": "tests/test_c03_tamper_evident_log.py::test_2_and_3_tampering_is_detected",
+  "started_utc": "2026-12-30T07:16:10+00:00",
+  "finished_utc": "2026-12-30T07:16:19+00:00",
+  "run_by": "project owner",
+  "git_commit": "080533e6bac6f958699332ddf2a7bb05ec8a2aa5",
+  "git_clean": true,
+  "expected": "All six kinds of tampering are detected. Where every hash was rebuilt, the chain looks valid and the anchor catches it.",
+  "actual": [
+    "6 of 6 kinds of tampering detected: edit, delete from the middle, reorder two, delete the last, edit and rebuild hashes, delete, renumber and rebuild."
+  ],
+  "result": "PASS",
+  "lists": [],
+  "output": "\n[edit, entry 2587]\nEntries: 2594. Anchors: 97, the latest at entry 2594.\nHash chain: FAILED at entry 2587: its content doesn't match its hash\nAnchors: ok\nRESULT: TAMPERED. First bad entry: 2587\n\n[delete from the middle, entry 2587]\nEntries: 2593. Anchors: 97, the latest at entry 2594.\nHash chain: FAILED at entry 2587: missing: the next entry in the log is 2588\nAnchors: ok\nRESULT: TAMPERED. First bad entry: 2587\n\n[reorder two, entry 2587]\nEntries: 2594. Anchors: 97, the latest at entry 2594.\nHash chain: FAILED at entry 2587: its content doesn't match its hash\nAnchors: ok\nRESULT: TAMPERED. First bad entry: 2587\n\n[delete the last, entry 2594]\nEntries: 2593. Anchors: 97, the latest at entry 2594.\nHash chain: ok\nAnchors: FAILED: anchored entry 2594 is missing from the log\nRESULT: TAMPERED. First bad entry: between 2590 and 2594\n\n[edit and rebuild hashes, entry 2587]\nEntries: 2594. Anchors: 97, the latest at entry 2594.\nHash chain: ok\nAnchors: FAILED: anchored entry 2589 has a different hash\nRESULT: TAMPERED. First bad entry: between 2585 and 2589\n\n[delete, renumber and rebuild, entry 2587]\nEntries: 2593. Anchors: 97, the latest at entry 2594.\nHash chain: ok\nAnchors: FAILED: anchored entry 2589 has a different hash\nRESULT: TAMPERED. First bad entry: between 2585 and 2589\n6 of 6 kinds of tampering detected: edit, delete from the middle, reorder two, delete the last, edit and rebuild hashes, delete, renumber and rebuild.\n",
+  "raw": "test_2_and_3_tampering_is_detected.raw.json"
+}

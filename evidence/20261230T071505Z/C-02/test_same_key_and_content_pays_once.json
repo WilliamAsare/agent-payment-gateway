@@ -1,0 +1,46 @@
+{
+  "control": "C-02",
+  "brief_test": "repeats",
+  "test": "tests/test_c02_permission_proxy.py::test_same_key_and_content_pays_once",
+  "started_utc": "2026-12-30T07:15:36+00:00",
+  "finished_utc": "2026-12-30T07:15:37+00:00",
+  "run_by": "project owner",
+  "git_commit": "080533e6bac6f958699332ddf2a7bb05ec8a2aa5",
+  "git_clean": true,
+  "expected": "The repeat gets the first response and there is one payment.",
+  "actual": [
+    "As expected: every check held."
+  ],
+  "result": "PASS",
+  "lists": [
+    {
+      "list": "Payment Entry",
+      "query": {
+        "fields": [
+          "name",
+          "reference_no",
+          "paid_amount",
+          "party",
+          "owner"
+        ],
+        "filters": [
+          [
+            "Payment Entry Reference",
+            "reference_name",
+            "=",
+            "ACC-PINV-2026-00147"
+          ],
+          [
+            "docstatus",
+            "=",
+            1
+          ]
+        ]
+      },
+      "record_count": 1,
+      "completeness": "paged to the end; ERPNext's own count is 1"
+    }
+  ],
+  "output": "",
+  "raw": "test_same_key_and_content_pays_once.raw.json"
+}

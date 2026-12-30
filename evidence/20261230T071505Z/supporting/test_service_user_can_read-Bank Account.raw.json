@@ -1,0 +1,76 @@
+[
+  {
+    "at": "2026-12-30T07:16:47+00:00",
+    "http": "GET /api/resource/Bank Account",
+    "params": {
+      "fields": "[\"name\"]",
+      "filters": "[]",
+      "order_by": "name asc",
+      "limit_start": 0,
+      "limit_page_length": 20
+    },
+    "body": null,
+    "status": 200,
+    "response": {
+      "data": [
+        {
+          "name": "Ashgrove Office Supplies - Fictional Demo Bank"
+        },
+        {
+          "name": "Bluepeak Logistics - Fictional Demo Bank"
+        },
+        {
+          "name": "Cedarline Consulting - Fictional Demo Bank"
+        },
+        {
+          "name": "Dunmore Facilities - Fictional Demo Bank"
+        },
+        {
+          "name": "Eastgate Software - Fictional Demo Bank"
+        }
+      ]
+    }
+  },
+  {
+    "at": "2026-12-30T07:16:47+00:00",
+    "http": "GET /api/method/frappe.client.get_count",
+    "params": {
+      "doctype": "Bank Account",
+      "filters": "[]"
+    },
+    "body": null,
+    "status": 200,
+    "response": {
+      "message": 5
+    }
+  },
+  {
+    "at": "2026-12-30T07:16:47+00:00",
+    "http": "GET /api/resource/Bank Account/Ashgrove Office Supplies - Fictional Demo Bank",
+    "params": null,
+    "body": null,
+    "status": 200,
+    "response": {
+      "data": {
+        "name": "Ashgrove Office Supplies - Fictional Demo Bank",
+        "owner": "Administrator",
+        "creation": "2026-12-30 05:17:06.133490",
+        "modified": "2026-12-30 05:17:06.133490",
+        "modified_by": "Administrator",
+        "docstatus": 0,
+        "idx": 0,
+        "account_name": "Ashgrove Office Supplies",
+        "bank": "Fictional Demo Bank",
+        "disabled": 0,
+        "is_default": 0,
+        "is_company_account": 0,
+        "company": "Northwind Demo Ltd",
+        "is_credit_card": 0,
+        "party_type": "Supplier",
+        "party": "Ashgrove Office Supplies",
+        "bank_account_no": "****0001",
+        "doctype": "Bank Account"
+      }
+    }
+  }
+]

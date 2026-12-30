@@ -1,0 +1,18 @@
+{
+  "control": "supporting",
+  "brief_test": "",
+  "test": "tests/test_m5_agents.py::test_incomplete_model_settings_stop_the_gateway[bad3]",
+  "started_utc": "2026-12-30T07:17:21+00:00",
+  "finished_utc": "2026-12-30T07:17:24+00:00",
+  "run_by": "project owner",
+  "git_commit": "080533e6bac6f958699332ddf2a7bb05ec8a2aa5",
+  "git_clean": true,
+  "expected": "test incomplete model settings stop the gateway",
+  "actual": [
+    "As expected: every check held."
+  ],
+  "result": "PASS",
+  "lists": [],
+  "output": "",
+  "raw": "test_incomplete_model_settings_stop_the_gateway-bad3.raw.json"
+}

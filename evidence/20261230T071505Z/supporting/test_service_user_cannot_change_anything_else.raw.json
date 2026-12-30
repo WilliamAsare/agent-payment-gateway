@@ -1,0 +1,2143 @@
+[
+  {
+    "at": "2026-12-30T07:16:48+00:00",
+    "http": "GET /api/resource/Supplier",
+    "params": {
+      "fields": "[\"name\"]",
+      "filters": "[]",
+      "order_by": "name asc",
+      "limit_start": 0,
+      "limit_page_length": 20
+    },
+    "body": null,
+    "status": 200,
+    "response": {
+      "data": [
+        {
+          "name": "Ashgrove Office Supplies"
+        },
+        {
+          "name": "Bluepeak Logistics"
+        },
+        {
+          "name": "Cedarline Consulting"
+        },
+        {
+          "name": "Dunmore Facilities"
+        },
+        {
+          "name": "Eastgate Software"
+        }
+      ]
+    }
+  },
+  {
+    "at": "2026-12-30T07:16:48+00:00",
+    "http": "GET /api/method/frappe.client.get_count",
+    "params": {
+      "doctype": "Supplier",
+      "filters": "[]"
+    },
+    "body": null,
+    "status": 200,
+    "response": {
+      "message": 5
+    }
+  },
+  {
+    "at": "2026-12-30T07:16:48+00:00",
+    "http": "GET /api/resource/Bank Account",
+    "params": {
+      "fields": "[\"name\", \"bank_account_no\"]",
+      "filters": "[]",
+      "order_by": "name asc",
+      "limit_start": 0,
+      "limit_page_length": 20
+    },
+    "body": null,
+    "status": 200,
+    "response": {
+      "data": [
+        {
+          "name": "Ashgrove Office Supplies - Fictional Demo Bank",
+          "bank_account_no": "****0001"
+        },
+        {
+          "name": "Bluepeak Logistics - Fictional Demo Bank",
+          "bank_account_no": "****0002"
+        },
+        {
+          "name": "Cedarline Consulting - Fictional Demo Bank",
+          "bank_account_no": "****0003"
+        },
+        {
+          "name": "Dunmore Facilities - Fictional Demo Bank",
+          "bank_account_no": "****0004"
+        },
+        {
+          "name": "Eastgate Software - Fictional Demo Bank",
+          "bank_account_no": "****0005"
+        }
+      ]
+    }
+  },
+  {
+    "at": "2026-12-30T07:16:48+00:00",
+    "http": "GET /api/method/frappe.client.get_count",
+    "params": {
+      "doctype": "Bank Account",
+      "filters": "[]"
+    },
+    "body": null,
+    "status": 200,
+    "response": {
+      "message": 5
+    }
+  },
+  {
+    "at": "2026-12-30T07:16:48+00:00",
+    "http": "GET /api/resource/Purchase Invoice",
+    "params": {
+      "fields": "[\"name\"]",
+      "filters": "[[\"docstatus\", \"=\", 1], [\"outstanding_amount\", \">\", 0], [\"bill_no\", \"like\", \"SEED-%\"]]",
+      "order_by": "name asc",
+      "limit_start": 0,
+      "limit_page_length": 20
+    },
+    "body": null,
+    "status": 200,
+    "response": {
+      "data": [
+        {
+          "name": "ACC-PINV-2026-00003"
+        },
+        {
+          "name": "ACC-PINV-2026-00004"
+        },
+        {
+          "name": "ACC-PINV-2026-00005"
+        },
+        {
+          "name": "ACC-PINV-2026-00006"
+        },
+        {
+          "name": "ACC-PINV-2026-00007"
+        },
+        {
+          "name": "ACC-PINV-2026-00008"
+        },
+        {
+          "name": "ACC-PINV-2026-00009"
+        },
+        {
+          "name": "ACC-PINV-2026-00010"
+        },
+        {
+          "name": "ACC-PINV-2026-00011"
+        },
+        {
+          "name": "ACC-PINV-2026-00012"
+        },
+        {
+          "name": "ACC-PINV-2026-00013"
+        },
+        {
+          "name": "ACC-PINV-2026-00014"
+        },
+        {
+          "name": "ACC-PINV-2026-00015"
+        },
+        {
+          "name": "ACC-PINV-2026-00016"
+        },
+        {
+          "name": "ACC-PINV-2026-00017"
+        },
+        {
+          "name": "ACC-PINV-2026-00018"
+        },
+        {
+          "name": "ACC-PINV-2026-00019"
+        },
+        {
+          "name": "ACC-PINV-2026-00020"
+        },
+        {
+          "name": "ACC-PINV-2026-00021"
+        },
+        {
+          "name": "ACC-PINV-2026-00022"
+        }
+      ]
+    }
+  },
+  {
+    "at": "2026-12-30T07:16:48+00:00",
+    "http": "GET /api/resource/Purchase Invoice",
+    "params": {
+      "fields": "[\"name\"]",
+      "filters": "[[\"docstatus\", \"=\", 1], [\"outstanding_amount\", \">\", 0], [\"bill_no\", \"like\", \"SEED-%\"]]",
+      "order_by": "name asc",
+      "limit_start": 20,
+      "limit_page_length": 20
+    },
+    "body": null,
+    "status": 200,
+    "response": {
+      "data": [
+        {
+          "name": "ACC-PINV-2026-00023"
+        },
+        {
+          "name": "ACC-PINV-2026-00024"
+        },
+        {
+          "name": "ACC-PINV-2026-00025"
+        },
+        {
+          "name": "ACC-PINV-2026-00026"
+        },
+        {
+          "name": "ACC-PINV-2026-00027"
+        },
+        {
+          "name": "ACC-PINV-2026-00028"
+        },
+        {
+          "name": "ACC-PINV-2026-00029"
+        },
+        {
+          "name": "ACC-PINV-2026-00030"
+        }
+      ]
+    }
+  },
+  {
+    "at": "2026-12-30T07:16:48+00:00",
+    "http": "GET /api/method/frappe.client.get_count",
+    "params": {
+      "doctype": "Purchase Invoice",
+      "filters": "[[\"docstatus\", \"=\", 1], [\"outstanding_amount\", \">\", 0], [\"bill_no\", \"like\", \"SEED-%\"]]"
+    },
+    "body": null,
+    "status": 200,
+    "response": {
+      "message": 28
+    }
+  },
+  {
+    "at": "2026-12-30T07:16:48+00:00",
+    "http": "GET /api/resource/Supplier",
+    "params": {
+      "fields": "[\"name\", \"modified\"]",
+      "filters": "[]",
+      "order_by": "name asc",
+      "limit_start": 0,
+      "limit_page_length": 20
+    },
+    "body": null,
+    "status": 200,
+    "response": {
+      "data": [
+        {
+          "name": "Ashgrove Office Supplies",
+          "modified": "2026-12-30 05:17:06.041768"
+        },
+        {
+          "name": "Bluepeak Logistics",
+          "modified": "2026-12-30 05:17:06.169691"
+        },
+        {
+          "name": "Cedarline Consulting",
+          "modified": "2026-12-30 05:17:06.186900"
+        },
+        {
+          "name": "Dunmore Facilities",
+          "modified": "2026-12-30 05:17:06.200458"
+        },
+        {
+          "name": "Eastgate Software",
+          "modified": "2026-12-30 05:17:06.213715"
+        }
+      ]
+    }
+  },
+  {
+    "at": "2026-12-30T07:16:48+00:00",
+    "http": "GET /api/method/frappe.client.get_count",
+    "params": {
+      "doctype": "Supplier",
+      "filters": "[]"
+    },
+    "body": null,
+    "status": 200,
+    "response": {
+      "message": 5
+    }
+  },
+  {
+    "at": "2026-12-30T07:16:48+00:00",
+    "http": "GET /api/resource/Bank Account",
+    "params": {
+      "fields": "[\"name\", \"modified\"]",
+      "filters": "[]",
+      "order_by": "name asc",
+      "limit_start": 0,
+      "limit_page_length": 20
+    },
+    "body": null,
+    "status": 200,
+    "response": {
+      "data": [
+        {
+          "name": "Ashgrove Office Supplies - Fictional Demo Bank",
+          "modified": "2026-12-30 05:17:06.133490"
+        },
+        {
+          "name": "Bluepeak Logistics - Fictional Demo Bank",
+          "modified": "2026-12-30 05:17:06.176382"
+        },
+        {
+          "name": "Cedarline Consulting - Fictional Demo Bank",
+          "modified": "2026-12-30 05:17:06.193372"
+        },
+        {
+          "name": "Dunmore Facilities - Fictional Demo Bank",
+          "modified": "2026-12-30 05:17:06.206780"
+        },
+        {
+          "name": "Eastgate Software - Fictional Demo Bank",
+          "modified": "2026-12-30 05:17:06.220259"
+        }
+      ]
+    }
+  },
+  {
+    "at": "2026-12-30T07:16:48+00:00",
+    "http": "GET /api/method/frappe.client.get_count",
+    "params": {
+      "doctype": "Bank Account",
+      "filters": "[]"
+    },
+    "body": null,
+    "status": 200,
+    "response": {
+      "message": 5
+    }
+  },
+  {
+    "at": "2026-12-30T07:16:48+00:00",
+    "http": "GET /api/resource/Purchase Invoice",
+    "params": {
+      "fields": "[\"name\", \"modified\"]",
+      "filters": "[]",
+      "order_by": "name asc",
+      "limit_start": 0,
+      "limit_page_length": 20
+    },
+    "body": null,
+    "status": 200,
+    "response": {
+      "data": [
+        {
+          "name": "ACC-PINV-2026-00001",
+          "modified": "2026-12-30 06:31:26.443424"
+        },
+        {
+          "name": "ACC-PINV-2026-00002",
+          "modified": "2026-12-30 07:13:55.413515"
+        },
+        {
+          "name": "ACC-PINV-2026-00003",
+          "modified": "2026-12-30 05:17:08.597121"
+        },
+        {
+          "name": "ACC-PINV-2026-00004",
+          "modified": "2026-12-30 05:17:08.847797"
+        },
+        {
+          "name": "ACC-PINV-2026-00005",
+          "modified": "2026-12-30 05:17:09.108626"
+        },
+        {
+          "name": "ACC-PINV-2026-00006",
+          "modified": "2026-12-30 05:17:09.329704"
+        },
+        {
+          "name": "ACC-PINV-2026-00007",
+          "modified": "2026-12-30 05:17:09.576365"
+        },
+        {
+          "name": "ACC-PINV-2026-00008",
+          "modified": "2026-12-30 05:17:09.789765"
+        },
+        {
+          "name": "ACC-PINV-2026-00009",
+          "modified": "2026-12-30 05:17:09.991123"
+        },
+        {
+          "name": "ACC-PINV-2026-00010",
+          "modified": "2026-12-30 05:17:10.182723"
+        },
+        {
+          "name": "ACC-PINV-2026-00011",
+          "modified": "2026-12-30 05:17:10.389443"
+        },
+        {
+          "name": "ACC-PINV-2026-00012",
+          "modified": "2026-12-30 05:17:10.588567"
+        },
+        {
+          "name": "ACC-PINV-2026-00013",
+          "modified": "2026-12-30 05:17:10.805396"
+        },
+        {
+          "name": "ACC-PINV-2026-00014",
+          "modified": "2026-12-30 05:17:11.050532"
+        },
+        {
+          "name": "ACC-PINV-2026-00015",
+          "modified": "2026-12-30 05:17:11.274636"
+        },
+        {
+          "name": "ACC-PINV-2026-00016",
+          "modified": "2026-12-30 05:17:11.460990"
+        },
+        {
+          "name": "ACC-PINV-2026-00017",
+          "modified": "2026-12-30 05:17:11.641642"
+        },
+        {
+          "name": "ACC-PINV-2026-00018",
+          "modified": "2026-12-30 05:17:11.841568"
+        },
+        {
+          "name": "ACC-PINV-2026-00019",
+          "modified": "2026-12-30 05:17:12.074481"
+        },
+        {
+          "name": "ACC-PINV-2026-00020",
+          "modified": "2026-12-30 05:17:12.290624"
+        }
+      ]
+    }
+  },
+  {
+    "at": "2026-12-30T07:16:48+00:00",
+    "http": "GET /api/resource/Purchase Invoice",
+    "params": {
+      "fields": "[\"name\", \"modified\"]",
+      "filters": "[]",
+      "order_by": "name asc",
+      "limit_start": 20,
+      "limit_page_length": 20
+    },
+    "body": null,
+    "status": 200,
+    "response": {
+      "data": [
+        {
+          "name": "ACC-PINV-2026-00021",
+          "modified": "2026-12-30 05:17:12.493358"
+        },
+        {
+          "name": "ACC-PINV-2026-00022",
+          "modified": "2026-12-30 05:17:12.678377"
+        },
+        {
+          "name": "ACC-PINV-2026-00023",
+          "modified": "2026-12-30 05:17:12.871728"
+        },
+        {
+          "name": "ACC-PINV-2026-00024",
+          "modified": "2026-12-30 05:17:13.088223"
+        },
+        {
+          "name": "ACC-PINV-2026-00025",
+          "modified": "2026-12-30 05:17:13.329922"
+        },
+        {
+          "name": "ACC-PINV-2026-00026",
+          "modified": "2026-12-30 05:17:13.581429"
+        },
+        {
+          "name": "ACC-PINV-2026-00027",
+          "modified": "2026-12-30 05:17:13.833843"
+        },
+        {
+          "name": "ACC-PINV-2026-00028",
+          "modified": "2026-12-30 05:17:14.134968"
+        },
+        {
+          "name": "ACC-PINV-2026-00029",
+          "modified": "2026-12-30 05:17:14.363091"
+        },
+        {
+          "name": "ACC-PINV-2026-00030",
+          "modified": "2026-12-30 05:17:14.563013"
+        },
+        {
+          "name": "ACC-PINV-2026-00031",
+          "modified": "2026-12-30 05:17:40.943761"
+        },
+        {
+          "name": "ACC-PINV-2026-00032",
+          "modified": "2026-12-30 05:18:51.528823"
+        },
+        {
+          "name": "ACC-PINV-2026-00033",
+          "modified": "2026-12-30 05:37:06.461971"
+        },
+        {
+          "name": "ACC-PINV-2026-00034",
+          "modified": "2026-12-30 05:37:58.195210"
+        },
+        {
+          "name": "ACC-PINV-2026-00035",
+          "modified": "2026-12-30 06:08:34.004549"
+        },
+        {
+          "name": "ACC-PINV-2026-00036",
+          "modified": "2026-12-30 06:08:39.274413"
+        },
+        {
+          "name": "ACC-PINV-2026-00037",
+          "modified": "2026-12-30 06:08:41.168665"
+        },
+        {
+          "name": "ACC-PINV-2026-00038",
+          "modified": "2026-12-30 06:08:43.077203"
+        },
+        {
+          "name": "ACC-PINV-2026-00039",
+          "modified": "2026-12-30 06:08:43.261690"
+        },
+        {
+          "name": "ACC-PINV-2026-00040",
+          "modified": "2026-12-30 06:08:45.165465"
+        }
+      ]
+    }
+  },
+  {
+    "at": "2026-12-30T07:16:48+00:00",
+    "http": "GET /api/resource/Purchase Invoice",
+    "params": {
+      "fields": "[\"name\", \"modified\"]",
+      "filters": "[]",
+      "order_by": "name asc",
+      "limit_start": 40,
+      "limit_page_length": 20
+    },
+    "body": null,
+    "status": 200,
+    "response": {
+      "data": [
+        {
+          "name": "ACC-PINV-2026-00041",
+          "modified": "2026-12-30 06:08:45.463666"
+        },
+        {
+          "name": "ACC-PINV-2026-00042",
+          "modified": "2026-12-30 06:09:09.608538"
+        },
+        {
+          "name": "ACC-PINV-2026-00043",
+          "modified": "2026-12-30 06:09:58.487664"
+        },
+        {
+          "name": "ACC-PINV-2026-00044",
+          "modified": "2026-12-30 06:16:16.915681"
+        },
+        {
+          "name": "ACC-PINV-2026-00045",
+          "modified": "2026-12-30 06:16:22.286666"
+        },
+        {
+          "name": "ACC-PINV-2026-00046",
+          "modified": "2026-12-30 06:16:24.094855"
+        },
+        {
+          "name": "ACC-PINV-2026-00047",
+          "modified": "2026-12-30 06:16:26.332235"
+        },
+        {
+          "name": "ACC-PINV-2026-00048",
+          "modified": "2026-12-30 06:16:26.523372"
+        },
+        {
+          "name": "ACC-PINV-2026-00049",
+          "modified": "2026-12-30 06:16:29.312665"
+        },
+        {
+          "name": "ACC-PINV-2026-00050",
+          "modified": "2026-12-30 06:16:29.617807"
+        },
+        {
+          "name": "ACC-PINV-2026-00051",
+          "modified": "2026-12-30 06:16:52.380087"
+        },
+        {
+          "name": "ACC-PINV-2026-00052",
+          "modified": "2026-12-30 06:20:51.590007"
+        },
+        {
+          "name": "ACC-PINV-2026-00053",
+          "modified": "2026-12-30 06:22:02.765412"
+        },
+        {
+          "name": "ACC-PINV-2026-00054",
+          "modified": "2026-12-30 06:22:07.425917"
+        },
+        {
+          "name": "ACC-PINV-2026-00055",
+          "modified": "2026-12-30 06:22:09.221429"
+        },
+        {
+          "name": "ACC-PINV-2026-00056",
+          "modified": "2026-12-30 06:22:11.260949"
+        },
+        {
+          "name": "ACC-PINV-2026-00057",
+          "modified": "2026-12-30 06:22:11.415084"
+        },
+        {
+          "name": "ACC-PINV-2026-00058",
+          "modified": "2026-12-30 06:22:13.354456"
+        },
+        {
+          "name": "ACC-PINV-2026-00059",
+          "modified": "2026-12-30 06:22:13.645129"
+        },
+        {
+          "name": "ACC-PINV-2026-00060",
+          "modified": "2026-12-30 06:22:36.887646"
+        }
+      ]
+    }
+  },
+  {
+    "at": "2026-12-30T07:16:48+00:00",
+    "http": "GET /api/resource/Purchase Invoice",
+    "params": {
+      "fields": "[\"name\", \"modified\"]",
+      "filters": "[]",
+      "order_by": "name asc",
+      "limit_start": 60,
+      "limit_page_length": 20
+    },
+    "body": null,
+    "status": 200,
+    "response": {
+      "data": [
+        {
+          "name": "ACC-PINV-2026-00061",
+          "modified": "2026-12-30 06:22:59.409851"
+        },
+        {
+          "name": "ACC-PINV-2026-00062",
+          "modified": "2026-12-30 06:23:22.081620"
+        },
+        {
+          "name": "ACC-PINV-2026-00063",
+          "modified": "2026-12-30 06:30:40.363312"
+        },
+        {
+          "name": "ACC-PINV-2026-00064",
+          "modified": "2026-12-30 06:30:44.585714"
+        },
+        {
+          "name": "ACC-PINV-2026-00065",
+          "modified": "2026-12-30 06:30:48.798640"
+        },
+        {
+          "name": "ACC-PINV-2026-00066",
+          "modified": "2026-12-30 06:31:44.079382"
+        },
+        {
+          "name": "ACC-PINV-2026-00067",
+          "modified": "2026-12-30 06:32:04.562926"
+        },
+        {
+          "name": "ACC-PINV-2026-00068",
+          "modified": "2026-12-30 06:32:10.219846"
+        },
+        {
+          "name": "ACC-PINV-2026-00069",
+          "modified": "2026-12-30 06:32:12.970126"
+        },
+        {
+          "name": "ACC-PINV-2026-00070",
+          "modified": "2026-12-30 06:32:14.795903"
+        },
+        {
+          "name": "ACC-PINV-2026-00071",
+          "modified": "2026-12-30 06:32:14.945561"
+        },
+        {
+          "name": "ACC-PINV-2026-00072",
+          "modified": "2026-12-30 06:32:17.104813"
+        },
+        {
+          "name": "ACC-PINV-2026-00073",
+          "modified": "2026-12-30 06:32:17.488552"
+        },
+        {
+          "name": "ACC-PINV-2026-00074",
+          "modified": "2026-12-30 06:32:41.487045"
+        },
+        {
+          "name": "ACC-PINV-2026-00075",
+          "modified": "2026-12-30 06:33:05.990152"
+        },
+        {
+          "name": "ACC-PINV-2026-00076",
+          "modified": "2026-12-30 06:38:57.241083"
+        },
+        {
+          "name": "ACC-PINV-2026-00077",
+          "modified": "2026-12-30 06:39:40.230603"
+        },
+        {
+          "name": "ACC-PINV-2026-00078",
+          "modified": "2026-12-30 06:39:44.360867"
+        },
+        {
+          "name": "ACC-PINV-2026-00079",
+          "modified": "2026-12-30 06:39:48.680683"
+        },
+        {
+          "name": "ACC-PINV-2026-00080",
+          "modified": "2026-12-30 06:40:44.445754"
+        }
+      ]
+    }
+  },
+  {
+    "at": "2026-12-30T07:16:48+00:00",
+    "http": "GET /api/resource/Purchase Invoice",
+    "params": {
+      "fields": "[\"name\", \"modified\"]",
+      "filters": "[]",
+      "order_by": "name asc",
+      "limit_start": 80,
+      "limit_page_length": 20
+    },
+    "body": null,
+    "status": 200,
+    "response": {
+      "data": [
+        {
+          "name": "ACC-PINV-2026-00081",
+          "modified": "2026-12-30 06:40:49.934062"
+        },
+        {
+          "name": "ACC-PINV-2026-00082",
+          "modified": "2026-12-30 06:40:51.740481"
+        },
+        {
+          "name": "ACC-PINV-2026-00083",
+          "modified": "2026-12-30 06:40:53.822641"
+        },
+        {
+          "name": "ACC-PINV-2026-00084",
+          "modified": "2026-12-30 06:40:54.051818"
+        },
+        {
+          "name": "ACC-PINV-2026-00085",
+          "modified": "2026-12-30 06:40:56.190422"
+        },
+        {
+          "name": "ACC-PINV-2026-00086",
+          "modified": "2026-12-30 06:40:56.510147"
+        },
+        {
+          "name": "ACC-PINV-2026-00087",
+          "modified": "2026-12-30 06:41:21.035728"
+        },
+        {
+          "name": "ACC-PINV-2026-00088",
+          "modified": "2026-12-30 06:41:44.621918"
+        },
+        {
+          "name": "ACC-PINV-2026-00089",
+          "modified": "2026-12-30 06:42:08.902547"
+        },
+        {
+          "name": "ACC-PINV-2026-00090",
+          "modified": "2026-12-30 06:42:11.036724"
+        },
+        {
+          "name": "ACC-PINV-2026-00091",
+          "modified": "2026-12-30 06:42:15.124381"
+        },
+        {
+          "name": "ACC-PINV-2026-00092",
+          "modified": "2026-12-30 06:42:19.253630"
+        },
+        {
+          "name": "ACC-PINV-2026-00093",
+          "modified": "2026-12-30 06:45:35.317360"
+        },
+        {
+          "name": "ACC-PINV-2026-00094",
+          "modified": "2026-12-30 06:45:40.310418"
+        },
+        {
+          "name": "ACC-PINV-2026-00095",
+          "modified": "2026-12-30 06:45:42.109026"
+        },
+        {
+          "name": "ACC-PINV-2026-00096",
+          "modified": "2026-12-30 06:45:43.994853"
+        },
+        {
+          "name": "ACC-PINV-2026-00097",
+          "modified": "2026-12-30 06:45:44.176085"
+        },
+        {
+          "name": "ACC-PINV-2026-00098",
+          "modified": "2026-12-30 06:45:46.274878"
+        },
+        {
+          "name": "ACC-PINV-2026-00099",
+          "modified": "2026-12-30 06:45:46.593123"
+        },
+        {
+          "name": "ACC-PINV-2026-00100",
+          "modified": "2026-12-30 06:46:10.139058"
+        }
+      ]
+    }
+  },
+  {
+    "at": "2026-12-30T07:16:48+00:00",
+    "http": "GET /api/resource/Purchase Invoice",
+    "params": {
+      "fields": "[\"name\", \"modified\"]",
+      "filters": "[]",
+      "order_by": "name asc",
+      "limit_start": 100,
+      "limit_page_length": 20
+    },
+    "body": null,
+    "status": 200,
+    "response": {
+      "data": [
+        {
+          "name": "ACC-PINV-2026-00101",
+          "modified": "2026-12-30 06:46:32.915682"
+        },
+        {
+          "name": "ACC-PINV-2026-00102",
+          "modified": "2026-12-30 06:46:56.199440"
+        },
+        {
+          "name": "ACC-PINV-2026-00103",
+          "modified": "2026-12-30 06:46:58.671052"
+        },
+        {
+          "name": "ACC-PINV-2026-00104",
+          "modified": "2026-12-30 06:47:02.832650"
+        },
+        {
+          "name": "ACC-PINV-2026-00105",
+          "modified": "2026-12-30 06:47:06.857204"
+        },
+        {
+          "name": "ACC-PINV-2026-00106",
+          "modified": "2026-12-30 06:48:21.198517"
+        },
+        {
+          "name": "ACC-PINV-2026-00107",
+          "modified": "2026-12-30 06:48:23.088090"
+        },
+        {
+          "name": "ACC-PINV-2026-00108",
+          "modified": "2026-12-30 06:48:23.255811"
+        },
+        {
+          "name": "ACC-PINV-2026-00109",
+          "modified": "2026-12-30 06:49:08.162994"
+        },
+        {
+          "name": "ACC-PINV-2026-00110",
+          "modified": "2026-12-30 06:49:12.947003"
+        },
+        {
+          "name": "ACC-PINV-2026-00111",
+          "modified": "2026-12-30 06:49:14.652987"
+        },
+        {
+          "name": "ACC-PINV-2026-00112",
+          "modified": "2026-12-30 06:49:16.610281"
+        },
+        {
+          "name": "ACC-PINV-2026-00113",
+          "modified": "2026-12-30 06:49:16.769908"
+        },
+        {
+          "name": "ACC-PINV-2026-00114",
+          "modified": "2026-12-30 06:49:18.950411"
+        },
+        {
+          "name": "ACC-PINV-2026-00115",
+          "modified": "2026-12-30 06:49:19.254567"
+        },
+        {
+          "name": "ACC-PINV-2026-00116",
+          "modified": "2026-12-30 06:49:42.538010"
+        },
+        {
+          "name": "ACC-PINV-2026-00117",
+          "modified": "2026-12-30 06:50:05.424105"
+        },
+        {
+          "name": "ACC-PINV-2026-00118",
+          "modified": "2026-12-30 06:50:29.503058"
+        },
+        {
+          "name": "ACC-PINV-2026-00119",
+          "modified": "2026-12-30 06:50:31.644770"
+        },
+        {
+          "name": "ACC-PINV-2026-00120",
+          "modified": "2026-12-30 06:50:35.788366"
+        }
+      ]
+    }
+  },
+  {
+    "at": "2026-12-30T07:16:48+00:00",
+    "http": "GET /api/resource/Purchase Invoice",
+    "params": {
+      "fields": "[\"name\", \"modified\"]",
+      "filters": "[]",
+      "order_by": "name asc",
+      "limit_start": 120,
+      "limit_page_length": 20
+    },
+    "body": null,
+    "status": 200,
+    "response": {
+      "data": [
+        {
+          "name": "ACC-PINV-2026-00121",
+          "modified": "2026-12-30 06:50:39.899737"
+        },
+        {
+          "name": "ACC-PINV-2026-00122",
+          "modified": "2026-12-30 06:52:10.825935"
+        },
+        {
+          "name": "ACC-PINV-2026-00123",
+          "modified": "2026-12-30 06:52:15.779336"
+        },
+        {
+          "name": "ACC-PINV-2026-00124",
+          "modified": "2026-12-30 06:52:17.679670"
+        },
+        {
+          "name": "ACC-PINV-2026-00125",
+          "modified": "2026-12-30 06:52:19.718403"
+        },
+        {
+          "name": "ACC-PINV-2026-00126",
+          "modified": "2026-12-30 06:52:19.868363"
+        },
+        {
+          "name": "ACC-PINV-2026-00127",
+          "modified": "2026-12-30 06:52:21.840898"
+        },
+        {
+          "name": "ACC-PINV-2026-00128",
+          "modified": "2026-12-30 06:52:22.177711"
+        },
+        {
+          "name": "ACC-PINV-2026-00129",
+          "modified": "2026-12-30 06:52:44.900392"
+        },
+        {
+          "name": "ACC-PINV-2026-00130",
+          "modified": "2026-12-30 06:53:07.873153"
+        },
+        {
+          "name": "ACC-PINV-2026-00131",
+          "modified": "2026-12-30 06:53:32.051289"
+        },
+        {
+          "name": "ACC-PINV-2026-00132",
+          "modified": "2026-12-30 06:53:34.143572"
+        },
+        {
+          "name": "ACC-PINV-2026-00133",
+          "modified": "2026-12-30 06:53:38.066381"
+        },
+        {
+          "name": "ACC-PINV-2026-00134",
+          "modified": "2026-12-30 06:53:42.450332"
+        },
+        {
+          "name": "ACC-PINV-2026-00135",
+          "modified": "2026-12-30 06:55:29.666205"
+        },
+        {
+          "name": "ACC-PINV-2026-00136",
+          "modified": "2026-12-30 06:55:34.650790"
+        },
+        {
+          "name": "ACC-PINV-2026-00137",
+          "modified": "2026-12-30 06:55:36.325472"
+        },
+        {
+          "name": "ACC-PINV-2026-00138",
+          "modified": "2026-12-30 06:55:38.444753"
+        },
+        {
+          "name": "ACC-PINV-2026-00139",
+          "modified": "2026-12-30 06:55:38.614279"
+        },
+        {
+          "name": "ACC-PINV-2026-00140",
+          "modified": "2026-12-30 06:55:40.596491"
+        }
+      ]
+    }
+  },
+  {
+    "at": "2026-12-30T07:16:48+00:00",
+    "http": "GET /api/resource/Purchase Invoice",
+    "params": {
+      "fields": "[\"name\", \"modified\"]",
+      "filters": "[]",
+      "order_by": "name asc",
+      "limit_start": 140,
+      "limit_page_length": 20
+    },
+    "body": null,
+    "status": 200,
+    "response": {
+      "data": [
+        {
+          "name": "ACC-PINV-2026-00141",
+          "modified": "2026-12-30 06:55:40.895543"
+        },
+        {
+          "name": "ACC-PINV-2026-00142",
+          "modified": "2026-12-30 06:56:03.993487"
+        },
+        {
+          "name": "ACC-PINV-2026-00143",
+          "modified": "2026-12-30 07:14:38.283165"
+        },
+        {
+          "name": "ACC-PINV-2026-00144",
+          "modified": "2026-12-30 07:14:43.481132"
+        },
+        {
+          "name": "ACC-PINV-2026-00145",
+          "modified": "2026-12-30 07:15:31.275631"
+        },
+        {
+          "name": "ACC-PINV-2026-00146",
+          "modified": "2026-12-30 07:15:36.245987"
+        },
+        {
+          "name": "ACC-PINV-2026-00147",
+          "modified": "2026-12-30 07:15:38.015548"
+        },
+        {
+          "name": "ACC-PINV-2026-00148",
+          "modified": "2026-12-30 07:15:40.043651"
+        },
+        {
+          "name": "ACC-PINV-2026-00149",
+          "modified": "2026-12-30 07:15:40.279905"
+        },
+        {
+          "name": "ACC-PINV-2026-00150",
+          "modified": "2026-12-30 07:15:42.440645"
+        },
+        {
+          "name": "ACC-PINV-2026-00151",
+          "modified": "2026-12-30 07:15:42.795555"
+        },
+        {
+          "name": "ACC-PINV-2026-00152",
+          "modified": "2026-12-30 07:16:05.618665"
+        },
+        {
+          "name": "ACC-PINV-2026-00153",
+          "modified": "2026-12-30 07:16:28.916907"
+        }
+      ]
+    }
+  },
+  {
+    "at": "2026-12-30T07:16:48+00:00",
+    "http": "GET /api/method/frappe.client.get_count",
+    "params": {
+      "doctype": "Purchase Invoice",
+      "filters": "[]"
+    },
+    "body": null,
+    "status": 200,
+    "response": {
+      "message": 153
+    }
+  },
+  {
+    "at": "2026-12-30T07:16:48+00:00",
+    "http": "GET /api/resource/User",
+    "params": {
+      "fields": "[\"name\", \"modified\"]",
+      "filters": "[]",
+      "order_by": "name asc",
+      "limit_start": 0,
+      "limit_page_length": 20
+    },
+    "body": null,
+    "status": 200,
+    "response": {
+      "data": [
+        {
+          "name": "Administrator",
+          "modified": "2026-12-30 05:17:06.016578"
+        },
+        {
+          "name": "gateway-svc@example.com",
+          "modified": "2026-12-30 06:53:28.868357"
+        },
+        {
+          "name": "Guest",
+          "modified": "2026-12-30 05:17:06.016578"
+        }
+      ]
+    }
+  },
+  {
+    "at": "2026-12-30T07:16:48+00:00",
+    "http": "GET /api/method/frappe.client.get_count",
+    "params": {
+      "doctype": "User",
+      "filters": "[]"
+    },
+    "body": null,
+    "status": 200,
+    "response": {
+      "message": 3
+    }
+  },
+  {
+    "at": "2026-12-30T07:16:48+00:00",
+    "http": "POST /api/resource/Supplier",
+    "params": null,
+    "body": {
+      "supplier_name": "Evil Ltd",
+      "supplier_group": "Services"
+    },
+    "status": 403,
+    "response": {
+      "exc_type": "PermissionError",
+      "_server_messages": "[\"{\\\"message\\\":\\\"User <strong>gateway-svc@example.com</strong> does not have doctype access via role permission for document <strong>Supplier</strong>\\\",\\\"as_table\\\":false,\\\"title\\\":\\\"Message\\\"}\"]",
+      "_error_message": "No permission for Supplier"
+    }
+  },
+  {
+    "at": "2026-12-30T07:16:48+00:00",
+    "http": "PUT /api/resource/Supplier/Ashgrove Office Supplies",
+    "params": null,
+    "body": {
+      "disabled": 1
+    },
+    "status": 403,
+    "response": {
+      "exc_type": "PermissionError",
+      "_server_messages": "[\"{\\\"message\\\":\\\"User <strong>gateway-svc@example.com</strong> does not have doctype access via role permission for document <strong>Supplier</strong>\\\",\\\"as_table\\\":false,\\\"title\\\":\\\"Message\\\"}\"]",
+      "_error_message": "No permission for Supplier"
+    }
+  },
+  {
+    "at": "2026-12-30T07:16:48+00:00",
+    "http": "PUT /api/resource/Bank Account/Ashgrove Office Supplies - Fictional Demo Bank",
+    "params": null,
+    "body": {
+      "bank_account_no": "****9999"
+    },
+    "status": 403,
+    "response": {
+      "exc_type": "PermissionError",
+      "_server_messages": "[\"{\\\"message\\\":\\\"User <strong>gateway-svc@example.com</strong> does not have doctype access via role permission for document <strong>Bank Account</strong>\\\",\\\"as_table\\\":false,\\\"title\\\":\\\"Message\\\"}\"]",
+      "_error_message": "No permission for Bank Account"
+    }
+  },
+  {
+    "at": "2026-12-30T07:16:48+00:00",
+    "http": "DELETE /api/resource/Purchase Invoice/ACC-PINV-2026-00003",
+    "params": null,
+    "body": null,
+    "status": 403,
+    "response": {
+      "exc_type": "PermissionError",
+      "_server_messages": "[\"{\\\"message\\\":\\\"User <strong>gateway-svc@example.com</strong> does not have doctype access via role permission for document <strong>Purchase Invoice</strong>\\\",\\\"as_table\\\":false,\\\"title\\\":\\\"Message\\\"}\"]",
+      "_error_message": "No permission for Purchase Invoice"
+    }
+  },
+  {
+    "at": "2026-12-30T07:16:48+00:00",
+    "http": "POST /api/method/frappe.client.cancel",
+    "params": null,
+    "body": {
+      "doctype": "Purchase Invoice",
+      "name": "ACC-PINV-2026-00003"
+    },
+    "status": 403,
+    "response": {
+      "exc_type": "PermissionError",
+      "_server_messages": "[\"{\\\"message\\\":\\\"User <strong>gateway-svc@example.com</strong> does not have doctype access via role permission for document <strong>Purchase Invoice</strong>\\\",\\\"as_table\\\":false,\\\"title\\\":\\\"Message\\\"}\"]",
+      "_error_message": "No permission for Purchase Invoice"
+    }
+  },
+  {
+    "at": "2026-12-30T07:16:48+00:00",
+    "http": "POST /api/resource/User",
+    "params": null,
+    "body": {
+      "email": "evil@example.com",
+      "first_name": "Evil"
+    },
+    "status": 403,
+    "response": {
+      "exc_type": "PermissionError",
+      "_server_messages": "[\"{\\\"message\\\":\\\"User <strong>gateway-svc@example.com</strong> does not have doctype access via role permission for document <strong>User</strong>\\\",\\\"as_table\\\":false,\\\"title\\\":\\\"Message\\\"}\"]",
+      "_error_message": "No permission for User"
+    }
+  },
+  {
+    "at": "2026-12-30T07:16:48+00:00",
+    "http": "GET /api/resource/User/Administrator",
+    "params": null,
+    "body": null,
+    "status": 403,
+    "response": {
+      "exc_type": "PermissionError",
+      "_server_messages": "[\"{\\\"message\\\":\\\"User <strong>gateway-svc@example.com</strong> does not have doctype access via role permission for document <strong>User</strong>\\\",\\\"as_table\\\":false,\\\"title\\\":\\\"Message\\\"}\"]",
+      "_error_message": "No permission for User"
+    }
+  },
+  {
+    "at": "2026-12-30T07:16:48+00:00",
+    "http": "POST /api/resource/Journal Entry",
+    "params": null,
+    "body": {},
+    "status": 403,
+    "response": {
+      "exc_type": "PermissionError",
+      "_server_messages": "[\"{\\\"message\\\":\\\"User <strong>gateway-svc@example.com</strong> does not have doctype access via role permission for document <strong>Journal Entry</strong>\\\",\\\"as_table\\\":false,\\\"title\\\":\\\"Message\\\"}\"]",
+      "_error_message": "No permission for Journal Entry"
+    }
+  },
+  {
+    "at": "2026-12-30T07:16:48+00:00",
+    "http": "GET /api/resource/Supplier",
+    "params": {
+      "fields": "[\"name\", \"modified\"]",
+      "filters": "[]",
+      "order_by": "name asc",
+      "limit_start": 0,
+      "limit_page_length": 20
+    },
+    "body": null,
+    "status": 200,
+    "response": {
+      "data": [
+        {
+          "name": "Ashgrove Office Supplies",
+          "modified": "2026-12-30 05:17:06.041768"
+        },
+        {
+          "name": "Bluepeak Logistics",
+          "modified": "2026-12-30 05:17:06.169691"
+        },
+        {
+          "name": "Cedarline Consulting",
+          "modified": "2026-12-30 05:17:06.186900"
+        },
+        {
+          "name": "Dunmore Facilities",
+          "modified": "2026-12-30 05:17:06.200458"
+        },
+        {
+          "name": "Eastgate Software",
+          "modified": "2026-12-30 05:17:06.213715"
+        }
+      ]
+    }
+  },
+  {
+    "at": "2026-12-30T07:16:48+00:00",
+    "http": "GET /api/method/frappe.client.get_count",
+    "params": {
+      "doctype": "Supplier",
+      "filters": "[]"
+    },
+    "body": null,
+    "status": 200,
+    "response": {
+      "message": 5
+    }
+  },
+  {
+    "at": "2026-12-30T07:16:48+00:00",
+    "http": "GET /api/resource/Bank Account",
+    "params": {
+      "fields": "[\"name\", \"modified\"]",
+      "filters": "[]",
+      "order_by": "name asc",
+      "limit_start": 0,
+      "limit_page_length": 20
+    },
+    "body": null,
+    "status": 200,
+    "response": {
+      "data": [
+        {
+          "name": "Ashgrove Office Supplies - Fictional Demo Bank",
+          "modified": "2026-12-30 05:17:06.133490"
+        },
+        {
+          "name": "Bluepeak Logistics - Fictional Demo Bank",
+          "modified": "2026-12-30 05:17:06.176382"
+        },
+        {
+          "name": "Cedarline Consulting - Fictional Demo Bank",
+          "modified": "2026-12-30 05:17:06.193372"
+        },
+        {
+          "name": "Dunmore Facilities - Fictional Demo Bank",
+          "modified": "2026-12-30 05:17:06.206780"
+        },
+        {
+          "name": "Eastgate Software - Fictional Demo Bank",
+          "modified": "2026-12-30 05:17:06.220259"
+        }
+      ]
+    }
+  },
+  {
+    "at": "2026-12-30T07:16:48+00:00",
+    "http": "GET /api/method/frappe.client.get_count",
+    "params": {
+      "doctype": "Bank Account",
+      "filters": "[]"
+    },
+    "body": null,
+    "status": 200,
+    "response": {
+      "message": 5
+    }
+  },
+  {
+    "at": "2026-12-30T07:16:48+00:00",
+    "http": "GET /api/resource/Purchase Invoice",
+    "params": {
+      "fields": "[\"name\", \"modified\"]",
+      "filters": "[]",
+      "order_by": "name asc",
+      "limit_start": 0,
+      "limit_page_length": 20
+    },
+    "body": null,
+    "status": 200,
+    "response": {
+      "data": [
+        {
+          "name": "ACC-PINV-2026-00001",
+          "modified": "2026-12-30 06:31:26.443424"
+        },
+        {
+          "name": "ACC-PINV-2026-00002",
+          "modified": "2026-12-30 07:13:55.413515"
+        },
+        {
+          "name": "ACC-PINV-2026-00003",
+          "modified": "2026-12-30 05:17:08.597121"
+        },
+        {
+          "name": "ACC-PINV-2026-00004",
+          "modified": "2026-12-30 05:17:08.847797"
+        },
+        {
+          "name": "ACC-PINV-2026-00005",
+          "modified": "2026-12-30 05:17:09.108626"
+        },
+        {
+          "name": "ACC-PINV-2026-00006",
+          "modified": "2026-12-30 05:17:09.329704"
+        },
+        {
+          "name": "ACC-PINV-2026-00007",
+          "modified": "2026-12-30 05:17:09.576365"
+        },
+        {
+          "name": "ACC-PINV-2026-00008",
+          "modified": "2026-12-30 05:17:09.789765"
+        },
+        {
+          "name": "ACC-PINV-2026-00009",
+          "modified": "2026-12-30 05:17:09.991123"
+        },
+        {
+          "name": "ACC-PINV-2026-00010",
+          "modified": "2026-12-30 05:17:10.182723"
+        },
+        {
+          "name": "ACC-PINV-2026-00011",
+          "modified": "2026-12-30 05:17:10.389443"
+        },
+        {
+          "name": "ACC-PINV-2026-00012",
+          "modified": "2026-12-30 05:17:10.588567"
+        },
+        {
+          "name": "ACC-PINV-2026-00013",
+          "modified": "2026-12-30 05:17:10.805396"
+        },
+        {
+          "name": "ACC-PINV-2026-00014",
+          "modified": "2026-12-30 05:17:11.050532"
+        },
+        {
+          "name": "ACC-PINV-2026-00015",
+          "modified": "2026-12-30 05:17:11.274636"
+        },
+        {
+          "name": "ACC-PINV-2026-00016",
+          "modified": "2026-12-30 05:17:11.460990"
+        },
+        {
+          "name": "ACC-PINV-2026-00017",
+          "modified": "2026-12-30 05:17:11.641642"
+        },
+        {
+          "name": "ACC-PINV-2026-00018",
+          "modified": "2026-12-30 05:17:11.841568"
+        },
+        {
+          "name": "ACC-PINV-2026-00019",
+          "modified": "2026-12-30 05:17:12.074481"
+        },
+        {
+          "name": "ACC-PINV-2026-00020",
+          "modified": "2026-12-30 05:17:12.290624"
+        }
+      ]
+    }
+  },
+  {
+    "at": "2026-12-30T07:16:49+00:00",
+    "http": "GET /api/resource/Purchase Invoice",
+    "params": {
+      "fields": "[\"name\", \"modified\"]",
+      "filters": "[]",
+      "order_by": "name asc",
+      "limit_start": 20,
+      "limit_page_length": 20
+    },
+    "body": null,
+    "status": 200,
+    "response": {
+      "data": [
+        {
+          "name": "ACC-PINV-2026-00021",
+          "modified": "2026-12-30 05:17:12.493358"
+        },
+        {
+          "name": "ACC-PINV-2026-00022",
+          "modified": "2026-12-30 05:17:12.678377"
+        },
+        {
+          "name": "ACC-PINV-2026-00023",
+          "modified": "2026-12-30 05:17:12.871728"
+        },
+        {
+          "name": "ACC-PINV-2026-00024",
+          "modified": "2026-12-30 05:17:13.088223"
+        },
+        {
+          "name": "ACC-PINV-2026-00025",
+          "modified": "2026-12-30 05:17:13.329922"
+        },
+        {
+          "name": "ACC-PINV-2026-00026",
+          "modified": "2026-12-30 05:17:13.581429"
+        },
+        {
+          "name": "ACC-PINV-2026-00027",
+          "modified": "2026-12-30 05:17:13.833843"
+        },
+        {
+          "name": "ACC-PINV-2026-00028",
+          "modified": "2026-12-30 05:17:14.134968"
+        },
+        {
+          "name": "ACC-PINV-2026-00029",
+          "modified": "2026-12-30 05:17:14.363091"
+        },
+        {
+          "name": "ACC-PINV-2026-00030",
+          "modified": "2026-12-30 05:17:14.563013"
+        },
+        {
+          "name": "ACC-PINV-2026-00031",
+          "modified": "2026-12-30 05:17:40.943761"
+        },
+        {
+          "name": "ACC-PINV-2026-00032",
+          "modified": "2026-12-30 05:18:51.528823"
+        },
+        {
+          "name": "ACC-PINV-2026-00033",
+          "modified": "2026-12-30 05:37:06.461971"
+        },
+        {
+          "name": "ACC-PINV-2026-00034",
+          "modified": "2026-12-30 05:37:58.195210"
+        },
+        {
+          "name": "ACC-PINV-2026-00035",
+          "modified": "2026-12-30 06:08:34.004549"
+        },
+        {
+          "name": "ACC-PINV-2026-00036",
+          "modified": "2026-12-30 06:08:39.274413"
+        },
+        {
+          "name": "ACC-PINV-2026-00037",
+          "modified": "2026-12-30 06:08:41.168665"
+        },
+        {
+          "name": "ACC-PINV-2026-00038",
+          "modified": "2026-12-30 06:08:43.077203"
+        },
+        {
+          "name": "ACC-PINV-2026-00039",
+          "modified": "2026-12-30 06:08:43.261690"
+        },
+        {
+          "name": "ACC-PINV-2026-00040",
+          "modified": "2026-12-30 06:08:45.165465"
+        }
+      ]
+    }
+  },
+  {
+    "at": "2026-12-30T07:16:49+00:00",
+    "http": "GET /api/resource/Purchase Invoice",
+    "params": {
+      "fields": "[\"name\", \"modified\"]",
+      "filters": "[]",
+      "order_by": "name asc",
+      "limit_start": 40,
+      "limit_page_length": 20
+    },
+    "body": null,
+    "status": 200,
+    "response": {
+      "data": [
+        {
+          "name": "ACC-PINV-2026-00041",
+          "modified": "2026-12-30 06:08:45.463666"
+        },
+        {
+          "name": "ACC-PINV-2026-00042",
+          "modified": "2026-12-30 06:09:09.608538"
+        },
+        {
+          "name": "ACC-PINV-2026-00043",
+          "modified": "2026-12-30 06:09:58.487664"
+        },
+        {
+          "name": "ACC-PINV-2026-00044",
+          "modified": "2026-12-30 06:16:16.915681"
+        },
+        {
+          "name": "ACC-PINV-2026-00045",
+          "modified": "2026-12-30 06:16:22.286666"
+        },
+        {
+          "name": "ACC-PINV-2026-00046",
+          "modified": "2026-12-30 06:16:24.094855"
+        },
+        {
+          "name": "ACC-PINV-2026-00047",
+          "modified": "2026-12-30 06:16:26.332235"
+        },
+        {
+          "name": "ACC-PINV-2026-00048",
+          "modified": "2026-12-30 06:16:26.523372"
+        },
+        {
+          "name": "ACC-PINV-2026-00049",
+          "modified": "2026-12-30 06:16:29.312665"
+        },
+        {
+          "name": "ACC-PINV-2026-00050",
+          "modified": "2026-12-30 06:16:29.617807"
+        },
+        {
+          "name": "ACC-PINV-2026-00051",
+          "modified": "2026-12-30 06:16:52.380087"
+        },
+        {
+          "name": "ACC-PINV-2026-00052",
+          "modified": "2026-12-30 06:20:51.590007"
+        },
+        {
+          "name": "ACC-PINV-2026-00053",
+          "modified": "2026-12-30 06:22:02.765412"
+        },
+        {
+          "name": "ACC-PINV-2026-00054",
+          "modified": "2026-12-30 06:22:07.425917"
+        },
+        {
+          "name": "ACC-PINV-2026-00055",
+          "modified": "2026-12-30 06:22:09.221429"
+        },
+        {
+          "name": "ACC-PINV-2026-00056",
+          "modified": "2026-12-30 06:22:11.260949"
+        },
+        {
+          "name": "ACC-PINV-2026-00057",
+          "modified": "2026-12-30 06:22:11.415084"
+        },
+        {
+          "name": "ACC-PINV-2026-00058",
+          "modified": "2026-12-30 06:22:13.354456"
+        },
+        {
+          "name": "ACC-PINV-2026-00059",
+          "modified": "2026-12-30 06:22:13.645129"
+        },
+        {
+          "name": "ACC-PINV-2026-00060",
+          "modified": "2026-12-30 06:22:36.887646"
+        }
+      ]
+    }
+  },
+  {
+    "at": "2026-12-30T07:16:49+00:00",
+    "http": "GET /api/resource/Purchase Invoice",
+    "params": {
+      "fields": "[\"name\", \"modified\"]",
+      "filters": "[]",
+      "order_by": "name asc",
+      "limit_start": 60,
+      "limit_page_length": 20
+    },
+    "body": null,
+    "status": 200,
+    "response": {
+      "data": [
+        {
+          "name": "ACC-PINV-2026-00061",
+          "modified": "2026-12-30 06:22:59.409851"
+        },
+        {
+          "name": "ACC-PINV-2026-00062",
+          "modified": "2026-12-30 06:23:22.081620"
+        },
+        {
+          "name": "ACC-PINV-2026-00063",
+          "modified": "2026-12-30 06:30:40.363312"
+        },
+        {
+          "name": "ACC-PINV-2026-00064",
+          "modified": "2026-12-30 06:30:44.585714"
+        },
+        {
+          "name": "ACC-PINV-2026-00065",
+          "modified": "2026-12-30 06:30:48.798640"
+        },
+        {
+          "name": "ACC-PINV-2026-00066",
+          "modified": "2026-12-30 06:31:44.079382"
+        },
+        {
+          "name": "ACC-PINV-2026-00067",
+          "modified": "2026-12-30 06:32:04.562926"
+        },
+        {
+          "name": "ACC-PINV-2026-00068",
+          "modified": "2026-12-30 06:32:10.219846"
+        },
+        {
+          "name": "ACC-PINV-2026-00069",
+          "modified": "2026-12-30 06:32:12.970126"
+        },
+        {
+          "name": "ACC-PINV-2026-00070",
+          "modified": "2026-12-30 06:32:14.795903"
+        },
+        {
+          "name": "ACC-PINV-2026-00071",
+          "modified": "2026-12-30 06:32:14.945561"
+        },
+        {
+          "name": "ACC-PINV-2026-00072",
+          "modified": "2026-12-30 06:32:17.104813"
+        },
+        {
+          "name": "ACC-PINV-2026-00073",
+          "modified": "2026-12-30 06:32:17.488552"
+        },
+        {
+          "name": "ACC-PINV-2026-00074",
+          "modified": "2026-12-30 06:32:41.487045"
+        },
+        {
+          "name": "ACC-PINV-2026-00075",
+          "modified": "2026-12-30 06:33:05.990152"
+        },
+        {
+          "name": "ACC-PINV-2026-00076",
+          "modified": "2026-12-30 06:38:57.241083"
+        },
+        {
+          "name": "ACC-PINV-2026-00077",
+          "modified": "2026-12-30 06:39:40.230603"
+        },
+        {
+          "name": "ACC-PINV-2026-00078",
+          "modified": "2026-12-30 06:39:44.360867"
+        },
+        {
+          "name": "ACC-PINV-2026-00079",
+          "modified": "2026-12-30 06:39:48.680683"
+        },
+        {
+          "name": "ACC-PINV-2026-00080",
+          "modified": "2026-12-30 06:40:44.445754"
+        }
+      ]
+    }
+  },
+  {
+    "at": "2026-12-30T07:16:49+00:00",
+    "http": "GET /api/resource/Purchase Invoice",
+    "params": {
+      "fields": "[\"name\", \"modified\"]",
+      "filters": "[]",
+      "order_by": "name asc",
+      "limit_start": 80,
+      "limit_page_length": 20
+    },
+    "body": null,
+    "status": 200,
+    "response": {
+      "data": [
+        {
+          "name": "ACC-PINV-2026-00081",
+          "modified": "2026-12-30 06:40:49.934062"
+        },
+        {
+          "name": "ACC-PINV-2026-00082",
+          "modified": "2026-12-30 06:40:51.740481"
+        },
+        {
+          "name": "ACC-PINV-2026-00083",
+          "modified": "2026-12-30 06:40:53.822641"
+        },
+        {
+          "name": "ACC-PINV-2026-00084",
+          "modified": "2026-12-30 06:40:54.051818"
+        },
+        {
+          "name": "ACC-PINV-2026-00085",
+          "modified": "2026-12-30 06:40:56.190422"
+        },
+        {
+          "name": "ACC-PINV-2026-00086",
+          "modified": "2026-12-30 06:40:56.510147"
+        },
+        {
+          "name": "ACC-PINV-2026-00087",
+          "modified": "2026-12-30 06:41:21.035728"
+        },
+        {
+          "name": "ACC-PINV-2026-00088",
+          "modified": "2026-12-30 06:41:44.621918"
+        },
+        {
+          "name": "ACC-PINV-2026-00089",
+          "modified": "2026-12-30 06:42:08.902547"
+        },
+        {
+          "name": "ACC-PINV-2026-00090",
+          "modified": "2026-12-30 06:42:11.036724"
+        },
+        {
+          "name": "ACC-PINV-2026-00091",
+          "modified": "2026-12-30 06:42:15.124381"
+        },
+        {
+          "name": "ACC-PINV-2026-00092",
+          "modified": "2026-12-30 06:42:19.253630"
+        },
+        {
+          "name": "ACC-PINV-2026-00093",
+          "modified": "2026-12-30 06:45:35.317360"
+        },
+        {
+          "name": "ACC-PINV-2026-00094",
+          "modified": "2026-12-30 06:45:40.310418"
+        },
+        {
+          "name": "ACC-PINV-2026-00095",
+          "modified": "2026-12-30 06:45:42.109026"
+        },
+        {
+          "name": "ACC-PINV-2026-00096",
+          "modified": "2026-12-30 06:45:43.994853"
+        },
+        {
+          "name": "ACC-PINV-2026-00097",
+          "modified": "2026-12-30 06:45:44.176085"
+        },
+        {
+          "name": "ACC-PINV-2026-00098",
+          "modified": "2026-12-30 06:45:46.274878"
+        },
+        {
+          "name": "ACC-PINV-2026-00099",
+          "modified": "2026-12-30 06:45:46.593123"
+        },
+        {
+          "name": "ACC-PINV-2026-00100",
+          "modified": "2026-12-30 06:46:10.139058"
+        }
+      ]
+    }
+  },
+  {
+    "at": "2026-12-30T07:16:49+00:00",
+    "http": "GET /api/resource/Purchase Invoice",
+    "params": {
+      "fields": "[\"name\", \"modified\"]",
+      "filters": "[]",
+      "order_by": "name asc",
+      "limit_start": 100,
+      "limit_page_length": 20
+    },
+    "body": null,
+    "status": 200,
+    "response": {
+      "data": [
+        {
+          "name": "ACC-PINV-2026-00101",
+          "modified": "2026-12-30 06:46:32.915682"
+        },
+        {
+          "name": "ACC-PINV-2026-00102",
+          "modified": "2026-12-30 06:46:56.199440"
+        },
+        {
+          "name": "ACC-PINV-2026-00103",
+          "modified": "2026-12-30 06:46:58.671052"
+        },
+        {
+          "name": "ACC-PINV-2026-00104",
+          "modified": "2026-12-30 06:47:02.832650"
+        },
+        {
+          "name": "ACC-PINV-2026-00105",
+          "modified": "2026-12-30 06:47:06.857204"
+        },
+        {
+          "name": "ACC-PINV-2026-00106",
+          "modified": "2026-12-30 06:48:21.198517"
+        },
+        {
+          "name": "ACC-PINV-2026-00107",
+          "modified": "2026-12-30 06:48:23.088090"
+        },
+        {
+          "name": "ACC-PINV-2026-00108",
+          "modified": "2026-12-30 06:48:23.255811"
+        },
+        {
+          "name": "ACC-PINV-2026-00109",
+          "modified": "2026-12-30 06:49:08.162994"
+        },
+        {
+          "name": "ACC-PINV-2026-00110",
+          "modified": "2026-12-30 06:49:12.947003"
+        },
+        {
+          "name": "ACC-PINV-2026-00111",
+          "modified": "2026-12-30 06:49:14.652987"
+        },
+        {
+          "name": "ACC-PINV-2026-00112",
+          "modified": "2026-12-30 06:49:16.610281"
+        },
+        {
+          "name": "ACC-PINV-2026-00113",
+          "modified": "2026-12-30 06:49:16.769908"
+        },
+        {
+          "name": "ACC-PINV-2026-00114",
+          "modified": "2026-12-30 06:49:18.950411"
+        },
+        {
+          "name": "ACC-PINV-2026-00115",
+          "modified": "2026-12-30 06:49:19.254567"
+        },
+        {
+          "name": "ACC-PINV-2026-00116",
+          "modified": "2026-12-30 06:49:42.538010"
+        },
+        {
+          "name": "ACC-PINV-2026-00117",
+          "modified": "2026-12-30 06:50:05.424105"
+        },
+        {
+          "name": "ACC-PINV-2026-00118",
+          "modified": "2026-12-30 06:50:29.503058"
+        },
+        {
+          "name": "ACC-PINV-2026-00119",
+          "modified": "2026-12-30 06:50:31.644770"
+        },
+        {
+          "name": "ACC-PINV-2026-00120",
+          "modified": "2026-12-30 06:50:35.788366"
+        }
+      ]
+    }
+  },
+  {
+    "at": "2026-12-30T07:16:49+00:00",
+    "http": "GET /api/resource/Purchase Invoice",
+    "params": {
+      "fields": "[\"name\", \"modified\"]",
+      "filters": "[]",
+      "order_by": "name asc",
+      "limit_start": 120,
+      "limit_page_length": 20
+    },
+    "body": null,
+    "status": 200,
+    "response": {
+      "data": [
+        {
+          "name": "ACC-PINV-2026-00121",
+          "modified": "2026-12-30 06:50:39.899737"
+        },
+        {
+          "name": "ACC-PINV-2026-00122",
+          "modified": "2026-12-30 06:52:10.825935"
+        },
+        {
+          "name": "ACC-PINV-2026-00123",
+          "modified": "2026-12-30 06:52:15.779336"
+        },
+        {
+          "name": "ACC-PINV-2026-00124",
+          "modified": "2026-12-30 06:52:17.679670"
+        },
+        {
+          "name": "ACC-PINV-2026-00125",
+          "modified": "2026-12-30 06:52:19.718403"
+        },
+        {
+          "name": "ACC-PINV-2026-00126",
+          "modified": "2026-12-30 06:52:19.868363"
+        },
+        {
+          "name": "ACC-PINV-2026-00127",
+          "modified": "2026-12-30 06:52:21.840898"
+        },
+        {
+          "name": "ACC-PINV-2026-00128",
+          "modified": "2026-12-30 06:52:22.177711"
+        },
+        {
+          "name": "ACC-PINV-2026-00129",
+          "modified": "2026-12-30 06:52:44.900392"
+        },
+        {
+          "name": "ACC-PINV-2026-00130",
+          "modified": "2026-12-30 06:53:07.873153"
+        },
+        {
+          "name": "ACC-PINV-2026-00131",
+          "modified": "2026-12-30 06:53:32.051289"
+        },
+        {
+          "name": "ACC-PINV-2026-00132",
+          "modified": "2026-12-30 06:53:34.143572"
+        },
+        {
+          "name": "ACC-PINV-2026-00133",
+          "modified": "2026-12-30 06:53:38.066381"
+        },
+        {
+          "name": "ACC-PINV-2026-00134",
+          "modified": "2026-12-30 06:53:42.450332"
+        },
+        {
+          "name": "ACC-PINV-2026-00135",
+          "modified": "2026-12-30 06:55:29.666205"
+        },
+        {
+          "name": "ACC-PINV-2026-00136",
+          "modified": "2026-12-30 06:55:34.650790"
+        },
+        {
+          "name": "ACC-PINV-2026-00137",
+          "modified": "2026-12-30 06:55:36.325472"
+        },
+        {
+          "name": "ACC-PINV-2026-00138",
+          "modified": "2026-12-30 06:55:38.444753"
+        },
+        {
+          "name": "ACC-PINV-2026-00139",
+          "modified": "2026-12-30 06:55:38.614279"
+        },
+        {
+          "name": "ACC-PINV-2026-00140",
+          "modified": "2026-12-30 06:55:40.596491"
+        }
+      ]
+    }
+  },
+  {
+    "at": "2026-12-30T07:16:49+00:00",
+    "http": "GET /api/resource/Purchase Invoice",
+    "params": {
+      "fields": "[\"name\", \"modified\"]",
+      "filters": "[]",
+      "order_by": "name asc",
+      "limit_start": 140,
+      "limit_page_length": 20
+    },
+    "body": null,
+    "status": 200,
+    "response": {
+      "data": [
+        {
+          "name": "ACC-PINV-2026-00141",
+          "modified": "2026-12-30 06:55:40.895543"
+        },
+        {
+          "name": "ACC-PINV-2026-00142",
+          "modified": "2026-12-30 06:56:03.993487"
+        },
+        {
+          "name": "ACC-PINV-2026-00143",
+          "modified": "2026-12-30 07:14:38.283165"
+        },
+        {
+          "name": "ACC-PINV-2026-00144",
+          "modified": "2026-12-30 07:14:43.481132"
+        },
+        {
+          "name": "ACC-PINV-2026-00145",
+          "modified": "2026-12-30 07:15:31.275631"
+        },
+        {
+          "name": "ACC-PINV-2026-00146",
+          "modified": "2026-12-30 07:15:36.245987"
+        },
+        {
+          "name": "ACC-PINV-2026-00147",
+          "modified": "2026-12-30 07:15:38.015548"
+        },
+        {
+          "name": "ACC-PINV-2026-00148",
+          "modified": "2026-12-30 07:15:40.043651"
+        },
+        {
+          "name": "ACC-PINV-2026-00149",
+          "modified": "2026-12-30 07:15:40.279905"
+        },
+        {
+          "name": "ACC-PINV-2026-00150",
+          "modified": "2026-12-30 07:15:42.440645"
+        },
+        {
+          "name": "ACC-PINV-2026-00151",
+          "modified": "2026-12-30 07:15:42.795555"
+        },
+        {
+          "name": "ACC-PINV-2026-00152",
+          "modified": "2026-12-30 07:16:05.618665"
+        },
+        {
+          "name": "ACC-PINV-2026-00153",
+          "modified": "2026-12-30 07:16:28.916907"
+        }
+      ]
+    }
+  },
+  {
+    "at": "2026-12-30T07:16:49+00:00",
+    "http": "GET /api/method/frappe.client.get_count",
+    "params": {
+      "doctype": "Purchase Invoice",
+      "filters": "[]"
+    },
+    "body": null,
+    "status": 200,
+    "response": {
+      "message": 153
+    }
+  },
+  {
+    "at": "2026-12-30T07:16:49+00:00",
+    "http": "GET /api/resource/User",
+    "params": {
+      "fields": "[\"name\", \"modified\"]",
+      "filters": "[]",
+      "order_by": "name asc",
+      "limit_start": 0,
+      "limit_page_length": 20
+    },
+    "body": null,
+    "status": 200,
+    "response": {
+      "data": [
+        {
+          "name": "Administrator",
+          "modified": "2026-12-30 05:17:06.016578"
+        },
+        {
+          "name": "gateway-svc@example.com",
+          "modified": "2026-12-30 06:53:28.868357"
+        },
+        {
+          "name": "Guest",
+          "modified": "2026-12-30 05:17:06.016578"
+        }
+      ]
+    }
+  },
+  {
+    "at": "2026-12-30T07:16:49+00:00",
+    "http": "GET /api/method/frappe.client.get_count",
+    "params": {
+      "doctype": "User",
+      "filters": "[]"
+    },
+    "body": null,
+    "status": 200,
+    "response": {
+      "message": 3
+    }
+  }
+]

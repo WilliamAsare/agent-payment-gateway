@@ -1,0 +1,24 @@
+{
+  "control": "C-01",
+  "brief_test": "control off",
+  "test": "tests/test_c01_no_direct_access.py::test_control_off_reachability_check_fails",
+  "started_utc": "2026-12-30T07:15:22+00:00",
+  "finished_utc": "2026-12-30T07:15:24+00:00",
+  "run_by": "project owner",
+  "git_commit": "080533e6bac6f958699332ddf2a7bb05ec8a2aa5",
+  "git_clean": true,
+  "expected": "With the agent on ERPNext's network, the test 2 check fails.",
+  "actual": [
+    "12 routes tried from the agent, all connected. The check failed."
+  ],
+  "result": "PASS",
+  "check_with_control_off": [
+    {
+      "check": "FAIL",
+      "message": "assert ['frontend:80....5:9000', ...] == []\n  \n  Left contains 12 more items, first extra item: 'frontend:8080'\n  \n  Full diff:\n  - []\n  + [\n  +     'frontend:8080',...\n  \n  ...Full output truncated (12 lines hidden), use '-vv' to show"
+    }
+  ],
+  "lists": [],
+  "output": "\nFrom agent (control off):\n  frontend:8080  connected\n  172.23.0.7:8080  connected\n  backend:8000  connected\n  172.23.0.4:8000  connected\n  websocket:9000  connected\n  172.23.0.5:9000  connected\n  db:3306  connected\n  172.23.0.1:3306  connected\n  redis-cache:6379  connected\n  172.23.0.3:6379  connected\n  redis-queue:6379  connected\n  172.23.0.2:6379  connected\nThe check failed, as it should: assert ['frontend:80....5:9000', ...] == []\n12 routes tried from the agent, all connected. The check failed.\n",
+  "raw": "test_control_off_reachability_check_fails.raw.json"
+}

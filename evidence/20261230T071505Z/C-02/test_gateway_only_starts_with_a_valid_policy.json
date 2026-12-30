@@ -1,0 +1,18 @@
+{
+  "control": "C-02",
+  "brief_test": "policy file",
+  "test": "tests/test_c02_permission_proxy.py::test_gateway_only_starts_with_a_valid_policy",
+  "started_utc": "2026-12-30T07:15:46+00:00",
+  "finished_utc": "2026-12-30T07:16:01+00:00",
+  "run_by": "project owner",
+  "git_commit": "080533e6bac6f958699332ddf2a7bb05ec8a2aa5",
+  "git_clean": true,
+  "expected": "The gateway starts with the valid policy and refuses every missing or invalid one.",
+  "actual": [
+    "Started with the valid policy. Refused 9 of 9 others."
+  ],
+  "result": "PASS",
+  "lists": [],
+  "output": "  valid: started\n  missing: refused: FileNotFoundError: [Errno 2] No such file or directory: '/policy/policy.yaml'\n  empty: refused:     For further information visit https://errors.pydantic.dev/2.14/v/model_type\n  not YAML: refused:              ^\n  default allow: refused:     For further information visit https://errors.pydantic.dev/2.14/v/literal_error\n  no default: refused:     For further information visit https://errors.pydantic.dev/2.14/v/missing\n  other version: refused:     For further information visit https://errors.pydantic.dev/2.14/v/literal_error\n  unknown action: refused: ValueError: policy names actions the gateway doesn't have: ['update_bank_account']\n  unknown setting: refused:     For further information visit https://errors.pydantic.dev/2.14/v/extra_forbidden\n  repeated agent: refused: ValueError: repeated key in policy near line 7\nStarted with the valid policy. Refused 9 of 9 others.\n",
+  "raw": "test_gateway_only_starts_with_a_valid_policy.raw.json"
+}

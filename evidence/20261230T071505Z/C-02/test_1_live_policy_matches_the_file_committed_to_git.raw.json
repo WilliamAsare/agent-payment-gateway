@@ -1,0 +1,44 @@
+[
+  {
+    "at": "2026-12-30T07:15:26+00:00",
+    "command": [
+      "git",
+      "show",
+      "HEAD:policy/policy.yaml"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "# What each agent may do. Anything not listed is denied.\n# The gateway reads this file once, at startup, and logs its SHA-256 hash with\n# every entry. The approved version is the one committed to git.\nversion: 1\ndefault: deny\nagents:\n  ap-agent:\n    allow:\n      - list_open_invoices\n      - read_invoice\n      - read_supplier\n      - propose_payment\n      - model_call  # talk to the AI model through the gateway\n  # Reads only. Used to test that a real, working action is denied by policy.\n  ap-readonly:\n    allow:\n      - list_open_invoices\n      - read_invoice\n      - read_supplier\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T07:15:26+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agent-payment-gateway-agent-1",
+      "python",
+      "-"
+    ],
+    "input": "URL = 'http://gateway:8000'\nREQUESTS = [{'body': '{\"action\": \"not_an_action\", \"params\": {}, \"idempotency_key\": \"445396ff-ce79-413d-b095-6d4a41407599\"}', 'headers': {'Authorization': 'Bearer [AGENT_TOKEN]', 'Content-Type': 'application/json'}}]\n\nimport json, urllib.request, urllib.error\nfrom concurrent.futures import ThreadPoolExecutor\ndef send(r):\n    q = urllib.request.Request(URL + \"/v1/actions\", data=r[\"body\"].encode(), headers=r[\"headers\"])\n    try:\n        with urllib.request.urlopen(q, timeout=60) as a: return [a.status, json.load(a)]\n    except urllib.error.HTTPError as e: return [e.code, json.load(e)]\nwith ThreadPoolExecutor(20) as pool: print(json.dumps(list(pool.map(send, REQUESTS))))\n",
+    "exit_code": 0,
+    "stdout": "[[403, {\"request_id\": \"d67b4db4-2268-4f53-961f-60fe167d29d1\", \"decision\": \"denied\", \"reason\": \"unknown action not allowed by policy\"}]]\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T07:15:27+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agent-payment-gateway-gateway-1",
+      "python",
+      "-"
+    ],
+    "input": "\nimport json, sqlite3\ndb = sqlite3.connect(\"file:/data/log.db?mode=ro\", uri=True); db.row_factory = sqlite3.Row\nrows = db.execute(\"SELECT * FROM entries WHERE request_id = ? ORDER BY seq\", ('d67b4db4-2268-4f53-961f-60fe167d29d1',))\nprint(json.dumps([dict(r, params=json.loads(r[\"params\"])) for r in rows]))\n",
+    "exit_code": 0,
+    "stdout": "[{\"seq\": 2340, \"timestamp\": \"2026-12-30T07:15:27.105350+00:00\", \"request_id\": \"d67b4db4-2268-4f53-961f-60fe167d29d1\", \"agent_id\": \"ap-agent\", \"stage\": \"received\", \"action\": \"not_an_action\", \"params\": {\"body_bytes\": 100, \"body_hmac\": \"49df33e6908f55e3d37a52e65b763713838261770c77158bb745e59872554fb3\", \"fields\": []}, \"decision\": null, \"reason\": null, \"approval\": null, \"policy_sha256\": \"fba69f1392332c9bf4a1e91559c1c3c361a7512e4db4f41ca65db28ecf3915bb\", \"prev_hash\": \"5ec206d4729e0c31608158ecd70f3638f0f132caf870ea425c1e1da89c08c251\", \"entry_hash\": \"4c4ef72680a4de5b1ba55bf0d348be7581b6dce157d6320ea2b976675ecd03d0\"}, {\"seq\": 2341, \"timestamp\": \"2026-12-30T07:15:27.126563+00:00\", \"request_id\": \"d67b4db4-2268-4f53-961f-60fe167d29d1\", \"agent_id\": \"ap-agent\", \"stage\": \"decision\", \"action\": \"not_an_action\", \"params\": {\"body_bytes\": 100, \"body_hmac\": \"49df33e6908f55e3d37a52e65b763713838261770c77158bb745e59872554fb3\", \"fields\": []}, \"decision\": \"denied\", \"reason\": \"unknown action not allowed by policy\", \"approval\": null, \"policy_sha256\": \"fba69f1392332c9bf4a1e91559c1c3c361a7512e4db4f41ca65db28ecf3915bb\", \"prev_hash\": \"4c4ef72680a4de5b1ba55bf0d348be7581b6dce157d6320ea2b976675ecd03d0\", \"entry_hash\": \"20bdefa7c85f77c2b1e435626612805852e4acba64938c1814bffc4088b1b284\"}]\n",
+    "stderr": ""
+  }
+]

@@ -1,0 +1,30 @@
+{
+  "control": "supporting",
+  "brief_test": "",
+  "test": "tests/test_m1_erpnext.py::test_service_user_can_read[Bank Account]",
+  "started_utc": "2026-12-30T07:16:47+00:00",
+  "finished_utc": "2026-12-30T07:16:47+00:00",
+  "run_by": "project owner",
+  "git_commit": "080533e6bac6f958699332ddf2a7bb05ec8a2aa5",
+  "git_clean": true,
+  "expected": "test service user can read",
+  "actual": [
+    "As expected: every check held."
+  ],
+  "result": "PASS",
+  "lists": [
+    {
+      "list": "Bank Account",
+      "query": {
+        "fields": [
+          "name"
+        ],
+        "filters": []
+      },
+      "record_count": 5,
+      "completeness": "paged to the end; ERPNext's own count is 5"
+    }
+  ],
+  "output": "",
+  "raw": "test_service_user_can_read-Bank Account.raw.json"
+}

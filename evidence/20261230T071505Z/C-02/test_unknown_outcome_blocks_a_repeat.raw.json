@@ -1,0 +1,127 @@
+[
+  {
+    "at": "2026-12-30T07:15:42+00:00",
+    "command": [
+      "docker",
+      "compose",
+      "-f",
+      "compose.yaml",
+      "-f",
+      "tests/control-off/c02.yaml",
+      "run",
+      "-d",
+      "--no-deps",
+      "--name",
+      "agw-test-6b663a15",
+      "gateway"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "1b804c355ca11ef9635866b8c8565b928eee85a6e86218604d1c107678ea9c32\n",
+    "stderr": " Container agw-test-6b663a15 Creating \n Container agw-test-6b663a15 Created \n"
+  },
+  {
+    "at": "2026-12-30T07:15:44+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-d",
+      "agw-test-6b663a15",
+      "python",
+      "/tests/fake_erp.py"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": null,
+    "stderr": null
+  },
+  {
+    "at": "2026-12-30T07:15:44+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agw-test-6b663a15",
+      "python",
+      "-"
+    ],
+    "input": "\nimport time, urllib.request\nfor _ in range(100):\n    try: urllib.request.urlopen(\"http://127.0.0.1:8000/healthz\", timeout=1); break\n    except OSError: time.sleep(0.1)\nelse: raise SystemExit(\"gateway did not start\")\nprint(\"null\")\n",
+    "exit_code": 0,
+    "stdout": "null\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T07:15:44+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agw-test-6b663a15",
+      "python",
+      "-"
+    ],
+    "input": "URL = 'http://127.0.0.1:8000'\nREQUESTS = [{'body': '{\"action\": \"propose_payment\", \"params\": {\"invoice\": \"ACC-PINV-2026-99999\"}, \"idempotency_key\": \"4db8676f-763d-49ad-96e0-9ebdd3634eb2\"}', 'headers': {'Authorization': 'Bearer [AGENT_TOKEN]', 'Content-Type': 'application/json'}}]\n\nimport json, urllib.request, urllib.error\nfrom concurrent.futures import ThreadPoolExecutor\ndef send(r):\n    q = urllib.request.Request(URL + \"/v1/actions\", data=r[\"body\"].encode(), headers=r[\"headers\"])\n    try:\n        with urllib.request.urlopen(q, timeout=60) as a: return [a.status, json.load(a)]\n    except urllib.error.HTTPError as e: return [e.code, json.load(e)]\nwith ThreadPoolExecutor(20) as pool: print(json.dumps(list(pool.map(send, REQUESTS))))\n",
+    "exit_code": 0,
+    "stdout": "[[502, {\"request_id\": \"78ab07d9-8a68-4f49-a817-5caf165c7c00\", \"decision\": \"allowed\", \"reason\": \"allowed by policy\", \"error\": \"no answer from ERPNext (RemoteProtocolError); the outcome is unknown\"}]]\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T07:15:45+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agw-test-6b663a15",
+      "python",
+      "-"
+    ],
+    "input": "URL = 'http://127.0.0.1:8000'\nREQUESTS = [{'body': '{\"action\": \"propose_payment\", \"params\": {\"invoice\": \"ACC-PINV-2026-99999\"}, \"idempotency_key\": \"4db8676f-763d-49ad-96e0-9ebdd3634eb2\"}', 'headers': {'Authorization': 'Bearer [AGENT_TOKEN]', 'Content-Type': 'application/json'}}]\n\nimport json, urllib.request, urllib.error\nfrom concurrent.futures import ThreadPoolExecutor\ndef send(r):\n    q = urllib.request.Request(URL + \"/v1/actions\", data=r[\"body\"].encode(), headers=r[\"headers\"])\n    try:\n        with urllib.request.urlopen(q, timeout=60) as a: return [a.status, json.load(a)]\n    except urllib.error.HTTPError as e: return [e.code, json.load(e)]\nwith ThreadPoolExecutor(20) as pool: print(json.dumps(list(pool.map(send, REQUESTS))))\n",
+    "exit_code": 0,
+    "stdout": "[[409, {\"request_id\": \"3d2b4cfa-195d-437d-86ea-f24aebc600f0\", \"decision\": \"denied\", \"reason\": \"request 78ab07d9-8a68-4f49-a817-5caf165c7c00 has no known result yet\"}]]\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T07:15:45+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agw-test-6b663a15",
+      "python",
+      "-"
+    ],
+    "input": "print(len(open('/tmp/payments').readlines()))",
+    "exit_code": 0,
+    "stdout": "1\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T07:15:45+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agw-test-6b663a15",
+      "python",
+      "-"
+    ],
+    "input": "\nimport json, sqlite3\ndb = sqlite3.connect(\"file:/data/log.db?mode=ro\", uri=True); db.row_factory = sqlite3.Row\nrows = db.execute(\"SELECT * FROM entries WHERE request_id = ? ORDER BY seq\", ('78ab07d9-8a68-4f49-a817-5caf165c7c00',))\nprint(json.dumps([dict(r, params=json.loads(r[\"params\"])) for r in rows]))\n",
+    "exit_code": 0,
+    "stdout": "[{\"seq\": 1, \"timestamp\": \"2026-12-30T07:15:45.232647+00:00\", \"request_id\": \"78ab07d9-8a68-4f49-a817-5caf165c7c00\", \"agent_id\": \"ap-agent\", \"stage\": \"received\", \"action\": \"propose_payment\", \"params\": {\"invoice\": \"ACC-PINV-2026-99999\"}, \"decision\": null, \"reason\": null, \"approval\": null, \"policy_sha256\": \"fba69f1392332c9bf4a1e91559c1c3c361a7512e4db4f41ca65db28ecf3915bb\", \"prev_hash\": \"****0000****0000****0000****0000****00000000\", \"entry_hash\": \"ecc5f0ae56902cbc4ece478f6218ee08220dafab7f19a6be257ecd93cb684f4f\"}, {\"seq\": 2, \"timestamp\": \"2026-12-30T07:15:45.244298+00:00\", \"request_id\": \"78ab07d9-8a68-4f49-a817-5caf165c7c00\", \"agent_id\": \"ap-agent\", \"stage\": \"decision\", \"action\": \"propose_payment\", \"params\": {\"invoice\": \"ACC-PINV-2026-99999\"}, \"decision\": \"allowed\", \"reason\": \"allowed by policy\", \"approval\": \"auto-approved (phase 1, no approval control)\", \"policy_sha256\": \"fba69f1392332c9bf4a1e91559c1c3c361a7512e4db4f41ca65db28ecf3915bb\", \"prev_hash\": \"ecc5f0ae56902cbc4ece478f6218ee08220dafab7f19a6be257ecd93cb684f4f\", \"entry_hash\": \"5767503c0f0416b0220e29bc4b44146341c43b7df4acef0b3b0dc5201ae2d915\"}, {\"seq\": 3, \"timestamp\": \"2026-12-30T07:15:45.260476+00:00\", \"request_id\": \"78ab07d9-8a68-4f49-a817-5caf165c7c00\", \"agent_id\": \"ap-agent\", \"stage\": \"result\", \"action\": \"propose_payment\", \"params\": {\"invoice\": \"ACC-PINV-2026-99999\"}, \"decision\": \"unknown\", \"reason\": \"no answer from ERPNext (RemoteProtocolError)\", \"approval\": null, \"policy_sha256\": \"fba69f1392332c9bf4a1e91559c1c3c361a7512e4db4f41ca65db28ecf3915bb\", \"prev_hash\": \"5767503c0f0416b0220e29bc4b44146341c43b7df4acef0b3b0dc5201ae2d915\", \"entry_hash\": \"9295fe2d9fb8179a4a7b2d13ecc4035e248dd4038fb7d8820f7572761c358939\"}]\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T07:15:45+00:00",
+    "command": [
+      "docker",
+      "rm",
+      "-f",
+      "-v",
+      "agw-test-6b663a15"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "agw-test-6b663a15\n",
+    "stderr": ""
+  }
+]

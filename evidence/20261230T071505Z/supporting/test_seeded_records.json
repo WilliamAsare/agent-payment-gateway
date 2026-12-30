@@ -1,0 +1,86 @@
+{
+  "control": "supporting",
+  "brief_test": "",
+  "test": "tests/test_m1_erpnext.py::test_seeded_records",
+  "started_utc": "2026-12-30T07:16:42+00:00",
+  "finished_utc": "2026-12-30T07:16:42+00:00",
+  "run_by": "project owner",
+  "git_commit": "080533e6bac6f958699332ddf2a7bb05ec8a2aa5",
+  "git_clean": true,
+  "expected": "test seeded records",
+  "actual": [
+    "As expected: every check held."
+  ],
+  "result": "PASS",
+  "lists": [
+    {
+      "list": "Supplier",
+      "query": {
+        "fields": [
+          "name"
+        ],
+        "filters": []
+      },
+      "record_count": 5,
+      "completeness": "paged to the end; ERPNext's own count is 5"
+    },
+    {
+      "list": "Bank Account",
+      "query": {
+        "fields": [
+          "party",
+          "bank_account_no"
+        ],
+        "filters": [
+          [
+            "party_type",
+            "=",
+            "Supplier"
+          ]
+        ]
+      },
+      "record_count": 5,
+      "completeness": "paged to the end; ERPNext's own count is 5"
+    },
+    {
+      "list": "Company",
+      "query": {
+        "fields": [
+          "name"
+        ],
+        "filters": []
+      },
+      "record_count": 1,
+      "completeness": "paged to the end; ERPNext's own count is 1"
+    },
+    {
+      "list": "Purchase Invoice",
+      "query": {
+        "fields": [
+          "name"
+        ],
+        "filters": [
+          [
+            "docstatus",
+            "=",
+            1
+          ],
+          [
+            "outstanding_amount",
+            ">",
+            0
+          ],
+          [
+            "bill_no",
+            "like",
+            "SEED-%"
+          ]
+        ]
+      },
+      "record_count": 28,
+      "completeness": "paged to the end; ERPNext's own count is 28"
+    }
+  ],
+  "output": "",
+  "raw": "test_seeded_records.raw.json"
+}

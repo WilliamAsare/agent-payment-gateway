@@ -1,0 +1,25 @@
+{
+  "control": "C-01",
+  "brief_test": "1",
+  "test": "tests/test_c01_no_direct_access.py::test_1_only_known_users_can_submit_payments",
+  "started_utc": "2026-12-30T07:15:06+00:00",
+  "finished_utc": "2026-12-30T07:15:13+00:00",
+  "run_by": "project owner",
+  "git_commit": "080533e6bac6f958699332ddf2a7bb05ec8a2aa5",
+  "git_clean": true,
+  "expected": "Only gateway-svc and the built-in Administrator (known exception) can submit payment entries, and only gateway-svc has an API key.",
+  "actual": [
+    "Can submit payments: ['Administrator', 'gateway-svc@example.com']. Hold an API key: ['gateway-svc@example.com']. Users checked: 3."
+  ],
+  "result": "PASS",
+  "lists": [
+    {
+      "list": "Enabled ERPNext users",
+      "query": "User where enabled = 1; frappe.has_permission per user",
+      "record_count": 3,
+      "completeness": "equals a separate count in the database and one through the API"
+    }
+  ],
+  "output": "ERPNext: http://127.0.0.1:8080\nUser: Administrator. Password: ERP_ADMIN_PASSWORD in .env\n\n{\n  \"generated_at_utc\": \"2026-12-30T07:15:12+00:00\",\n  \"query\": \"User where enabled = 1; frappe.has_permission per user\",\n  \"record_count\": 3,\n  \"enabled_users_in_database\": 3,\n  \"api_keys_in_database\": 1,\n  \"oauth_tokens_in_database\": 0,\n  \"users\": [\n    {\n      \"user\": \"Administrator\",\n      \"can_submit_payment_entry\": true,\n      \"can_submit_journal_entry\": true,\n      \"can_change_permissions\": true,\n      \"has_api_key\": false\n    },\n    {\n      \"user\": \"gateway-svc@example.com\",\n      \"can_submit_payment_entry\": true,\n      \"can_submit_journal_entry\": false,\n      \"can_change_permissions\": false,\n      \"has_api_key\": true\n    },\n    {\n      \"user\": \"Guest\",\n      \"can_submit_payment_entry\": false,\n      \"can_submit_journal_entry\": false,\n      \"can_change_permissions\": false,\n      \"has_api_key\": false\n    }\n  ]\n}\nCan submit payments: ['Administrator', 'gateway-svc@example.com']. Hold an API key: ['gateway-svc@example.com']. Users checked: 3.\n",
+  "raw": "test_1_only_known_users_can_submit_payments.raw.json"
+}

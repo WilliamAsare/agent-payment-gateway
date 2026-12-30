@@ -1,0 +1,25 @@
+[
+  {
+    "at": "2026-12-30T07:16:38+00:00",
+    "command": [
+      "docker",
+      "compose",
+      "--profile",
+      "*",
+      "run",
+      "--rm",
+      "-T",
+      "--no-deps",
+      "-v",
+      "[temp]\\pytest\\pytest-191\\test_control_off_tampering_goe0\\37a011b077e04cb3ac0dae595fbc5087:/copy:ro",
+      "verifier",
+      "verify_log.py",
+      "/copy/log.db",
+      "/copy/anchors.jsonl"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "Entries: 2594. Anchors: 97, the latest at entry 2594.\nHash chain: ok\nAnchors: ok\nRESULT: INTACT. Entries not anchored yet: 0\n",
+    "stderr": " Container agent-payment-gateway-verifier-run-3a83492fe514 Creating \n Container agent-payment-gateway-verifier-run-3a83492fe514 Created \n"
+  }
+]

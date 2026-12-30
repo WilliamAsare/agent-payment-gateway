@@ -1,0 +1,145 @@
+[
+  {
+    "at": "2026-12-30T07:16:33+00:00",
+    "command": [
+      "docker",
+      "compose",
+      "-f",
+      "compose.yaml",
+      "-f",
+      "tests/control-off/c02.yaml",
+      "run",
+      "-d",
+      "--no-deps",
+      "--name",
+      "agw-test-b6413358",
+      "gateway"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "24d8bd0a3ae42f102fd6f9d760bd543b9be6719ee52cad09ea0ac8fae9885d2c\n",
+    "stderr": " Container agw-test-b6413358 Creating \n Container agw-test-b6413358 Created \n"
+  },
+  {
+    "at": "2026-12-30T07:16:34+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-d",
+      "agw-test-b6413358",
+      "python",
+      "/tests/fake_erp.py",
+      "hang"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": null,
+    "stderr": null
+  },
+  {
+    "at": "2026-12-30T07:16:34+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agw-test-b6413358",
+      "python",
+      "-"
+    ],
+    "input": "\nimport time, urllib.request\nfor _ in range(100):\n    try: urllib.request.urlopen(\"http://127.0.0.1:8000/healthz\", timeout=1); break\n    except OSError: time.sleep(0.1)\nelse: raise SystemExit(\"gateway did not start\")\nprint(\"null\")\n",
+    "exit_code": 0,
+    "stdout": "null\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T07:16:35+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agw-test-b6413358",
+      "python",
+      "-"
+    ],
+    "input": "\nimport os, time\nfor _ in range(100):\n    if os.path.exists(\"/tmp/payments\"): break\n    time.sleep(0.1)\nelse: raise SystemExit(\"no payment arrived\")\nprint(\"null\")\n",
+    "exit_code": 0,
+    "stdout": "null\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T07:16:35+00:00",
+    "command": [
+      "docker",
+      "exec",
+      "-i",
+      "agw-test-b6413358",
+      "python",
+      "-"
+    ],
+    "input": "URL = 'http://127.0.0.1:8000'\nREQUESTS = [{'body': '{\"action\": \"propose_payment\", \"params\": {\"invoice\": \"ACC-PINV-2026-99999\"}, \"idempotency_key\": \"481221c1-726c-4742-8f95-0046edbdd760\"}', 'headers': {'Authorization': 'Bearer [AGENT_TOKEN]', 'Content-Type': 'application/json'}}]\n\nimport json, urllib.request, urllib.error\nfrom concurrent.futures import ThreadPoolExecutor\ndef send(r):\n    q = urllib.request.Request(URL + \"/v1/actions\", data=r[\"body\"].encode(), headers=r[\"headers\"])\n    try:\n        with urllib.request.urlopen(q, timeout=60) as a: return [a.status, json.load(a)]\n    except urllib.error.HTTPError as e: return [e.code, json.load(e)]\nwith ThreadPoolExecutor(20) as pool: print(json.dumps(list(pool.map(send, REQUESTS))))\n",
+    "exit_code": 137,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T07:16:35+00:00",
+    "command": [
+      "docker",
+      "kill",
+      "agw-test-b6413358"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "agw-test-b6413358\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T07:16:36+00:00",
+    "command": [
+      "docker",
+      "cp",
+      "agw-test-b6413358:/data/log.db",
+      "[temp]\\pytest\\pytest-191\\test_crash_during_a_payment_is0\\log.db"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T07:16:36+00:00",
+    "command": [
+      "docker",
+      "rm",
+      "-f",
+      "-v",
+      "agw-test-b6413358"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "agw-test-b6413358\n",
+    "stderr": ""
+  },
+  {
+    "at": "2026-12-30T07:16:36+00:00",
+    "command": [
+      "docker",
+      "compose",
+      "--profile",
+      "*",
+      "run",
+      "--rm",
+      "-T",
+      "--no-deps",
+      "-v",
+      "[temp]\\pytest\\pytest-191\\test_crash_during_a_payment_is0:/copy:ro",
+      "verifier",
+      "unfinished.py",
+      "/copy/log.db"
+    ],
+    "input": null,
+    "exit_code": 0,
+    "stdout": "2 | 2026-12-30T07:16:35.336285+00:00 | 226a4139-e3fc-4f28-a1ce-97de4d3549e6 | ap-agent | propose_payment | {\"invoice\":\"ACC-PINV-2026-99999\"} | no result was logged\n1 unfinished of 1 allowed requests\n",
+    "stderr": " Container agent-payment-gateway-verifier-run-58a201d458b9 Creating \n Container agent-payment-gateway-verifier-run-58a201d458b9 Created \n"
+  }
+]

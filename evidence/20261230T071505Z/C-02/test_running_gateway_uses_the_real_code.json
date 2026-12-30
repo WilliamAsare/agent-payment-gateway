@@ -1,0 +1,18 @@
+{
+  "control": "C-02",
+  "brief_test": "control off",
+  "test": "tests/test_c02_permission_proxy.py::test_running_gateway_uses_the_real_code",
+  "started_utc": "2026-12-30T07:16:05+00:00",
+  "finished_utc": "2026-12-30T07:16:05+00:00",
+  "run_by": "project owner",
+  "git_commit": "080533e6bac6f958699332ddf2a7bb05ec8a2aa5",
+  "git_clean": true,
+  "expected": "The running gateway has no test code mounted.",
+  "actual": [
+    "As expected: every check held."
+  ],
+  "result": "PASS",
+  "lists": [],
+  "output": "",
+  "raw": "test_running_gateway_uses_the_real_code.raw.json"
+}

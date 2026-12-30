@@ -1,0 +1,13 @@
+[
+  {
+    "at": "2026-12-30T07:16:42+00:00",
+    "http": "GET /api/resource/Purchase Invoice",
+    "params": null,
+    "body": null,
+    "status": 403,
+    "response": {
+      "exc_type": "PermissionError",
+      "_server_messages": "[\"{\\\"message\\\":\\\"Insufficient Permission for <strong>Purchase Invoice</strong>\\\",\\\"as_table\\\":false,\\\"title\\\":\\\"Permission Error\\\",\\\"indicator\\\":\\\"red\\\",\\\"raise_exception\\\":1,\\\"__frappe_exc_id\\\":\\\"769f48233d69465985569480ced387d5ba88a5be6165cae13a6dedde\\\"}\"]"
+    }
+  }
+]

@@ -1,0 +1,51 @@
+{
+  "control": "supporting",
+  "brief_test": "",
+  "test": "tests/test_m1_erpnext.py::test_service_user_holds_exactly_the_listed_rights",
+  "started_utc": "2026-12-30T07:16:49+00:00",
+  "finished_utc": "2026-12-30T07:16:49+00:00",
+  "run_by": "project owner",
+  "git_commit": "080533e6bac6f958699332ddf2a7bb05ec8a2aa5",
+  "git_clean": true,
+  "expected": "test service user holds exactly the listed rights",
+  "actual": [
+    "As expected: every check held."
+  ],
+  "result": "PASS",
+  "lists": [
+    {
+      "list": "Custom DocPerm",
+      "query": {
+        "fields": [
+          "parent",
+          "permlevel",
+          "select",
+          "read",
+          "write",
+          "create",
+          "delete",
+          "submit",
+          "cancel",
+          "amend",
+          "report",
+          "export",
+          "import",
+          "share",
+          "print",
+          "email"
+        ],
+        "filters": [
+          [
+            "role",
+            "=",
+            "Payment Gateway"
+          ]
+        ]
+      },
+      "record_count": 5,
+      "completeness": "paged to the end; ERPNext's own count is 5"
+    }
+  ],
+  "output": "",
+  "raw": "test_service_user_holds_exactly_the_listed_rights.raw.json"
+}

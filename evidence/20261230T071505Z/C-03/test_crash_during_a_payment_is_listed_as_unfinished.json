@@ -1,0 +1,18 @@
+{
+  "control": "C-03",
+  "brief_test": "crash",
+  "test": "tests/test_c03_tamper_evident_log.py::test_crash_during_a_payment_is_listed_as_unfinished",
+  "started_utc": "2026-12-30T07:16:33+00:00",
+  "finished_utc": "2026-12-30T07:16:37+00:00",
+  "run_by": "project owner",
+  "git_commit": "080533e6bac6f958699332ddf2a7bb05ec8a2aa5",
+  "git_clean": true,
+  "expected": "The payment interrupted by the crash is listed as unfinished.",
+  "actual": [
+    "As expected: every check held."
+  ],
+  "result": "PASS",
+  "lists": [],
+  "output": "\n2 | 2026-12-30T07:16:35.336285+00:00 | 226a4139-e3fc-4f28-a1ce-97de4d3549e6 | ap-agent | propose_payment | {\"invoice\":\"ACC-PINV-2026-99999\"} | no result was logged\n1 unfinished of 1 allowed requests\n\n",
+  "raw": "test_crash_during_a_payment_is_listed_as_unfinished.raw.json"
+}
