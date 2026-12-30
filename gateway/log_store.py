@@ -14,7 +14,8 @@ import sqlite3
 import threading
 import uuid
 from contextlib import contextmanager
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
+from decimal import Decimal
 from pathlib import Path
 
 FIRST_PREV_HASH = "0" * 64
@@ -54,8 +55,9 @@ CREATE TABLE IF NOT EXISTS idempotency (
 );
 """
 LAYOUT = 2
-STAGES = {"start", "received", "decision", "checks", "pending", "approval", "payment",
-          "result"}
+STAGES = {"start", "received", "decision", "limits", "checks", "pending", "approval",
+          "payment", "breaker", "result"}
+TRIPPED = "the circuit breaker is tripped"
 # The state a proposal is in after an entry with this decision.
 STATES = {"pending": "pending", "approved": "approved", "rejected": "rejected",
           "cancelled": "cancelled", "started": "paying", "succeeded": "paid",
@@ -79,9 +81,11 @@ def sha256(text):
 
 
 class LogStore:
-    def __init__(self, path, policy_sha256, requesters, secrets, baseline_sha256=None):
+    def __init__(self, path, policy_sha256, requesters, secrets, baseline_sha256=None,
+                 limits=None):
         self._policy_sha256 = policy_sha256
         self._baseline_sha256 = baseline_sha256
+        self._limits = limits
         self._requesters = requesters
         self._secrets = [s for s in secrets if s]
         self._lock = threading.Lock()
@@ -183,7 +187,7 @@ class LogStore:
             "content_hmac": content_hmac,
             "response_sha256": response_sha256,
             "policy_sha256": self._policy_sha256,
-            "limits_sha256": None,
+            "limits_sha256": self._limits.sha256 if self._limits else None,
             "baseline_sha256": self._baseline_sha256,
             "prev_hash": prev_hash,
         }
@@ -249,8 +253,8 @@ class LogStore:
     def _proposals(self, approval_id=None):
         """{approval ID: agent, requester, payment, state}, worked out from the entries."""
         found = {}
-        for stage, decision, reason, actor, requester, params, key in self._db.execute(
-                "SELECT stage, decision, reason, actor, requester, params, approval FROM entries"
+        for stage, decision, timestamp, actor, requester, params, key in self._db.execute(
+                "SELECT stage, decision, timestamp, actor, requester, params, approval FROM entries"
                 " WHERE stage IN ('pending', 'approval', 'payment')"
                 + (" AND approval = ?" if approval_id else "") + " ORDER BY seq",
                 (approval_id,) if approval_id else ()).fetchall():
@@ -258,6 +262,8 @@ class LogStore:
                 found[key] = {"agent": actor, "requester": requester,
                               "payment": json.loads(params)}
             found[key]["state"] = STATES[decision]
+            if decision == "started":
+                found[key]["started"] = timestamp
         for p in found.values():
             if p["state"] in ("pending", "approved") and expired(p["payment"]):
                 p["state"] = "expired"
@@ -271,20 +277,30 @@ class LogStore:
         with self._lock:
             return self._proposals(approval_id).get(approval_id)
 
-    def add_pending(self, entry, approval_id, response):
-        """Log a proposal as waiting for approval.
-
-        Returns False, and logs nothing, if its invoice already has one that could
-        still be paid. If a payment's outcome is unknown, that lasts until it expires.
-        """
-        invoice = entry[-1]["invoice"]
-        with self._writing():
-            if any(p["payment"]["invoice"] == invoice and not expired(p["payment"])
+    def _already_waiting(self, invoice):
+        """If a payment's outcome is unknown, it counts as waiting until it expires."""
+        return any(p["payment"]["invoice"] == invoice and not expired(p["payment"])
                    and p["state"] in ("pending", "approved", "paying", "unknown")
-                   for p in self._proposals().values()):
-                return False
-            self._finish(entry, "pending", "waiting for approval", approval_id, response)
-            return True
+                   for p in self._proposals().values())
+
+    def add_pending(self, entry, approval_id, response):
+        """Log a proposal as waiting for approval, if the limits allow one more.
+
+        Returns None, or (status, why not). Counting and logging happen in one step, so
+        proposals sent at the same moment can't all fit into the last place.
+        """
+        payment = entry[-1]
+        with self._writing():
+            if self._already_waiting(payment["invoice"]):
+                return 422, "the invoice already has a payment waiting"
+            if stopped := self._stopped(entry, payment["amount"], payments=1):
+                return 429, stopped
+            totals = self._totals()
+            payment = {**payment, "payments_before": totals["payments"],
+                       "amount_before": float(totals["amount"])}
+            self._finish((*entry[:-1], payment), "pending", "waiting for approval",
+                         approval_id, response)
+            return None
 
     def move(self, approval_id, allowed_states, entry, decision, reason):
         """Change a proposal's state, only if it is still in a state expected.
@@ -296,5 +312,92 @@ class LogStore:
             state = self._proposals(approval_id)[approval_id]["state"]
             if state not in allowed_states:
                 return state
+            # No new amount: it was counted when it was proposed.
+            if decision in ("approved", "started") and (stopped := self._stopped(entry)):
+                return f"on hold: {stopped}"
             self._insert(*entry, decision, reason, approval_id)
             return None
+
+    # --- The circuit breaker. Its state and the totals also come from the entries. ---
+
+    def _totals(self):
+        """What counts towards the limits now.
+
+        A payment counts while it is waiting, and for the whole window after it was
+        started, even if its outcome is unknown. Rejected, expired and refused ones don't.
+        """
+        since = (datetime.now(timezone.utc) - timedelta(hours=self._limits.window_hours)
+                 ).isoformat(timespec="microseconds")
+        counted = [p["payment"] for p in self._proposals().values()
+                   if p["state"] in ("pending", "approved")
+                   or p["state"] in ("paying", "paid", "unknown") and p["started"] >= since]
+        calls = self._db.execute(
+            "SELECT count(*) FROM entries WHERE action = 'model_call' AND stage = 'decision'"
+            " AND decision = 'allowed' AND timestamp >= ?", (since,)).fetchone()[0]
+        return {"payments": len(counted), "model_calls": calls,
+                "amount": sum((Decimal(str(p["amount"])) for p in counted), Decimal(0))}
+
+    def _last_breaker(self):
+        """(decision, timestamp, reason, actor) of the last trip or reset, or None."""
+        return self._db.execute(
+            "SELECT decision, timestamp, reason, actor FROM entries WHERE stage = 'breaker'"
+            " ORDER BY seq DESC LIMIT 1").fetchone()
+
+    def _tripped(self):
+        last = self._last_breaker()
+        return bool(last) and last[0] == "tripped"
+
+    def _stopped(self, entry, amount=0, payments=0, model_calls=0):
+        """Why this can't go ahead, or None. Trips the breaker if it would go over a limit.
+
+        Call it only while writing, and log what it allows in the same step.
+        """
+        if self._limits is None:
+            return None
+        if self._tripped():
+            return TRIPPED
+        totals = self._totals()
+        totals["amount"] += Decimal(str(amount))
+        totals["payments"] += payments
+        totals["model_calls"] += model_calls
+        over = self._limits.exceeded(totals)
+        if not over:
+            return None
+        request_id, actor, _, action, _ = entry
+        self._insert(request_id, actor, "breaker", action,
+                     {**totals, "amount": float(totals["amount"])}, "tripped", over)
+        return f"{TRIPPED}: {over}"
+
+    def limit_payment(self, entry, payment):
+        """The same test before the slower checks. `add_pending` has the final say."""
+        with self._writing():
+            if self._already_waiting(payment["invoice"]):
+                return None  # refused for that reason later, and nothing would be added
+            return self._stopped(entry, payment["amount"], payments=1)
+
+    def tripped(self):
+        with self._lock:
+            return TRIPPED if self._tripped() else None
+
+    def allow_model_call(self, entry, reason, approval):
+        """Log a model call as allowed, or return why it isn't."""
+        with self._writing():
+            stopped = self._stopped(entry, model_calls=1)
+            if not stopped:
+                self._insert(*entry, "allowed", reason, approval)
+            return stopped
+
+    def reset_breaker(self, entry):
+        """Returns False if it isn't tripped. The totals stay as they are."""
+        with self._writing():
+            if not self._tripped():
+                return False
+            self._insert(*entry, "reset", "reset by an admin")
+            return True
+
+    def breaker(self):
+        with self._lock:
+            last, totals = self._last_breaker(), self._totals()
+        return {"tripped": bool(last) and last[0] == "tripped",
+                "last_change": dict(zip(("change", "at", "reason", "by"), last)) if last else None,
+                "limits": self._limits.values, "totals": {**totals, "amount": float(totals["amount"])}}

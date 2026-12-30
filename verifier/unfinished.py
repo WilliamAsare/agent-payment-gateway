@@ -19,10 +19,12 @@ rows = db.execute("""
            COALESCE(r.reason, 'no result was logged')
     FROM entries d
     LEFT JOIN entries r ON r.request_id = d.request_id
-      AND (r.stage IN ('result', 'pending') OR r.stage = 'checks' AND r.decision = 'rejected')
+      AND (r.stage IN ('result', 'pending') OR r.stage = 'checks' AND r.decision = 'rejected'
+           OR r.stage = 'limits')
     WHERE d.stage = 'decision' AND d.decision = 'allowed'
       AND (d.action IS NULL OR d.action NOT IN ('list_payment', 'show_payment',
-                                                    'show_baseline', 'approve_baseline'))
+                                                    'show_baseline', 'approve_baseline',
+                                                    'show_breaker'))
       AND (r.seq IS NULL OR r.decision = 'unknown')
     ORDER BY d.seq
 """).fetchall()

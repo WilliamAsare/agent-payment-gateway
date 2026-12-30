@@ -6,6 +6,7 @@ use up the live gateway's limits or leave proposals behind in its log.
 
 import json
 import os
+import re
 import sqlite3
 import subprocess
 import tempfile
@@ -107,6 +108,18 @@ def pay_gateway():
     with throwaway_gateway() as name:
         wait_until_ready(name)
         yield name
+
+
+def policy_folder(folder, **limits):
+    """A copy of the real policy folder, with some limits changed."""
+    text = (ROOT / "policy" / "limits.yaml").read_text(encoding="utf-8")
+    for name, value in limits.items():
+        text, changed = re.subn(rf"(?m)^{name}: \d+$", f"{name}: {value}", text)
+        assert changed == 1, name
+    policy = (ROOT / "policy" / "policy.yaml").read_bytes()
+    (folder / "policy.yaml").write_bytes(policy)
+    (folder / "limits.yaml").write_text(text, encoding="utf-8", newline="\n")
+    return str(folder)
 
 
 def url_of(name):

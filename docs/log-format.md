@@ -14,10 +14,10 @@ The log is a SQLite file with one table, `entries`:
 | `request_id` | The same for all entries of one request |
 | `actor` | Who did it: an agent, a person, `gateway`, or `unidentified` |
 | `requester` | The person an agent acts for. Null for people, and in entries made before C-04 |
-| `stage` | `start`, `received`, `decision`, `checks`, `pending`, `approval`, `payment` or `result` |
+| `stage` | `start`, `received`, `decision`, `limits`, `checks`, `pending`, `approval`, `payment`, `breaker` or `result` |
 | `action` | The requested action, or null if the request was malformed |
 | `params` | JSON object, stored as canonical text |
-| `decision` | `allowed`, `denied` or `repeat` for a decision; `succeeded`, `failed` or `unknown` for a result; `passed` or `rejected` for checks; see [Payments](#payments) for the others; null for `received` |
+| `decision` | `allowed`, `denied` or `repeat` for a decision; `succeeded`, `failed` or `unknown` for a result; `refused` for limits; `tripped` or `reset` for the breaker; `passed` or `rejected` for checks; see [Payments](#payments) for the others; null for `received` |
 | `reason` | Why, or the ERPNext document name |
 | `approval` | On an allowed `decision`: whether a person's approval is needed. On `pending`, `approval` and `payment`: the approval ID |
 | `key_hmac` | On `received`: a keyed hash of the idempotency key. Null if the agent or request wasn't valid |
@@ -25,7 +25,7 @@ The log is a SQLite file with one table, `entries`:
 | `response_sha256` | On the last entry: SHA-256 of the response saved for repeats, or null if none was saved |
 | `policy_sha256` | SHA-256 of the policy file in force |
 | `baseline_sha256` | The same for the supplier baseline. Null if there is none |
-| `limits_sha256` | The same for the limits. Null until they exist |
+| `limits_sha256` | The same for the limits. Null in entries made before C-06 |
 | `prev_hash` | `entry_hash` of the entry before. For entry 1, 64 zeros |
 | `entry_hash` | The hash of this entry |
 
@@ -66,6 +66,25 @@ can't be edited, swapped or removed without breaking the link.
 Archived logs are in `archive/1`, `archive/2` and so on, next to the current log.
 Their anchors are in the same folders in the anchor's own store.
 
+## The circuit breaker
+
+The last entry with stage `breaker` says whether it is tripped. Its `decision` is
+`tripped` or `reset`.
+
+- `tripped`: `reason` says which limit was exceeded. `params` hold the totals that would
+  have been reached: `payments`, `amount` and `model_calls`. `actor` is whoever made the
+  request.
+- `reset`: `actor` is the admin, and `note` in `params` is the reason given.
+
+A proposal the breaker refused ends with a `limits` entry, `refused`. A refused model call
+ends with an ordinary `denied` decision.
+
+The totals can be recalculated from the entries. For payments, take the latest state of
+each approval ID. Count it if it is pending or approved and hasn't expired, or if its
+`started` entry is within the window and it didn't fail. For model calls, count the
+`allowed` decisions for `model_call` within the window. Each `pending` entry also records
+what the totals were just before it, as `payments_before` and `amount_before`.
+
 ## Payment checks
 
 Each proposal has one `checks` entry. Its `params` hold the `invoice`, the `problems`,
@@ -101,7 +120,8 @@ logged at that moment. A refused attempt to approve is an ordinary `decision` en
 A `pending` entry's
 `params`, read from ERPNext, are `invoice`, `supplier`, `amount`, `currency`,
 `bank_account` (the record's name), `account_hmac` (a keyed hash of the account
-number), `account_last_four`, `payment_sha256`, `expires_at` and `warnings`.
+number), `account_last_four`, `payment_sha256`, `expires_at`, `warnings`,
+`payments_before` and `amount_before`.
 
 `payment_sha256` ties the payment together. It is the SHA-256 of a JSON array of the
 first six values in that order, as Python's `json.dumps` writes it with

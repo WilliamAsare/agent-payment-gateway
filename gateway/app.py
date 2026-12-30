@@ -21,6 +21,7 @@ from actions import ACTIONS, PROPOSE, STATUS
 from approvals import Approvals, PersonRequest
 from baseline import Baseline
 from erp import Erp, ErpRefused, ErpUnknown
+from limits import Limits
 from log_store import LogStore
 from model import ModelError, ModelRelay, ModelRequest
 from policy import Policy
@@ -33,6 +34,7 @@ UNIDENTIFIED = "unidentified"
 env = os.environ
 # Any problem with the policy stops the gateway from starting.
 baseline = Baseline(env["BASELINE_FILE"])
+limits = Limits(env["LIMITS_FILE"])
 policy = Policy(env["POLICY_FILE"], [*ACTIONS, MODEL_CALL])
 AGENT_TOKENS = {"ap-agent": env["AGENT_TOKEN"], "ap-readonly": env["READONLY_AGENT_TOKEN"]}
 # Only hashes of people's tokens are here, so the gateway can't act as an approver.
@@ -57,7 +59,7 @@ def keyed_hash(data):
 
 log = LogStore(env["LOG_DB"], policy.sha256, {a: policy.requester(a) for a in AGENT_TOKENS},
                [*AGENT_TOKENS.values(), ANCHOR_TOKEN, env["LOG_HMAC_KEY"], env["ERP_API_KEY"],
-                env["ERP_API_SECRET"], env["MODEL_API_KEY"]], baseline.sha256)
+                env["ERP_API_SECRET"], env["MODEL_API_KEY"]], baseline.sha256, limits)
 model = ModelRelay(env["MODEL_PROVIDER"], env["MODEL_NAME"], env["MODEL_API_KEY"],
                    env["MODEL_BASE_URL"])
 erp = Erp(env["ERP_URL"], env["ERP_API_KEY"], env["ERP_API_SECRET"])
@@ -315,8 +317,10 @@ def handle_model(auth_header, body):
         if not model.configured:
             return deny(503, "no model is configured")
 
-        log.write(*entry, "decision", MODEL_CALL, shown, decision="allowed",
-                  reason="allowed by policy", approval=approval_needed(MODEL_CALL))
+        stopped = log.allow_model_call((*entry, "decision", MODEL_CALL, shown),
+                                       "allowed by policy", approval_needed(MODEL_CALL))
+        if stopped:
+            return deny(429, stopped)
         response = {"request_id": request_id, "decision": "allowed",
                     "reason": "allowed by policy"}
         try:

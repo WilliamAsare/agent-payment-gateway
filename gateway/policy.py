@@ -4,18 +4,9 @@ import hashlib
 from pathlib import Path
 from typing import Literal
 
-import yaml
 from pydantic import BaseModel, ConfigDict, Field
 
-
-class _UniqueKeyLoader(yaml.SafeLoader):
-    """YAML normally lets a repeated key silently replace the first one."""
-
-    def construct_mapping(self, node, deep=False):
-        keys = [self.construct_object(k, deep=True) for k, _ in node.value]
-        if len(keys) != len(set(keys)):
-            raise ValueError(f"repeated key in policy near line {node.start_mark.line + 1}")
-        return super().construct_mapping(node, deep)
+import strict_yaml
 
 
 class _Strict(BaseModel):
@@ -39,7 +30,7 @@ class Policy:
     def __init__(self, path, known_actions):
         raw = Path(path).read_bytes()
         self.sha256 = hashlib.sha256(raw).hexdigest()
-        parsed = _PolicyFile.model_validate(yaml.load(raw, Loader=_UniqueKeyLoader))
+        parsed = _PolicyFile.model_validate(strict_yaml.load(raw))
         self.approval_expires_hours = parsed.approval_expires_hours
         self.people = parsed.people
         self._requesters = {name: a.requester for name, a in parsed.agents.items()}

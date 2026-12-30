@@ -2,6 +2,7 @@ import json
 import subprocess
 import sys
 import uuid
+from contextlib import contextmanager
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -121,7 +122,13 @@ def svc(erp_url, env):
 
 @pytest.fixture
 def make_invoice(admin):
-    """Create invoices for one test, so the seeded ones stay unpaid.
+    with invoice_maker(admin) as make:
+        yield make
+
+
+@contextmanager
+def invoice_maker(admin):
+    """Create invoices for a test, so the seeded ones stay unpaid.
 
     Each gets its own purchase order for the same amount, unless `order` is False or
     another invoice's order from `make.order_of`. Everything is cancelled at the end.

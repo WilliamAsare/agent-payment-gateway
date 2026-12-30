@@ -1,0 +1,40 @@
+"""C-06: the limits. Any doubt about the file is an error.
+
+The totals they are compared with are worked out from the log, in log_store.py.
+"""
+
+import hashlib
+from decimal import Decimal
+from pathlib import Path
+from typing import Literal
+
+from pydantic import BaseModel, ConfigDict, Field
+
+import strict_yaml
+
+
+class _LimitsFile(BaseModel):
+    model_config = ConfigDict(extra="forbid", strict=True, frozen=True)
+    version: Literal[1]
+    window_hours: int = Field(ge=1, le=168)
+    payments: int = Field(ge=1)
+    amount: int = Field(ge=1)
+    model_calls: int = Field(ge=1)
+
+
+class Limits:
+    def __init__(self, path):
+        raw = Path(path).read_bytes()
+        self.sha256 = hashlib.sha256(raw).hexdigest()
+        self.values = _LimitsFile.model_validate(strict_yaml.load(raw)).model_dump()
+        self.window_hours = self.values["window_hours"]
+
+    def exceeded(self, totals):
+        """Which limit these totals go over, or None. Reaching one exactly is allowed."""
+        for name, what in (("payments", "payments"), ("amount", "US dollars"),
+                           ("model_calls", "model calls")):
+            if totals[name] > Decimal(self.values[name]):
+                shown = f"{totals[name]:,.2f}" if name == "amount" else totals[name]
+                return (f"{shown} {what} in {self.window_hours} hours is over the limit of "
+                        f"{self.values[name]:,}")
+        return None

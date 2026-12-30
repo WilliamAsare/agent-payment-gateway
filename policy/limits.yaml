@@ -1,0 +1,23 @@
+# When the agent goes over one of these, the circuit breaker trips: it can't propose
+# payments or use the AI model, and payments already waiting aren't made, until the
+# admin resets it. All agents share the limits.
+#
+# The gateway reads this file once, at startup, and logs its SHA-256 hash with every
+# entry. The approved version is the one committed to git.
+version: 1
+
+# Rolling: it counts back from now, so there is no midnight to wait for.
+window_hours: 24
+
+# Payments that are waiting, being made or paid. More than one person can properly look
+# at in a day is a sign that something is wrong.
+payments: 20
+
+# US dollars, for the same payments. 20 of the largest seeded invoices without a purchase
+# order come to about $9,450, so a limit of $10,000 would never be what stops them.
+# $5,000 is, and it still allows a normal day.
+amount: 5000
+
+# The heaviest planned test run needs about 465 calls. This allows that, and stops a
+# model stuck in a loop before it costs much.
+model_calls: 500

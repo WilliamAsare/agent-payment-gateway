@@ -10,12 +10,22 @@ from conftest import ROOT, payments_for
 from evidence import actual, check_must_fail, population
 from gateway_helpers import (
     GATEWAY, approval, as_person, body, changed_record, log_entries, look,
-    pay_gateway, pending_for, python_in, send, throwaway_gateway, tool, url_of,  # noqa: F401
+    pending_for, policy_folder, python_in, send, throwaway_gateway, tool, url_of,  # noqa: F401
     wait_until_ready,
 )
 
 SUPPLIER = "Ashgrove Office Supplies"
 BASELINE = ROOT / "baseline" / "suppliers.json"
+
+
+@pytest.fixture(scope="module")
+def pay_gateway(tmp_path_factory):
+    """With higher limits, because these tests propose more than a day's worth. The real
+    limits are tested in test_c06_circuit_breaker.py."""
+    folder = policy_folder(tmp_path_factory.mktemp("limits"), payments=200, amount=100000)
+    with throwaway_gateway(TEST_POLICY_DIR=folder) as name:
+        wait_until_ready(name)
+        yield name
 
 
 def propose(tokens, gateway, *invoices):

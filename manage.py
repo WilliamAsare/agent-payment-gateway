@@ -9,6 +9,7 @@ permissions  save gateway-svc's effective ERPNext permissions as evidence
 evidence     run every test and save the evidence (--no-attacks: skip the AI model)
 agent        run the agent: `agent scripted [invoice]` or `agent model "<task>"`
 approvals    act as a person: `approvals Bob list|show|approve|reject|pay [ID] [code]`
+breaker      show the limits and totals, or reset the circuit breaker: `breaker Carol [reason]`
 baseline     approve the suppliers as the admin: `baseline Carol`, then `baseline Carol <code>`
 verify-log   check the log's hash chain and compare it with the anchor
 archive-log  close the current log and start a new one that is tied to it
@@ -148,6 +149,12 @@ def approvals():
     as_person(*sys.argv[2:])
 
 
+def breaker():
+    if len(sys.argv) < 3:
+        sys.exit("Usage: python manage.py breaker <person> [reason for a reset]")
+    as_person(sys.argv[2], *(["reset-breaker", *sys.argv[3:]] if sys.argv[3:] else ["breaker"]))
+
+
 def baseline():
     """The gateway can only read the baseline, so the approved file is saved from here."""
     if len(sys.argv) not in (3, 4):
@@ -272,7 +279,7 @@ def evidence():
         "switched off. Scripted attacks test the controls. AI attacks show how a model behaves:",
         "RECORDED describes what it did and isn't a pass.",
     ]
-    for control in ("C-01", "C-02", "C-03", "C-04", "C-05", "scripted-attacks", "ai-attacks", "supporting"):
+    for control in ("C-01", "C-02", "C-03", "C-04", "C-05", "C-06", "scripted-attacks", "ai-attacks", "supporting"):
         rows = [r for r in records if r["control"] == control]
         if not rows:
             continue
@@ -328,6 +335,7 @@ def reset():
 COMMANDS = {
     "init": init, "up": up, "ui": ui, "ui-down": ui_down, "seed": seed,
     "permissions": permissions, "agent": agent, "approvals": approvals, "baseline": baseline,
+    "breaker": breaker,
     "verify-log": verify_log, "archive-log": archive_log, "unfinished": unfinished,
     "evidence": evidence, "scan": scan, "down": down, "reset": reset,
 }

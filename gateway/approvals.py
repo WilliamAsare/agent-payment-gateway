@@ -34,7 +34,7 @@ class PersonRequest(BaseModel):
 
     model_config = ConfigDict(extra="forbid", strict=True)
     action: Literal["list", "show", "approve", "reject", "pay",
-                    "show_baseline", "approve_baseline"]
+                    "show_baseline", "approve_baseline", "show_breaker", "reset_breaker"]
     approval_id: ApprovalId | None = None
     code: Annotated[str, StringConstraints(max_length=64)] | None = None
     note: Annotated[str, StringConstraints(max_length=200)] | None = None
@@ -42,7 +42,7 @@ class PersonRequest(BaseModel):
     @property
     def label(self):
         """The action's name in the log."""
-        return self.action if self.action.endswith("_baseline") else f"{self.action}_payment"
+        return self.action if "_" in self.action else f"{self.action}_payment"
 
 
 class Approvals:
@@ -57,9 +57,21 @@ class Approvals:
         """Check a payment and log it as waiting for approval. Nothing is paid here."""
         request_id = entry[0]
         approval_id = "apr-" + secrets.token_hex(16)
+
+        def refuse(reason):
+            """The circuit breaker stopped it."""
+            response = {"request_id": request_id, "decision": "denied", "reason": reason}
+            self._log.finish((*entry, "limits", PROPOSE, shown), "refused", reason, None,
+                             {"status": 429, "body": response})
+            return 429, response
+
+        if stopped := self._log.tripped():
+            return refuse(stopped)
         status, warnings = 422, []
         try:
             payment, invoice = read_payment(self._erp, params.invoice, self._keyed_hash)
+            if stopped := self._log.limit_payment((*entry, "limits", PROPOSE, shown), payment):
+                return refuse(stopped)
             problems, warnings = check(self._erp, self._baseline, invoice, payment)
         except ErpRefused as e:
             problems = [str(e)]
@@ -83,10 +95,13 @@ class Approvals:
                     "reason": "waiting for a person to approve it",
                     "approval_id": approval_id,
                     "result": self._for_agent(approval_id, "pending", payment)}
-        if self._log.add_pending((*entry, "pending", PROPOSE, payment), approval_id,
-                                 {"status": 202, "body": response}):
+        problem = self._log.add_pending((*entry, "pending", PROPOSE, payment), approval_id,
+                                        {"status": 202, "body": response})
+        if not problem:
             return 202, response
-        status, problem = 422, "the invoice already has a payment waiting"
+        status, problem = problem
+        if status == 429:
+            return refuse(problem)
         response = {"request_id": request_id, "decision": "allowed",
                     "reason": "allowed by policy", "error": problem}
         self._log.finish((*entry, "result", PROPOSE, shown), "failed", problem, None,
@@ -127,6 +142,17 @@ class Approvals:
             if "admin" not in roles:
                 return deny(403, "only an admin may do this")
             return self._supplier_baseline(entry, action, request, answer, deny)
+        if request.action == "reset_breaker":
+            if "admin" not in roles:
+                return deny(403, "only an admin may do this")
+            if not (request.note or "").strip():
+                return deny(400, "a reset needs a reason")
+            if not self._log.reset_breaker((*entry, "breaker", action, shown)):
+                return deny(409, "the circuit breaker isn't tripped")
+            return answer(200, "reset", "the 24-hour totals still count")
+        if request.action == "show_breaker" and roles:
+            self._log.write(*entry, "decision", action, {}, decision="allowed", reason="read only")
+            return answer(200, "allowed", "read only", result=self._log.breaker())
         if "approver" not in roles:
             return deny(403, "only an approver may do this")
         if request.action == "list":

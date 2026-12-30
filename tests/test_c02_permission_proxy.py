@@ -5,6 +5,7 @@ Requests are sent from the agent container, the way a real agent would.
 
 import hashlib
 import json
+import shutil
 import subprocess
 import uuid
 from concurrent.futures import ThreadPoolExecutor
@@ -240,6 +241,8 @@ def test_gateway_only_starts_with_a_valid_policy(tmp_path):
         name, text = item
         folder = tmp_path / name.replace(" ", "-")
         folder.mkdir()
+        # The limits are fine in every case, so a refusal is about the policy.
+        shutil.copy(ROOT / "policy" / "limits.yaml", folder)
         if text is not None:
             (folder / "policy.yaml").write_text(text, encoding="utf-8", newline="\n")
         # Still running after 12 seconds means it started: timeout exits with 124.

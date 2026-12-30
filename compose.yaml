@@ -57,6 +57,7 @@ services:
       MODEL_API_KEY: ${MODEL_API_KEY:-}
       MODEL_BASE_URL: ${MODEL_BASE_URL:-}
       POLICY_FILE: /policy/policy.yaml
+      LIMITS_FILE: /policy/limits.yaml
       BASELINE_FILE: /baseline/suppliers.json
       LOG_DB: /data/log.db
     volumes:

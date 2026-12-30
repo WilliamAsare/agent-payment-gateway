@@ -5,8 +5,10 @@ show <ID>               one payment, read from ERPNext now, and the invoice's te
 approve <ID> <code>     approve and pay it. `show` gives the code
 reject <ID> [reason]    refuse it, or withdraw an approval that hasn't been paid
 pay <ID>                try again if ERPNext couldn't be reached after an approval
+breaker                 the limits, the totals and whether the circuit breaker is tripped
 
 For the admin:
+reset-breaker <reason>  let the agent start again. The totals still count
 baseline                the suppliers in ERPNext, compared with the approved baseline
 baseline <code>         approve them. Prints the new baseline file
 """
@@ -86,16 +88,31 @@ def show_baseline(result):
     print(f"\nTo approve exactly these suppliers and accounts, use the code {result['code']}")
 
 
+def show_breaker(result):
+    print("TRIPPED" if result["tripped"] else "Not tripped")
+    if last := result["last_change"]:
+        print(f"Last {last['change']} {last['at']} by {last['by']}: {last['reason']}")
+    print(f"\nIn the last {result['limits']['window_hours']} hours, with payments still waiting:")
+    for name, what in (("payments", "payments"), ("amount", "US dollars"),
+                       ("model_calls", "model calls")):
+        print(f"  {what:12} {result['totals'][name]:>10,} of {result['limits'][name]:,}")
+
+
 def main(args):
     command, rest = (args[0], args[1:]) if args else ("", [])
     limits = {"list": (0, 0), "show": (1, 1), "approve": (2, 2), "reject": (1, 99), "pay": (1, 1),
-              "baseline": (0, 1)}
+              "baseline": (0, 1),
+              "breaker": (0, 0), "reset-breaker": (1, 99)}
     if command not in limits or not limits[command][0] <= len(rest) <= limits[command][1]:
         sys.exit(__doc__)
     request = {"action": command}
     if command == "baseline":
         request = {"action": "approve_baseline", "code": rest[0]} if rest else {
             "action": "show_baseline"}
+    elif command == "breaker":
+        request = {"action": "show_breaker"}
+    elif command == "reset-breaker":
+        request = {"action": "reset_breaker", "note": " ".join(rest)}
     elif rest:
         request["approval_id"] = rest[0]
     if command == "approve":
@@ -113,6 +130,8 @@ def main(args):
         print(f"{len(answer['result'])} waiting")
     elif command == "baseline":
         print(answer["file"], end="") if rest else show_baseline(answer["result"])
+    elif command == "breaker":
+        show_breaker(answer["result"])
     elif command == "show":
         show(answer["result"])
     else:

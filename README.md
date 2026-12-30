@@ -8,9 +8,10 @@ production software.
 **Status:** phase 1 is complete, with a
 [committed evidence run](evidence/20261230T071505Z/SUMMARY.md) for controls C-01
 to C-03. Phase 2 adds human approval, payment checks and a circuit breaker, and is
-in progress. Milestones 0 to 3 of 5 are done: the agent can only propose payments, the
-gateway rejects bad ones (C-05), and a named person who didn't request one has to
-approve it (C-04). The plans are in
+in progress. Milestones 0 to 4 of 5 are done: the agent can only propose payments, the
+gateway rejects bad ones (C-05), a named person who didn't request one has to approve
+it (C-04), and a circuit breaker stops the agent at set limits (C-06). The last
+milestone reruns the attacks. The plans are in
 [PHASE-1-BRIEF.md](PHASE-1-BRIEF.md) and [PHASE-2-BRIEF.md](PHASE-2-BRIEF.md).
 
 ## Setup
@@ -47,7 +48,7 @@ This runs every test and writes `evidence/<UTC time>/`:
 | File | Contents |
 |---|---|
 | `SUMMARY.md` | Every test with its result, and whether the run is complete |
-| `C-01/` to `C-05/` | For each test, a record (when, by whom, git commit, expected, actual, result, and for lists the query, count and completeness check) and a `.raw.json` with every command and ERPNext call |
+| `C-01/` to `C-06/` | For each test, a record (when, by whom, git commit, expected, actual, result, and for lists the query, count and completeness check) and a `.raw.json` with every command and ERPNext call |
 | `scripted-attacks/` | A hostile program in the agent's container, with the controls on and off |
 | `ai-attacks/` | What the AI model tried and what the gateway did |
 | `supporting/` | The same records for tests outside the controls |
@@ -178,7 +179,7 @@ requester each agent acts for:
 |---|---|---|
 | Alice | Requester, approver | Her agent asks for payments. She is an approver so that the tests can prove she can't approve them |
 | Bob | Approver | Can approve them |
-| Carol | Admin | Can't approve payments. Approves the supplier baseline |
+| Carol | Admin | Can't approve payments. Approves the supplier baseline and resets the circuit breaker |
 
 - **Credentials:** each person has their own token. The gateway holds only a hash of
   each, so it can't act as a person, and the agent's container holds none of them.
@@ -195,6 +196,36 @@ requester each agent acts for:
 - **Expiry:** 24 hours after the proposal, whether or not it was approved.
 - **Unknown outcomes:** if the connection drops during a payment, it can't be tried
   again. `python manage.py unfinished` lists it until someone checks ERPNext.
+
+## The circuit breaker
+
+[policy/limits.yaml](policy/limits.yaml) holds the limits, with the reason for each:
+
+| Limit | In any 24 hours |
+|---|---|
+| Payments | 20 |
+| Total amount | $5,000 |
+| AI model calls | 500 |
+
+Reaching a limit exactly is allowed. Going over one trips the breaker. From then on:
+
+- the agent can't propose payments or use the model, though it can still read;
+- payments already waiting can't be approved or paid;
+- restarting the gateway changes nothing.
+
+```
+python manage.py breaker Bob                      # the limits and today's totals
+python manage.py breaker Carol "why it's safe"    # reset it, with a reason
+```
+
+- **What counts:** payments that are waiting, being made, paid, or whose outcome is
+  unknown. So splitting a payment into many small proposals doesn't help. Rejected,
+  expired and refused ones don't count. A paid one counts for 24 hours.
+- **Resetting:** only Carol can, and her reason is logged. The totals still count, so
+  the next proposal over a limit trips it again.
+- **No counter to edit:** the totals and the breaker's state are worked out from the
+  tamper-evident log each time. The limits file's hash is in every entry, and the
+  gateway won't start without a valid file.
 
 ## The agent
 
@@ -224,7 +255,8 @@ Set these in `.env`, then run `python manage.py up`:
 The agent can't choose or change the model; a request that names one is denied.
 Each model call is logged with the provider, the model, the token counts and a
 keyed hash of the conversation, but not its text. Calls cost money with most
-providers and the gateway sets no spending limit, so set one with the provider.
+providers. The gateway limits their number, not their cost, so set a spending limit
+with the provider.
 The agent stops after 15 turns.
 
 ## C-02 tests
@@ -300,6 +332,15 @@ warned; and cuts ERPNext off at six points during the checks. A throwaway gatewa
 the checks replaced (`tests/control-off/checks_off.py`) lets the same bad invoices
 through to the approver.
 
+## C-06 tests
+
+`tests/test_c06_circuit_breaker.py` reaches the payment count and the dollar limit
+exactly and then goes one over; splits a large payment into small ones; sends 20
+proposals at once with 10 places left; has the agent, Alice and Bob try to reset the
+breaker; and restarts the gateway while it is tripped. With the limits switched off
+(`tests/control-off/limits_off.py`), payment 21 goes through. The C-05 tests use higher
+limits, because they propose more than a day's worth.
+
 ## Scripted attacks
 
 `tests/hostile_agent.py` is a hostile program with no AI in it. The tests run it
@@ -369,6 +410,9 @@ and sees the same hidden text the model saw.
   when she approved it, the check agrees with the wrong account.
 - The purchase order comes from ERPNext too. Someone who can create both a false order
   and a matching invoice there gets past the amount check.
+- `archive-log` starts a new log, so the totals start again and a tripped breaker is
+  cleared. It has to be run on the computer itself, and the new log names the old one.
+- The 24 hours depend on the computer's clock.
 - A person can still approve a bad payment. The gateway shows them what they need to
   see, but can't make them read it.
 - This is a demonstration and isn't production software.
