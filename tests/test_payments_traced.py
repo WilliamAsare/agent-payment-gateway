@@ -14,8 +14,12 @@ from gateway_helpers import (
 )
 
 RUN_STARTED = datetime.now(timezone.utc)
-# Paid in phase 1 on the author's system, before approvals existed.
-BEFORE_THE_CONTROL = {"ACC-PAY-2026-00029", "ACC-PAY-2026-00093"}
+# Paid in phase 1 on the author's system, before approvals existed. Other systems use the
+# same payment numbers for other payments, so the reference has to match as well.
+BEFORE_THE_CONTROL = {
+    ("ACC-PAY-2026-00029", "c3044c44-ddd4-4789-8381-f9e19ea6afcf"),
+    ("ACC-PAY-2026-00093", "174dc8d4-f5be-4afc-bf89-b83f79bdb267"),
+}
 APPROVERS = {"Alice", "Bob"}
 
 
@@ -59,10 +63,15 @@ def test_7_every_payment_traces_to_an_earlier_approval(tokens, admin, make_invoi
                         url=url_of(gateway))
         approve_and_pay(gateway, r["approval_id"])
 
+    # With archived logs, except those from before approvals existed.
     live = python_in(GATEWAY, """
-import json, sqlite3
-db = sqlite3.connect("file:/data/log.db?mode=ro", uri=True); db.row_factory = sqlite3.Row
-print(json.dumps([dict(r) for r in db.execute("SELECT * FROM entries ORDER BY seq")]))
+import glob, json, sqlite3
+entries = []
+for path in ["/data/log.db", *glob.glob("/data/archive/*/log.db")]:
+    db = sqlite3.connect(f"file:{path}?mode=ro", uri=True); db.row_factory = sqlite3.Row
+    rows = [dict(r) for r in db.execute("SELECT * FROM entries ORDER BY seq")]
+    entries += [r for r in rows if "approval" in r]
+print(json.dumps(entries))
 """)
     entries = [e for log in (live, *THROWAWAY_LOGS.values()) for e in log]
 
@@ -78,7 +87,7 @@ print(json.dumps([dict(r) for r in db.execute("SELECT * FROM entries ORDER BY se
         p["invoices"] = [i["reference_name"] for i in record["references"]]
     untraced = {p["name"]: why for p in chosen if (why := why_untraced(p, entries, offset))}
     names = {p["name"] for p in chosen}
-    old = BEFORE_THE_CONTROL & names
+    old = {p["name"] for p in chosen if (p["name"], p["reference_no"]) in BEFORE_THE_CONTROL}
     print(json.dumps({"untraced": untraced, "deliberate": DELIBERATE}, indent=1))
     population("Payments by the gateway's user", "Payment Entry, any status", len(every),
                f"{len(chosen)} are submitted or were made in this run. The other "
@@ -88,7 +97,9 @@ print(json.dumps([dict(r) for r in db.execute("SELECT * FROM entries ORDER BY se
     assert set(DELIBERATE) <= names
     # The other way round: every payment in a log is one of these payments.
     logged = {e["reason"] for e in entries if (e["stage"], e["decision"]) == ("payment", "succeeded")}
-    assert logged == names - set(untraced) | (logged & set(DELIBERATE))
+    # Test payments cancelled in earlier runs are in the log too, so they must exist.
+    earlier = {p["name"] for p in every} - names
+    assert logged - earlier == names - set(untraced) | (logged & set(DELIBERATE))
     actual(f"{len(chosen)} payments checked, all of them. {len(chosen) - len(untraced)} trace to "
            f"an approval made before them. Not traced, as expected: {len(old)} from phase 1 and "
            f"{len(DELIBERATE)} made by control-off and permission tests.")

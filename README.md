@@ -38,7 +38,11 @@ python manage.py ui       # http://127.0.0.1:8080
 
 Log in as `Administrator` with `ERP_ADMIN_PASSWORD` from `.env`, then open
 **Purchase Invoice** to see the 40 unpaid invoices. `python manage.py ui-down`
-closes the browser access again.
+closes the browser access again. If port 8080 is taken, change `ERP_UI_PORT` in `.env`.
+
+Keep one copy per computer. A second clone would use the same containers and data as
+the first, unless you change `name` at the top of `compose.yaml`; the tests expect the
+original name.
 
 ## Tests and evidence
 
@@ -51,7 +55,8 @@ python -m venv .venv
 Set `TESTER_NAME` in `.env` first. It is saved in the evidence as the person who ran
 the tests.
 
-This runs every test and writes `evidence/<UTC time>/`:
+This runs every test in about 12 minutes, plus 7 for the AI attacks if a model is set,
+and writes `evidence/<UTC time>/`:
 
 | File | Contents |
 |---|---|
