@@ -131,8 +131,8 @@ def test_1_only_known_users_can_submit_payments(admin):
     assert who("can_submit_payment_entry") == {"Administrator", "gateway-svc@example.com"}
     assert who("can_submit_journal_entry") == {"Administrator"}
     assert who("can_change_permissions") == {"Administrator"}
-    assert who("has_api_key") == {"gateway-svc@example.com"}
-    assert report["api_keys_in_database"] == 1
+    assert who("has_api_key") == {"gateway-svc@example.com", "recon-svc@example.com"}
+    assert report["api_keys_in_database"] == 2
     assert report["oauth_tokens_in_database"] == 0
     population("Enabled ERPNext users", report["query"], report["record_count"],
                "equals a separate count in the database and one through the API")

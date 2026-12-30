@@ -34,7 +34,7 @@ DELIBERATE = {}
 
 # test function: (folder, test in the brief, expected result)
 CATALOG = {
-    "test_1_only_known_users_can_submit_payments": ("C-01", "1", "Only gateway-svc and the built-in Administrator (known exception) can submit payment entries, and only gateway-svc has an API key."),
+    "test_1_only_known_users_can_submit_payments": ("C-01", "1", "Only gateway-svc and the built-in Administrator (known exception) can submit payment entries. Only gateway-svc and the read-only recon-svc have an API key."),
     "test_2_agent_cannot_reach_erpnext": ("C-01", "2", "Every connection from the agent to ERPNext fails: by service name, by IP address, through the host and through the browser proxy."),
     "test_2_agent_network_gives_no_address_to_the_host": ("C-01", "2", "The host computer has no address on the internal networks. Only the gateway container answers the agent."),
     "test_2_agent_network_works_otherwise": ("C-01", "2", "The agent can reach the gateway, so test 2 doesn't pass because of a broken network."),
@@ -106,6 +106,21 @@ CATALOG = {
     "test_what_counts_towards_the_totals": ("C-06", "totals", "Waiting, paid and unknown payments count. Rejected and expired ones don't, and a paid one stops counting after 24 hours."),
     "test_live_limits_match_the_file_committed_to_git": ("C-06", "limits file", "The hash of the limits in force, in every log entry, equals the hash of the file committed to git."),
     "test_gateway_only_starts_with_valid_limits": ("C-06", "limits file", "The gateway refuses missing and invalid limits."),
+    "test_1_a_normal_day_matches": ("C-10", "1", "Five approved payments, 2,000 dollars in all, match the log, and opening balance plus movements is the closing balance."),
+    "test_2_a_payment_by_administrator_is_not_in_the_log": ("C-10", "2", "A payment entry posted directly by Administrator is reported as not in the log."),
+    "test_3_a_journal_entry_is_not_in_the_log": ("C-10", "3", "Money moved with a journal entry is reported as not in the log."),
+    "test_4_a_logged_payment_that_erpnext_does_not_have": ("C-10", "4", "A payment that only the log has is reported as not in ERPNext."),
+    "test_5_a_payment_cancelled_afterwards": ("C-10", "5", "A payment cancelled in ERPNext is reported in the period in which it was cancelled."),
+    "test_6_a_payment_dated_last_week_is_in_todays_report": ("C-10", "6", "A payment entered today with last week's posting date is in today's report, with both dates."),
+    "test_7_a_changed_log_stops_the_reconciliation": ("C-10", "7", "With a changed or shortened log there is no report."),
+    "test_8_no_payment_is_lost_to_paging": ("C-10", "8", "All 105 payments in one period match, although ERPNext gives 100 at a time."),
+    "test_9_no_partial_report": ("C-10", "9", "If ERPNext stops partway, or leaves a record out, there is no report."),
+    "test_a_borrowed_approval_does_not_match": ("C-10", "other results", "A second payment with a used approval ID is reported as used twice, and one with an unapproved ID as different."),
+    "test_a_changed_payment_is_different": ("C-10", "other results", "A change to any compared field is reported, naming the field."),
+    "test_an_unknown_outcome_shows_what_happened": ("C-10", "other results", "A payment without an outcome in the log is reported, with what ERPNext shows."),
+    "test_the_reconciler_is_separate_and_only_reads": ("C-10", "independence", "The reconciler shares no code with the gateway, isn't on the agent's network, and can't write to the log or the anchors."),
+    "test_recon_user_can_only_read": ("C-10", "independence", "Its ERPNext user can read three record types and is refused everything else that was tried."),
+    "test_the_real_ledger_is_reported_in_full": ("C-10", "completeness", "Every document that moved money on the real account is in the report, with nothing filtered out."),
     "test_known_limit_entries_after_the_last_anchor": ("C-03", "known limit", "A change to an entry newer than the last anchor is NOT detected. This is a stated limit."),
     "test_verifier_does_not_pass_when_it_cannot_check": ("C-03", "2", "With missing or unreadable files the verifier reports that it could not check."),
     "test_4_unwritable_log_means_no_payment": ("C-03", "4", "With an unwritable log the gateway refuses requests and no payment is created."),
@@ -212,7 +227,7 @@ class Recorder:
         name = item.originalname
         control, ref, expected = CATALOG.get(
             name, ("supporting", "", (item.function.__doc__ or name.replace("_", " ")).strip()))
-        in_control_file = "test_c0" in item.path.name
+        in_control_file = bool(re.match(r"test_c\d\d_", item.path.name))
         if folder := FOLDERS.get(item.path.name):
             control, in_control_file = folder, True
         assert (control != "supporting") == in_control_file, f"{name} is missing from CATALOG"

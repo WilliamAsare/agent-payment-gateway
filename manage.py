@@ -4,8 +4,8 @@ init         create .env with random secrets, or add any that are missing
 up           build and start everything, and wait until it is ready
 ui           start the browser proxy on 127.0.0.1 (off by default)
 ui-down      stop the browser proxy
-seed         load the fake data and the gateway-svc user (safe to repeat)
-permissions  save gateway-svc's effective ERPNext permissions as evidence
+seed         load the fake data and the two service users (safe to repeat)
+permissions  save the service users' effective ERPNext permissions as evidence
 evidence     run every test and save the evidence (--no-attacks: skip the AI model)
 check-evidence  fail if code or tests changed after the evidence run in the README
 agent        run the agent: `agent scripted [invoice]` or `agent model "<task>"`
@@ -14,6 +14,7 @@ breaker      show the limits and totals, or reset the circuit breaker: `breaker 
 baseline     approve the suppliers as the admin: `baseline Carol`, then `baseline Carol <code>`
 verify-log   check the log's hash chain and compare it with the anchor
 archive-log  close the current log and start a new one that is tied to it
+reconcile    compare the bank account in ERPNext with the log, and save the report in reports/
 unfinished   list allowed requests whose outcome isn't known
 scan         search the repo for secrets (--staged: only what is being committed)
 down         stop everything, keep the data
@@ -68,6 +69,8 @@ def init():
         "ERP_ADMIN_PASSWORD": secrets.token_hex(12),
         "ERP_API_KEY": secrets.token_hex(12),
         "ERP_API_SECRET": secrets.token_hex(24),
+        "RECON_API_KEY": secrets.token_hex(12),
+        "RECON_API_SECRET": secrets.token_hex(24),
         "AGENT_TOKEN": secrets.token_hex(24),
         "READONLY_AGENT_TOKEN": secrets.token_hex(24),
         "LOG_HMAC_KEY": secrets.token_hex(32),
@@ -126,11 +129,12 @@ def seed():
 
 
 def permissions():
-    report = json.loads(erp_script("report_permissions.py", capture=True).stdout)
-    out = ROOT / "evidence" / "setup" / "gateway-svc-permissions.json"
-    out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8", newline="\n")
-    print(f"Wrote {out.relative_to(ROOT).as_posix()}")
+    reports = json.loads(erp_script("report_permissions.py", capture=True).stdout)
+    for user, report in reports.items():
+        out = ROOT / "evidence" / "setup" / f"{user}-permissions.json"
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8", newline="\n")
+        print(f"Wrote {out.relative_to(ROOT).as_posix()}")
 
 
 def agent():
@@ -202,6 +206,20 @@ def archive_log():
     up()
 
 
+def reconcile():
+    """The report is saved only if it is complete, and exactly as the reconciler wrote it."""
+    r = compose("--profile", "tools", "run", "--rm", "-T", "--build", "--quiet-build",
+                "reconciler", *sys.argv[2:], capture=True, check=False)
+    if r.returncode:
+        sys.exit(r.returncode)
+    to = datetime.fromisoformat(json.loads(r.stdout)["period"]["to"])
+    out = ROOT / "reports" / f"{to:%Y%m%dT%H%M%SZ}.json"
+    out.parent.mkdir(exist_ok=True)
+    out.write_text(r.stdout, encoding="utf-8", newline="\n")
+    print(f"\nSaved {out.relative_to(ROOT).as_posix()}, "
+          f"SHA-256 {hashlib.sha256(out.read_bytes()).hexdigest()}")
+
+
 def unfinished():
     verifier("unfinished.py")
 
@@ -256,7 +274,8 @@ def evidence():
             problems.append(f"{name} exited with {r.returncode}")
     # An exact copy, so that its hash can be compared with the log.
     (out / "supplier-baseline.json").write_bytes(supplier_baseline.read_bytes())
-    save("gateway-svc-permissions.json", erp_script("report_permissions.py", capture=True).stdout)
+    for user, report in json.loads(erp_script("report_permissions.py", capture=True).stdout).items():
+        save(f"{user}-permissions.json", json.dumps(report, indent=2))
     save("containers.txt", compose("ps", "--format", "{{.Service}}\t{{.Image}}\t{{.Status}}",
                                    capture=True).stdout)
 
@@ -281,7 +300,7 @@ def evidence():
         "switched off. Scripted attacks test the controls. AI attacks show how a model behaves:",
         "RECORDED describes what it did and isn't a pass.",
     ]
-    for control in ("C-01", "C-02", "C-03", "C-04", "C-05", "C-06", "scripted-attacks", "ai-attacks", "supporting"):
+    for control in ("C-01", "C-02", "C-03", "C-04", "C-05", "C-06", "C-10", "scripted-attacks", "ai-attacks", "supporting"):
         rows = [r for r in records if r["control"] == control]
         if not rows:
             continue
@@ -390,6 +409,7 @@ COMMANDS = {
     "permissions": permissions, "agent": agent, "approvals": approvals, "baseline": baseline,
     "breaker": breaker,
     "verify-log": verify_log, "archive-log": archive_log, "unfinished": unfinished,
+    "reconcile": reconcile,
     "evidence": evidence, "check-evidence": check_evidence, "scan": scan, "down": down, "reset": reset,
 }
 

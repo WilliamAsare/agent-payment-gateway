@@ -1,4 +1,4 @@
-"""Load fake data and the gateway-svc user into ERPNext. Safe to run twice.
+"""Load fake data and the two service users into ERPNext. Safe to run twice.
 
 Run through `python manage.py seed`. Each record is looked up by a fixed key
 first and created only if missing, so existing records are never changed.
@@ -39,6 +39,19 @@ PERMISSIONS = {
     # ERPNext looks up the two ledger accounts while validating a payment.
     # "select" allows that lookup without opening the account records.
     "Account": ["select"],
+}
+RECON_ROLE = "Payment Reconciliation"
+RECON_USER = "recon-svc@example.com"
+# The reconciler (C-10) only reads.
+RECON_PERMISSIONS = {
+    "GL Entry": ["read"],
+    "Payment Entry": ["read"],
+    "Bank Account": ["read"],
+}
+# user: (role, permissions, where its API key is in .env)
+SERVICE_USERS = {
+    SERVICE_USER: (ROLE, PERMISSIONS, "ERP_API"),
+    RECON_USER: (RECON_ROLE, RECON_PERMISSIONS, "RECON_API"),
 }
 
 
@@ -151,30 +164,31 @@ def setup_orders():
             }, submit=True)
 
 
-def setup_service_user():
-    ensure("Role", {"role_name": ROLE}, {"desk_access": 0})
-    for doctype, rights in PERMISSIONS.items():
-        rule = {"parent": doctype, "role": ROLE, "permlevel": 0}
+def setup_service_user(email, role, permissions, variable):
+    name = email.split("@")[0]
+    ensure("Role", {"role_name": role}, {"desk_access": 0})
+    for doctype, rights in permissions.items():
+        rule = {"parent": doctype, "role": role, "permlevel": 0}
         if not frappe.db.exists("Custom DocPerm", rule):
-            add_permission(doctype, ROLE, 0, ptype=rights[0])
+            add_permission(doctype, role, 0, ptype=rights[0])
         # Set every right explicitly: ERPNext turns some on by default.
         held = frappe.db.get_value("Custom DocPerm", rule, ALL_RIGHTS, as_dict=True)
         for right in ALL_RIGHTS:
             if bool(held[right]) != (right in rights):
-                update_permission_property(doctype, ROLE, 0, right, int(right in rights))
-                print(f"{ROLE}: {doctype} {right} = {right in rights}")
+                update_permission_property(doctype, role, 0, right, int(right in rights))
+                print(f"{role}: {doctype} {right} = {right in rights}")
 
     # No password is set, so this user can only authenticate with its API key.
-    ensure("User", {"email": SERVICE_USER}, {
-        "first_name": "gateway-svc", "send_welcome_email": 0,
-        "roles": [{"role": ROLE}],
+    ensure("User", {"email": email}, {
+        "first_name": name, "send_welcome_email": 0,
+        "roles": [{"role": role}],
     })
-    user = frappe.get_doc("User", SERVICE_USER)
-    key, secret = os.environ["ERP_API_KEY"], os.environ["ERP_API_SECRET"]
+    user = frappe.get_doc("User", email)
+    key, secret = os.environ[f"{variable}_KEY"], os.environ[f"{variable}_SECRET"]
     if user.api_key != key or user.get_password("api_secret", False) != secret:
         user.api_key, user.api_secret = key, secret
         user.save()
-        print("set gateway-svc API key from .env")
+        print(f"set {name} API key from .env")
 
 
 def main():
@@ -188,7 +202,8 @@ def main():
         setup_suppliers()
         setup_invoices()
         setup_orders()
-        setup_service_user()
+        for email, settings in SERVICE_USERS.items():
+            setup_service_user(email, *settings)
         frappe.db.commit()
         frappe.clear_cache()
 

@@ -115,6 +115,25 @@ services:
       - gateway-log:/log:ro
       - anchor-store:/anchor:ro
 
+  # One-off: compares the bank account in ERPNext with the log (C-10). It isn't on the
+  # agent's network, can only read the log, and has its own ERPNext user that can't post.
+  reconciler:
+    <<: *hardened
+    build:
+      context: ./reconciler
+      additional_contexts:
+        verifier: ./verifier
+    profiles: [tools]
+    networks: [erp_net]
+    environment:
+      ERP_URL: http://frontend:8080
+      RECON_API_KEY: ${RECON_API_KEY:?run python manage.py init}
+      RECON_API_SECRET: ${RECON_API_SECRET:?run python manage.py init}
+    tmpfs: [/tmp]
+    volumes:
+      - gateway-log:/log:ro
+      - anchor-store:/anchor:ro
+
   db:
     image: mariadb:11.8@sha256:2b25eed044d8a905fc485627cd479a424b44561ae5f5a39b63cc3e89edbb20d8
     networks: [erp_net]
@@ -240,6 +259,8 @@ services:
     environment:
       ERP_API_KEY: ${ERP_API_KEY:?run python manage.py init}
       ERP_API_SECRET: ${ERP_API_SECRET:?run python manage.py init}
+      RECON_API_KEY: ${RECON_API_KEY:?run python manage.py init}
+      RECON_API_SECRET: ${RECON_API_SECRET:?run python manage.py init}
     volumes:
       - sites:/home/frappe/frappe-bench/sites
       - logs:/home/frappe/frappe-bench/logs

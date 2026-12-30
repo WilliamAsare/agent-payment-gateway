@@ -1,0 +1,10 @@
+# The reconciler for tests: it reads a copy of a throwaway gateway's log, and a test can
+# put tests/stopping_erp.py between it and ERPNext.
+services:
+  reconciler:
+    environment:
+      ERP_URL: ${TEST_ERP_URL:-http://frontend:8080}
+    volumes:
+      - ${TEST_LOG_DIR:?}:/log:ro
+      - ${TEST_ANCHOR_DIR:?}:/anchor:ro
+      - ./tests/stopping_erp.py:/tests/stopping_erp.py:ro

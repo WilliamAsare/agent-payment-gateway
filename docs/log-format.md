@@ -121,7 +121,7 @@ logged at that moment. A refused attempt to approve is an ordinary `decision` en
 A `pending` entry's
 `params`, read from ERPNext, are `invoice`, `supplier`, `amount`, `currency`,
 `bank_account` (the record's name), `account_hmac` (a keyed hash of the account
-number), `account_last_four`, `payment_sha256`, `expires_at`, `warnings`,
+number), `account_last_four` (written as `****1234`), `payment_sha256`, `expires_at`, `warnings`,
 `payments_before` and `amount_before`.
 
 `payment_sha256` ties the payment together. It is the SHA-256 of a JSON array of the

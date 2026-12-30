@@ -38,7 +38,8 @@ def test_every_service_stays_up():
     bad = [c["Name"] for c in states if c["State"]["Restarting"] or not c["State"]["Running"]]
     assert ids and bad == []
     expected = {s for s in compose("config", "--services").stdout.split()
-                if s not in ("create-site", "erp-tools", "ui-proxy", "verifier", "approver")}
+                if s not in ("create-site", "erp-tools", "ui-proxy", "verifier", "approver",
+                             "reconciler")}
     up = {c["Config"]["Labels"]["com.docker.compose.service"] for c in states}
     assert expected <= up
 

@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-30T17:45:00+00:00",
+  "generated_at_utc": "2026-12-30T20:38:51+00:00",
   "method": "frappe.has_permission(doctype, right) as the user, for every non-child DocType",
   "doctypes_checked": 493,
   "user": "gateway-svc@example.com",

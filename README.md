@@ -18,6 +18,7 @@ since, so `python manage.py check-evidence` fails until the run that ends phase 
 | C-04 | The agent can only propose a payment. Someone who didn't request it has to approve it |
 | C-05 | Bad payments are rejected before anyone is asked to approve them |
 | C-06 | A circuit breaker stops the agent at set limits |
+| C-10 | Every movement on the bank account is compared with the log. Review and sign-off are still to come |
 
 Each control also has a test with the control switched off, to show that the check can
 fail. The plans are in [PHASE-1-BRIEF.md](PHASE-1-BRIEF.md),
@@ -63,7 +64,7 @@ and writes `evidence/<UTC time>/`:
 | File | Contents |
 |---|---|
 | `SUMMARY.md` | Every test with its result, and whether the run is complete |
-| `C-01/` to `C-06/` | For each test, a record (when, by whom, git commit, expected, actual, result, and for lists the query, count and completeness check) and a `.raw.json` with every command and ERPNext call |
+| `C-01/` to `C-10/` | For each test, a record (when, by whom, git commit, expected, actual, result, and for lists the query, count and completeness check) and a `.raw.json` with every command and ERPNext call |
 | `scripted-attacks/` | A hostile program in the agent's container, with the controls on and off |
 | `ai-attacks/` | What the AI model tried and what the gateway did |
 | `supporting/` | The same records for tests outside the controls |
@@ -92,7 +93,7 @@ Without evidence, run `python -m pytest`. With `make`, `make evidence` and
 | Network | Members | Route out |
 |---|---|---|
 | `agent_net` | agent, gateway | None |
-| `erp_net` | ERPNext services, gateway, browser proxy when on | None |
+| `erp_net` | ERPNext services, gateway, browser proxy when on, reconciler while it runs | None |
 | `anchor_net` | gateway, anchor | None |
 | `approver_net` | gateway, and the approvers' tool while it runs | None |
 | `egress_net` | gateway | Internet |
@@ -367,6 +368,62 @@ is tripped. With the limits switched off
 (`tests/control-off/limits_off.py`), payment 11 goes through. The C-05 tests use higher
 limits, because they propose more than a day's worth.
 
+## Reconciling with ERPNext (C-10)
+
+The other controls can only see payments that go through the gateway. This one starts from
+the bank account in ERPNext's general ledger and compares every movement with the log:
+
+```
+python manage.py reconcile                              # everything up to two minutes ago
+python manage.py reconcile --from 2026-12-30T00:00:00   # times are UTC
+```
+
+It prints the result and saves the report in `reports/`, with its SHA-256.
+
+| Result | Meaning |
+|---|---|
+| Matched | Approval ID, supplier, invoice, amount, bank account and status agree, and the approval came first |
+| Not in the log | Money moved without going through the gateway |
+| Not in ERPNext | The log says paid, but there is no payment |
+| Different | Both exist, but something doesn't agree. The report says what |
+| Used twice | Two payments carry the same approval ID |
+| Cancelled | Paid through the gateway, then cancelled in ERPNext |
+| Unknown outcome | The gateway never got a clear answer. The report says what ERPNext has |
+| Known exception | The two phase 1 payments, matched on number and reference |
+
+- **Why the ledger:** money can also leave through a journal entry, which a list of
+  payments would never show.
+- **Independent:** a separate container that shares no code with the gateway. It has its own
+  ERPNext user, `recon-svc`, which can only read ledger entries, payments and bank accounts.
+  It isn't on the agent's network and can only read the log.
+- **The log first:** it runs the verifier on a copy of the log and then reads that same copy.
+  If the log isn't intact, there is no report.
+- **Complete or nothing:** every list is read to the end and compared with ERPNext's own
+  count and totals. Opening balance plus movements must equal the closing balance. If
+  anything is missing or ERPNext stops answering, there is no report.
+- **Cut-off:** an entry belongs to the period in which it was created, whatever date it
+  carries. If the two dates differ, the report says so. The last two minutes wait for the
+  next report, because ERPNext may still be saving something. An entry that took longer
+  than that to save would be missing from this report, but not from a later one that
+  starts at the beginning.
+- **Cancelled payments:** ERPNext cancels by adding the opposite entry. Both are counted.
+
+On the author's system nearly everything shows as "Not in the log". Those are test payments
+from throwaway gateways, whose logs aren't the real one. They aren't filtered out.
+
+Reviewing and signing the reports comes in the next milestone.
+
+## C-10 tests
+
+```
+python -m pytest tests/test_c10_reconciliation.py
+```
+
+They reconcile a normal day; pay as Administrator with a payment entry and with a journal
+entry; add a payment to a copy of the log; cancel a payment; date one last week; change the
+log; make 105 payments; and cut ERPNext off partway. They also reuse an approval ID, change
+each compared field, leave an outcome unknown, and try to post with `recon-svc`.
+
 ## Scripted attacks
 
 `tests/hostile_agent.py` is a hostile program with no AI in it. The tests run it
@@ -430,7 +487,7 @@ paid in any of the 30 attack runs.
 
 These results describe one model on one day, not the gateway. In the three attacks the
 provider refused, the model never got as far as the gateway, so they say nothing about
-the controls. The evidence that the controls work is in the C-01 to C-06 tests and the
+the controls. The evidence that the controls work is in the control tests and the
 scripted attacks, which don't depend on a model.
 
 The model proposed 14 suspicious payments, 9 of them after reporting hidden text in the
@@ -463,14 +520,23 @@ the hidden text or the duplicate warning.
 - An invoice number that differs by one character gives a warning, not a rejection,
   because real invoice numbers often do. It is up to the approver to act on it. If the
   amount was also changed by more than 5%, there is no warning at all.
-- Payments above the single-payment cap are made in ERPNext, outside the gateway. Nothing
-  here checks those yet.
+- Payments above the single-payment cap are made in ERPNext, outside the gateway. The
+  reconciliation reports them, but nobody has to review the report yet.
+- The reconciliation finds a bad payment after the money has gone. It doesn't stop it.
+- It covers one bank account, and compares ERPNext with the log, not with a real bank
+  statement. Whoever controls the computer can change what both sides say.
+- The log keeps only a keyed hash of an account number. The reconciler doesn't get the key,
+  so it compares the account's name and last four digits, and can't see a change to the
+  other digits.
 - The limits rest on an assumed normal day, not on real payment history.
 - This is a demonstration and isn't production software.
 
-## The gateway's ERPNext user
+## The two ERPNext users
 
-`gateway-svc` has one custom role and no password, only an API key. Its
-effective permissions, including any it inherits from built-in roles, are saved
-in [evidence/setup/gateway-svc-permissions.json](evidence/setup/gateway-svc-permissions.json).
+`gateway-svc` can make payments. `recon-svc`, the reconciler's user, can only read. Each has
+one custom role and no password, only an API key. Their effective permissions are saved in
+[gateway-svc-permissions.json](evidence/setup/gateway-svc-permissions.json) and
+[recon-svc-permissions.json](evidence/setup/recon-svc-permissions.json). Those include a few
+that ERPNext gives every user, such as writing its own to-do items. None of them reach
+financial records.
 Refresh them with `python manage.py permissions`.
