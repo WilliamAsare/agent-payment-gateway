@@ -1,7 +1,5 @@
 # Testing the controls around an AI agent that pays invoices
 
-*Draft. The facts and links are in place; the wording is still to be rewritten by the author.*
-
 ## 1. The problem
 
 A company lets an AI agent pay its supplier invoices. The agent reads text that outsiders
@@ -87,15 +85,17 @@ that model behaved on one day. [Nothing was paid in the 30 runs](../evidence/202
   after the money has gone.
 - An approval shows that someone decided, not that they decided well.
 - The limits rest on an assumed normal day, because the company is made up.
-- The results cover one version of the code, one model and the attacks I thought of.
+- I tested my own project, so this isn't an independent audit. The results cover one version of
+  the code, one model, a short period and the attacks I thought of.
 
 The [full list](known-limits.md) is longer.
 
 **How it was made.** I chose the controls, the tests and what to leave out, and wrote the
 briefs for phases [1](../PHASE-1-BRIEF.md), [2](../PHASE-2-BRIEF.md) and [3](../PHASE-3-BRIEF.md)
-with help from an AI tool. An AI coding tool then wrote the code, the tests and the first draft of this
-page. It suggested the daily limits and the payment cap, and I approved them. Some of the
-problems in section 4 I found myself, and others came from an AI review.
+with help from an AI tool. An AI coding tool then wrote the code, the tests, this page and the
+workpaper conclusions. I reviewed and approved both texts. It suggested the daily limits and the
+payment cap, and I approved them too.
+Some of the problems in section 4 I found myself, and others came from an AI review.
 
 I read the test results and parts of the code, and looked at the invoices and payments in ERPNext
 itself. For the signed report, I read both exceptions and chose explanations that the tool had
