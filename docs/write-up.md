@@ -91,11 +91,15 @@ that model behaved on one day. [Nothing was paid in the 30 runs](../evidence/202
 
 The [full list](known-limits.md) is longer.
 
-**How it was made.** An AI coding tool wrote the code, the tests and the first draft of this
-page. It also drafted the two explanations in the signed report. I chose them and told it to
-sign.
+**How it was made.** I chose the controls, the tests and what to leave out, and wrote the
+briefs for phases [1](../PHASE-1-BRIEF.md), [2](../PHASE-2-BRIEF.md) and [3](../PHASE-3-BRIEF.md)
+with help from an AI tool. An AI coding tool then wrote the code, the tests and the first draft of this
+page. It suggested the daily limits and the payment cap, and I approved them. Some of the
+problems in section 4 I found myself, and others came from an AI review.
 
-> **For the author to write:** what I designed, decided and reviewed myself.
+I read the test results and parts of the code, and looked at the invoices and payments in ERPNext
+itself. For the signed report, I read both exceptions and chose explanations that the tool had
+drafted. It signed when I told it to.
 
 ## 6. What I'd ask on a real audit of an AI agent
 
