@@ -90,16 +90,15 @@ that model behaved on one day. [Nothing was paid in the 30 runs](../evidence/202
 
 The [full list](known-limits.md) is longer.
 
-**How it was made.** I chose the controls, the tests and what to leave out, and wrote the
-briefs for phases [1](../PHASE-1-BRIEF.md), [2](../PHASE-2-BRIEF.md) and [3](../PHASE-3-BRIEF.md)
-with help from an AI tool. An AI coding tool then wrote the code, the tests, this page and the
-workpaper conclusions. I reviewed and approved both texts. It suggested the daily limits and the
-payment cap, and I approved them too.
-Some of the problems in section 4 I found myself, and others came from an AI review.
+**How it was made.** I built this with an AI coding tool, from briefs for phases
+[1](../PHASE-1-BRIEF.md), [2](../PHASE-2-BRIEF.md) and [3](../PHASE-3-BRIEF.md). I chose the
+controls, the tests and what to leave out. I approved the daily limits and the payment cap that
+the tool suggested. Some of the problems in section 4 I found myself, and others came from an AI
+review.
 
 I read the test results and parts of the code, and looked at the invoices and payments in ERPNext
-itself. For the signed report, I read both exceptions and chose explanations that the tool had
-drafted. It signed when I told it to.
+itself. For the signed report, I read both exceptions and chose the explanations.
+[How it was signed](tests-and-evidence.md#a-day-on-a-clean-erpnext) is described with the tests.
 
 ## 6. What I'd ask on a real audit of an AI agent
 
