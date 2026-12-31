@@ -71,10 +71,12 @@ that model behaved on one day. [Nothing was paid in the 30 runs](../evidence/202
   and a person pays it.
 - **My evidence was older than my code.** I had changed a test after the final run. Now
   [a check fails when that happens](../evidence/20261230T223228Z/supporting/test_changed_code_or_tests_need_a_new_evidence_run.json).
-- **The signed report isn't spotless.** The reviewer's first explanation was a placeholder,
-  entered by mistake. It was replaced before the sign-off, but
-  [the log still shows it](../evidence/clean-day-20261230T230323Z/clean-day/test_the_report_is_signed.raw.json),
-  as it should.
+- **The first sign-off wasn't really a person's.** My coding tool entered the explanations and the
+  signature when I told it to, all within 11 seconds. The control depends on a person deciding, so I
+  [repeated the day](../evidence/clean-day-20261231T015238Z/SUMMARY.md) and signed it myself.
+  [Both days are kept](tests-and-evidence.md#why-there-are-two-signed-days).
+- **My own approval was weak.** I recorded [a decision on a large invoice](approvals/SEED-LARGE-1.md)
+  before it was paid. Reviewing it later, I found that it doesn't show what was checked.
 
 ## 5. What this can't prove
 
@@ -97,8 +99,7 @@ the tool suggested. Some of the problems in section 4 I found myself, and others
 review.
 
 I read the test results and parts of the code, and looked at the invoices and payments in ERPNext
-itself. For the signed report, I read both exceptions and chose the explanations.
-[How it was signed](tests-and-evidence.md#a-day-on-a-clean-erpnext) is described with the tests.
+itself. On the second clean day, I entered the explanations and signed the report myself.
 
 ## 6. What I'd ask on a real audit of an AI agent
 

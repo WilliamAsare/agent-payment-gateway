@@ -1,0 +1,8 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.14, pytest-8.4.2, pluggy-1.7.0 -- [project]\.venv\Scripts\python.exe
+rootdir: [project]
+collecting ... collected 2 items / 1 deselected / 1 selected
+
+tests/clean_day.py::test_the_report_is_signed PASSED                     [100%]
+
+======================= 1 passed, 1 deselected in 3.42s =======================

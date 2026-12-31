@@ -1,0 +1,45 @@
+{
+  "control": "clean-day",
+  "brief_test": "a day's payments",
+  "test": "tests/clean_day.py::test_make_the_day",
+  "started_utc": "2026-12-31T01:52:39+00:00",
+  "finished_utc": "2026-12-31T01:55:12+00:00",
+  "run_by": "WilliamAsare",
+  "git_commit": "033b847221686bd5d8b7728e65f4b890c043074c",
+  "git_clean": true,
+  "expected": "On a clean ERPNext, five payments go through the gateway and match. A large invoice paid by a person, and an invoice paid outside the gateway on purpose, are both reported.",
+  "actual": [
+    "5 payments went through the gateway, 1,900 dollars, and all matched. Reported as not in the log: ACC-PAY-2026-00006, 1,800 dollars for an invoice above the cap, and ACC-PAY-2026-00007, 450 dollars for an invoice with no purchase order, which this test paid on purpose. Waiting for Dana."
+  ],
+  "result": "PASS",
+  "lists": [
+    {
+      "list": "Purchase Invoice",
+      "query": {
+        "fields": [
+          "name",
+          "bill_no",
+          "supplier",
+          "grand_total"
+        ],
+        "filters": [
+          [
+            "docstatus",
+            "=",
+            1
+          ]
+        ]
+      },
+      "record_count": 40,
+      "completeness": "paged to the end; ERPNext's own count is 40"
+    },
+    {
+      "list": "Ledger entries on the operating account, the whole day",
+      "query": "GL Entry, any status",
+      "record_count": 7,
+      "completeness": "the reconciler and ERPNext's own count agree, and the balance adds up"
+    }
+  ],
+  "output": "ERPNext: http://127.0.0.1:18081\nUser: Administrator. Password: ERP_ADMIN_PASSWORD in .env\n5 payments went through the gateway, 1,900 dollars, and all matched. Reported as not in the log: ACC-PAY-2026-00006, 1,800 dollars for an invoice above the cap, and ACC-PAY-2026-00007, 450 dollars for an invoice with no purchase order, which this test paid on purpose. Waiting for Dana.\n",
+  "raw": "test_make_the_day.raw.json"
+}
