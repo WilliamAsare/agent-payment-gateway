@@ -34,10 +34,12 @@ A real AI model also went through six attacks, 30 runs in all. That shows how on
 not whether the controls work, so [the results](docs/attacks.md#results) are kept apart.
 
 The final [evidence run](evidence/20261230T223228Z/SUMMARY.md), tested on commit
-`033b847221686bd5d8b7728e65f4b890c043074c`, passed all 150 control tests. I also signed
-off, in the role of the reviewer,
-[one day on a clean ERPNext](evidence/clean-day-20261230T230323Z/SUMMARY.md), tested on commit
-`033b847221686bd5d8b7728e65f4b890c043074c`.
+`033b847221686bd5d8b7728e65f4b890c043074c`, passed all 150 control tests.
+
+On [one day on a clean ERPNext](evidence/clean-day-20261230T230323Z/SUMMARY.md), tested on commit
+`033b847221686bd5d8b7728e65f4b890c043074c`, the reconciliation reported both payments made outside
+the gateway. An AI coding tool [entered that day's sign-off](docs/tests-and-evidence.md#a-day-on-a-clean-erpnext)
+on my instruction, so it doesn't show a person's review. I'm repeating the day to sign it myself.
 
 ## Run it
 

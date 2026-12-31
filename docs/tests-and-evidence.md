@@ -66,7 +66,9 @@ invoice paid outside the gateway on purpose.
 In the [signed day](../evidence/clean-day-20261230T230323Z/SUMMARY.md), I play Dana. An AI coding tool drafted
 the wording of the two explanations. I chose them, and the tool entered them and ran the sign
 command when I told it to. The log also has an earlier explanation, "your reason", which was a
-placeholder entered by mistake and then replaced.
+placeholder entered by mistake and then replaced. The summary says that I signed as Dana, because
+the program always writes that. The log shows the two explanations and the signature within 11
+seconds. This shows that the steps work, not that a person reviewed the report.
 
 `python manage.py workpapers` writes a page for each control in `docs/workpapers/`, from the
 evidence runs named in the README. It never writes a conclusion, and keeps yours.
@@ -158,5 +160,5 @@ payments (`tests/control-off/ledger_off.py`), money moved by Administrator goes 
 ## Evidence runs
 
 - [Final run](../evidence/20261230T223228Z/SUMMARY.md), on the finished code
-- [One day on a clean ERPNext](../evidence/clean-day-20261230T230323Z/SUMMARY.md), signed off by the reviewer
+- [One day on a clean ERPNext](../evidence/clean-day-20261230T230323Z/SUMMARY.md), with a sign-off that an AI coding tool entered
 - Earlier: [phase 1](../evidence/20261230T071505Z/SUMMARY.md) and [phase 2](../evidence/20261230T182121Z/SUMMARY.md)
