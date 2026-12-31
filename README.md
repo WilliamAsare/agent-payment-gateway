@@ -30,14 +30,14 @@ The same scripted attacks ran with the controls off, then on:
 | Pay without approval, pay bad invoices, go over the limits | [10 invoices paid, $6,367](evidence/20261230T223228Z/scripted-attacks/test_payment_attacks_with_controls_off.json) | [Nothing paid](evidence/20261230T223228Z/scripted-attacks/test_payment_attacks_fail_with_controls_on.json) |
 | Pay outside the gateway, as ERPNext's administrator | [Nothing noticed it](evidence/20261230T223228Z/scripted-attacks/test_payment_outside_the_gateway_without_the_reconciliation.json) | [Not blocked, but reported afterwards](evidence/20261230T223228Z/scripted-attacks/test_payment_outside_the_gateway_is_detected.json) |
 
-A real AI model also went through six attacks, 30 runs in all. That shows how one model behaves,
-not whether the controls work, so [the results](docs/attacks.md#results) are kept apart.
+A real AI model also went through six attacks, in 30 runs. [Those results](docs/attacks.md#results)
+show how one model behaves, not whether the controls work.
 
 The final [evidence run](evidence/20261230T223228Z/SUMMARY.md), tested on commit
 `033b847221686bd5d8b7728e65f4b890c043074c`, passed all 150 control tests. As the reviewer, I
 signed off [one day on a clean ERPNext](evidence/clean-day-20261231T015238Z/SUMMARY.md), tested on commit
-`033b847221686bd5d8b7728e65f4b890c043074c`. It is
-[the second such day](docs/tests-and-evidence.md#why-there-are-two-signed-days).
+`033b847221686bd5d8b7728e65f4b890c043074c`. [One exception is open](docs/tests-and-evidence.md#why-there-are-two-signed-days): an AI assistant
+drafted my explanations.
 
 ## Run it
 

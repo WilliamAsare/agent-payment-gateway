@@ -17,3 +17,11 @@ typed these words before the payment was made:
   goods arrived."
 
 Two entries typed in between described another invoice, so they weren't used.
+
+## Note added on 2026-12-31, after the payment
+
+The words above are unchanged. The reason was taken from an AI assistant's example about a made-up
+invoice. That is why it says "goods", although this invoice is for services.
+
+The approver says that before the payment they read the invoice's details and a list of Cedarline's
+other invoices, and tried to confirm delivery. No record of those checks was kept.

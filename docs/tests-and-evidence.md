@@ -74,11 +74,14 @@ I play Dana, the reviewer, on both days.
   reason", which was a placeholder entered by mistake. A signed report can't be signed again, so I
   kept this day and made another.
 - **[Second day](../evidence/clean-day-20261231T015238Z/SUMMARY.md).** I approved the supplier list,
-  entered the explanations and signed the report myself. I also recorded
-  [a decision on the $1,800 invoice](approvals/SEED-LARGE-1.md) before it was paid. On the first day
-  nobody had approved that payment, because the test made it. As Dana, I found the new decision weak,
-  because it doesn't show what was checked. My first explanation of that payment wrongly said that
-  the decision was for another supplier. I replaced it before signing, and the log shows both.
+  entered the explanations and signed the report. An AI assistant drafted the wording of both
+  explanations, including the finding that the approval was weak. Before signing, I read the report
+  and the approval file. So a person signed, but an AI drafted the review.
+  - **The $1,800 payment.** I recorded [a decision](approvals/SEED-LARGE-1.md) before it was paid, but
+    its reason was taken from an AI assistant's example. On the first day nobody had approved that
+    payment, because the test made it.
+  - **A replaced explanation.** The first one for that payment wrongly said that the decision was
+    for another supplier. I replaced it before signing, and the log shows both.
 
 The summaries always say that the person who ran the test also signed as Dana. For the first day,
 that isn't the whole story.
